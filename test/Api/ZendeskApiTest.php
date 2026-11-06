@@ -96,6 +96,18 @@ class ZendeskApiTest extends TestCase
     }
 
     /**
+     * Test case for listZendeskKbLocales
+     *
+     * List Zendesk Kb Locales.
+     *
+     */
+    public function testListZendeskKbLocales()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for listZendeskKbSections
      *
      * List Zendesk Kb Sections.

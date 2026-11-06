@@ -63,8 +63,8 @@ class MCPServerResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         'name' => 'string',
         'server_configuration' => '\FlowHunt\Model\MCPSubServerBinding[]',
         'is_active' => 'bool',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime',
+        'created_at' => 'string',
+        'updated_at' => 'string',
         'remote_mcp_url' => 'string',
         'mcp_api_key' => 'string'
     ];
@@ -82,8 +82,8 @@ class MCPServerResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         'name' => null,
         'server_configuration' => null,
         'is_active' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time',
+        'created_at' => null,
+        'updated_at' => null,
         'remote_mcp_url' => null,
         'mcp_api_key' => null
     ];
@@ -505,7 +505,7 @@ class MCPServerResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -515,7 +515,7 @@ class MCPServerResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at Creation timestamp
+     * @param string $created_at Creation timestamp
      *
      * @return self
      */
@@ -532,7 +532,7 @@ class MCPServerResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -542,7 +542,7 @@ class MCPServerResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at Last update timestamp
+     * @param string $updated_at Last update timestamp
      *
      * @return self
      */

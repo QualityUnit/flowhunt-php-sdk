@@ -33,6 +33,7 @@ use \FlowHunt\ObjectSerializer;
  * InferenceFileType Class Doc Comment
  *
  * @category Class
+ * @description Storage prefix a Photo AI file lives under.
  * @package  FlowHunt
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

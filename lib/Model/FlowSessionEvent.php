@@ -64,6 +64,8 @@ class FlowSessionEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'created_at_timestamp' => 'string',
         'action_type' => '\FlowHunt\Model\FlowEventActionType',
         'credits' => 'float',
+        'sequence' => 'int',
+        'llm_credits' => 'int',
         'metadata' => '\FlowHunt\Model\Metadata',
         'component_name' => 'string',
         'run_id' => 'string'
@@ -84,6 +86,8 @@ class FlowSessionEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'created_at_timestamp' => null,
         'action_type' => null,
         'credits' => null,
+        'sequence' => null,
+        'llm_credits' => null,
         'metadata' => null,
         'component_name' => null,
         'run_id' => null
@@ -102,6 +106,8 @@ class FlowSessionEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'created_at_timestamp' => false,
         'action_type' => false,
         'credits' => false,
+        'sequence' => true,
+        'llm_credits' => true,
         'metadata' => true,
         'component_name' => true,
         'run_id' => true
@@ -200,6 +206,8 @@ class FlowSessionEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'created_at_timestamp' => 'created_at_timestamp',
         'action_type' => 'action_type',
         'credits' => 'credits',
+        'sequence' => 'sequence',
+        'llm_credits' => 'llm_credits',
         'metadata' => 'metadata',
         'component_name' => 'component_name',
         'run_id' => 'run_id'
@@ -218,6 +226,8 @@ class FlowSessionEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'created_at_timestamp' => 'setCreatedAtTimestamp',
         'action_type' => 'setActionType',
         'credits' => 'setCredits',
+        'sequence' => 'setSequence',
+        'llm_credits' => 'setLlmCredits',
         'metadata' => 'setMetadata',
         'component_name' => 'setComponentName',
         'run_id' => 'setRunId'
@@ -236,6 +246,8 @@ class FlowSessionEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'created_at_timestamp' => 'getCreatedAtTimestamp',
         'action_type' => 'getActionType',
         'credits' => 'getCredits',
+        'sequence' => 'getSequence',
+        'llm_credits' => 'getLlmCredits',
         'metadata' => 'getMetadata',
         'component_name' => 'getComponentName',
         'run_id' => 'getRunId'
@@ -305,6 +317,8 @@ class FlowSessionEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('created_at_timestamp', $data ?? [], null);
         $this->setIfExists('action_type', $data ?? [], null);
         $this->setIfExists('credits', $data ?? [], null);
+        $this->setIfExists('sequence', $data ?? [], null);
+        $this->setIfExists('llm_credits', $data ?? [], null);
         $this->setIfExists('metadata', $data ?? [], null);
         $this->setIfExists('component_name', $data ?? [], null);
         $this->setIfExists('run_id', $data ?? [], null);
@@ -558,6 +572,74 @@ class FlowSessionEvent implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable credits cannot be null');
         }
         $this->container['credits'] = $credits;
+
+        return $this;
+    }
+
+    /**
+     * Gets sequence
+     *
+     * @return int|null
+     */
+    public function getSequence()
+    {
+        return $this->container['sequence'];
+    }
+
+    /**
+     * Sets sequence
+     *
+     * @param int|null $sequence sequence
+     *
+     * @return self
+     */
+    public function setSequence($sequence)
+    {
+        if (is_null($sequence)) {
+            array_push($this->openAPINullablesSetToNull, 'sequence');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('sequence', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['sequence'] = $sequence;
+
+        return $this;
+    }
+
+    /**
+     * Gets llm_credits
+     *
+     * @return int|null
+     */
+    public function getLlmCredits()
+    {
+        return $this->container['llm_credits'];
+    }
+
+    /**
+     * Sets llm_credits
+     *
+     * @param int|null $llm_credits llm_credits
+     *
+     * @return self
+     */
+    public function setLlmCredits($llm_credits)
+    {
+        if (is_null($llm_credits)) {
+            array_push($this->openAPINullablesSetToNull, 'llm_credits');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('llm_credits', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['llm_credits'] = $llm_credits;
 
         return $this;
     }

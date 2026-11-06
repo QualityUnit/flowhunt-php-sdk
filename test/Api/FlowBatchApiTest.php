@@ -240,24 +240,24 @@ class FlowBatchApiTest extends TestCase
     }
 
     /**
-     * Test case for exportCsv
+     * Test case for exportXlsx
      *
-     * Export Csv.
+     * Export Xlsx.
      *
      */
-    public function testExportCsv()
+    public function testExportXlsx()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for exportCsv_0
+     * Test case for exportXlsx_0
      *
-     * Export Csv.
+     * Export Xlsx.
      *
      */
-    public function testExportCsv0()
+    public function testExportXlsx0()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -282,6 +282,30 @@ class FlowBatchApiTest extends TestCase
      *
      */
     public function testGetBatchRun0()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getExportCsvStatus
+     *
+     * Get Export Csv Status.
+     *
+     */
+    public function testGetExportCsvStatus()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getExportCsvStatus_0
+     *
+     * Get Export Csv Status.
+     *
+     */
+    public function testGetExportCsvStatus0()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -378,6 +402,30 @@ class FlowBatchApiTest extends TestCase
      *
      */
     public function testSearchBatchRun0()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for startExportCsv
+     *
+     * Start Export Csv.
+     *
+     */
+    public function testStartExportCsv()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for startExportCsv_0
+     *
+     * Start Export Csv.
+     *
+     */
+    public function testStartExportCsv0()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

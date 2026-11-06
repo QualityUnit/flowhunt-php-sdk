@@ -76,12 +76,12 @@ class FaqSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'faq_id' => null,
+        'faq_id' => 'uuid',
         'status' => null,
-        'cat_id' => null,
+        'cat_id' => 'uuid',
         'question' => null,
         'answer' => null,
-        'parent_faq_id' => null,
+        'parent_faq_id' => 'uuid',
         'faq_type' => null,
         'limit' => null,
         'pagination' => null

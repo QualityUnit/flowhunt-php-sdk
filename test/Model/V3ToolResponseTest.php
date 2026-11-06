@@ -161,6 +161,15 @@ class V3ToolResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "returns_example"
+     */
+    public function testPropertyReturnsExample()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "parameters"
      */
     public function testPropertyParameters()

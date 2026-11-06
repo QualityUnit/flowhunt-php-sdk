@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **name** | **string** | Name of the MCP server |
 **server_configuration** | [**\FlowHunt\Model\MCPSubServerBinding[]**](MCPSubServerBinding.md) | List of subserver bindings for the MCP server configuration |
 **is_active** | **bool** | Whether the MCP server is active |
-**created_at** | **\DateTime** | Creation timestamp |
-**updated_at** | **\DateTime** | Last update timestamp |
+**created_at** | **string** | Creation timestamp |
+**updated_at** | **string** | Last update timestamp |
 **remote_mcp_url** | **string** |  | [optional]
 **mcp_api_key** | **string** |  | [optional]
 

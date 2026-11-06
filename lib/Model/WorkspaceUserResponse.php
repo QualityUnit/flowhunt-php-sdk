@@ -61,7 +61,8 @@ class WorkspaceUserResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'email' => 'string',
         'name' => 'string',
         'avatar_url' => 'string',
-        'role' => '\FlowHunt\Model\Role'
+        'role' => '\FlowHunt\Model\Role',
+        'activated' => 'bool'
     ];
 
     /**
@@ -76,7 +77,8 @@ class WorkspaceUserResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'email' => null,
         'name' => null,
         'avatar_url' => null,
-        'role' => null
+        'role' => null,
+        'activated' => null
     ];
 
     /**
@@ -89,7 +91,8 @@ class WorkspaceUserResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'email' => false,
         'name' => false,
         'avatar_url' => true,
-        'role' => false
+        'role' => false,
+        'activated' => false
     ];
 
     /**
@@ -182,7 +185,8 @@ class WorkspaceUserResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'email' => 'email',
         'name' => 'name',
         'avatar_url' => 'avatar_url',
-        'role' => 'role'
+        'role' => 'role',
+        'activated' => 'activated'
     ];
 
     /**
@@ -195,7 +199,8 @@ class WorkspaceUserResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'email' => 'setEmail',
         'name' => 'setName',
         'avatar_url' => 'setAvatarUrl',
-        'role' => 'setRole'
+        'role' => 'setRole',
+        'activated' => 'setActivated'
     ];
 
     /**
@@ -208,7 +213,8 @@ class WorkspaceUserResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'email' => 'getEmail',
         'name' => 'getName',
         'avatar_url' => 'getAvatarUrl',
-        'role' => 'getRole'
+        'role' => 'getRole',
+        'activated' => 'getActivated'
     ];
 
     /**
@@ -273,6 +279,7 @@ class WorkspaceUserResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('avatar_url', $data ?? [], null);
         $this->setIfExists('role', $data ?? [], null);
+        $this->setIfExists('activated', $data ?? [], false);
     }
 
     /**
@@ -467,6 +474,33 @@ class WorkspaceUserResponse implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable role cannot be null');
         }
         $this->container['role'] = $role;
+
+        return $this;
+    }
+
+    /**
+     * Gets activated
+     *
+     * @return bool|null
+     */
+    public function getActivated()
+    {
+        return $this->container['activated'];
+    }
+
+    /**
+     * Sets activated
+     *
+     * @param bool|null $activated Whether the user has activated their FlowHunt account. Unactivated members can be stored as e.g. AmICited uptime alert recipients but do not receive notifications until they activate.
+     *
+     * @return self
+     */
+    public function setActivated($activated)
+    {
+        if (is_null($activated)) {
+            throw new \InvalidArgumentException('non-nullable activated cannot be null');
+        }
+        $this->container['activated'] = $activated;
 
         return $this;
     }

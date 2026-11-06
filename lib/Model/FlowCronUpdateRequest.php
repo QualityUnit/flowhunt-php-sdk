@@ -302,6 +302,10 @@ class FlowCronUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['interval_settings']) && (mb_strlen($this->container['interval_settings']) > 255)) {
+            $invalidProperties[] = "invalid value for 'interval_settings', the character length must be smaller than or equal to 255.";
+        }
+
         return $invalidProperties;
     }
 
@@ -448,6 +452,10 @@ class FlowCronUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
+        if (!is_null($interval_settings) && (mb_strlen($interval_settings) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $interval_settings when calling FlowCronUpdateRequest., must be smaller than or equal to 255.');
+        }
+
         $this->container['interval_settings'] = $interval_settings;
 
         return $this;

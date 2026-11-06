@@ -70,7 +70,7 @@ class AgentTeamProjectChatRequest implements ModelInterface, ArrayAccess, \JsonS
       */
     protected static $openAPIFormats = [
         'message' => null,
-        'session_id' => null
+        'session_id' => 'uuid'
     ];
 
     /**

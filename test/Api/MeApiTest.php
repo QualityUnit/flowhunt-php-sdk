@@ -94,4 +94,40 @@ class MeApiTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test case for recordAffiliateReferral
+     *
+     * Record Affiliate Referral.
+     *
+     */
+    public function testRecordAffiliateReferral()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for saveAistudioOnboardingSetup
+     *
+     * Save Aistudio Onboarding Setup.
+     *
+     */
+    public function testSaveAistudioOnboardingSetup()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for saveAmicitedOnboardingIntegrations
+     *
+     * Save Amicited Onboarding Integrations.
+     *
+     */
+    public function testSaveAmicitedOnboardingIntegrations()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

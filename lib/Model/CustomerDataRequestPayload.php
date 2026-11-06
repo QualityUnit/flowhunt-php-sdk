@@ -35,6 +35,7 @@ use \FlowHunt\ObjectSerializer;
  * CustomerDataRequestPayload Class Doc Comment
  *
  * @category Class
+ * @description Body of Shopify&#39;s &#x60;&#x60;customers/data_request&#x60;&#x60; compliance webhook.
  * @package  FlowHunt
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -60,8 +61,7 @@ class CustomerDataRequestPayload implements ModelInterface, ArrayAccess, \JsonSe
         'shop_id' => 'int',
         'shop_domain' => 'string',
         'orders_requested' => 'int[]',
-        'customer' => 'array<string,mixed>',
-        'data_request' => 'array<string,mixed>'
+        'customer' => 'array<string,mixed>'
     ];
 
     /**
@@ -75,8 +75,7 @@ class CustomerDataRequestPayload implements ModelInterface, ArrayAccess, \JsonSe
         'shop_id' => null,
         'shop_domain' => null,
         'orders_requested' => null,
-        'customer' => null,
-        'data_request' => null
+        'customer' => null
     ];
 
     /**
@@ -88,8 +87,7 @@ class CustomerDataRequestPayload implements ModelInterface, ArrayAccess, \JsonSe
         'shop_id' => false,
         'shop_domain' => false,
         'orders_requested' => false,
-        'customer' => false,
-        'data_request' => false
+        'customer' => false
     ];
 
     /**
@@ -181,8 +179,7 @@ class CustomerDataRequestPayload implements ModelInterface, ArrayAccess, \JsonSe
         'shop_id' => 'shop_id',
         'shop_domain' => 'shop_domain',
         'orders_requested' => 'orders_requested',
-        'customer' => 'customer',
-        'data_request' => 'data_request'
+        'customer' => 'customer'
     ];
 
     /**
@@ -194,8 +191,7 @@ class CustomerDataRequestPayload implements ModelInterface, ArrayAccess, \JsonSe
         'shop_id' => 'setShopId',
         'shop_domain' => 'setShopDomain',
         'orders_requested' => 'setOrdersRequested',
-        'customer' => 'setCustomer',
-        'data_request' => 'setDataRequest'
+        'customer' => 'setCustomer'
     ];
 
     /**
@@ -207,8 +203,7 @@ class CustomerDataRequestPayload implements ModelInterface, ArrayAccess, \JsonSe
         'shop_id' => 'getShopId',
         'shop_domain' => 'getShopDomain',
         'orders_requested' => 'getOrdersRequested',
-        'customer' => 'getCustomer',
-        'data_request' => 'getDataRequest'
+        'customer' => 'getCustomer'
     ];
 
     /**
@@ -272,7 +267,6 @@ class CustomerDataRequestPayload implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('shop_domain', $data ?? [], null);
         $this->setIfExists('orders_requested', $data ?? [], null);
         $this->setIfExists('customer', $data ?? [], null);
-        $this->setIfExists('data_request', $data ?? [], null);
     }
 
     /**
@@ -307,15 +301,6 @@ class CustomerDataRequestPayload implements ModelInterface, ArrayAccess, \JsonSe
         }
         if ($this->container['shop_domain'] === null) {
             $invalidProperties[] = "'shop_domain' can't be null";
-        }
-        if ($this->container['orders_requested'] === null) {
-            $invalidProperties[] = "'orders_requested' can't be null";
-        }
-        if ($this->container['customer'] === null) {
-            $invalidProperties[] = "'customer' can't be null";
-        }
-        if ($this->container['data_request'] === null) {
-            $invalidProperties[] = "'data_request' can't be null";
         }
         return $invalidProperties;
     }
@@ -389,7 +374,7 @@ class CustomerDataRequestPayload implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets orders_requested
      *
-     * @return int[]
+     * @return int[]|null
      */
     public function getOrdersRequested()
     {
@@ -399,7 +384,7 @@ class CustomerDataRequestPayload implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets orders_requested
      *
-     * @param int[] $orders_requested orders_requested
+     * @param int[]|null $orders_requested orders_requested
      *
      * @return self
      */
@@ -416,7 +401,7 @@ class CustomerDataRequestPayload implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets customer
      *
-     * @return array<string,mixed>
+     * @return array<string,mixed>|null
      */
     public function getCustomer()
     {
@@ -426,7 +411,7 @@ class CustomerDataRequestPayload implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets customer
      *
-     * @param array<string,mixed> $customer customer
+     * @param array<string,mixed>|null $customer customer
      *
      * @return self
      */
@@ -436,33 +421,6 @@ class CustomerDataRequestPayload implements ModelInterface, ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('non-nullable customer cannot be null');
         }
         $this->container['customer'] = $customer;
-
-        return $this;
-    }
-
-    /**
-     * Gets data_request
-     *
-     * @return array<string,mixed>
-     */
-    public function getDataRequest()
-    {
-        return $this->container['data_request'];
-    }
-
-    /**
-     * Sets data_request
-     *
-     * @param array<string,mixed> $data_request data_request
-     *
-     * @return self
-     */
-    public function setDataRequest($data_request)
-    {
-        if (is_null($data_request)) {
-            throw new \InvalidArgumentException('non-nullable data_request cannot be null');
-        }
-        $this->container['data_request'] = $data_request;
 
         return $this;
     }

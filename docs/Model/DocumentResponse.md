@@ -12,6 +12,6 @@ Name | Type | Description | Notes
 **doc_type** | **string** | Document type |
 **user_status** | **string** | User status |
 **status** | **string** | Document status |
-**updated_at** | **\DateTime** | Document updated at |
+**updated_at** | **string** | Document updated at |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

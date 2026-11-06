@@ -134,6 +134,15 @@ class CreditTransactionSearchRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "flow_id"
+     */
+    public function testPropertyFlowId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "limit"
      */
     public function testPropertyLimit()

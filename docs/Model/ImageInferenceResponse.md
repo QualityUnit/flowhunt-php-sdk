@@ -14,5 +14,7 @@ Name | Type | Description | Notes
 **ai_model** | **string** | The AI model used for the inference |
 **status** | **string** | The status of the inference |
 **error_msg** | **string** |  | [optional]
+**created_by** | [**\FlowHunt\Model\InferenceUserResponse**](InferenceUserResponse.md) |  | [optional]
+**created_by_flow** | [**\FlowHunt\Model\InferenceFlowResponse**](InferenceFlowResponse.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -108,18 +108,6 @@ class CustomModelsApiTest extends TestCase
     }
 
     /**
-     * Test case for getAvailableModels
-     *
-     * Get Available Models.
-     *
-     */
-    public function testGetAvailableModels()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for listOllamaModels
      *
      * List Ollama Models.

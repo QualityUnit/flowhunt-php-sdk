@@ -197,6 +197,15 @@ class FlowSessionViewSearchRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "stable_session_cursor"
+     */
+    public function testPropertyStableSessionCursor()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "positive_feedback"
      */
     public function testPropertyPositiveFeedback()
@@ -227,6 +236,24 @@ class FlowSessionViewSearchRequestTest extends TestCase
      * Test attribute "status_filter"
      */
     public function testPropertyStatusFilter()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "escalated_filter"
+     */
+    public function testPropertyEscalatedFilter()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "exclude_tags"
+     */
+    public function testPropertyExcludeTags()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

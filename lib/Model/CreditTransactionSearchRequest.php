@@ -63,6 +63,7 @@ class CreditTransactionSearchRequest implements ModelInterface, ArrayAccess, \Js
         'transaction_type' => '\FlowHunt\Model\TransactionType',
         'context_id' => 'string',
         'context_desc' => 'string',
+        'flow_id' => 'string',
         'limit' => 'int',
         'pagination' => '\FlowHunt\Model\Pagination'
     ];
@@ -81,6 +82,7 @@ class CreditTransactionSearchRequest implements ModelInterface, ArrayAccess, \Js
         'transaction_type' => null,
         'context_id' => null,
         'context_desc' => null,
+        'flow_id' => 'uuid',
         'limit' => null,
         'pagination' => null
     ];
@@ -97,6 +99,7 @@ class CreditTransactionSearchRequest implements ModelInterface, ArrayAccess, \Js
         'transaction_type' => true,
         'context_id' => true,
         'context_desc' => true,
+        'flow_id' => true,
         'limit' => true,
         'pagination' => true
     ];
@@ -193,6 +196,7 @@ class CreditTransactionSearchRequest implements ModelInterface, ArrayAccess, \Js
         'transaction_type' => 'transaction_type',
         'context_id' => 'context_id',
         'context_desc' => 'context_desc',
+        'flow_id' => 'flow_id',
         'limit' => 'limit',
         'pagination' => 'pagination'
     ];
@@ -209,6 +213,7 @@ class CreditTransactionSearchRequest implements ModelInterface, ArrayAccess, \Js
         'transaction_type' => 'setTransactionType',
         'context_id' => 'setContextId',
         'context_desc' => 'setContextDesc',
+        'flow_id' => 'setFlowId',
         'limit' => 'setLimit',
         'pagination' => 'setPagination'
     ];
@@ -225,6 +230,7 @@ class CreditTransactionSearchRequest implements ModelInterface, ArrayAccess, \Js
         'transaction_type' => 'getTransactionType',
         'context_id' => 'getContextId',
         'context_desc' => 'getContextDesc',
+        'flow_id' => 'getFlowId',
         'limit' => 'getLimit',
         'pagination' => 'getPagination'
     ];
@@ -292,6 +298,7 @@ class CreditTransactionSearchRequest implements ModelInterface, ArrayAccess, \Js
         $this->setIfExists('transaction_type', $data ?? [], null);
         $this->setIfExists('context_id', $data ?? [], null);
         $this->setIfExists('context_desc', $data ?? [], null);
+        $this->setIfExists('flow_id', $data ?? [], null);
         $this->setIfExists('limit', $data ?? [], null);
         $this->setIfExists('pagination', $data ?? [], null);
     }
@@ -538,6 +545,40 @@ class CreditTransactionSearchRequest implements ModelInterface, ArrayAccess, \Js
             }
         }
         $this->container['context_desc'] = $context_desc;
+
+        return $this;
+    }
+
+    /**
+     * Gets flow_id
+     *
+     * @return string|null
+     */
+    public function getFlowId()
+    {
+        return $this->container['flow_id'];
+    }
+
+    /**
+     * Sets flow_id
+     *
+     * @param string|null $flow_id flow_id
+     *
+     * @return self
+     */
+    public function setFlowId($flow_id)
+    {
+        if (is_null($flow_id)) {
+            array_push($this->openAPINullablesSetToNull, 'flow_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('flow_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['flow_id'] = $flow_id;
 
         return $this;
     }

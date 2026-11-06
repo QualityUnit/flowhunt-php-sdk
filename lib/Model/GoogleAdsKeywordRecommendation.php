@@ -65,7 +65,7 @@ class GoogleAdsKeywordRecommendation implements ModelInterface, ArrayAccess, \Js
         'group_name' => 'string',
         'keyword_id' => 'string',
         'keyword' => 'string',
-        'created_at' => '\DateTime',
+        'created_at' => 'string',
         'recommendations' => '\FlowHunt\Model\GoogleAdsRecommendation[]'
     ];
 
@@ -85,7 +85,7 @@ class GoogleAdsKeywordRecommendation implements ModelInterface, ArrayAccess, \Js
         'group_name' => null,
         'keyword_id' => null,
         'keyword' => null,
-        'created_at' => 'date-time',
+        'created_at' => null,
         'recommendations' => null
     ];
 
@@ -595,7 +595,7 @@ class GoogleAdsKeywordRecommendation implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets created_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getCreatedAt()
     {
@@ -605,7 +605,7 @@ class GoogleAdsKeywordRecommendation implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets created_at
      *
-     * @param \DateTime|null $created_at created_at
+     * @param string|null $created_at created_at
      *
      * @return self
      */

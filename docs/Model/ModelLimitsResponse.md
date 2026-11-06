@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **step_options** | **int[]** |  | [optional]
 **guidance_options** | **int[]** |  | [optional]
 **duration_options** | **int[]** |  | [optional]
+**aspect_ratio_options** | **string[]** |  | [optional]
 **default_steps** | **int** |  | [optional]
 **min_steps** | **int** |  | [optional]
 **max_steps** | **int** |  | [optional]

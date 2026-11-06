@@ -83,7 +83,13 @@ class MCPConnectorsApi
         'getMcpConnector' => [
             'application/json',
         ],
+        'mcpConnectorOauthAuthorizationUrl' => [
+            'application/json',
+        ],
         'searchMcpConnectors' => [
+            'application/json',
+        ],
+        'startMcpConnectorOauth' => [
             'application/json',
         ],
         'testMcpConnector' => [
@@ -1061,6 +1067,313 @@ class MCPConnectorsApi
     }
 
     /**
+     * Operation mcpConnectorOauthAuthorizationUrl
+     *
+     * Mcp Connector Oauth Authorization Url
+     *
+     * @param  string $request_id request_id (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mcpConnectorOauthAuthorizationUrl'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\MCPConnectorOAuthAuthorizationUrlResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function mcpConnectorOauthAuthorizationUrl($request_id, $workspace_id, string $contentType = self::contentTypes['mcpConnectorOauthAuthorizationUrl'][0])
+    {
+        list($response) = $this->mcpConnectorOauthAuthorizationUrlWithHttpInfo($request_id, $workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation mcpConnectorOauthAuthorizationUrlWithHttpInfo
+     *
+     * Mcp Connector Oauth Authorization Url
+     *
+     * @param  string $request_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mcpConnectorOauthAuthorizationUrl'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\MCPConnectorOAuthAuthorizationUrlResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function mcpConnectorOauthAuthorizationUrlWithHttpInfo($request_id, $workspace_id, string $contentType = self::contentTypes['mcpConnectorOauthAuthorizationUrl'][0])
+    {
+        $request = $this->mcpConnectorOauthAuthorizationUrlRequest($request_id, $workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\MCPConnectorOAuthAuthorizationUrlResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\MCPConnectorOAuthAuthorizationUrlResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\MCPConnectorOAuthAuthorizationUrlResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation mcpConnectorOauthAuthorizationUrlAsync
+     *
+     * Mcp Connector Oauth Authorization Url
+     *
+     * @param  string $request_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mcpConnectorOauthAuthorizationUrl'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function mcpConnectorOauthAuthorizationUrlAsync($request_id, $workspace_id, string $contentType = self::contentTypes['mcpConnectorOauthAuthorizationUrl'][0])
+    {
+        return $this->mcpConnectorOauthAuthorizationUrlAsyncWithHttpInfo($request_id, $workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation mcpConnectorOauthAuthorizationUrlAsyncWithHttpInfo
+     *
+     * Mcp Connector Oauth Authorization Url
+     *
+     * @param  string $request_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mcpConnectorOauthAuthorizationUrl'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function mcpConnectorOauthAuthorizationUrlAsyncWithHttpInfo($request_id, $workspace_id, string $contentType = self::contentTypes['mcpConnectorOauthAuthorizationUrl'][0])
+    {
+        $returnType = '\FlowHunt\Model\MCPConnectorOAuthAuthorizationUrlResponse';
+        $request = $this->mcpConnectorOauthAuthorizationUrlRequest($request_id, $workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'mcpConnectorOauthAuthorizationUrl'
+     *
+     * @param  string $request_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mcpConnectorOauthAuthorizationUrl'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function mcpConnectorOauthAuthorizationUrlRequest($request_id, $workspace_id, string $contentType = self::contentTypes['mcpConnectorOauthAuthorizationUrl'][0])
+    {
+
+        // verify the required parameter 'request_id' is set
+        if ($request_id === null || (is_array($request_id) && count($request_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $request_id when calling mcpConnectorOauthAuthorizationUrl'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling mcpConnectorOauthAuthorizationUrl'
+            );
+        }
+
+
+        $resourcePath = '/v2/mcp_connectors/oauth/requests/{request_id}/url';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($request_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'request_id' . '}',
+                ObjectSerializer::toPathValue($request_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation searchMcpConnectors
      *
      * Search Mcp Connectors
@@ -1317,6 +1630,334 @@ class MCPConnectorsApi
                 $httpBody = $mcp_connector_search_request;
             }
         } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation startMcpConnectorOauth
+     *
+     * Start Mcp Connector Oauth
+     *
+     * @param  string $connector_id connector_id (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  string $return_route return_route (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startMcpConnectorOauth'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\MCPConnectorOAuthStartResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function startMcpConnectorOauth($connector_id, $workspace_id, $return_route, string $contentType = self::contentTypes['startMcpConnectorOauth'][0])
+    {
+        list($response) = $this->startMcpConnectorOauthWithHttpInfo($connector_id, $workspace_id, $return_route, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation startMcpConnectorOauthWithHttpInfo
+     *
+     * Start Mcp Connector Oauth
+     *
+     * @param  string $connector_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $return_route (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startMcpConnectorOauth'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\MCPConnectorOAuthStartResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function startMcpConnectorOauthWithHttpInfo($connector_id, $workspace_id, $return_route, string $contentType = self::contentTypes['startMcpConnectorOauth'][0])
+    {
+        $request = $this->startMcpConnectorOauthRequest($connector_id, $workspace_id, $return_route, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\MCPConnectorOAuthStartResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\MCPConnectorOAuthStartResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\MCPConnectorOAuthStartResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation startMcpConnectorOauthAsync
+     *
+     * Start Mcp Connector Oauth
+     *
+     * @param  string $connector_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $return_route (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startMcpConnectorOauth'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function startMcpConnectorOauthAsync($connector_id, $workspace_id, $return_route, string $contentType = self::contentTypes['startMcpConnectorOauth'][0])
+    {
+        return $this->startMcpConnectorOauthAsyncWithHttpInfo($connector_id, $workspace_id, $return_route, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation startMcpConnectorOauthAsyncWithHttpInfo
+     *
+     * Start Mcp Connector Oauth
+     *
+     * @param  string $connector_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $return_route (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startMcpConnectorOauth'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function startMcpConnectorOauthAsyncWithHttpInfo($connector_id, $workspace_id, $return_route, string $contentType = self::contentTypes['startMcpConnectorOauth'][0])
+    {
+        $returnType = '\FlowHunt\Model\MCPConnectorOAuthStartResponse';
+        $request = $this->startMcpConnectorOauthRequest($connector_id, $workspace_id, $return_route, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'startMcpConnectorOauth'
+     *
+     * @param  string $connector_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $return_route (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startMcpConnectorOauth'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function startMcpConnectorOauthRequest($connector_id, $workspace_id, $return_route, string $contentType = self::contentTypes['startMcpConnectorOauth'][0])
+    {
+
+        // verify the required parameter 'connector_id' is set
+        if ($connector_id === null || (is_array($connector_id) && count($connector_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $connector_id when calling startMcpConnectorOauth'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling startMcpConnectorOauth'
+            );
+        }
+
+        // verify the required parameter 'return_route' is set
+        if ($return_route === null || (is_array($return_route) && count($return_route) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $return_route when calling startMcpConnectorOauth'
+            );
+        }
+
+
+        $resourcePath = '/v2/mcp_connectors/{connector_id}/oauth/authorize';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $return_route,
+            'return_route', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($connector_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'connector_id' . '}',
+                ObjectSerializer::toPathValue($connector_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

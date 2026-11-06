@@ -67,16 +67,18 @@ class AgentTeamProjectResponse implements ModelInterface, ArrayAccess, \JsonSeri
         'icon' => 'string',
         'image_url' => 'string',
         'channel_spec' => 'array<string,mixed>',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime',
-        'last_visited' => '\DateTime',
+        'created_at' => 'string',
+        'updated_at' => 'string',
+        'last_visited' => 'string',
         'max_task_concurrency' => 'int',
         'hitl_mode' => 'string',
         'hitl_approved_tools' => 'string[]',
         'model_options' => 'array<string,string[]>',
+        'reasoning_effort_options' => 'array<string,string[]>',
         'sandbox_enabled' => 'bool',
         'sandbox_clone_url' => 'string',
-        'sandbox_clone_ref' => 'string'
+        'sandbox_clone_ref' => 'string',
+        'runner_priority' => '\FlowHunt\Model\RunnerPriorityEntryResponse[]'
     ];
 
     /**
@@ -97,16 +99,18 @@ class AgentTeamProjectResponse implements ModelInterface, ArrayAccess, \JsonSeri
         'icon' => null,
         'image_url' => null,
         'channel_spec' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time',
-        'last_visited' => 'date-time',
+        'created_at' => null,
+        'updated_at' => null,
+        'last_visited' => null,
         'max_task_concurrency' => null,
         'hitl_mode' => null,
         'hitl_approved_tools' => null,
         'model_options' => null,
+        'reasoning_effort_options' => null,
         'sandbox_enabled' => null,
         'sandbox_clone_url' => null,
-        'sandbox_clone_ref' => null
+        'sandbox_clone_ref' => null,
+        'runner_priority' => null
     ];
 
     /**
@@ -132,9 +136,11 @@ class AgentTeamProjectResponse implements ModelInterface, ArrayAccess, \JsonSeri
         'hitl_mode' => false,
         'hitl_approved_tools' => true,
         'model_options' => true,
+        'reasoning_effort_options' => true,
         'sandbox_enabled' => false,
         'sandbox_clone_url' => true,
-        'sandbox_clone_ref' => true
+        'sandbox_clone_ref' => true,
+        'runner_priority' => true
     ];
 
     /**
@@ -240,9 +246,11 @@ class AgentTeamProjectResponse implements ModelInterface, ArrayAccess, \JsonSeri
         'hitl_mode' => 'hitl_mode',
         'hitl_approved_tools' => 'hitl_approved_tools',
         'model_options' => 'model_options',
+        'reasoning_effort_options' => 'reasoning_effort_options',
         'sandbox_enabled' => 'sandbox_enabled',
         'sandbox_clone_url' => 'sandbox_clone_url',
-        'sandbox_clone_ref' => 'sandbox_clone_ref'
+        'sandbox_clone_ref' => 'sandbox_clone_ref',
+        'runner_priority' => 'runner_priority'
     ];
 
     /**
@@ -268,9 +276,11 @@ class AgentTeamProjectResponse implements ModelInterface, ArrayAccess, \JsonSeri
         'hitl_mode' => 'setHitlMode',
         'hitl_approved_tools' => 'setHitlApprovedTools',
         'model_options' => 'setModelOptions',
+        'reasoning_effort_options' => 'setReasoningEffortOptions',
         'sandbox_enabled' => 'setSandboxEnabled',
         'sandbox_clone_url' => 'setSandboxCloneUrl',
-        'sandbox_clone_ref' => 'setSandboxCloneRef'
+        'sandbox_clone_ref' => 'setSandboxCloneRef',
+        'runner_priority' => 'setRunnerPriority'
     ];
 
     /**
@@ -296,9 +306,11 @@ class AgentTeamProjectResponse implements ModelInterface, ArrayAccess, \JsonSeri
         'hitl_mode' => 'getHitlMode',
         'hitl_approved_tools' => 'getHitlApprovedTools',
         'model_options' => 'getModelOptions',
+        'reasoning_effort_options' => 'getReasoningEffortOptions',
         'sandbox_enabled' => 'getSandboxEnabled',
         'sandbox_clone_url' => 'getSandboxCloneUrl',
-        'sandbox_clone_ref' => 'getSandboxCloneRef'
+        'sandbox_clone_ref' => 'getSandboxCloneRef',
+        'runner_priority' => 'getRunnerPriority'
     ];
 
     /**
@@ -375,9 +387,11 @@ class AgentTeamProjectResponse implements ModelInterface, ArrayAccess, \JsonSeri
         $this->setIfExists('hitl_mode', $data ?? [], 'disabled');
         $this->setIfExists('hitl_approved_tools', $data ?? [], null);
         $this->setIfExists('model_options', $data ?? [], null);
+        $this->setIfExists('reasoning_effort_options', $data ?? [], null);
         $this->setIfExists('sandbox_enabled', $data ?? [], false);
         $this->setIfExists('sandbox_clone_url', $data ?? [], null);
         $this->setIfExists('sandbox_clone_ref', $data ?? [], null);
+        $this->setIfExists('runner_priority', $data ?? [], null);
     }
 
     /**
@@ -760,7 +774,7 @@ class AgentTeamProjectResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -770,7 +784,7 @@ class AgentTeamProjectResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at Created at
+     * @param string $created_at Created at
      *
      * @return self
      */
@@ -787,7 +801,7 @@ class AgentTeamProjectResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets updated_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getUpdatedAt()
     {
@@ -797,7 +811,7 @@ class AgentTeamProjectResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets updated_at
      *
-     * @param \DateTime|null $updated_at updated_at
+     * @param string|null $updated_at updated_at
      *
      * @return self
      */
@@ -821,7 +835,7 @@ class AgentTeamProjectResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets last_visited
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastVisited()
     {
@@ -831,7 +845,7 @@ class AgentTeamProjectResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets last_visited
      *
-     * @param \DateTime|null $last_visited last_visited
+     * @param string|null $last_visited last_visited
      *
      * @return self
      */
@@ -982,6 +996,40 @@ class AgentTeamProjectResponse implements ModelInterface, ArrayAccess, \JsonSeri
     }
 
     /**
+     * Gets reasoning_effort_options
+     *
+     * @return array<string,string[]>|null
+     */
+    public function getReasoningEffortOptions()
+    {
+        return $this->container['reasoning_effort_options'];
+    }
+
+    /**
+     * Sets reasoning_effort_options
+     *
+     * @param array<string,string[]>|null $reasoning_effort_options reasoning_effort_options
+     *
+     * @return self
+     */
+    public function setReasoningEffortOptions($reasoning_effort_options)
+    {
+        if (is_null($reasoning_effort_options)) {
+            array_push($this->openAPINullablesSetToNull, 'reasoning_effort_options');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('reasoning_effort_options', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['reasoning_effort_options'] = $reasoning_effort_options;
+
+        return $this;
+    }
+
+    /**
      * Gets sandbox_enabled
      *
      * @return bool|null
@@ -1072,6 +1120,40 @@ class AgentTeamProjectResponse implements ModelInterface, ArrayAccess, \JsonSeri
             }
         }
         $this->container['sandbox_clone_ref'] = $sandbox_clone_ref;
+
+        return $this;
+    }
+
+    /**
+     * Gets runner_priority
+     *
+     * @return \FlowHunt\Model\RunnerPriorityEntryResponse[]|null
+     */
+    public function getRunnerPriority()
+    {
+        return $this->container['runner_priority'];
+    }
+
+    /**
+     * Sets runner_priority
+     *
+     * @param \FlowHunt\Model\RunnerPriorityEntryResponse[]|null $runner_priority runner_priority
+     *
+     * @return self
+     */
+    public function setRunnerPriority($runner_priority)
+    {
+        if (is_null($runner_priority)) {
+            array_push($this->openAPINullablesSetToNull, 'runner_priority');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('runner_priority', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['runner_priority'] = $runner_priority;
 
         return $this;
     }

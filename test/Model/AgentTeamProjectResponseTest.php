@@ -233,6 +233,15 @@ class AgentTeamProjectResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "reasoning_effort_options"
+     */
+    public function testPropertyReasoningEffortOptions()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "sandbox_enabled"
      */
     public function testPropertySandboxEnabled()
@@ -254,6 +263,15 @@ class AgentTeamProjectResponseTest extends TestCase
      * Test attribute "sandbox_clone_ref"
      */
     public function testPropertySandboxCloneRef()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "runner_priority"
+     */
+    public function testPropertyRunnerPriority()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

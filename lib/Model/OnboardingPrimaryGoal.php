@@ -49,6 +49,8 @@ class OnboardingPrimaryGoal
 
     public const PHOTOAI = 'photoai';
 
+    public const AMICITED = 'amicited';
+
     public const EXPLORE = 'explore';
 
     /**
@@ -61,6 +63,7 @@ class OnboardingPrimaryGoal
             self::AISTUDIO,
             self::AI_PROJECTS,
             self::PHOTOAI,
+            self::AMICITED,
             self::EXPLORE
         ];
     }

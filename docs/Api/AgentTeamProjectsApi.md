@@ -488,7 +488,7 @@ hitlRespond($project_id, $session_id, $workspace_id, $hitl_respond_request): \Fl
 
 Hitl Respond
 
-Respond to an HITL tool approval request from the dashboard UI.  Emits a ``task.hitl_resolved`` signal on the ``agent_team_comms`` stream so the stream step resumes and the router can re-spawn the agent. This is durable and works across process restarts / multiple nodes.
+Respond to an HITL tool approval request from the dashboard UI.  Resumes the run's approval hook so the suspended supervisor step re-executes with the answer. This is durable and works across process restarts / multiple nodes.  The caller needs UPDATE permission in the workspace, and the pending request must belong to this workspace and project (#9426); otherwise it is a 404.
 
 ### Example
 
@@ -583,7 +583,7 @@ $apiInstance = new FlowHunt\Api\AgentTeamProjectsApi(
 );
 $project_id = 'project_id_example'; // string
 $session_id = 'session_id_example'; // string
-$from_timestamp = 'from_timestamp_example'; // string
+$from_timestamp = 56; // int
 $workspace_id = 'workspace_id_example'; // string
 
 try {
@@ -600,7 +600,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **project_id** | **string**|  | |
 | **session_id** | **string**|  | |
-| **from_timestamp** | **string**|  | |
+| **from_timestamp** | **int**|  | |
 | **workspace_id** | **string**|  | |
 
 ### Return type
@@ -651,7 +651,7 @@ $apiInstance = new FlowHunt\Api\AgentTeamProjectsApi(
     $config
 );
 $session_id = 'session_id_example'; // string
-$from_timestamp = 'from_timestamp_example'; // string
+$from_timestamp = 56; // int
 $workspace_id = 'workspace_id_example'; // string
 
 try {
@@ -667,7 +667,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **session_id** | **string**|  | |
-| **from_timestamp** | **string**|  | |
+| **from_timestamp** | **int**|  | |
 | **workspace_id** | **string**|  | |
 
 ### Return type

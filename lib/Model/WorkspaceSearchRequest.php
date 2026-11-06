@@ -59,6 +59,7 @@ class WorkspaceSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
     protected static $openAPITypes = [
         'name' => 'string',
         'workspace_id' => 'string',
+        'role' => '\FlowHunt\Model\Role',
         'pagination' => '\FlowHunt\Model\Pagination',
         'limit' => 'int'
     ];
@@ -73,6 +74,7 @@ class WorkspaceSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
     protected static $openAPIFormats = [
         'name' => null,
         'workspace_id' => 'uuid',
+        'role' => null,
         'pagination' => null,
         'limit' => null
     ];
@@ -85,6 +87,7 @@ class WorkspaceSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
     protected static array $openAPINullables = [
         'name' => true,
         'workspace_id' => true,
+        'role' => true,
         'pagination' => true,
         'limit' => true
     ];
@@ -177,6 +180,7 @@ class WorkspaceSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
     protected static $attributeMap = [
         'name' => 'name',
         'workspace_id' => 'workspace_id',
+        'role' => 'role',
         'pagination' => 'pagination',
         'limit' => 'limit'
     ];
@@ -189,6 +193,7 @@ class WorkspaceSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
     protected static $setters = [
         'name' => 'setName',
         'workspace_id' => 'setWorkspaceId',
+        'role' => 'setRole',
         'pagination' => 'setPagination',
         'limit' => 'setLimit'
     ];
@@ -201,6 +206,7 @@ class WorkspaceSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
     protected static $getters = [
         'name' => 'getName',
         'workspace_id' => 'getWorkspaceId',
+        'role' => 'getRole',
         'pagination' => 'getPagination',
         'limit' => 'getLimit'
     ];
@@ -264,6 +270,7 @@ class WorkspaceSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
     {
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('workspace_id', $data ?? [], null);
+        $this->setIfExists('role', $data ?? [], null);
         $this->setIfExists('pagination', $data ?? [], null);
         $this->setIfExists('limit', $data ?? [], null);
     }
@@ -374,6 +381,40 @@ class WorkspaceSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
             }
         }
         $this->container['workspace_id'] = $workspace_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets role
+     *
+     * @return \FlowHunt\Model\Role|null
+     */
+    public function getRole()
+    {
+        return $this->container['role'];
+    }
+
+    /**
+     * Sets role
+     *
+     * @param \FlowHunt\Model\Role|null $role role
+     *
+     * @return self
+     */
+    public function setRole($role)
+    {
+        if (is_null($role)) {
+            array_push($this->openAPINullablesSetToNull, 'role');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('role', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['role'] = $role;
 
         return $this;
     }

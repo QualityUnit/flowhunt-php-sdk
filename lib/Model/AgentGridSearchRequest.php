@@ -59,9 +59,9 @@ class AgentGridSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
       */
     protected static $openAPITypes = [
         'query' => 'string',
-        'filters' => 'array<string,\FlowHunt\Model\AgentGridSearchRequestFiltersValue>',
+        'filters' => 'array<string,\FlowHunt\Model\AgentGridExportCsvRequestFiltersValue>',
         'limit' => 'int',
-        'offset' => 'int'
+        'pagination' => '\FlowHunt\Model\Pagination'
     ];
 
     /**
@@ -75,7 +75,7 @@ class AgentGridSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
         'query' => null,
         'filters' => null,
         'limit' => null,
-        'offset' => null
+        'pagination' => null
     ];
 
     /**
@@ -87,7 +87,7 @@ class AgentGridSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
         'query' => true,
         'filters' => true,
         'limit' => false,
-        'offset' => false
+        'pagination' => true
     ];
 
     /**
@@ -179,7 +179,7 @@ class AgentGridSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
         'query' => 'query',
         'filters' => 'filters',
         'limit' => 'limit',
-        'offset' => 'offset'
+        'pagination' => 'pagination'
     ];
 
     /**
@@ -191,7 +191,7 @@ class AgentGridSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
         'query' => 'setQuery',
         'filters' => 'setFilters',
         'limit' => 'setLimit',
-        'offset' => 'setOffset'
+        'pagination' => 'setPagination'
     ];
 
     /**
@@ -203,7 +203,7 @@ class AgentGridSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
         'query' => 'getQuery',
         'filters' => 'getFilters',
         'limit' => 'getLimit',
-        'offset' => 'getOffset'
+        'pagination' => 'getPagination'
     ];
 
     /**
@@ -266,7 +266,7 @@ class AgentGridSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('query', $data ?? [], null);
         $this->setIfExists('filters', $data ?? [], null);
         $this->setIfExists('limit', $data ?? [], 50);
-        $this->setIfExists('offset', $data ?? [], 0);
+        $this->setIfExists('pagination', $data ?? [], null);
     }
 
     /**
@@ -306,10 +306,6 @@ class AgentGridSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
 
         if (!is_null($this->container['limit']) && ($this->container['limit'] < 1)) {
             $invalidProperties[] = "invalid value for 'limit', must be bigger than or equal to 1.";
-        }
-
-        if (!is_null($this->container['offset']) && ($this->container['offset'] < 0)) {
-            $invalidProperties[] = "invalid value for 'offset', must be bigger than or equal to 0.";
         }
 
         return $invalidProperties;
@@ -368,7 +364,7 @@ class AgentGridSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets filters
      *
-     * @return array<string,\FlowHunt\Model\AgentGridSearchRequestFiltersValue>|null
+     * @return array<string,\FlowHunt\Model\AgentGridExportCsvRequestFiltersValue>|null
      */
     public function getFilters()
     {
@@ -378,7 +374,7 @@ class AgentGridSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets filters
      *
-     * @param array<string,\FlowHunt\Model\AgentGridSearchRequestFiltersValue>|null $filters filters
+     * @param array<string,\FlowHunt\Model\AgentGridExportCsvRequestFiltersValue>|null $filters filters
      *
      * @return self
      */
@@ -435,33 +431,35 @@ class AgentGridSearchRequest implements ModelInterface, ArrayAccess, \JsonSerial
     }
 
     /**
-     * Gets offset
+     * Gets pagination
      *
-     * @return int|null
+     * @return \FlowHunt\Model\Pagination|null
      */
-    public function getOffset()
+    public function getPagination()
     {
-        return $this->container['offset'];
+        return $this->container['pagination'];
     }
 
     /**
-     * Sets offset
+     * Sets pagination
      *
-     * @param int|null $offset Number of rows to skip
+     * @param \FlowHunt\Model\Pagination|null $pagination pagination
      *
      * @return self
      */
-    public function setOffset($offset)
+    public function setPagination($pagination)
     {
-        if (is_null($offset)) {
-            throw new \InvalidArgumentException('non-nullable offset cannot be null');
+        if (is_null($pagination)) {
+            array_push($this->openAPINullablesSetToNull, 'pagination');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('pagination', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-
-        if (($offset < 0)) {
-            throw new \InvalidArgumentException('invalid value for $offset when calling AgentGridSearchRequest., must be bigger than or equal to 0.');
-        }
-
-        $this->container['offset'] = $offset;
+        $this->container['pagination'] = $pagination;
 
         return $this;
     }

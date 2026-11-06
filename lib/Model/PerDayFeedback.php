@@ -35,6 +35,7 @@ use \FlowHunt\ObjectSerializer;
  * PerDayFeedback Class Doc Comment
  *
  * @category Class
+ * @description Per-day feedback event breakdown for the sessions chart.  Each signal segment sums the day&#39;s deduplicated per-message counts into an event total — a message toggled down→up→down contributes once, in its final state — so several signals on one session each add to their own segment. &#x60;&#x60;session_count&#x60;&#x60; is the day&#39;s session total and is rendered as its own chart segment. &#x60;&#x60;escalated&#x60;&#x60; counts sessions rather than events — a session that reached a human is one escalation however many assist steps ran.
  * @package  FlowHunt
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -60,10 +61,9 @@ class PerDayFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
         'date' => 'string',
         'positive' => 'int',
         'negative' => 'int',
+        'error' => 'int',
         'session_count' => 'int',
-        'human_message_count' => 'int',
-        'tool_calling_count' => 'int',
-        'error_message_count' => 'int'
+        'escalated' => 'int'
     ];
 
     /**
@@ -77,10 +77,9 @@ class PerDayFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
         'date' => null,
         'positive' => null,
         'negative' => null,
+        'error' => null,
         'session_count' => null,
-        'human_message_count' => null,
-        'tool_calling_count' => null,
-        'error_message_count' => null
+        'escalated' => null
     ];
 
     /**
@@ -92,10 +91,9 @@ class PerDayFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
         'date' => false,
         'positive' => false,
         'negative' => false,
+        'error' => false,
         'session_count' => false,
-        'human_message_count' => false,
-        'tool_calling_count' => false,
-        'error_message_count' => false
+        'escalated' => false
     ];
 
     /**
@@ -187,10 +185,9 @@ class PerDayFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
         'date' => 'date',
         'positive' => 'positive',
         'negative' => 'negative',
+        'error' => 'error',
         'session_count' => 'session_count',
-        'human_message_count' => 'human_message_count',
-        'tool_calling_count' => 'tool_calling_count',
-        'error_message_count' => 'error_message_count'
+        'escalated' => 'escalated'
     ];
 
     /**
@@ -202,10 +199,9 @@ class PerDayFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
         'date' => 'setDate',
         'positive' => 'setPositive',
         'negative' => 'setNegative',
+        'error' => 'setError',
         'session_count' => 'setSessionCount',
-        'human_message_count' => 'setHumanMessageCount',
-        'tool_calling_count' => 'setToolCallingCount',
-        'error_message_count' => 'setErrorMessageCount'
+        'escalated' => 'setEscalated'
     ];
 
     /**
@@ -217,10 +213,9 @@ class PerDayFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
         'date' => 'getDate',
         'positive' => 'getPositive',
         'negative' => 'getNegative',
+        'error' => 'getError',
         'session_count' => 'getSessionCount',
-        'human_message_count' => 'getHumanMessageCount',
-        'tool_calling_count' => 'getToolCallingCount',
-        'error_message_count' => 'getErrorMessageCount'
+        'escalated' => 'getEscalated'
     ];
 
     /**
@@ -283,10 +278,9 @@ class PerDayFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('date', $data ?? [], null);
         $this->setIfExists('positive', $data ?? [], 0);
         $this->setIfExists('negative', $data ?? [], 0);
+        $this->setIfExists('error', $data ?? [], 0);
         $this->setIfExists('session_count', $data ?? [], 0);
-        $this->setIfExists('human_message_count', $data ?? [], 0);
-        $this->setIfExists('tool_calling_count', $data ?? [], null);
-        $this->setIfExists('error_message_count', $data ?? [], 0);
+        $this->setIfExists('escalated', $data ?? [], 0);
     }
 
     /**
@@ -374,7 +368,7 @@ class PerDayFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets positive
      *
-     * @param int|null $positive Count of positive feedback
+     * @param int|null $positive Count of positive feedback events
      *
      * @return self
      */
@@ -401,7 +395,7 @@ class PerDayFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets negative
      *
-     * @param int|null $negative Count of negative feedback
+     * @param int|null $negative Count of negative feedback events
      *
      * @return self
      */
@@ -411,6 +405,33 @@ class PerDayFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable negative cannot be null');
         }
         $this->container['negative'] = $negative;
+
+        return $this;
+    }
+
+    /**
+     * Gets error
+     *
+     * @return int|null
+     */
+    public function getError()
+    {
+        return $this->container['error'];
+    }
+
+    /**
+     * Sets error
+     *
+     * @param int|null $error Count of error messages
+     *
+     * @return self
+     */
+    public function setError($error)
+    {
+        if (is_null($error)) {
+            throw new \InvalidArgumentException('non-nullable error cannot be null');
+        }
+        $this->container['error'] = $error;
 
         return $this;
     }
@@ -428,7 +449,7 @@ class PerDayFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets session_count
      *
-     * @param int|null $session_count Count of unique sessions (visitor count)
+     * @param int|null $session_count Total sessions created that day
      *
      * @return self
      */
@@ -443,82 +464,28 @@ class PerDayFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets human_message_count
+     * Gets escalated
      *
      * @return int|null
      */
-    public function getHumanMessageCount()
+    public function getEscalated()
     {
-        return $this->container['human_message_count'];
+        return $this->container['escalated'];
     }
 
     /**
-     * Sets human_message_count
+     * Sets escalated
      *
-     * @param int|null $human_message_count Count of human messages
+     * @param int|null $escalated Count of sessions escalated to a human
      *
      * @return self
      */
-    public function setHumanMessageCount($human_message_count)
+    public function setEscalated($escalated)
     {
-        if (is_null($human_message_count)) {
-            throw new \InvalidArgumentException('non-nullable human_message_count cannot be null');
+        if (is_null($escalated)) {
+            throw new \InvalidArgumentException('non-nullable escalated cannot be null');
         }
-        $this->container['human_message_count'] = $human_message_count;
-
-        return $this;
-    }
-
-    /**
-     * Gets tool_calling_count
-     *
-     * @return int|null
-     */
-    public function getToolCallingCount()
-    {
-        return $this->container['tool_calling_count'];
-    }
-
-    /**
-     * Sets tool_calling_count
-     *
-     * @param int|null $tool_calling_count Count of tool calls
-     *
-     * @return self
-     */
-    public function setToolCallingCount($tool_calling_count)
-    {
-        if (is_null($tool_calling_count)) {
-            throw new \InvalidArgumentException('non-nullable tool_calling_count cannot be null');
-        }
-        $this->container['tool_calling_count'] = $tool_calling_count;
-
-        return $this;
-    }
-
-    /**
-     * Gets error_message_count
-     *
-     * @return int|null
-     */
-    public function getErrorMessageCount()
-    {
-        return $this->container['error_message_count'];
-    }
-
-    /**
-     * Sets error_message_count
-     *
-     * @param int|null $error_message_count Count of error messages
-     *
-     * @return self
-     */
-    public function setErrorMessageCount($error_message_count)
-    {
-        if (is_null($error_message_count)) {
-            throw new \InvalidArgumentException('non-nullable error_message_count cannot be null');
-        }
-        $this->container['error_message_count'] = $error_message_count;
+        $this->container['escalated'] = $escalated;
 
         return $this;
     }

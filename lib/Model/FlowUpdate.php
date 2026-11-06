@@ -97,14 +97,14 @@ class FlowUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'name' => false,
-        'description' => false,
+        'name' => true,
+        'description' => true,
         'detailed_description' => true,
-        'config' => false,
+        'config' => true,
         'category_id' => true,
         'engine_version' => true,
         'try_flow_input_placeholder' => true,
-        'disable_text_input' => false,
+        'disable_text_input' => true,
         'branch' => false,
         'enable_cache' => true,
         'version_nr' => true
@@ -311,7 +311,7 @@ class FlowUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('category_id', $data ?? [], null);
         $this->setIfExists('engine_version', $data ?? [], null);
         $this->setIfExists('try_flow_input_placeholder', $data ?? [], null);
-        $this->setIfExists('disable_text_input', $data ?? [], false);
+        $this->setIfExists('disable_text_input', $data ?? [], null);
         $this->setIfExists('branch', $data ?? [], null);
         $this->setIfExists('enable_cache', $data ?? [], null);
         $this->setIfExists('version_nr', $data ?? [], null);
@@ -344,15 +344,6 @@ class FlowUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['name'] === null) {
-            $invalidProperties[] = "'name' can't be null";
-        }
-        if ($this->container['description'] === null) {
-            $invalidProperties[] = "'description' can't be null";
-        }
-        if ($this->container['config'] === null) {
-            $invalidProperties[] = "'config' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -371,7 +362,7 @@ class FlowUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets name
      *
-     * @return string
+     * @return string|null
      */
     public function getName()
     {
@@ -381,14 +372,21 @@ class FlowUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets name
      *
-     * @param string $name The agent name
+     * @param string|null $name name
      *
      * @return self
      */
     public function setName($name)
     {
         if (is_null($name)) {
-            throw new \InvalidArgumentException('non-nullable name cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['name'] = $name;
 
@@ -398,7 +396,7 @@ class FlowUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets description
      *
-     * @return string
+     * @return string|null
      */
     public function getDescription()
     {
@@ -408,14 +406,21 @@ class FlowUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets description
      *
-     * @param string $description The agent description
+     * @param string|null $description description
      *
      * @return self
      */
     public function setDescription($description)
     {
         if (is_null($description)) {
-            throw new \InvalidArgumentException('non-nullable description cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'description');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('description', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['description'] = $description;
 
@@ -459,7 +464,7 @@ class FlowUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets config
      *
-     * @return \FlowHunt\Model\FlowConfig
+     * @return \FlowHunt\Model\FlowConfig|null
      */
     public function getConfig()
     {
@@ -469,14 +474,21 @@ class FlowUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets config
      *
-     * @param \FlowHunt\Model\FlowConfig $config The agent configuration
+     * @param \FlowHunt\Model\FlowConfig|null $config config
      *
      * @return self
      */
     public function setConfig($config)
     {
         if (is_null($config)) {
-            throw new \InvalidArgumentException('non-nullable config cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'config');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('config', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['config'] = $config;
 
@@ -598,14 +610,21 @@ class FlowUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets disable_text_input
      *
-     * @param bool|null $disable_text_input Disable the text input area in the chatbot for this flow
+     * @param bool|null $disable_text_input disable_text_input
      *
      * @return self
      */
     public function setDisableTextInput($disable_text_input)
     {
         if (is_null($disable_text_input)) {
-            throw new \InvalidArgumentException('non-nullable disable_text_input cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'disable_text_input');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('disable_text_input', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['disable_text_input'] = $disable_text_input;
 

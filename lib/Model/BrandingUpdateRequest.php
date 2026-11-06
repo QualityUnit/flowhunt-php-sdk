@@ -64,6 +64,7 @@ class BrandingUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'show_ads_ai' => 'bool',
         'show_photomatic_ai' => 'bool',
         'show_ai_factory' => 'bool',
+        'show_amicited' => 'bool',
         'custom_my_agents_label' => 'string',
         'custom_my_assistants_label' => 'string',
         'custom_active_services_label' => 'string',
@@ -96,6 +97,7 @@ class BrandingUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'show_ads_ai' => null,
         'show_photomatic_ai' => null,
         'show_ai_factory' => null,
+        'show_amicited' => null,
         'custom_my_agents_label' => null,
         'custom_my_assistants_label' => null,
         'custom_active_services_label' => null,
@@ -126,6 +128,7 @@ class BrandingUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'show_ads_ai' => true,
         'show_photomatic_ai' => true,
         'show_ai_factory' => true,
+        'show_amicited' => true,
         'custom_my_agents_label' => true,
         'custom_my_assistants_label' => true,
         'custom_active_services_label' => true,
@@ -236,6 +239,7 @@ class BrandingUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'show_ads_ai' => 'show_ads_ai',
         'show_photomatic_ai' => 'show_photomatic_ai',
         'show_ai_factory' => 'show_ai_factory',
+        'show_amicited' => 'show_amicited',
         'custom_my_agents_label' => 'custom_my_agents_label',
         'custom_my_assistants_label' => 'custom_my_assistants_label',
         'custom_active_services_label' => 'custom_active_services_label',
@@ -266,6 +270,7 @@ class BrandingUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'show_ads_ai' => 'setShowAdsAi',
         'show_photomatic_ai' => 'setShowPhotomaticAi',
         'show_ai_factory' => 'setShowAiFactory',
+        'show_amicited' => 'setShowAmicited',
         'custom_my_agents_label' => 'setCustomMyAgentsLabel',
         'custom_my_assistants_label' => 'setCustomMyAssistantsLabel',
         'custom_active_services_label' => 'setCustomActiveServicesLabel',
@@ -296,6 +301,7 @@ class BrandingUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'show_ads_ai' => 'getShowAdsAi',
         'show_photomatic_ai' => 'getShowPhotomaticAi',
         'show_ai_factory' => 'getShowAiFactory',
+        'show_amicited' => 'getShowAmicited',
         'custom_my_agents_label' => 'getCustomMyAgentsLabel',
         'custom_my_assistants_label' => 'getCustomMyAssistantsLabel',
         'custom_active_services_label' => 'getCustomActiveServicesLabel',
@@ -377,6 +383,7 @@ class BrandingUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('show_ads_ai', $data ?? [], null);
         $this->setIfExists('show_photomatic_ai', $data ?? [], null);
         $this->setIfExists('show_ai_factory', $data ?? [], null);
+        $this->setIfExists('show_amicited', $data ?? [], null);
         $this->setIfExists('custom_my_agents_label', $data ?? [], null);
         $this->setIfExists('custom_my_assistants_label', $data ?? [], null);
         $this->setIfExists('custom_active_services_label', $data ?? [], null);
@@ -722,6 +729,40 @@ class BrandingUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
             }
         }
         $this->container['show_ai_factory'] = $show_ai_factory;
+
+        return $this;
+    }
+
+    /**
+     * Gets show_amicited
+     *
+     * @return bool|null
+     */
+    public function getShowAmicited()
+    {
+        return $this->container['show_amicited'];
+    }
+
+    /**
+     * Sets show_amicited
+     *
+     * @param bool|null $show_amicited show_amicited
+     *
+     * @return self
+     */
+    public function setShowAmicited($show_amicited)
+    {
+        if (is_null($show_amicited)) {
+            array_push($this->openAPINullablesSetToNull, 'show_amicited');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('show_amicited', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['show_amicited'] = $show_amicited;
 
         return $this;
     }

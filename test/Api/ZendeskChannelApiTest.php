@@ -72,54 +72,6 @@ class ZendeskChannelApiTest extends TestCase
     }
 
     /**
-     * Test case for adminUi
-     *
-     * Admin Ui.
-     *
-     */
-    public function testAdminUi()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for channelback
-     *
-     * Channelback.
-     *
-     */
-    public function testChannelback()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for eventsCallback
-     *
-     * Events Callback.
-     *
-     */
-    public function testEventsCallback()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for manifest
-     *
-     * Manifest.
-     *
-     */
-    public function testManifest()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for messagingWebhook
      *
      * Messaging Webhook.

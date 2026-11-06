@@ -66,7 +66,9 @@ class ImageInferenceResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'aspect_ratio' => 'string',
         'ai_model' => 'string',
         'status' => 'string',
-        'error_msg' => 'string'
+        'error_msg' => 'string',
+        'created_by' => '\FlowHunt\Model\InferenceUserResponse',
+        'created_by_flow' => '\FlowHunt\Model\InferenceFlowResponse'
     ];
 
     /**
@@ -86,7 +88,9 @@ class ImageInferenceResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'aspect_ratio' => null,
         'ai_model' => null,
         'status' => null,
-        'error_msg' => null
+        'error_msg' => null,
+        'created_by' => null,
+        'created_by_flow' => null
     ];
 
     /**
@@ -104,7 +108,9 @@ class ImageInferenceResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'aspect_ratio' => false,
         'ai_model' => false,
         'status' => false,
-        'error_msg' => true
+        'error_msg' => true,
+        'created_by' => true,
+        'created_by_flow' => true
     ];
 
     /**
@@ -202,7 +208,9 @@ class ImageInferenceResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'aspect_ratio' => 'aspect_ratio',
         'ai_model' => 'ai_model',
         'status' => 'status',
-        'error_msg' => 'error_msg'
+        'error_msg' => 'error_msg',
+        'created_by' => 'created_by',
+        'created_by_flow' => 'created_by_flow'
     ];
 
     /**
@@ -220,7 +228,9 @@ class ImageInferenceResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'aspect_ratio' => 'setAspectRatio',
         'ai_model' => 'setAiModel',
         'status' => 'setStatus',
-        'error_msg' => 'setErrorMsg'
+        'error_msg' => 'setErrorMsg',
+        'created_by' => 'setCreatedBy',
+        'created_by_flow' => 'setCreatedByFlow'
     ];
 
     /**
@@ -238,7 +248,9 @@ class ImageInferenceResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'aspect_ratio' => 'getAspectRatio',
         'ai_model' => 'getAiModel',
         'status' => 'getStatus',
-        'error_msg' => 'getErrorMsg'
+        'error_msg' => 'getErrorMsg',
+        'created_by' => 'getCreatedBy',
+        'created_by_flow' => 'getCreatedByFlow'
     ];
 
     /**
@@ -308,6 +320,8 @@ class ImageInferenceResponse implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('ai_model', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('error_msg', $data ?? [], null);
+        $this->setIfExists('created_by', $data ?? [], null);
+        $this->setIfExists('created_by_flow', $data ?? [], null);
     }
 
     /**
@@ -652,6 +666,74 @@ class ImageInferenceResponse implements ModelInterface, ArrayAccess, \JsonSerial
             }
         }
         $this->container['error_msg'] = $error_msg;
+
+        return $this;
+    }
+
+    /**
+     * Gets created_by
+     *
+     * @return \FlowHunt\Model\InferenceUserResponse|null
+     */
+    public function getCreatedBy()
+    {
+        return $this->container['created_by'];
+    }
+
+    /**
+     * Sets created_by
+     *
+     * @param \FlowHunt\Model\InferenceUserResponse|null $created_by created_by
+     *
+     * @return self
+     */
+    public function setCreatedBy($created_by)
+    {
+        if (is_null($created_by)) {
+            array_push($this->openAPINullablesSetToNull, 'created_by');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('created_by', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['created_by'] = $created_by;
+
+        return $this;
+    }
+
+    /**
+     * Gets created_by_flow
+     *
+     * @return \FlowHunt\Model\InferenceFlowResponse|null
+     */
+    public function getCreatedByFlow()
+    {
+        return $this->container['created_by_flow'];
+    }
+
+    /**
+     * Sets created_by_flow
+     *
+     * @param \FlowHunt\Model\InferenceFlowResponse|null $created_by_flow created_by_flow
+     *
+     * @return self
+     */
+    public function setCreatedByFlow($created_by_flow)
+    {
+        if (is_null($created_by_flow)) {
+            array_push($this->openAPINullablesSetToNull, 'created_by_flow');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('created_by_flow', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['created_by_flow'] = $created_by_flow;
 
         return $this;
     }

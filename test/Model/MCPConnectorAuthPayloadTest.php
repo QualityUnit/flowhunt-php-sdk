@@ -168,4 +168,13 @@ class MCPConnectorAuthPayloadTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "provider_label"
+     */
+    public function testPropertyProviderLabel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

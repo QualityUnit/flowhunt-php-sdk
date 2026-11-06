@@ -65,7 +65,10 @@ class AgentGridResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         'schema_fields' => '\FlowHunt\Model\AgentGridFieldResponse[]',
         'semantic_search_enabled' => 'bool',
         'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'updated_at' => '\DateTime',
+        'row_count' => 'int',
+        'free_row_allowance' => 'int',
+        'projected_monthly_overage_credits' => 'int'
     ];
 
     /**
@@ -83,7 +86,10 @@ class AgentGridResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         'schema_fields' => null,
         'semantic_search_enabled' => null,
         'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'updated_at' => 'date-time',
+        'row_count' => null,
+        'free_row_allowance' => null,
+        'projected_monthly_overage_credits' => null
     ];
 
     /**
@@ -99,7 +105,10 @@ class AgentGridResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         'schema_fields' => false,
         'semantic_search_enabled' => false,
         'created_at' => false,
-        'updated_at' => false
+        'updated_at' => false,
+        'row_count' => true,
+        'free_row_allowance' => true,
+        'projected_monthly_overage_credits' => true
     ];
 
     /**
@@ -195,7 +204,10 @@ class AgentGridResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         'schema_fields' => 'schema_fields',
         'semantic_search_enabled' => 'semantic_search_enabled',
         'created_at' => 'created_at',
-        'updated_at' => 'updated_at'
+        'updated_at' => 'updated_at',
+        'row_count' => 'row_count',
+        'free_row_allowance' => 'free_row_allowance',
+        'projected_monthly_overage_credits' => 'projected_monthly_overage_credits'
     ];
 
     /**
@@ -211,7 +223,10 @@ class AgentGridResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         'schema_fields' => 'setSchemaFields',
         'semantic_search_enabled' => 'setSemanticSearchEnabled',
         'created_at' => 'setCreatedAt',
-        'updated_at' => 'setUpdatedAt'
+        'updated_at' => 'setUpdatedAt',
+        'row_count' => 'setRowCount',
+        'free_row_allowance' => 'setFreeRowAllowance',
+        'projected_monthly_overage_credits' => 'setProjectedMonthlyOverageCredits'
     ];
 
     /**
@@ -227,7 +242,10 @@ class AgentGridResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         'schema_fields' => 'getSchemaFields',
         'semantic_search_enabled' => 'getSemanticSearchEnabled',
         'created_at' => 'getCreatedAt',
-        'updated_at' => 'getUpdatedAt'
+        'updated_at' => 'getUpdatedAt',
+        'row_count' => 'getRowCount',
+        'free_row_allowance' => 'getFreeRowAllowance',
+        'projected_monthly_overage_credits' => 'getProjectedMonthlyOverageCredits'
     ];
 
     /**
@@ -295,6 +313,9 @@ class AgentGridResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('semantic_search_enabled', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
+        $this->setIfExists('row_count', $data ?? [], null);
+        $this->setIfExists('free_row_allowance', $data ?? [], null);
+        $this->setIfExists('projected_monthly_overage_credits', $data ?? [], null);
     }
 
     /**
@@ -579,6 +600,108 @@ class AgentGridResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable updated_at cannot be null');
         }
         $this->container['updated_at'] = $updated_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets row_count
+     *
+     * @return int|null
+     */
+    public function getRowCount()
+    {
+        return $this->container['row_count'];
+    }
+
+    /**
+     * Sets row_count
+     *
+     * @param int|null $row_count row_count
+     *
+     * @return self
+     */
+    public function setRowCount($row_count)
+    {
+        if (is_null($row_count)) {
+            array_push($this->openAPINullablesSetToNull, 'row_count');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('row_count', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['row_count'] = $row_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets free_row_allowance
+     *
+     * @return int|null
+     */
+    public function getFreeRowAllowance()
+    {
+        return $this->container['free_row_allowance'];
+    }
+
+    /**
+     * Sets free_row_allowance
+     *
+     * @param int|null $free_row_allowance free_row_allowance
+     *
+     * @return self
+     */
+    public function setFreeRowAllowance($free_row_allowance)
+    {
+        if (is_null($free_row_allowance)) {
+            array_push($this->openAPINullablesSetToNull, 'free_row_allowance');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('free_row_allowance', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['free_row_allowance'] = $free_row_allowance;
+
+        return $this;
+    }
+
+    /**
+     * Gets projected_monthly_overage_credits
+     *
+     * @return int|null
+     */
+    public function getProjectedMonthlyOverageCredits()
+    {
+        return $this->container['projected_monthly_overage_credits'];
+    }
+
+    /**
+     * Sets projected_monthly_overage_credits
+     *
+     * @param int|null $projected_monthly_overage_credits projected_monthly_overage_credits
+     *
+     * @return self
+     */
+    public function setProjectedMonthlyOverageCredits($projected_monthly_overage_credits)
+    {
+        if (is_null($projected_monthly_overage_credits)) {
+            array_push($this->openAPINullablesSetToNull, 'projected_monthly_overage_credits');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('projected_monthly_overage_credits', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['projected_monthly_overage_credits'] = $projected_monthly_overage_credits;
 
         return $this;
     }

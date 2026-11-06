@@ -62,14 +62,14 @@ class Data implements ModelInterface, ArrayAccess, \JsonSerializable
         'domain_id' => 'string',
         'url_id' => 'string',
         'url' => 'string',
-        'last_text_timestamp' => '\DateTime',
+        'last_text_timestamp' => 'string',
         'page_screenshot' => '\FlowHunt\Model\UrlScreenshotResponse',
         'url_title' => 'string',
         'url_meta_description' => 'string',
         'url_og_image' => 'string',
         'is_original_url' => 'bool',
         'dest_url_id' => 'string',
-        'created_at' => '\DateTime',
+        'created_at' => 'string',
         'url_text' => 'array<string,string>[]',
         'faq_id' => 'string',
         'workspace_id' => 'string',
@@ -78,8 +78,8 @@ class Data implements ModelInterface, ArrayAccess, \JsonSerializable
         'answer' => 'string',
         'parent_faq_id' => 'string',
         'status' => 'string',
-        'updated_at' => '\DateTime',
-        'indexed_at' => '\DateTime',
+        'updated_at' => 'string',
+        'indexed_at' => 'string',
         'doc_id' => 'string',
         'doc_name' => 'string',
         'doc_type' => 'string',
@@ -98,14 +98,14 @@ class Data implements ModelInterface, ArrayAccess, \JsonSerializable
         'domain_id' => null,
         'url_id' => null,
         'url' => null,
-        'last_text_timestamp' => 'date-time',
+        'last_text_timestamp' => null,
         'page_screenshot' => null,
         'url_title' => null,
         'url_meta_description' => null,
         'url_og_image' => null,
         'is_original_url' => null,
         'dest_url_id' => null,
-        'created_at' => 'date-time',
+        'created_at' => null,
         'url_text' => null,
         'faq_id' => null,
         'workspace_id' => null,
@@ -114,8 +114,8 @@ class Data implements ModelInterface, ArrayAccess, \JsonSerializable
         'answer' => null,
         'parent_faq_id' => null,
         'status' => null,
-        'updated_at' => 'date-time',
-        'indexed_at' => 'date-time',
+        'updated_at' => null,
+        'indexed_at' => null,
         'doc_id' => null,
         'doc_name' => null,
         'doc_type' => null,
@@ -645,7 +645,7 @@ class Data implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets last_text_timestamp
      *
-     * @return \DateTime
+     * @return string
      */
     public function getLastTextTimestamp()
     {
@@ -655,7 +655,7 @@ class Data implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets last_text_timestamp
      *
-     * @param \DateTime $last_text_timestamp last_text_timestamp
+     * @param string $last_text_timestamp last_text_timestamp
      *
      * @return self
      */
@@ -834,7 +834,7 @@ class Data implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -844,7 +844,7 @@ class Data implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -1077,7 +1077,7 @@ class Data implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -1087,7 +1087,7 @@ class Data implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at Document updated at
+     * @param string $updated_at Document updated at
      *
      * @return self
      */
@@ -1104,7 +1104,7 @@ class Data implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets indexed_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getIndexedAt()
     {
@@ -1114,7 +1114,7 @@ class Data implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets indexed_at
      *
-     * @param \DateTime|null $indexed_at indexed_at
+     * @param string|null $indexed_at indexed_at
      *
      * @return self
      */

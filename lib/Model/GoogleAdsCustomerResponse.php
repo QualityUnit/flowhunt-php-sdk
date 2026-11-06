@@ -67,8 +67,8 @@ class GoogleAdsCustomerResponse implements ModelInterface, ArrayAccess, \JsonSer
         'min_impressions' => 'int',
         'min_clicks' => 'int',
         'process_negative_keywords' => '\FlowHunt\Model\BoolChar',
-        'last_update' => '\DateTime',
-        'next_update' => '\DateTime',
+        'last_update' => 'string',
+        'next_update' => 'string',
         'cron_settings' => 'string',
         'action_type' => '\FlowHunt\Model\GoogleAdsActionType',
         'ga_measurement_id' => 'string',
@@ -93,8 +93,8 @@ class GoogleAdsCustomerResponse implements ModelInterface, ArrayAccess, \JsonSer
         'min_impressions' => null,
         'min_clicks' => null,
         'process_negative_keywords' => null,
-        'last_update' => 'date-time',
-        'next_update' => 'date-time',
+        'last_update' => null,
+        'next_update' => null,
         'cron_settings' => null,
         'action_type' => null,
         'ga_measurement_id' => null,
@@ -704,7 +704,7 @@ class GoogleAdsCustomerResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets last_update
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastUpdate()
     {
@@ -714,7 +714,7 @@ class GoogleAdsCustomerResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets last_update
      *
-     * @param \DateTime|null $last_update last_update
+     * @param string|null $last_update last_update
      *
      * @return self
      */
@@ -738,7 +738,7 @@ class GoogleAdsCustomerResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets next_update
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getNextUpdate()
     {
@@ -748,7 +748,7 @@ class GoogleAdsCustomerResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets next_update
      *
-     * @param \DateTime|null $next_update next_update
+     * @param string|null $next_update next_update
      *
      * @return self
      */

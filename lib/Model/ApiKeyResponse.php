@@ -61,8 +61,8 @@ class ApiKeyResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'api_key_id' => 'string',
         'display_name' => 'string',
         'mask' => 'string',
-        'last_used' => '\DateTime',
-        'valid_to' => '\DateTime'
+        'last_used' => 'string',
+        'valid_to' => 'string'
     ];
 
     /**
@@ -77,8 +77,8 @@ class ApiKeyResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'api_key_id' => null,
         'display_name' => null,
         'mask' => null,
-        'last_used' => 'date-time',
-        'valid_to' => 'date-time'
+        'last_used' => null,
+        'valid_to' => null
     ];
 
     /**
@@ -447,7 +447,7 @@ class ApiKeyResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets last_used
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastUsed()
     {
@@ -457,7 +457,7 @@ class ApiKeyResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets last_used
      *
-     * @param \DateTime|null $last_used last_used
+     * @param string|null $last_used last_used
      *
      * @return self
      */
@@ -481,7 +481,7 @@ class ApiKeyResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets valid_to
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getValidTo()
     {
@@ -491,7 +491,7 @@ class ApiKeyResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets valid_to
      *
-     * @param \DateTime|null $valid_to valid_to
+     * @param string|null $valid_to valid_to
      *
      * @return self
      */

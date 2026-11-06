@@ -204,4 +204,13 @@ class AgentTeamProjectUpdateTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "runner_priority"
+     */
+    public function testPropertyRunnerPriority()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

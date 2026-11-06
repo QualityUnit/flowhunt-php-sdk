@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **group_id** | **string** | Google Ads Group |
 **group_name** | **string** | Google Ads Group Name |
 **group_status** | [**\FlowHunt\Model\GoogleAdsGroupStatus**](GoogleAdsGroupStatus.md) | Group Status |
-**last_update** | **\DateTime** |  | [optional]
+**last_update** | **string** |  | [optional]
 **action_type** | [**\FlowHunt\Model\GoogleAdsActionType**](GoogleAdsActionType.md) | Action Type |
 **language_code** | **string** |  | [optional]
 **country** | **string** |  | [optional]

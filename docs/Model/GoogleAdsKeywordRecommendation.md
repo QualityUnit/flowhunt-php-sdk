@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **group_name** | **string** | Group Name |
 **keyword_id** | **string** | Keyword ID |
 **keyword** | **string** | Keyword |
-**created_at** | **\DateTime** |  | [optional]
+**created_at** | **string** |  | [optional]
 **recommendations** | [**\FlowHunt\Model\GoogleAdsRecommendation[]**](GoogleAdsRecommendation.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

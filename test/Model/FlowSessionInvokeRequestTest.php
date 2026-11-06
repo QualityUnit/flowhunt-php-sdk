@@ -96,4 +96,31 @@ class FlowSessionInvokeRequestTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "interactive_auth_enabled"
+     */
+    public function testPropertyInteractiveAuthEnabled()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "interactive_auth_return_route"
+     */
+    public function testPropertyInteractiveAuthReturnRoute()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "operation_id"
+     */
+    public function testPropertyOperationId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

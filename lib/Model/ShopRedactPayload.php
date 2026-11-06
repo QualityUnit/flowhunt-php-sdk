@@ -35,6 +35,7 @@ use \FlowHunt\ObjectSerializer;
  * ShopRedactPayload Class Doc Comment
  *
  * @category Class
+ * @description Body of Shopify&#39;s &#x60;&#x60;shop/redact&#x60;&#x60; compliance webhook.
  * @package  FlowHunt
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

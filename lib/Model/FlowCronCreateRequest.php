@@ -318,6 +318,10 @@ class FlowCronCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         if ($this->container['interval_settings'] === null) {
             $invalidProperties[] = "'interval_settings' can't be null";
         }
+        if ((mb_strlen($this->container['interval_settings']) > 255)) {
+            $invalidProperties[] = "invalid value for 'interval_settings', the character length must be smaller than or equal to 255.";
+        }
+
         if ($this->container['cron_name'] === null) {
             $invalidProperties[] = "'cron_name' can't be null";
         }
@@ -471,7 +475,7 @@ class FlowCronCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets interval_settings
      *
-     * @param string $interval_settings interval_settings
+     * @param string $interval_settings Cron expression, optionally led by CRON_TZ=<IANA zone>. Evaluated in UTC without the prefix.
      *
      * @return self
      */
@@ -480,6 +484,10 @@ class FlowCronCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         if (is_null($interval_settings)) {
             throw new \InvalidArgumentException('non-nullable interval_settings cannot be null');
         }
+        if ((mb_strlen($interval_settings) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $interval_settings when calling FlowCronCreateRequest., must be smaller than or equal to 255.');
+        }
+
         $this->container['interval_settings'] = $interval_settings;
 
         return $this;

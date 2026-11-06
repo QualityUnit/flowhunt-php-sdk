@@ -2748,7 +2748,7 @@ class AgentTeamProjectsApi
      *
      * @param  string $project_id project_id (required)
      * @param  string $session_id session_id (required)
-     * @param  string $from_timestamp from_timestamp (required)
+     * @param  int $from_timestamp from_timestamp (required)
      * @param  string $workspace_id workspace_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollChat'] to see the possible values for this operation
      *
@@ -2769,7 +2769,7 @@ class AgentTeamProjectsApi
      *
      * @param  string $project_id (required)
      * @param  string $session_id (required)
-     * @param  string $from_timestamp (required)
+     * @param  int $from_timestamp (required)
      * @param  string $workspace_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollChat'] to see the possible values for this operation
      *
@@ -2871,7 +2871,7 @@ class AgentTeamProjectsApi
      *
      * @param  string $project_id (required)
      * @param  string $session_id (required)
-     * @param  string $from_timestamp (required)
+     * @param  int $from_timestamp (required)
      * @param  string $workspace_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollChat'] to see the possible values for this operation
      *
@@ -2895,7 +2895,7 @@ class AgentTeamProjectsApi
      *
      * @param  string $project_id (required)
      * @param  string $session_id (required)
-     * @param  string $from_timestamp (required)
+     * @param  int $from_timestamp (required)
      * @param  string $workspace_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollChat'] to see the possible values for this operation
      *
@@ -2948,7 +2948,7 @@ class AgentTeamProjectsApi
      *
      * @param  string $project_id (required)
      * @param  string $session_id (required)
-     * @param  string $from_timestamp (required)
+     * @param  int $from_timestamp (required)
      * @param  string $workspace_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollChat'] to see the possible values for this operation
      *
@@ -3099,7 +3099,7 @@ class AgentTeamProjectsApi
      * Poll Generate Agent Config
      *
      * @param  string $session_id session_id (required)
-     * @param  string $from_timestamp from_timestamp (required)
+     * @param  int $from_timestamp from_timestamp (required)
      * @param  string $workspace_id workspace_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollGenerateAgentConfig'] to see the possible values for this operation
      *
@@ -3119,7 +3119,7 @@ class AgentTeamProjectsApi
      * Poll Generate Agent Config
      *
      * @param  string $session_id (required)
-     * @param  string $from_timestamp (required)
+     * @param  int $from_timestamp (required)
      * @param  string $workspace_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollGenerateAgentConfig'] to see the possible values for this operation
      *
@@ -3220,7 +3220,7 @@ class AgentTeamProjectsApi
      * Poll Generate Agent Config
      *
      * @param  string $session_id (required)
-     * @param  string $from_timestamp (required)
+     * @param  int $from_timestamp (required)
      * @param  string $workspace_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollGenerateAgentConfig'] to see the possible values for this operation
      *
@@ -3243,7 +3243,7 @@ class AgentTeamProjectsApi
      * Poll Generate Agent Config
      *
      * @param  string $session_id (required)
-     * @param  string $from_timestamp (required)
+     * @param  int $from_timestamp (required)
      * @param  string $workspace_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollGenerateAgentConfig'] to see the possible values for this operation
      *
@@ -3295,7 +3295,7 @@ class AgentTeamProjectsApi
      * Create request for operation 'pollGenerateAgentConfig'
      *
      * @param  string $session_id (required)
-     * @param  string $from_timestamp (required)
+     * @param  int $from_timestamp (required)
      * @param  string $workspace_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollGenerateAgentConfig'] to see the possible values for this operation
      *

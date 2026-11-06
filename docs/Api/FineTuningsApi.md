@@ -4,84 +4,16 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**createImageFt()**](FineTuningsApi.md#createImageFt) | **POST** /v2/photo_ai/images/ | Create Image Ft |
 | [**deleteFileFt()**](FineTuningsApi.md#deleteFileFt) | **DELETE** /v2/photo_ai/files/{file_key} | Delete File Ft |
-| [**deleteImageFt()**](FineTuningsApi.md#deleteImageFt) | **DELETE** /v2/photo_ai/images/{ft_id} | Delete Image Ft |
 | [**generateImagePrompt()**](FineTuningsApi.md#generateImagePrompt) | **POST** /v2/photo_ai/inference/images/generate-prompt | Generate Image Prompt |
 | [**generateImages()**](FineTuningsApi.md#generateImages) | **POST** /v2/photo_ai/inference/images | Generate Images |
 | [**getFileFt()**](FineTuningsApi.md#getFileFt) | **GET** /v2/photo_ai/files/{file_key} | Get File Ft |
 | [**getInferenceResults()**](FineTuningsApi.md#getInferenceResults) | **GET** /v2/photo_ai/inference/results/{inference_id} | Get Inference Results |
-| [**handleReplicateWebhook()**](FineTuningsApi.md#handleReplicateWebhook) | **POST** /v2/photo_ai/webhooks/replicate | Handle Replicate Webhook |
-| [**searchImageFts()**](FineTuningsApi.md#searchImageFts) | **POST** /v2/photo_ai/images/search | Search Image Fts |
+| [**handleReplicateInferenceWebhook()**](FineTuningsApi.md#handleReplicateInferenceWebhook) | **POST** /v2/photo_ai/webhooks/replicate/inference | Handle Replicate Inference Webhook |
 | [**searchInferenceHistory()**](FineTuningsApi.md#searchInferenceHistory) | **POST** /v2/photo_ai/inference/history | Search Inference History |
-| [**updateImageFt()**](FineTuningsApi.md#updateImageFt) | **PUT** /v2/photo_ai/images/{ft_id} | Update Image Ft |
+| [**uploadGeneratedVideoToVimeo()**](FineTuningsApi.md#uploadGeneratedVideoToVimeo) | **POST** /v2/photo_ai/inference/upload-to-vimeo | Upload Generated Video To Vimeo |
 | [**uploadImageFt()**](FineTuningsApi.md#uploadImageFt) | **POST** /v2/photo_ai/files/{ft_type}/upload | Upload Image Ft |
 
-
-## `createImageFt()`
-
-```php
-createImageFt($workspace_id, $image_ft_create_request): \FlowHunt\Model\ImageFTResponse
-```
-
-Create Image Ft
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure API key authorization: APIKeyHeader
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
-
-// Configure Bearer authorization: HTTPBearer
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new FlowHunt\Api\FineTuningsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$workspace_id = 'workspace_id_example'; // string
-$image_ft_create_request = new \FlowHunt\Model\ImageFTCreateRequest(); // \FlowHunt\Model\ImageFTCreateRequest
-
-try {
-    $result = $apiInstance->createImageFt($workspace_id, $image_ft_create_request);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FineTuningsApi->createImageFt: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **workspace_id** | **string**|  | |
-| **image_ft_create_request** | [**\FlowHunt\Model\ImageFTCreateRequest**](../Model/ImageFTCreateRequest.md)|  | |
-
-### Return type
-
-[**\FlowHunt\Model\ImageFTResponse**](../Model/ImageFTResponse.md)
-
-### Authorization
-
-[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
 
 ## `deleteFileFt()`
 
@@ -136,71 +68,6 @@ try {
 ### Return type
 
 **mixed**
-
-### Authorization
-
-[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `deleteImageFt()`
-
-```php
-deleteImageFt($ft_id, $workspace_id): \FlowHunt\Model\Completed
-```
-
-Delete Image Ft
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure API key authorization: APIKeyHeader
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
-
-// Configure Bearer authorization: HTTPBearer
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new FlowHunt\Api\FineTuningsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$ft_id = 'ft_id_example'; // string
-$workspace_id = 'workspace_id_example'; // string
-
-try {
-    $result = $apiInstance->deleteImageFt($ft_id, $workspace_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FineTuningsApi->deleteImageFt: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **ft_id** | **string**|  | |
-| **workspace_id** | **string**|  | |
-
-### Return type
-
-[**\FlowHunt\Model\Completed**](../Model/Completed.md)
 
 ### Authorization
 
@@ -477,13 +344,15 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `handleReplicateWebhook()`
+## `handleReplicateInferenceWebhook()`
 
 ```php
-handleReplicateWebhook($workspace_id, $ft_id): \FlowHunt\Model\Completed
+handleReplicateInferenceWebhook($workspace_id, $inference_id): \FlowHunt\Model\Completed
 ```
 
-Handle Replicate Webhook
+Handle Replicate Inference Webhook
+
+Receive Replicate ``completed`` events for async video/image predictions.  Public, unauthenticated endpoint — protected by Replicate's Svix HMAC over the raw request body. On signature mismatch we return 401 without touching the inference row so a spoofed caller cannot mark a pending inference SUCCESS or trigger a spurious charge.
 
 ### Example
 
@@ -499,13 +368,13 @@ $apiInstance = new FlowHunt\Api\FineTuningsApi(
     new GuzzleHttp\Client()
 );
 $workspace_id = 'workspace_id_example'; // string
-$ft_id = 'ft_id_example'; // string
+$inference_id = 'inference_id_example'; // string
 
 try {
-    $result = $apiInstance->handleReplicateWebhook($workspace_id, $ft_id);
+    $result = $apiInstance->handleReplicateInferenceWebhook($workspace_id, $inference_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling FineTuningsApi->handleReplicateWebhook: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling FineTuningsApi->handleReplicateInferenceWebhook: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -514,7 +383,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **workspace_id** | **string**|  | |
-| **ft_id** | **string**|  | |
+| **inference_id** | **string**|  | |
 
 ### Return type
 
@@ -527,71 +396,6 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `searchImageFts()`
-
-```php
-searchImageFts($workspace_id, $image_ft_search_request): \FlowHunt\Model\ImageFTResponse[]
-```
-
-Search Image Fts
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure API key authorization: APIKeyHeader
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
-
-// Configure Bearer authorization: HTTPBearer
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new FlowHunt\Api\FineTuningsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$workspace_id = 'workspace_id_example'; // string
-$image_ft_search_request = new \FlowHunt\Model\ImageFTSearchRequest(); // \FlowHunt\Model\ImageFTSearchRequest
-
-try {
-    $result = $apiInstance->searchImageFts($workspace_id, $image_ft_search_request);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FineTuningsApi->searchImageFts: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **workspace_id** | **string**|  | |
-| **image_ft_search_request** | [**\FlowHunt\Model\ImageFTSearchRequest**](../Model/ImageFTSearchRequest.md)|  | |
-
-### Return type
-
-[**\FlowHunt\Model\ImageFTResponse[]**](../Model/ImageFTResponse.md)
-
-### Authorization
-
-[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -663,13 +467,15 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `updateImageFt()`
+## `uploadGeneratedVideoToVimeo()`
 
 ```php
-updateImageFt($ft_id, $workspace_id, $image_ft_update_request): \FlowHunt\Model\ImageFTResponse
+uploadGeneratedVideoToVimeo($workspace_id, $vimeo_upload_request): \FlowHunt\Model\VimeoUploadResponse
 ```
 
-Update Image Ft
+Upload Generated Video To Vimeo
+
+Upload a generated video to the workspace's connected Vimeo account.
 
 ### Example
 
@@ -693,15 +499,14 @@ $apiInstance = new FlowHunt\Api\FineTuningsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$ft_id = 'ft_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
-$image_ft_update_request = new \FlowHunt\Model\ImageFTUpdateRequest(); // \FlowHunt\Model\ImageFTUpdateRequest
+$vimeo_upload_request = new \FlowHunt\Model\VimeoUploadRequest(); // \FlowHunt\Model\VimeoUploadRequest
 
 try {
-    $result = $apiInstance->updateImageFt($ft_id, $workspace_id, $image_ft_update_request);
+    $result = $apiInstance->uploadGeneratedVideoToVimeo($workspace_id, $vimeo_upload_request);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling FineTuningsApi->updateImageFt: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling FineTuningsApi->uploadGeneratedVideoToVimeo: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -709,13 +514,12 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **ft_id** | **string**|  | |
 | **workspace_id** | **string**|  | |
-| **image_ft_update_request** | [**\FlowHunt\Model\ImageFTUpdateRequest**](../Model/ImageFTUpdateRequest.md)|  | |
+| **vimeo_upload_request** | [**\FlowHunt\Model\VimeoUploadRequest**](../Model/VimeoUploadRequest.md)|  | |
 
 ### Return type
 
-[**\FlowHunt\Model\ImageFTResponse**](../Model/ImageFTResponse.md)
+[**\FlowHunt\Model\VimeoUploadResponse**](../Model/VimeoUploadResponse.md)
 
 ### Authorization
 

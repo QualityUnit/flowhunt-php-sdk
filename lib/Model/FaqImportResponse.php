@@ -59,9 +59,12 @@ class FaqImportResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $openAPITypes = [
         'successful' => '\FlowHunt\Model\FaqResponse[]',
         'failed' => '\FlowHunt\Model\FailedFaqItem[]',
+        'sanitized' => '\FlowHunt\Model\SanitizedFaqItem[]',
         'total_attempted' => 'int',
         'total_successful' => 'int',
-        'total_failed' => 'int'
+        'total_failed' => 'int',
+        'total_sanitized' => 'int',
+        'created_categories' => '\FlowHunt\Model\ImportedCategoryItem[]'
     ];
 
     /**
@@ -74,9 +77,12 @@ class FaqImportResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $openAPIFormats = [
         'successful' => null,
         'failed' => null,
+        'sanitized' => null,
         'total_attempted' => null,
         'total_successful' => null,
-        'total_failed' => null
+        'total_failed' => null,
+        'total_sanitized' => null,
+        'created_categories' => null
     ];
 
     /**
@@ -87,9 +93,12 @@ class FaqImportResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static array $openAPINullables = [
         'successful' => false,
         'failed' => false,
+        'sanitized' => false,
         'total_attempted' => false,
         'total_successful' => false,
-        'total_failed' => false
+        'total_failed' => false,
+        'total_sanitized' => false,
+        'created_categories' => false
     ];
 
     /**
@@ -180,9 +189,12 @@ class FaqImportResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $attributeMap = [
         'successful' => 'successful',
         'failed' => 'failed',
+        'sanitized' => 'sanitized',
         'total_attempted' => 'total_attempted',
         'total_successful' => 'total_successful',
-        'total_failed' => 'total_failed'
+        'total_failed' => 'total_failed',
+        'total_sanitized' => 'total_sanitized',
+        'created_categories' => 'created_categories'
     ];
 
     /**
@@ -193,9 +205,12 @@ class FaqImportResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $setters = [
         'successful' => 'setSuccessful',
         'failed' => 'setFailed',
+        'sanitized' => 'setSanitized',
         'total_attempted' => 'setTotalAttempted',
         'total_successful' => 'setTotalSuccessful',
-        'total_failed' => 'setTotalFailed'
+        'total_failed' => 'setTotalFailed',
+        'total_sanitized' => 'setTotalSanitized',
+        'created_categories' => 'setCreatedCategories'
     ];
 
     /**
@@ -206,9 +221,12 @@ class FaqImportResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $getters = [
         'successful' => 'getSuccessful',
         'failed' => 'getFailed',
+        'sanitized' => 'getSanitized',
         'total_attempted' => 'getTotalAttempted',
         'total_successful' => 'getTotalSuccessful',
-        'total_failed' => 'getTotalFailed'
+        'total_failed' => 'getTotalFailed',
+        'total_sanitized' => 'getTotalSanitized',
+        'created_categories' => 'getCreatedCategories'
     ];
 
     /**
@@ -270,9 +288,12 @@ class FaqImportResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     {
         $this->setIfExists('successful', $data ?? [], null);
         $this->setIfExists('failed', $data ?? [], null);
+        $this->setIfExists('sanitized', $data ?? [], null);
         $this->setIfExists('total_attempted', $data ?? [], null);
         $this->setIfExists('total_successful', $data ?? [], null);
         $this->setIfExists('total_failed', $data ?? [], null);
+        $this->setIfExists('total_sanitized', $data ?? [], 0);
+        $this->setIfExists('created_categories', $data ?? [], null);
     }
 
     /**
@@ -387,6 +408,33 @@ class FaqImportResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     }
 
     /**
+     * Gets sanitized
+     *
+     * @return \FlowHunt\Model\SanitizedFaqItem[]|null
+     */
+    public function getSanitized()
+    {
+        return $this->container['sanitized'];
+    }
+
+    /**
+     * Sets sanitized
+     *
+     * @param \FlowHunt\Model\SanitizedFaqItem[]|null $sanitized FAQs that imported successfully but had HTML/links stripped
+     *
+     * @return self
+     */
+    public function setSanitized($sanitized)
+    {
+        if (is_null($sanitized)) {
+            throw new \InvalidArgumentException('non-nullable sanitized cannot be null');
+        }
+        $this->container['sanitized'] = $sanitized;
+
+        return $this;
+    }
+
+    /**
      * Gets total_attempted
      *
      * @return int
@@ -463,6 +511,60 @@ class FaqImportResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable total_failed cannot be null');
         }
         $this->container['total_failed'] = $total_failed;
+
+        return $this;
+    }
+
+    /**
+     * Gets total_sanitized
+     *
+     * @return int|null
+     */
+    public function getTotalSanitized()
+    {
+        return $this->container['total_sanitized'];
+    }
+
+    /**
+     * Sets total_sanitized
+     *
+     * @param int|null $total_sanitized Number of imported FAQs that had HTML/links stripped
+     *
+     * @return self
+     */
+    public function setTotalSanitized($total_sanitized)
+    {
+        if (is_null($total_sanitized)) {
+            throw new \InvalidArgumentException('non-nullable total_sanitized cannot be null');
+        }
+        $this->container['total_sanitized'] = $total_sanitized;
+
+        return $this;
+    }
+
+    /**
+     * Gets created_categories
+     *
+     * @return \FlowHunt\Model\ImportedCategoryItem[]|null
+     */
+    public function getCreatedCategories()
+    {
+        return $this->container['created_categories'];
+    }
+
+    /**
+     * Sets created_categories
+     *
+     * @param \FlowHunt\Model\ImportedCategoryItem[]|null $created_categories Categories the import created from the CSV's category column
+     *
+     * @return self
+     */
+    public function setCreatedCategories($created_categories)
+    {
+        if (is_null($created_categories)) {
+            throw new \InvalidArgumentException('non-nullable created_categories cannot be null');
+        }
+        $this->container['created_categories'] = $created_categories;
 
         return $this;
     }

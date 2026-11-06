@@ -72,6 +72,18 @@ class FlowSessionsApiTest extends TestCase
     }
 
     /**
+     * Test case for applyImprovedPrompt
+     *
+     * Apply Improved Prompt.
+     *
+     */
+    public function testApplyImprovedPrompt()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for deleteChatbotSessionView
      *
      * Delete Chatbot Session View.
@@ -120,12 +132,48 @@ class FlowSessionsApiTest extends TestCase
     }
 
     /**
+     * Test case for getChatbotSessionsCsvExportStatus
+     *
+     * Get Chatbot Sessions Csv Export Status.
+     *
+     */
+    public function testGetChatbotSessionsCsvExportStatus()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getToolCallsChartFeedback
      *
      * Get Tool Calls Chart Feedback.
      *
      */
     public function testGetToolCallsChartFeedback()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for improvePromptFromHistory
+     *
+     * Improve Prompt From History.
+     *
+     */
+    public function testImprovePromptFromHistory()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for pollImprovedPrompt
+     *
+     * Poll Improved Prompt.
+     *
+     */
+    public function testPollImprovedPrompt()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -150,6 +198,18 @@ class FlowSessionsApiTest extends TestCase
      *
      */
     public function testSearchFlowEvent()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for startChatbotSessionsCsvExport
+     *
+     * Start Chatbot Sessions Csv Export.
+     *
+     */
+    public function testStartChatbotSessionsCsvExport()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

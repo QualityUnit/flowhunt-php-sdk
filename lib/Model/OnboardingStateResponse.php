@@ -60,7 +60,10 @@ class OnboardingStateResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPITypes = [
         'completed' => 'bool',
         'primary_goal' => '\FlowHunt\Model\OnboardingPrimaryGoal',
-        'completed_at' => 'string'
+        'completed_at' => 'string',
+        'amicited_integrations' => '\FlowHunt\Model\AmICitedOnboardingIntegration[]',
+        'aistudio_integrations' => '\FlowHunt\Model\AIStudioOnboardingIntegration[]',
+        'aistudio_completed' => 'bool'
     ];
 
     /**
@@ -73,7 +76,10 @@ class OnboardingStateResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPIFormats = [
         'completed' => null,
         'primary_goal' => null,
-        'completed_at' => null
+        'completed_at' => null,
+        'amicited_integrations' => null,
+        'aistudio_integrations' => null,
+        'aistudio_completed' => null
     ];
 
     /**
@@ -84,7 +90,10 @@ class OnboardingStateResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static array $openAPINullables = [
         'completed' => false,
         'primary_goal' => true,
-        'completed_at' => true
+        'completed_at' => true,
+        'amicited_integrations' => false,
+        'aistudio_integrations' => false,
+        'aistudio_completed' => false
     ];
 
     /**
@@ -175,7 +184,10 @@ class OnboardingStateResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $attributeMap = [
         'completed' => 'completed',
         'primary_goal' => 'primary_goal',
-        'completed_at' => 'completed_at'
+        'completed_at' => 'completed_at',
+        'amicited_integrations' => 'amicited_integrations',
+        'aistudio_integrations' => 'aistudio_integrations',
+        'aistudio_completed' => 'aistudio_completed'
     ];
 
     /**
@@ -186,7 +198,10 @@ class OnboardingStateResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $setters = [
         'completed' => 'setCompleted',
         'primary_goal' => 'setPrimaryGoal',
-        'completed_at' => 'setCompletedAt'
+        'completed_at' => 'setCompletedAt',
+        'amicited_integrations' => 'setAmicitedIntegrations',
+        'aistudio_integrations' => 'setAistudioIntegrations',
+        'aistudio_completed' => 'setAistudioCompleted'
     ];
 
     /**
@@ -197,7 +212,10 @@ class OnboardingStateResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $getters = [
         'completed' => 'getCompleted',
         'primary_goal' => 'getPrimaryGoal',
-        'completed_at' => 'getCompletedAt'
+        'completed_at' => 'getCompletedAt',
+        'amicited_integrations' => 'getAmicitedIntegrations',
+        'aistudio_integrations' => 'getAistudioIntegrations',
+        'aistudio_completed' => 'getAistudioCompleted'
     ];
 
     /**
@@ -260,6 +278,9 @@ class OnboardingStateResponse implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('completed', $data ?? [], null);
         $this->setIfExists('primary_goal', $data ?? [], null);
         $this->setIfExists('completed_at', $data ?? [], null);
+        $this->setIfExists('amicited_integrations', $data ?? [], null);
+        $this->setIfExists('aistudio_integrations', $data ?? [], null);
+        $this->setIfExists('aistudio_completed', $data ?? [], false);
     }
 
     /**
@@ -398,6 +419,87 @@ class OnboardingStateResponse implements ModelInterface, ArrayAccess, \JsonSeria
             }
         }
         $this->container['completed_at'] = $completed_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets amicited_integrations
+     *
+     * @return \FlowHunt\Model\AmICitedOnboardingIntegration[]|null
+     */
+    public function getAmicitedIntegrations()
+    {
+        return $this->container['amicited_integrations'];
+    }
+
+    /**
+     * Sets amicited_integrations
+     *
+     * @param \FlowHunt\Model\AmICitedOnboardingIntegration[]|null $amicited_integrations Integrations the user asked for in the AmICited wizard.
+     *
+     * @return self
+     */
+    public function setAmicitedIntegrations($amicited_integrations)
+    {
+        if (is_null($amicited_integrations)) {
+            throw new \InvalidArgumentException('non-nullable amicited_integrations cannot be null');
+        }
+        $this->container['amicited_integrations'] = $amicited_integrations;
+
+        return $this;
+    }
+
+    /**
+     * Gets aistudio_integrations
+     *
+     * @return \FlowHunt\Model\AIStudioOnboardingIntegration[]|null
+     */
+    public function getAistudioIntegrations()
+    {
+        return $this->container['aistudio_integrations'];
+    }
+
+    /**
+     * Sets aistudio_integrations
+     *
+     * @param \FlowHunt\Model\AIStudioOnboardingIntegration[]|null $aistudio_integrations Systems the user asked their chatbot to reach in the AI Studio wizard.
+     *
+     * @return self
+     */
+    public function setAistudioIntegrations($aistudio_integrations)
+    {
+        if (is_null($aistudio_integrations)) {
+            throw new \InvalidArgumentException('non-nullable aistudio_integrations cannot be null');
+        }
+        $this->container['aistudio_integrations'] = $aistudio_integrations;
+
+        return $this;
+    }
+
+    /**
+     * Gets aistudio_completed
+     *
+     * @return bool|null
+     */
+    public function getAistudioCompleted()
+    {
+        return $this->container['aistudio_completed'];
+    }
+
+    /**
+     * Sets aistudio_completed
+     *
+     * @param bool|null $aistudio_completed Whether the user finished the AI Studio chatbot wizard.
+     *
+     * @return self
+     */
+    public function setAistudioCompleted($aistudio_completed)
+    {
+        if (is_null($aistudio_completed)) {
+            throw new \InvalidArgumentException('non-nullable aistudio_completed cannot be null');
+        }
+        $this->container['aistudio_completed'] = $aistudio_completed;
 
         return $this;
     }

@@ -62,8 +62,8 @@ class ProjectIssueTagResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'name' => 'string',
         'description' => 'string',
         'color' => 'string',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -79,8 +79,8 @@ class ProjectIssueTagResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'name' => null,
         'description' => null,
         'color' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -491,7 +491,7 @@ class ProjectIssueTagResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -501,7 +501,7 @@ class ProjectIssueTagResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at Created at
+     * @param string $created_at Created at
      *
      * @return self
      */
@@ -518,7 +518,7 @@ class ProjectIssueTagResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets updated_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getUpdatedAt()
     {
@@ -528,7 +528,7 @@ class ProjectIssueTagResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets updated_at
      *
-     * @param \DateTime|null $updated_at updated_at
+     * @param string|null $updated_at updated_at
      *
      * @return self
      */

@@ -152,6 +152,15 @@ class FlowSessionViewResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "llm_credits"
+     */
+    public function testPropertyLlmCredits()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "chatbot_name"
      */
     public function testPropertyChatbotName()
@@ -236,6 +245,69 @@ class FlowSessionViewResponseTest extends TestCase
      * Test attribute "chat_session_title"
      */
     public function testPropertyChatSessionTitle()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "initial_input_message"
+     */
+    public function testPropertyInitialInputMessage()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "variables"
+     */
+    public function testPropertyVariables()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "executed_on"
+     */
+    public function testPropertyExecutedOn()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "runner_id"
+     */
+    public function testPropertyRunnerId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "runner_name"
+     */
+    public function testPropertyRunnerName()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "improvement_annotations"
+     */
+    public function testPropertyImprovementAnnotations()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "escalated"
+     */
+    public function testPropertyEscalated()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

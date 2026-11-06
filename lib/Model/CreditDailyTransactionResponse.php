@@ -57,7 +57,7 @@ class CreditDailyTransactionResponse implements ModelInterface, ArrayAccess, \Js
       * @var string[]
       */
     protected static $openAPITypes = [
-        'created_at' => '\DateTime',
+        'created_at' => 'string',
         'workspace_id' => 'string',
         'transaction_type' => '\FlowHunt\Model\TransactionType',
         'amount' => 'int',
@@ -72,7 +72,7 @@ class CreditDailyTransactionResponse implements ModelInterface, ArrayAccess, \Js
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'created_at' => 'date-time',
+        'created_at' => null,
         'workspace_id' => null,
         'transaction_type' => null,
         'amount' => null,
@@ -335,7 +335,7 @@ class CreditDailyTransactionResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -345,7 +345,7 @@ class CreditDailyTransactionResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at Transactions from date
+     * @param string $created_at Transactions from date
      *
      * @return self
      */

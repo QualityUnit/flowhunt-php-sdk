@@ -141,4 +141,13 @@ class PromptSearchRequestTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "offset"
+     */
+    public function testPropertyOffset()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

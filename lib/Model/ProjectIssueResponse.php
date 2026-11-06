@@ -73,7 +73,9 @@ class ProjectIssueResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'updated_at' => 'string',
         'created_by' => 'string',
         'run_user_comment_id' => 'string',
-        'session_id' => 'string'
+        'session_id' => 'string',
+        'runner_id' => 'string',
+        'preferred_harness' => 'string'
     ];
 
     /**
@@ -100,7 +102,9 @@ class ProjectIssueResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'updated_at' => null,
         'created_by' => null,
         'run_user_comment_id' => null,
-        'session_id' => null
+        'session_id' => null,
+        'runner_id' => null,
+        'preferred_harness' => null
     ];
 
     /**
@@ -125,7 +129,9 @@ class ProjectIssueResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'updated_at' => false,
         'created_by' => false,
         'run_user_comment_id' => true,
-        'session_id' => true
+        'session_id' => true,
+        'runner_id' => true,
+        'preferred_harness' => true
     ];
 
     /**
@@ -230,7 +236,9 @@ class ProjectIssueResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'updated_at' => 'updated_at',
         'created_by' => 'created_by',
         'run_user_comment_id' => 'run_user_comment_id',
-        'session_id' => 'session_id'
+        'session_id' => 'session_id',
+        'runner_id' => 'runner_id',
+        'preferred_harness' => 'preferred_harness'
     ];
 
     /**
@@ -255,7 +263,9 @@ class ProjectIssueResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'updated_at' => 'setUpdatedAt',
         'created_by' => 'setCreatedBy',
         'run_user_comment_id' => 'setRunUserCommentId',
-        'session_id' => 'setSessionId'
+        'session_id' => 'setSessionId',
+        'runner_id' => 'setRunnerId',
+        'preferred_harness' => 'setPreferredHarness'
     ];
 
     /**
@@ -280,7 +290,9 @@ class ProjectIssueResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'updated_at' => 'getUpdatedAt',
         'created_by' => 'getCreatedBy',
         'run_user_comment_id' => 'getRunUserCommentId',
-        'session_id' => 'getSessionId'
+        'session_id' => 'getSessionId',
+        'runner_id' => 'getRunnerId',
+        'preferred_harness' => 'getPreferredHarness'
     ];
 
     /**
@@ -357,6 +369,8 @@ class ProjectIssueResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         $this->setIfExists('created_by', $data ?? [], null);
         $this->setIfExists('run_user_comment_id', $data ?? [], null);
         $this->setIfExists('session_id', $data ?? [], null);
+        $this->setIfExists('runner_id', $data ?? [], null);
+        $this->setIfExists('preferred_harness', $data ?? [], null);
     }
 
     /**
@@ -922,6 +936,74 @@ class ProjectIssueResponse implements ModelInterface, ArrayAccess, \JsonSerializ
             }
         }
         $this->container['session_id'] = $session_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets runner_id
+     *
+     * @return string|null
+     */
+    public function getRunnerId()
+    {
+        return $this->container['runner_id'];
+    }
+
+    /**
+     * Sets runner_id
+     *
+     * @param string|null $runner_id runner_id
+     *
+     * @return self
+     */
+    public function setRunnerId($runner_id)
+    {
+        if (is_null($runner_id)) {
+            array_push($this->openAPINullablesSetToNull, 'runner_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('runner_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['runner_id'] = $runner_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets preferred_harness
+     *
+     * @return string|null
+     */
+    public function getPreferredHarness()
+    {
+        return $this->container['preferred_harness'];
+    }
+
+    /**
+     * Sets preferred_harness
+     *
+     * @param string|null $preferred_harness preferred_harness
+     *
+     * @return self
+     */
+    public function setPreferredHarness($preferred_harness)
+    {
+        if (is_null($preferred_harness)) {
+            array_push($this->openAPINullablesSetToNull, 'preferred_harness');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('preferred_harness', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['preferred_harness'] = $preferred_harness;
 
         return $this;
     }

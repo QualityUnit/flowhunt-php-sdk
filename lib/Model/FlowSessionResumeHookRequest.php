@@ -59,7 +59,10 @@ class FlowSessionResumeHookRequest implements ModelInterface, ArrayAccess, \Json
     protected static $openAPITypes = [
         'hook_id' => 'string',
         'message' => 'string',
-        'form_data' => 'array<string,mixed>'
+        'form_data' => 'array<string,mixed>',
+        'interactive_auth_enabled' => 'bool',
+        'interactive_auth_return_route' => 'string',
+        'operation_id' => 'string'
     ];
 
     /**
@@ -72,7 +75,10 @@ class FlowSessionResumeHookRequest implements ModelInterface, ArrayAccess, \Json
     protected static $openAPIFormats = [
         'hook_id' => null,
         'message' => null,
-        'form_data' => null
+        'form_data' => null,
+        'interactive_auth_enabled' => null,
+        'interactive_auth_return_route' => null,
+        'operation_id' => null
     ];
 
     /**
@@ -83,7 +89,10 @@ class FlowSessionResumeHookRequest implements ModelInterface, ArrayAccess, \Json
     protected static array $openAPINullables = [
         'hook_id' => false,
         'message' => false,
-        'form_data' => true
+        'form_data' => true,
+        'interactive_auth_enabled' => false,
+        'interactive_auth_return_route' => true,
+        'operation_id' => true
     ];
 
     /**
@@ -174,7 +183,10 @@ class FlowSessionResumeHookRequest implements ModelInterface, ArrayAccess, \Json
     protected static $attributeMap = [
         'hook_id' => 'hook_id',
         'message' => 'message',
-        'form_data' => 'form_data'
+        'form_data' => 'form_data',
+        'interactive_auth_enabled' => 'interactive_auth_enabled',
+        'interactive_auth_return_route' => 'interactive_auth_return_route',
+        'operation_id' => 'operation_id'
     ];
 
     /**
@@ -185,7 +197,10 @@ class FlowSessionResumeHookRequest implements ModelInterface, ArrayAccess, \Json
     protected static $setters = [
         'hook_id' => 'setHookId',
         'message' => 'setMessage',
-        'form_data' => 'setFormData'
+        'form_data' => 'setFormData',
+        'interactive_auth_enabled' => 'setInteractiveAuthEnabled',
+        'interactive_auth_return_route' => 'setInteractiveAuthReturnRoute',
+        'operation_id' => 'setOperationId'
     ];
 
     /**
@@ -196,7 +211,10 @@ class FlowSessionResumeHookRequest implements ModelInterface, ArrayAccess, \Json
     protected static $getters = [
         'hook_id' => 'getHookId',
         'message' => 'getMessage',
-        'form_data' => 'getFormData'
+        'form_data' => 'getFormData',
+        'interactive_auth_enabled' => 'getInteractiveAuthEnabled',
+        'interactive_auth_return_route' => 'getInteractiveAuthReturnRoute',
+        'operation_id' => 'getOperationId'
     ];
 
     /**
@@ -259,6 +277,9 @@ class FlowSessionResumeHookRequest implements ModelInterface, ArrayAccess, \Json
         $this->setIfExists('hook_id', $data ?? [], null);
         $this->setIfExists('message', $data ?? [], null);
         $this->setIfExists('form_data', $data ?? [], null);
+        $this->setIfExists('interactive_auth_enabled', $data ?? [], false);
+        $this->setIfExists('interactive_auth_return_route', $data ?? [], null);
+        $this->setIfExists('operation_id', $data ?? [], null);
     }
 
     /**
@@ -304,6 +325,10 @@ class FlowSessionResumeHookRequest implements ModelInterface, ArrayAccess, \Json
         }
         if ((mb_strlen($this->container['message']) > 65536)) {
             $invalidProperties[] = "invalid value for 'message', the character length must be smaller than or equal to 65536.";
+        }
+
+        if (!is_null($this->container['operation_id']) && (mb_strlen($this->container['operation_id']) > 64)) {
+            $invalidProperties[] = "invalid value for 'operation_id', the character length must be smaller than or equal to 64.";
         }
 
         return $invalidProperties;
@@ -416,6 +441,105 @@ class FlowSessionResumeHookRequest implements ModelInterface, ArrayAccess, \Json
             }
         }
         $this->container['form_data'] = $form_data;
+
+        return $this;
+    }
+
+    /**
+     * Gets interactive_auth_enabled
+     *
+     * @return bool|null
+     */
+    public function getInteractiveAuthEnabled()
+    {
+        return $this->container['interactive_auth_enabled'];
+    }
+
+    /**
+     * Sets interactive_auth_enabled
+     *
+     * @param bool|null $interactive_auth_enabled Allow signed-in MCP OAuth for a run a Back Keyword starts
+     *
+     * @return self
+     */
+    public function setInteractiveAuthEnabled($interactive_auth_enabled)
+    {
+        if (is_null($interactive_auth_enabled)) {
+            throw new \InvalidArgumentException('non-nullable interactive_auth_enabled cannot be null');
+        }
+        $this->container['interactive_auth_enabled'] = $interactive_auth_enabled;
+
+        return $this;
+    }
+
+    /**
+     * Gets interactive_auth_return_route
+     *
+     * @return string|null
+     */
+    public function getInteractiveAuthReturnRoute()
+    {
+        return $this->container['interactive_auth_return_route'];
+    }
+
+    /**
+     * Sets interactive_auth_return_route
+     *
+     * @param string|null $interactive_auth_return_route interactive_auth_return_route
+     *
+     * @return self
+     */
+    public function setInteractiveAuthReturnRoute($interactive_auth_return_route)
+    {
+        if (is_null($interactive_auth_return_route)) {
+            array_push($this->openAPINullablesSetToNull, 'interactive_auth_return_route');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('interactive_auth_return_route', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['interactive_auth_return_route'] = $interactive_auth_return_route;
+
+        return $this;
+    }
+
+    /**
+     * Gets operation_id
+     *
+     * @return string|null
+     */
+    public function getOperationId()
+    {
+        return $this->container['operation_id'];
+    }
+
+    /**
+     * Sets operation_id
+     *
+     * @param string|null $operation_id operation_id
+     *
+     * @return self
+     */
+    public function setOperationId($operation_id)
+    {
+        if (is_null($operation_id)) {
+            array_push($this->openAPINullablesSetToNull, 'operation_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('operation_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($operation_id) && (mb_strlen($operation_id) > 64)) {
+            throw new \InvalidArgumentException('invalid length for $operation_id when calling FlowSessionResumeHookRequest., must be smaller than or equal to 64.');
+        }
+
+        $this->container['operation_id'] = $operation_id;
 
         return $this;
     }

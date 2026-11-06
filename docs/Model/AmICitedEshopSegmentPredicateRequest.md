@@ -1,0 +1,11 @@
+# # AmICitedEshopSegmentPredicateRequest
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**field** | **string** | A column of the customer segment mart. Validated against the mart&#39;s own column list -- anything else is rejected, never ignored, because a dropped condition silently widens the segment. |
+**operator** | [**\FlowHunt\Model\SegmentRuleOperator**](SegmentRuleOperator.md) |  |
+**value** | [**\FlowHunt\Model\Value1**](Value1.md) |  | [optional]
+
+[[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

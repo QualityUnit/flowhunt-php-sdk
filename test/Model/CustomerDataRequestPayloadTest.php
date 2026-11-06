@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * CustomerDataRequestPayloadTest Class Doc Comment
  *
  * @category    Class
- * @description CustomerDataRequestPayload
+ * @description Body of Shopify&#39;s &#x60;&#x60;customers/data_request&#x60;&#x60; compliance webhook.
  * @package     FlowHunt
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -110,15 +110,6 @@ class CustomerDataRequestPayloadTest extends TestCase
      * Test attribute "customer"
      */
     public function testPropertyCustomer()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "data_request"
-     */
-    public function testPropertyDataRequest()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

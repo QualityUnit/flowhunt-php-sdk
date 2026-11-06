@@ -58,7 +58,10 @@ class FlowSessionInvokeRequest implements ModelInterface, ArrayAccess, \JsonSeri
       */
     protected static $openAPITypes = [
         'message' => 'string',
-        'post_back_url' => 'string'
+        'post_back_url' => 'string',
+        'interactive_auth_enabled' => 'bool',
+        'interactive_auth_return_route' => 'string',
+        'operation_id' => 'string'
     ];
 
     /**
@@ -70,7 +73,10 @@ class FlowSessionInvokeRequest implements ModelInterface, ArrayAccess, \JsonSeri
       */
     protected static $openAPIFormats = [
         'message' => null,
-        'post_back_url' => null
+        'post_back_url' => null,
+        'interactive_auth_enabled' => null,
+        'interactive_auth_return_route' => null,
+        'operation_id' => null
     ];
 
     /**
@@ -80,7 +86,10 @@ class FlowSessionInvokeRequest implements ModelInterface, ArrayAccess, \JsonSeri
       */
     protected static array $openAPINullables = [
         'message' => false,
-        'post_back_url' => true
+        'post_back_url' => true,
+        'interactive_auth_enabled' => false,
+        'interactive_auth_return_route' => true,
+        'operation_id' => true
     ];
 
     /**
@@ -170,7 +179,10 @@ class FlowSessionInvokeRequest implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static $attributeMap = [
         'message' => 'message',
-        'post_back_url' => 'post_back_url'
+        'post_back_url' => 'post_back_url',
+        'interactive_auth_enabled' => 'interactive_auth_enabled',
+        'interactive_auth_return_route' => 'interactive_auth_return_route',
+        'operation_id' => 'operation_id'
     ];
 
     /**
@@ -180,7 +192,10 @@ class FlowSessionInvokeRequest implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static $setters = [
         'message' => 'setMessage',
-        'post_back_url' => 'setPostBackUrl'
+        'post_back_url' => 'setPostBackUrl',
+        'interactive_auth_enabled' => 'setInteractiveAuthEnabled',
+        'interactive_auth_return_route' => 'setInteractiveAuthReturnRoute',
+        'operation_id' => 'setOperationId'
     ];
 
     /**
@@ -190,7 +205,10 @@ class FlowSessionInvokeRequest implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static $getters = [
         'message' => 'getMessage',
-        'post_back_url' => 'getPostBackUrl'
+        'post_back_url' => 'getPostBackUrl',
+        'interactive_auth_enabled' => 'getInteractiveAuthEnabled',
+        'interactive_auth_return_route' => 'getInteractiveAuthReturnRoute',
+        'operation_id' => 'getOperationId'
     ];
 
     /**
@@ -252,6 +270,9 @@ class FlowSessionInvokeRequest implements ModelInterface, ArrayAccess, \JsonSeri
     {
         $this->setIfExists('message', $data ?? [], null);
         $this->setIfExists('post_back_url', $data ?? [], null);
+        $this->setIfExists('interactive_auth_enabled', $data ?? [], false);
+        $this->setIfExists('interactive_auth_return_route', $data ?? [], null);
+        $this->setIfExists('operation_id', $data ?? [], null);
     }
 
     /**
@@ -284,6 +305,14 @@ class FlowSessionInvokeRequest implements ModelInterface, ArrayAccess, \JsonSeri
         if ($this->container['message'] === null) {
             $invalidProperties[] = "'message' can't be null";
         }
+        if ((mb_strlen($this->container['message']) > 16384)) {
+            $invalidProperties[] = "invalid value for 'message', the character length must be smaller than or equal to 16384.";
+        }
+
+        if (!is_null($this->container['operation_id']) && (mb_strlen($this->container['operation_id']) > 64)) {
+            $invalidProperties[] = "invalid value for 'operation_id', the character length must be smaller than or equal to 64.";
+        }
+
         return $invalidProperties;
     }
 
@@ -321,6 +350,10 @@ class FlowSessionInvokeRequest implements ModelInterface, ArrayAccess, \JsonSeri
         if (is_null($message)) {
             throw new \InvalidArgumentException('non-nullable message cannot be null');
         }
+        if ((mb_strlen($message) > 16384)) {
+            throw new \InvalidArgumentException('invalid length for $message when calling FlowSessionInvokeRequest., must be smaller than or equal to 16384.');
+        }
+
         $this->container['message'] = $message;
 
         return $this;
@@ -356,6 +389,105 @@ class FlowSessionInvokeRequest implements ModelInterface, ArrayAccess, \JsonSeri
             }
         }
         $this->container['post_back_url'] = $post_back_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets interactive_auth_enabled
+     *
+     * @return bool|null
+     */
+    public function getInteractiveAuthEnabled()
+    {
+        return $this->container['interactive_auth_enabled'];
+    }
+
+    /**
+     * Sets interactive_auth_enabled
+     *
+     * @param bool|null $interactive_auth_enabled Allow signed-in MCP OAuth for this invocation
+     *
+     * @return self
+     */
+    public function setInteractiveAuthEnabled($interactive_auth_enabled)
+    {
+        if (is_null($interactive_auth_enabled)) {
+            throw new \InvalidArgumentException('non-nullable interactive_auth_enabled cannot be null');
+        }
+        $this->container['interactive_auth_enabled'] = $interactive_auth_enabled;
+
+        return $this;
+    }
+
+    /**
+     * Gets interactive_auth_return_route
+     *
+     * @return string|null
+     */
+    public function getInteractiveAuthReturnRoute()
+    {
+        return $this->container['interactive_auth_return_route'];
+    }
+
+    /**
+     * Sets interactive_auth_return_route
+     *
+     * @param string|null $interactive_auth_return_route interactive_auth_return_route
+     *
+     * @return self
+     */
+    public function setInteractiveAuthReturnRoute($interactive_auth_return_route)
+    {
+        if (is_null($interactive_auth_return_route)) {
+            array_push($this->openAPINullablesSetToNull, 'interactive_auth_return_route');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('interactive_auth_return_route', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['interactive_auth_return_route'] = $interactive_auth_return_route;
+
+        return $this;
+    }
+
+    /**
+     * Gets operation_id
+     *
+     * @return string|null
+     */
+    public function getOperationId()
+    {
+        return $this->container['operation_id'];
+    }
+
+    /**
+     * Sets operation_id
+     *
+     * @param string|null $operation_id operation_id
+     *
+     * @return self
+     */
+    public function setOperationId($operation_id)
+    {
+        if (is_null($operation_id)) {
+            array_push($this->openAPINullablesSetToNull, 'operation_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('operation_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($operation_id) && (mb_strlen($operation_id) > 64)) {
+            throw new \InvalidArgumentException('invalid length for $operation_id when calling FlowSessionInvokeRequest., must be smaller than or equal to 64.');
+        }
+
+        $this->container['operation_id'] = $operation_id;
 
         return $this;
     }

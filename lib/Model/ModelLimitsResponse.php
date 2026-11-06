@@ -61,6 +61,7 @@ class ModelLimitsResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'step_options' => 'int[]',
         'guidance_options' => 'int[]',
         'duration_options' => 'int[]',
+        'aspect_ratio_options' => 'string[]',
         'default_steps' => 'int',
         'min_steps' => 'int',
         'max_steps' => 'int',
@@ -80,6 +81,7 @@ class ModelLimitsResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'step_options' => null,
         'guidance_options' => null,
         'duration_options' => null,
+        'aspect_ratio_options' => null,
         'default_steps' => null,
         'min_steps' => null,
         'max_steps' => null,
@@ -97,6 +99,7 @@ class ModelLimitsResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'step_options' => true,
         'guidance_options' => true,
         'duration_options' => true,
+        'aspect_ratio_options' => true,
         'default_steps' => true,
         'min_steps' => true,
         'max_steps' => true,
@@ -194,6 +197,7 @@ class ModelLimitsResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'step_options' => 'step_options',
         'guidance_options' => 'guidance_options',
         'duration_options' => 'duration_options',
+        'aspect_ratio_options' => 'aspect_ratio_options',
         'default_steps' => 'default_steps',
         'min_steps' => 'min_steps',
         'max_steps' => 'max_steps',
@@ -211,6 +215,7 @@ class ModelLimitsResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'step_options' => 'setStepOptions',
         'guidance_options' => 'setGuidanceOptions',
         'duration_options' => 'setDurationOptions',
+        'aspect_ratio_options' => 'setAspectRatioOptions',
         'default_steps' => 'setDefaultSteps',
         'min_steps' => 'setMinSteps',
         'max_steps' => 'setMaxSteps',
@@ -228,6 +233,7 @@ class ModelLimitsResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'step_options' => 'getStepOptions',
         'guidance_options' => 'getGuidanceOptions',
         'duration_options' => 'getDurationOptions',
+        'aspect_ratio_options' => 'getAspectRatioOptions',
         'default_steps' => 'getDefaultSteps',
         'min_steps' => 'getMinSteps',
         'max_steps' => 'getMaxSteps',
@@ -296,6 +302,7 @@ class ModelLimitsResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('step_options', $data ?? [], null);
         $this->setIfExists('guidance_options', $data ?? [], null);
         $this->setIfExists('duration_options', $data ?? [], null);
+        $this->setIfExists('aspect_ratio_options', $data ?? [], null);
         $this->setIfExists('default_steps', $data ?? [], null);
         $this->setIfExists('min_steps', $data ?? [], null);
         $this->setIfExists('max_steps', $data ?? [], null);
@@ -470,6 +477,40 @@ class ModelLimitsResponse implements ModelInterface, ArrayAccess, \JsonSerializa
             }
         }
         $this->container['duration_options'] = $duration_options;
+
+        return $this;
+    }
+
+    /**
+     * Gets aspect_ratio_options
+     *
+     * @return string[]|null
+     */
+    public function getAspectRatioOptions()
+    {
+        return $this->container['aspect_ratio_options'];
+    }
+
+    /**
+     * Sets aspect_ratio_options
+     *
+     * @param string[]|null $aspect_ratio_options aspect_ratio_options
+     *
+     * @return self
+     */
+    public function setAspectRatioOptions($aspect_ratio_options)
+    {
+        if (is_null($aspect_ratio_options)) {
+            array_push($this->openAPINullablesSetToNull, 'aspect_ratio_options');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('aspect_ratio_options', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['aspect_ratio_options'] = $aspect_ratio_options;
 
         return $this;
     }

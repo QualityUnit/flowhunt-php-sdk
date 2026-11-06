@@ -63,7 +63,9 @@ class ProjectIssueUpdate implements ModelInterface, ArrayAccess, \JsonSerializab
         'issue_type' => 'string',
         'frequency' => 'string',
         'next_run' => '\DateTime',
-        'tag_ids' => 'string[]'
+        'tag_ids' => 'string[]',
+        'runner_id' => 'string',
+        'preferred_harness' => 'string'
     ];
 
     /**
@@ -80,7 +82,9 @@ class ProjectIssueUpdate implements ModelInterface, ArrayAccess, \JsonSerializab
         'issue_type' => null,
         'frequency' => null,
         'next_run' => 'date-time',
-        'tag_ids' => 'uuid'
+        'tag_ids' => 'uuid',
+        'runner_id' => 'uuid',
+        'preferred_harness' => null
     ];
 
     /**
@@ -95,7 +99,9 @@ class ProjectIssueUpdate implements ModelInterface, ArrayAccess, \JsonSerializab
         'issue_type' => true,
         'frequency' => true,
         'next_run' => true,
-        'tag_ids' => true
+        'tag_ids' => true,
+        'runner_id' => true,
+        'preferred_harness' => true
     ];
 
     /**
@@ -190,7 +196,9 @@ class ProjectIssueUpdate implements ModelInterface, ArrayAccess, \JsonSerializab
         'issue_type' => 'issue_type',
         'frequency' => 'frequency',
         'next_run' => 'next_run',
-        'tag_ids' => 'tag_ids'
+        'tag_ids' => 'tag_ids',
+        'runner_id' => 'runner_id',
+        'preferred_harness' => 'preferred_harness'
     ];
 
     /**
@@ -205,7 +213,9 @@ class ProjectIssueUpdate implements ModelInterface, ArrayAccess, \JsonSerializab
         'issue_type' => 'setIssueType',
         'frequency' => 'setFrequency',
         'next_run' => 'setNextRun',
-        'tag_ids' => 'setTagIds'
+        'tag_ids' => 'setTagIds',
+        'runner_id' => 'setRunnerId',
+        'preferred_harness' => 'setPreferredHarness'
     ];
 
     /**
@@ -220,7 +230,9 @@ class ProjectIssueUpdate implements ModelInterface, ArrayAccess, \JsonSerializab
         'issue_type' => 'getIssueType',
         'frequency' => 'getFrequency',
         'next_run' => 'getNextRun',
-        'tag_ids' => 'getTagIds'
+        'tag_ids' => 'getTagIds',
+        'runner_id' => 'getRunnerId',
+        'preferred_harness' => 'getPreferredHarness'
     ];
 
     /**
@@ -287,6 +299,8 @@ class ProjectIssueUpdate implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('frequency', $data ?? [], null);
         $this->setIfExists('next_run', $data ?? [], null);
         $this->setIfExists('tag_ids', $data ?? [], null);
+        $this->setIfExists('runner_id', $data ?? [], null);
+        $this->setIfExists('preferred_harness', $data ?? [], null);
     }
 
     /**
@@ -565,6 +579,74 @@ class ProjectIssueUpdate implements ModelInterface, ArrayAccess, \JsonSerializab
             }
         }
         $this->container['tag_ids'] = $tag_ids;
+
+        return $this;
+    }
+
+    /**
+     * Gets runner_id
+     *
+     * @return string|null
+     */
+    public function getRunnerId()
+    {
+        return $this->container['runner_id'];
+    }
+
+    /**
+     * Sets runner_id
+     *
+     * @param string|null $runner_id runner_id
+     *
+     * @return self
+     */
+    public function setRunnerId($runner_id)
+    {
+        if (is_null($runner_id)) {
+            array_push($this->openAPINullablesSetToNull, 'runner_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('runner_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['runner_id'] = $runner_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets preferred_harness
+     *
+     * @return string|null
+     */
+    public function getPreferredHarness()
+    {
+        return $this->container['preferred_harness'];
+    }
+
+    /**
+     * Sets preferred_harness
+     *
+     * @param string|null $preferred_harness preferred_harness
+     *
+     * @return self
+     */
+    public function setPreferredHarness($preferred_harness)
+    {
+        if (is_null($preferred_harness)) {
+            array_push($this->openAPINullablesSetToNull, 'preferred_harness');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('preferred_harness', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['preferred_harness'] = $preferred_harness;
 
         return $this;
     }

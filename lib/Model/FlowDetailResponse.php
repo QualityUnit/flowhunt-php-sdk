@@ -63,14 +63,14 @@ class FlowDetailResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'detailed_description' => 'string',
         'config' => '\FlowHunt\Model\FlowConfig',
         'flow_type' => '\FlowHunt\Model\FlowType',
-        'executed_at' => '\DateTime',
+        'executed_at' => 'string',
         'category_id' => 'string',
         'branch' => 'string',
         'enable_cache' => 'bool',
         'draft_version_nr' => 'int',
         'prod_version_nr' => 'int',
         'engine_version' => 'string',
-        'last_modified' => '\DateTime',
+        'last_modified' => 'string',
         'integration_slugs' => 'string[]',
         'webhook_base_url' => 'string',
         'try_flow_input_placeholder' => 'string',
@@ -91,14 +91,14 @@ class FlowDetailResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'detailed_description' => null,
         'config' => null,
         'flow_type' => null,
-        'executed_at' => 'date-time',
+        'executed_at' => null,
         'category_id' => 'uuid',
         'branch' => null,
         'enable_cache' => null,
         'draft_version_nr' => null,
         'prod_version_nr' => null,
         'engine_version' => null,
-        'last_modified' => 'date-time',
+        'last_modified' => null,
         'integration_slugs' => null,
         'webhook_base_url' => null,
         'try_flow_input_placeholder' => null,
@@ -601,7 +601,7 @@ class FlowDetailResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets executed_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getExecutedAt()
     {
@@ -611,7 +611,7 @@ class FlowDetailResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets executed_at
      *
-     * @param \DateTime|null $executed_at executed_at
+     * @param string|null $executed_at executed_at
      *
      * @return self
      */
@@ -825,7 +825,7 @@ class FlowDetailResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets last_modified
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastModified()
     {
@@ -835,7 +835,7 @@ class FlowDetailResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets last_modified
      *
-     * @param \DateTime|null $last_modified last_modified
+     * @param string|null $last_modified last_modified
      *
      * @return self
      */

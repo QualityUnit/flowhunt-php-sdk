@@ -72,6 +72,18 @@ class AgentGridsApiTest extends TestCase
     }
 
     /**
+     * Test case for bulkDeleteAgentGridRows
+     *
+     * Bulk-delete rows.
+     *
+     */
+    public function testBulkDeleteAgentGridRows()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for createAgentGrid
      *
      * Create a Flow Table.
@@ -120,12 +132,12 @@ class AgentGridsApiTest extends TestCase
     }
 
     /**
-     * Test case for getAgentGridPreview
+     * Test case for getAgentGridCsvExportStatus
      *
-     * Get Flow Table preview.
+     * Poll async CSV export status.
      *
      */
-    public function testGetAgentGridPreview()
+    public function testGetAgentGridCsvExportStatus()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -210,6 +222,42 @@ class AgentGridsApiTest extends TestCase
      *
      */
     public function testSearchRows()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for startAgentGridCsvExport
+     *
+     * Start async CSV export.
+     *
+     */
+    public function testStartAgentGridCsvExport()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for updateAgentGrid
+     *
+     * Update a Flow Table.
+     *
+     */
+    public function testUpdateAgentGrid()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for updateAgentGridRow
+     *
+     * Update a row.
+     *
+     */
+    public function testUpdateAgentGridRow()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

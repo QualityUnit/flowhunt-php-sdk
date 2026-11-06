@@ -168,13 +168,4 @@ class FlowResponseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
-
-    /**
-     * Test attribute "integration_slugs"
-     */
-    public function testPropertyIntegrationSlugs()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
 }

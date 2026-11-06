@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**created_at** | **\DateTime** | Transactions from date |
+**created_at** | **string** | Transactions from date |
 **workspace_id** | **string** | Workspace ID |
 **transaction_type** | [**\FlowHunt\Model\TransactionType**](TransactionType.md) | Transaction type |
 **amount** | **int** | Amount of credits |

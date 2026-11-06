@@ -810,7 +810,7 @@ try {
 ## `importFaq()`
 
 ```php
-importFaq($workspace_id, $file): \FlowHunt\Model\FaqImportResponse
+importFaq($workspace_id, $file, $cat_id): \FlowHunt\Model\FaqImportResponse
 ```
 
 Import Faq
@@ -839,9 +839,10 @@ $apiInstance = new FlowHunt\Api\DocumentsApi(
 );
 $workspace_id = 'workspace_id_example'; // string
 $file = 'file_example'; // string
+$cat_id = 'cat_id_example'; // string
 
 try {
-    $result = $apiInstance->importFaq($workspace_id, $file);
+    $result = $apiInstance->importFaq($workspace_id, $file, $cat_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DocumentsApi->importFaq: ', $e->getMessage(), PHP_EOL;
@@ -854,6 +855,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **workspace_id** | **string**|  | |
 | **file** | **string**|  | |
+| **cat_id** | **string**|  | [optional] |
 
 ### Return type
 

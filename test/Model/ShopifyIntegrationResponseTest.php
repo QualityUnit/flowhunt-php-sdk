@@ -96,4 +96,13 @@ class ShopifyIntegrationResponseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "is_custom_app"
+     */
+    public function testPropertyIsCustomApp()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

@@ -11,6 +11,8 @@ Name | Type | Description | Notes
 **created_at_timestamp** | **string** | Created at |
 **action_type** | [**\FlowHunt\Model\FlowEventActionType**](FlowEventActionType.md) | Action type |
 **credits** | **float** | Credits |
+**sequence** | **int** |  | [optional]
+**llm_credits** | **int** |  | [optional]
 **metadata** | [**\FlowHunt\Model\Metadata**](Metadata.md) |  | [optional]
 **component_name** | **string** |  | [optional]
 **run_id** | **string** |  | [optional]

@@ -9,12 +9,12 @@ Name | Type | Description | Notes
 **description** | **string** | Agent description |
 **version_nr** | **int** |  | [optional]
 **flow_type** | [**\FlowHunt\Model\FlowType**](FlowType.md) | Agent type |
-**executed_at** | **\DateTime** |  | [optional]
+**executed_at** | **string** |  | [optional]
 **category_id** | **string** |  | [optional]
 **enable_cache** | **bool** | Enable cache |
 **user** | [**\FlowHunt\Model\UserResponse**](UserResponse.md) |  | [optional]
 **branch** | **string** | Agent branch |
-**created_at** | **\DateTime** |  | [optional]
+**created_at** | **string** |  | [optional]
 **commit_title** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

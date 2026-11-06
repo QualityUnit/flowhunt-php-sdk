@@ -67,7 +67,9 @@ class LogsSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'page' => 'int',
         'page_size' => 'int',
         'sort_by' => 'string',
-        'sort_direction' => '\FlowHunt\Model\SortDirection'
+        'sort_direction' => '\FlowHunt\Model\SortDirection',
+        'cursor_created_at' => 'string',
+        'cursor_log_id' => 'string'
     ];
 
     /**
@@ -87,7 +89,9 @@ class LogsSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'page' => null,
         'page_size' => null,
         'sort_by' => null,
-        'sort_direction' => null
+        'sort_direction' => null,
+        'cursor_created_at' => null,
+        'cursor_log_id' => null
     ];
 
     /**
@@ -105,7 +109,9 @@ class LogsSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'page' => false,
         'page_size' => false,
         'sort_by' => false,
-        'sort_direction' => false
+        'sort_direction' => false,
+        'cursor_created_at' => true,
+        'cursor_log_id' => true
     ];
 
     /**
@@ -203,7 +209,9 @@ class LogsSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'page' => 'page',
         'page_size' => 'page_size',
         'sort_by' => 'sort_by',
-        'sort_direction' => 'sort_direction'
+        'sort_direction' => 'sort_direction',
+        'cursor_created_at' => 'cursor_created_at',
+        'cursor_log_id' => 'cursor_log_id'
     ];
 
     /**
@@ -221,7 +229,9 @@ class LogsSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'page' => 'setPage',
         'page_size' => 'setPageSize',
         'sort_by' => 'setSortBy',
-        'sort_direction' => 'setSortDirection'
+        'sort_direction' => 'setSortDirection',
+        'cursor_created_at' => 'setCursorCreatedAt',
+        'cursor_log_id' => 'setCursorLogId'
     ];
 
     /**
@@ -239,7 +249,9 @@ class LogsSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'page' => 'getPage',
         'page_size' => 'getPageSize',
         'sort_by' => 'getSortBy',
-        'sort_direction' => 'getSortDirection'
+        'sort_direction' => 'getSortDirection',
+        'cursor_created_at' => 'getCursorCreatedAt',
+        'cursor_log_id' => 'getCursorLogId'
     ];
 
     /**
@@ -309,6 +321,8 @@ class LogsSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('page_size', $data ?? [], 50);
         $this->setIfExists('sort_by', $data ?? [], 'created_at');
         $this->setIfExists('sort_direction', $data ?? [], null);
+        $this->setIfExists('cursor_created_at', $data ?? [], null);
+        $this->setIfExists('cursor_log_id', $data ?? [], null);
     }
 
     /**
@@ -686,6 +700,74 @@ class LogsSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable sort_direction cannot be null');
         }
         $this->container['sort_direction'] = $sort_direction;
+
+        return $this;
+    }
+
+    /**
+     * Gets cursor_created_at
+     *
+     * @return string|null
+     */
+    public function getCursorCreatedAt()
+    {
+        return $this->container['cursor_created_at'];
+    }
+
+    /**
+     * Sets cursor_created_at
+     *
+     * @param string|null $cursor_created_at cursor_created_at
+     *
+     * @return self
+     */
+    public function setCursorCreatedAt($cursor_created_at)
+    {
+        if (is_null($cursor_created_at)) {
+            array_push($this->openAPINullablesSetToNull, 'cursor_created_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cursor_created_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['cursor_created_at'] = $cursor_created_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets cursor_log_id
+     *
+     * @return string|null
+     */
+    public function getCursorLogId()
+    {
+        return $this->container['cursor_log_id'];
+    }
+
+    /**
+     * Sets cursor_log_id
+     *
+     * @param string|null $cursor_log_id cursor_log_id
+     *
+     * @return self
+     */
+    public function setCursorLogId($cursor_log_id)
+    {
+        if (is_null($cursor_log_id)) {
+            array_push($this->openAPINullablesSetToNull, 'cursor_log_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cursor_log_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['cursor_log_id'] = $cursor_log_id;
 
         return $this;
     }

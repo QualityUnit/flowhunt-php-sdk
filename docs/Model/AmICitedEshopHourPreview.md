@@ -1,0 +1,11 @@
+# # AmICitedEshopHourPreview
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**hour_of_day** | **int** |  |
+**orders** | **int** |  |
+**revenue_net_micros** | **int** |  |
+
+[[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

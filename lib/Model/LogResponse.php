@@ -62,7 +62,7 @@ class LogResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'category_id' => 'string',
         'log_level' => '\FlowHunt\Model\LogEntryLevel',
         'message' => 'string',
-        'created_at' => '\DateTime',
+        'created_at' => 'string',
         'metadata' => 'array<string,mixed>'
     ];
 
@@ -79,7 +79,7 @@ class LogResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'category_id' => null,
         'log_level' => null,
         'message' => null,
-        'created_at' => 'date-time',
+        'created_at' => null,
         'metadata' => null
     ];
 
@@ -491,7 +491,7 @@ class LogResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -501,7 +501,7 @@ class LogResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at Timestamp when the log was created
+     * @param string $created_at Timestamp when the log was created
      *
      * @return self
      */

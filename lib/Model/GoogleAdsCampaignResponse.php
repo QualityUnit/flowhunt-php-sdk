@@ -64,7 +64,7 @@ class GoogleAdsCampaignResponse implements ModelInterface, ArrayAccess, \JsonSer
         'campaign_status' => '\FlowHunt\Model\GoogleAdsCampaignStatus',
         'language_code' => 'string',
         'country' => 'string',
-        'last_update' => '\DateTime',
+        'last_update' => 'string',
         'action_type' => '\FlowHunt\Model\GoogleAdsActionType'
     ];
 
@@ -83,7 +83,7 @@ class GoogleAdsCampaignResponse implements ModelInterface, ArrayAccess, \JsonSer
         'campaign_status' => null,
         'language_code' => null,
         'country' => null,
-        'last_update' => 'date-time',
+        'last_update' => null,
         'action_type' => null
     ];
 
@@ -569,7 +569,7 @@ class GoogleAdsCampaignResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets last_update
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastUpdate()
     {
@@ -579,7 +579,7 @@ class GoogleAdsCampaignResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets last_update
      *
-     * @param \DateTime|null $last_update last_update
+     * @param string|null $last_update last_update
      *
      * @return self
      */

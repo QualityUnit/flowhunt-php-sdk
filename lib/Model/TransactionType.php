@@ -210,6 +210,68 @@ class TransactionType
 
     public const FTS_T = 'FTS_T';
 
+    public const AIS_SP = 'AIS_SP';
+
+    public const AMC_R = 'AMC_R';
+
+    public const AMC_PS = 'AMC_PS';
+
+    public const AMC_BB = 'AMC_BB';
+
+    public const AMC_BE = 'AMC_BE';
+
+    public const AMC_FTA = 'AMC_FTA';
+
+    public const AMC_FTF = 'AMC_FTF';
+
+    public const AMC_FTL = 'AMC_FTL';
+
+    public const AMC_FTH = 'AMC_FTH';
+
+    public const AMC_FWR = 'AMC_FWR';
+
+    public const AMC_FWT = 'AMC_FWT';
+
+    public const AMC_SME = 'AMC_SME';
+
+    public const AMC_SMB = 'AMC_SMB';
+
+    public const AMC_SML = 'AMC_SML';
+
+    public const AMC_KWV = 'AMC_KWV';
+
+    public const AMC_RKW = 'AMC_RKW';
+
+    public const AMC_LR = 'AMC_LR';
+
+    public const AMC_A11_Y = 'AMC_A11Y';
+
+    public const AMC_SMR = 'AMC_SMR';
+
+    public const AMC_SAU = 'AMC_SAU';
+
+    public const AMC_CSC = 'AMC_CSC';
+
+    public const AMC_UM = 'AMC_UM';
+
+    public const AMC_BLC = 'AMC_BLC';
+
+    public const AMC_BLB = 'AMC_BLB';
+
+    public const AMC_WS = 'AMC_WS';
+
+    public const AMC_WQ = 'AMC_WQ';
+
+    public const AMC_MMM = 'AMC_MMM';
+
+    public const AMC_MMT = 'AMC_MMT';
+
+    public const AMC_MMR = 'AMC_MMR';
+
+    public const AMC_MCP = 'AMC_MCP';
+
+    public const AGS = 'AGS';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -300,7 +362,38 @@ class TransactionType
             self::TOOL_PUBMED,
             self::TOOL_STACK_EXCHANGE,
             self::M_T,
-            self::FTS_T
+            self::FTS_T,
+            self::AIS_SP,
+            self::AMC_R,
+            self::AMC_PS,
+            self::AMC_BB,
+            self::AMC_BE,
+            self::AMC_FTA,
+            self::AMC_FTF,
+            self::AMC_FTL,
+            self::AMC_FTH,
+            self::AMC_FWR,
+            self::AMC_FWT,
+            self::AMC_SME,
+            self::AMC_SMB,
+            self::AMC_SML,
+            self::AMC_KWV,
+            self::AMC_RKW,
+            self::AMC_LR,
+            self::AMC_A11_Y,
+            self::AMC_SMR,
+            self::AMC_SAU,
+            self::AMC_CSC,
+            self::AMC_UM,
+            self::AMC_BLC,
+            self::AMC_BLB,
+            self::AMC_WS,
+            self::AMC_WQ,
+            self::AMC_MMM,
+            self::AMC_MMT,
+            self::AMC_MMR,
+            self::AMC_MCP,
+            self::AGS
         ];
     }
 }

@@ -61,14 +61,14 @@ class ScheduleUrlResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'domain_id' => 'string',
         'url_id' => 'string',
         'url' => 'string',
-        'last_text_timestamp' => '\DateTime',
+        'last_text_timestamp' => 'string',
         'page_screenshot' => '\FlowHunt\Model\UrlScreenshotResponse',
         'url_title' => 'string',
         'url_meta_description' => 'string',
         'url_og_image' => 'string',
         'is_original_url' => 'bool',
         'dest_url_id' => 'string',
-        'created_at' => '\DateTime'
+        'created_at' => 'string'
     ];
 
     /**
@@ -83,14 +83,14 @@ class ScheduleUrlResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'domain_id' => null,
         'url_id' => null,
         'url' => null,
-        'last_text_timestamp' => 'date-time',
+        'last_text_timestamp' => null,
         'page_screenshot' => null,
         'url_title' => null,
         'url_meta_description' => null,
         'url_og_image' => null,
         'is_original_url' => null,
         'dest_url_id' => null,
-        'created_at' => 'date-time'
+        'created_at' => null
     ];
 
     /**
@@ -513,7 +513,7 @@ class ScheduleUrlResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets last_text_timestamp
      *
-     * @return \DateTime
+     * @return string
      */
     public function getLastTextTimestamp()
     {
@@ -523,7 +523,7 @@ class ScheduleUrlResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets last_text_timestamp
      *
-     * @param \DateTime $last_text_timestamp last_text_timestamp
+     * @param string $last_text_timestamp last_text_timestamp
      *
      * @return self
      */
@@ -744,7 +744,7 @@ class ScheduleUrlResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -754,7 +754,7 @@ class ScheduleUrlResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */

@@ -61,10 +61,11 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'chatbot_id' => 'string',
         'flow_id' => 'string',
         'workspace_id' => 'string',
-        'created_at' => '\DateTime',
-        'last_msg_at' => '\DateTime',
+        'created_at' => 'string',
+        'last_msg_at' => 'string',
         'msg_count' => 'int',
         'credits' => 'int',
+        'llm_credits' => 'int',
         'chatbot_name' => 'string',
         'flow_name' => 'string',
         'tags' => 'string[]',
@@ -74,7 +75,14 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'positive_feedback_count' => 'int',
         'negative_feedback_count' => 'int',
         'error_message_count' => 'int',
-        'chat_session_title' => 'string'
+        'chat_session_title' => 'string',
+        'initial_input_message' => 'string',
+        'variables' => 'array<string,string>',
+        'executed_on' => 'string',
+        'runner_id' => 'string',
+        'runner_name' => 'string',
+        'improvement_annotations' => '\FlowHunt\Model\SessionImprovementAnnotation[]',
+        'escalated' => 'bool'
     ];
 
     /**
@@ -89,10 +97,11 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'chatbot_id' => null,
         'flow_id' => null,
         'workspace_id' => null,
-        'created_at' => 'date-time',
-        'last_msg_at' => 'date-time',
+        'created_at' => null,
+        'last_msg_at' => null,
         'msg_count' => null,
         'credits' => null,
+        'llm_credits' => null,
         'chatbot_name' => null,
         'flow_name' => null,
         'tags' => null,
@@ -102,7 +111,14 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'positive_feedback_count' => null,
         'negative_feedback_count' => null,
         'error_message_count' => null,
-        'chat_session_title' => null
+        'chat_session_title' => null,
+        'initial_input_message' => null,
+        'variables' => null,
+        'executed_on' => null,
+        'runner_id' => null,
+        'runner_name' => null,
+        'improvement_annotations' => null,
+        'escalated' => null
     ];
 
     /**
@@ -119,6 +135,7 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'last_msg_at' => true,
         'msg_count' => true,
         'credits' => true,
+        'llm_credits' => true,
         'chatbot_name' => true,
         'flow_name' => true,
         'tags' => true,
@@ -128,7 +145,14 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'positive_feedback_count' => true,
         'negative_feedback_count' => true,
         'error_message_count' => true,
-        'chat_session_title' => true
+        'chat_session_title' => true,
+        'initial_input_message' => true,
+        'variables' => true,
+        'executed_on' => true,
+        'runner_id' => true,
+        'runner_name' => true,
+        'improvement_annotations' => true,
+        'escalated' => false
     ];
 
     /**
@@ -225,6 +249,7 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'last_msg_at' => 'last_msg_at',
         'msg_count' => 'msg_count',
         'credits' => 'credits',
+        'llm_credits' => 'llm_credits',
         'chatbot_name' => 'chatbot_name',
         'flow_name' => 'flow_name',
         'tags' => 'tags',
@@ -234,7 +259,14 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'positive_feedback_count' => 'positive_feedback_count',
         'negative_feedback_count' => 'negative_feedback_count',
         'error_message_count' => 'error_message_count',
-        'chat_session_title' => 'chat_session_title'
+        'chat_session_title' => 'chat_session_title',
+        'initial_input_message' => 'initial_input_message',
+        'variables' => 'variables',
+        'executed_on' => 'executed_on',
+        'runner_id' => 'runner_id',
+        'runner_name' => 'runner_name',
+        'improvement_annotations' => 'improvement_annotations',
+        'escalated' => 'escalated'
     ];
 
     /**
@@ -251,6 +283,7 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'last_msg_at' => 'setLastMsgAt',
         'msg_count' => 'setMsgCount',
         'credits' => 'setCredits',
+        'llm_credits' => 'setLlmCredits',
         'chatbot_name' => 'setChatbotName',
         'flow_name' => 'setFlowName',
         'tags' => 'setTags',
@@ -260,7 +293,14 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'positive_feedback_count' => 'setPositiveFeedbackCount',
         'negative_feedback_count' => 'setNegativeFeedbackCount',
         'error_message_count' => 'setErrorMessageCount',
-        'chat_session_title' => 'setChatSessionTitle'
+        'chat_session_title' => 'setChatSessionTitle',
+        'initial_input_message' => 'setInitialInputMessage',
+        'variables' => 'setVariables',
+        'executed_on' => 'setExecutedOn',
+        'runner_id' => 'setRunnerId',
+        'runner_name' => 'setRunnerName',
+        'improvement_annotations' => 'setImprovementAnnotations',
+        'escalated' => 'setEscalated'
     ];
 
     /**
@@ -277,6 +317,7 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'last_msg_at' => 'getLastMsgAt',
         'msg_count' => 'getMsgCount',
         'credits' => 'getCredits',
+        'llm_credits' => 'getLlmCredits',
         'chatbot_name' => 'getChatbotName',
         'flow_name' => 'getFlowName',
         'tags' => 'getTags',
@@ -286,7 +327,14 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'positive_feedback_count' => 'getPositiveFeedbackCount',
         'negative_feedback_count' => 'getNegativeFeedbackCount',
         'error_message_count' => 'getErrorMessageCount',
-        'chat_session_title' => 'getChatSessionTitle'
+        'chat_session_title' => 'getChatSessionTitle',
+        'initial_input_message' => 'getInitialInputMessage',
+        'variables' => 'getVariables',
+        'executed_on' => 'getExecutedOn',
+        'runner_id' => 'getRunnerId',
+        'runner_name' => 'getRunnerName',
+        'improvement_annotations' => 'getImprovementAnnotations',
+        'escalated' => 'getEscalated'
     ];
 
     /**
@@ -330,6 +378,21 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
         return self::$openAPIModelName;
     }
 
+    public const EXECUTED_ON_CLOUD = 'cloud';
+    public const EXECUTED_ON_RUNNER = 'runner';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getExecutedOnAllowableValues()
+    {
+        return [
+            self::EXECUTED_ON_CLOUD,
+            self::EXECUTED_ON_RUNNER,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -354,6 +417,7 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('last_msg_at', $data ?? [], null);
         $this->setIfExists('msg_count', $data ?? [], null);
         $this->setIfExists('credits', $data ?? [], null);
+        $this->setIfExists('llm_credits', $data ?? [], null);
         $this->setIfExists('chatbot_name', $data ?? [], null);
         $this->setIfExists('flow_name', $data ?? [], null);
         $this->setIfExists('tags', $data ?? [], null);
@@ -364,6 +428,13 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('negative_feedback_count', $data ?? [], null);
         $this->setIfExists('error_message_count', $data ?? [], null);
         $this->setIfExists('chat_session_title', $data ?? [], null);
+        $this->setIfExists('initial_input_message', $data ?? [], null);
+        $this->setIfExists('variables', $data ?? [], null);
+        $this->setIfExists('executed_on', $data ?? [], null);
+        $this->setIfExists('runner_id', $data ?? [], null);
+        $this->setIfExists('runner_name', $data ?? [], null);
+        $this->setIfExists('improvement_annotations', $data ?? [], null);
+        $this->setIfExists('escalated', $data ?? [], false);
     }
 
     /**
@@ -405,6 +476,15 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
         if ($this->container['created_at'] === null) {
             $invalidProperties[] = "'created_at' can't be null";
         }
+        $allowedValues = $this->getExecutedOnAllowableValues();
+        if (!is_null($this->container['executed_on']) && !in_array($this->container['executed_on'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'executed_on', must be one of '%s'",
+                $this->container['executed_on'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -538,7 +618,7 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -548,7 +628,7 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at Created at
+     * @param string $created_at Created at
      *
      * @return self
      */
@@ -565,7 +645,7 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets last_msg_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastMsgAt()
     {
@@ -575,7 +655,7 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets last_msg_at
      *
-     * @param \DateTime|null $last_msg_at last_msg_at
+     * @param string|null $last_msg_at last_msg_at
      *
      * @return self
      */
@@ -660,6 +740,40 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
             }
         }
         $this->container['credits'] = $credits;
+
+        return $this;
+    }
+
+    /**
+     * Gets llm_credits
+     *
+     * @return int|null
+     */
+    public function getLlmCredits()
+    {
+        return $this->container['llm_credits'];
+    }
+
+    /**
+     * Sets llm_credits
+     *
+     * @param int|null $llm_credits llm_credits
+     *
+     * @return self
+     */
+    public function setLlmCredits($llm_credits)
+    {
+        if (is_null($llm_credits)) {
+            array_push($this->openAPINullablesSetToNull, 'llm_credits');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('llm_credits', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['llm_credits'] = $llm_credits;
 
         return $this;
     }
@@ -1000,6 +1114,247 @@ class FlowSessionViewResponse implements ModelInterface, ArrayAccess, \JsonSeria
             }
         }
         $this->container['chat_session_title'] = $chat_session_title;
+
+        return $this;
+    }
+
+    /**
+     * Gets initial_input_message
+     *
+     * @return string|null
+     */
+    public function getInitialInputMessage()
+    {
+        return $this->container['initial_input_message'];
+    }
+
+    /**
+     * Sets initial_input_message
+     *
+     * @param string|null $initial_input_message initial_input_message
+     *
+     * @return self
+     */
+    public function setInitialInputMessage($initial_input_message)
+    {
+        if (is_null($initial_input_message)) {
+            array_push($this->openAPINullablesSetToNull, 'initial_input_message');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('initial_input_message', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['initial_input_message'] = $initial_input_message;
+
+        return $this;
+    }
+
+    /**
+     * Gets variables
+     *
+     * @return array<string,string>|null
+     */
+    public function getVariables()
+    {
+        return $this->container['variables'];
+    }
+
+    /**
+     * Sets variables
+     *
+     * @param array<string,string>|null $variables variables
+     *
+     * @return self
+     */
+    public function setVariables($variables)
+    {
+        if (is_null($variables)) {
+            array_push($this->openAPINullablesSetToNull, 'variables');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('variables', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['variables'] = $variables;
+
+        return $this;
+    }
+
+    /**
+     * Gets executed_on
+     *
+     * @return string|null
+     */
+    public function getExecutedOn()
+    {
+        return $this->container['executed_on'];
+    }
+
+    /**
+     * Sets executed_on
+     *
+     * @param string|null $executed_on executed_on
+     *
+     * @return self
+     */
+    public function setExecutedOn($executed_on)
+    {
+        if (is_null($executed_on)) {
+            array_push($this->openAPINullablesSetToNull, 'executed_on');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('executed_on', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getExecutedOnAllowableValues();
+        if (!is_null($executed_on) && !in_array($executed_on, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'executed_on', must be one of '%s'",
+                    $executed_on,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['executed_on'] = $executed_on;
+
+        return $this;
+    }
+
+    /**
+     * Gets runner_id
+     *
+     * @return string|null
+     */
+    public function getRunnerId()
+    {
+        return $this->container['runner_id'];
+    }
+
+    /**
+     * Sets runner_id
+     *
+     * @param string|null $runner_id runner_id
+     *
+     * @return self
+     */
+    public function setRunnerId($runner_id)
+    {
+        if (is_null($runner_id)) {
+            array_push($this->openAPINullablesSetToNull, 'runner_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('runner_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['runner_id'] = $runner_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets runner_name
+     *
+     * @return string|null
+     */
+    public function getRunnerName()
+    {
+        return $this->container['runner_name'];
+    }
+
+    /**
+     * Sets runner_name
+     *
+     * @param string|null $runner_name runner_name
+     *
+     * @return self
+     */
+    public function setRunnerName($runner_name)
+    {
+        if (is_null($runner_name)) {
+            array_push($this->openAPINullablesSetToNull, 'runner_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('runner_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['runner_name'] = $runner_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets improvement_annotations
+     *
+     * @return \FlowHunt\Model\SessionImprovementAnnotation[]|null
+     */
+    public function getImprovementAnnotations()
+    {
+        return $this->container['improvement_annotations'];
+    }
+
+    /**
+     * Sets improvement_annotations
+     *
+     * @param \FlowHunt\Model\SessionImprovementAnnotation[]|null $improvement_annotations improvement_annotations
+     *
+     * @return self
+     */
+    public function setImprovementAnnotations($improvement_annotations)
+    {
+        if (is_null($improvement_annotations)) {
+            array_push($this->openAPINullablesSetToNull, 'improvement_annotations');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('improvement_annotations', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['improvement_annotations'] = $improvement_annotations;
+
+        return $this;
+    }
+
+    /**
+     * Gets escalated
+     *
+     * @return bool|null
+     */
+    public function getEscalated()
+    {
+        return $this->container['escalated'];
+    }
+
+    /**
+     * Sets escalated
+     *
+     * @param bool|null $escalated Whether the conversation was handed off to a human — true once any human_assist step ran in the session. Sessions that never escalated, including rows persisted before this existed, return false.
+     *
+     * @return self
+     */
+    public function setEscalated($escalated)
+    {
+        if (is_null($escalated)) {
+            throw new \InvalidArgumentException('non-nullable escalated cannot be null');
+        }
+        $this->container['escalated'] = $escalated;
 
         return $this;
     }

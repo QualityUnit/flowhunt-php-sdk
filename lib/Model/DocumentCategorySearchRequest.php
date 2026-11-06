@@ -60,6 +60,7 @@ class DocumentCategorySearchRequest implements ModelInterface, ArrayAccess, \Jso
         'cat_id' => 'string',
         'cat_name' => 'string',
         'limit' => 'int',
+        'offset' => 'int',
         'cat_type' => '\FlowHunt\Model\CategoryType'
     ];
 
@@ -74,6 +75,7 @@ class DocumentCategorySearchRequest implements ModelInterface, ArrayAccess, \Jso
         'cat_id' => 'uuid',
         'cat_name' => null,
         'limit' => null,
+        'offset' => null,
         'cat_type' => null
     ];
 
@@ -86,6 +88,7 @@ class DocumentCategorySearchRequest implements ModelInterface, ArrayAccess, \Jso
         'cat_id' => true,
         'cat_name' => true,
         'limit' => true,
+        'offset' => true,
         'cat_type' => true
     ];
 
@@ -178,6 +181,7 @@ class DocumentCategorySearchRequest implements ModelInterface, ArrayAccess, \Jso
         'cat_id' => 'cat_id',
         'cat_name' => 'cat_name',
         'limit' => 'limit',
+        'offset' => 'offset',
         'cat_type' => 'cat_type'
     ];
 
@@ -190,6 +194,7 @@ class DocumentCategorySearchRequest implements ModelInterface, ArrayAccess, \Jso
         'cat_id' => 'setCatId',
         'cat_name' => 'setCatName',
         'limit' => 'setLimit',
+        'offset' => 'setOffset',
         'cat_type' => 'setCatType'
     ];
 
@@ -202,6 +207,7 @@ class DocumentCategorySearchRequest implements ModelInterface, ArrayAccess, \Jso
         'cat_id' => 'getCatId',
         'cat_name' => 'getCatName',
         'limit' => 'getLimit',
+        'offset' => 'getOffset',
         'cat_type' => 'getCatType'
     ];
 
@@ -265,6 +271,7 @@ class DocumentCategorySearchRequest implements ModelInterface, ArrayAccess, \Jso
         $this->setIfExists('cat_id', $data ?? [], null);
         $this->setIfExists('cat_name', $data ?? [], null);
         $this->setIfExists('limit', $data ?? [], null);
+        $this->setIfExists('offset', $data ?? [], null);
         $this->setIfExists('cat_type', $data ?? [], null);
     }
 
@@ -294,6 +301,10 @@ class DocumentCategorySearchRequest implements ModelInterface, ArrayAccess, \Jso
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['offset']) && ($this->container['offset'] < 0)) {
+            $invalidProperties[] = "invalid value for 'offset', must be bigger than or equal to 0.";
+        }
 
         return $invalidProperties;
     }
@@ -408,6 +419,45 @@ class DocumentCategorySearchRequest implements ModelInterface, ArrayAccess, \Jso
             }
         }
         $this->container['limit'] = $limit;
+
+        return $this;
+    }
+
+    /**
+     * Gets offset
+     *
+     * @return int|null
+     */
+    public function getOffset()
+    {
+        return $this->container['offset'];
+    }
+
+    /**
+     * Sets offset
+     *
+     * @param int|null $offset offset
+     *
+     * @return self
+     */
+    public function setOffset($offset)
+    {
+        if (is_null($offset)) {
+            array_push($this->openAPINullablesSetToNull, 'offset');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('offset', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($offset) && ($offset < 0)) {
+            throw new \InvalidArgumentException('invalid value for $offset when calling DocumentCategorySearchRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['offset'] = $offset;
 
         return $this;
     }

@@ -72,36 +72,12 @@ class FineTuningsApiTest extends TestCase
     }
 
     /**
-     * Test case for createImageFt
-     *
-     * Create Image Ft.
-     *
-     */
-    public function testCreateImageFt()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for deleteFileFt
      *
      * Delete File Ft.
      *
      */
     public function testDeleteFileFt()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for deleteImageFt
-     *
-     * Delete Image Ft.
-     *
-     */
-    public function testDeleteImageFt()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -156,24 +132,12 @@ class FineTuningsApiTest extends TestCase
     }
 
     /**
-     * Test case for handleReplicateWebhook
+     * Test case for handleReplicateInferenceWebhook
      *
-     * Handle Replicate Webhook.
-     *
-     */
-    public function testHandleReplicateWebhook()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for searchImageFts
-     *
-     * Search Image Fts.
+     * Handle Replicate Inference Webhook.
      *
      */
-    public function testSearchImageFts()
+    public function testHandleReplicateInferenceWebhook()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -192,12 +156,12 @@ class FineTuningsApiTest extends TestCase
     }
 
     /**
-     * Test case for updateImageFt
+     * Test case for uploadGeneratedVideoToVimeo
      *
-     * Update Image Ft.
+     * Upload Generated Video To Vimeo.
      *
      */
-    public function testUpdateImageFt()
+    public function testUploadGeneratedVideoToVimeo()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

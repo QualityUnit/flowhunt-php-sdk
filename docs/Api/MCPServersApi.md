@@ -86,7 +86,7 @@ createMcpServer($workspace_id, $mcp_server_create_request): \FlowHunt\Model\MCPS
 
 Create Mcp Server
 
-Create a new MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     request: The MCP server creation request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerCreateResponse: The created MCP server with the raw API key.
+Create a new MCP server.  Args:     workspace_id: The workspace ID.     request: The MCP server creation request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerCreateResponse: The created MCP server with the raw API key.
 
 ### Example
 
@@ -153,7 +153,7 @@ deleteMcpServer($mcp_server_id, $workspace_id): \FlowHunt\Model\Completed
 
 Delete Mcp Server
 
-Delete an MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     mcp_server_id: The MCP server ID.     user: The authenticated user.     controller: The MCP server controller.
+Delete an MCP server.  Args:     workspace_id: The workspace ID.     mcp_server_id: The MCP server ID.     user: The authenticated user.     controller: The MCP server controller.
 
 ### Example
 
@@ -416,7 +416,7 @@ updateMcpServer($mcp_server_id, $workspace_id, $mcp_server_create_request): \Flo
 
 Update Mcp Server
 
-Update an MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     mcp_server_id: The MCP server ID.     request: The update request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerResponse: The updated MCP server.
+Update an MCP server.  Args:     workspace_id: The workspace ID.     mcp_server_id: The MCP server ID.     request: The update request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerResponse: The updated MCP server.
 
 ### Example
 

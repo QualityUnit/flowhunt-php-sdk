@@ -72,6 +72,18 @@ class V3ApiTest extends TestCase
     }
 
     /**
+     * Test case for cancelFlowSessionV3
+     *
+     * Cancel Flow Session V3.
+     *
+     */
+    public function testCancelFlowSessionV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for checkMigrationReadiness
      *
      * Check Migration Readiness.
@@ -84,12 +96,72 @@ class V3ApiTest extends TestCase
     }
 
     /**
+     * Test case for createChatbotSessionV3
+     *
+     * Create Chatbot Session V3.
+     *
+     */
+    public function testCreateChatbotSessionV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for createFlowSessionV3
+     *
+     * Create Flow Session V3.
+     *
+     */
+    public function testCreateFlowSessionV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for createMessageFeedbackV3
+     *
+     * Create Message Feedback V3.
+     *
+     */
+    public function testCreateMessageFeedbackV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for createV3FlowAssistantSession
      *
      * Create V3 Flow Assistant Session.
      *
      */
     public function testCreateV3FlowAssistantSession()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for deleteAttachmentV3
+     *
+     * Delete Attachment V3.
+     *
+     */
+    public function testDeleteAttachmentV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for fireChatHookV3
+     *
+     * Fire Chat Hook V3.
+     *
+     */
+    public function testFireChatHookV3()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -120,6 +192,30 @@ class V3ApiTest extends TestCase
     }
 
     /**
+     * Test case for getArtefactContentV3
+     *
+     * Get artefact content.
+     *
+     */
+    public function testGetArtefactContentV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getAttachmentsV3
+     *
+     * Get Attachments V3.
+     *
+     */
+    public function testGetAttachmentsV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getTool
      *
      * Get Tool.
@@ -138,6 +234,42 @@ class V3ApiTest extends TestCase
      *
      */
     public function testGetV3Components()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for goBackV3
+     *
+     * Go Back V3.
+     *
+     */
+    public function testGoBackV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for invokeFlowResponseV3
+     *
+     * Invoke Flow Response V3.
+     *
+     */
+    public function testInvokeFlowResponseV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for invokeSearchV3
+     *
+     * Invoke Search V3.
+     *
+     */
+    public function testInvokeSearchV3()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -180,12 +312,84 @@ class V3ApiTest extends TestCase
     }
 
     /**
+     * Test case for pollFlowResponseV3
+     *
+     * Poll Flow Response V3.
+     *
+     */
+    public function testPollFlowResponseV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for pollUiElementAssistant
+     *
+     * Poll Ui Element Assistant.
+     *
+     */
+    public function testPollUiElementAssistant()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for pollV3FlowAssistantResponse
      *
      * Poll V3 Flow Assistant Response.
      *
      */
     public function testPollV3FlowAssistantResponse()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for resumeHookV3
+     *
+     * Resume Hook V3.
+     *
+     */
+    public function testResumeHookV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for startUiElementAssistant
+     *
+     * Start Ui Element Assistant.
+     *
+     */
+    public function testStartUiElementAssistant()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for updateSessionVariablesV3
+     *
+     * Update Session Variables V3.
+     *
+     */
+    public function testUpdateSessionVariablesV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for uploadAttachmentsV3
+     *
+     * Upload Attachments V3.
+     *
+     */
+    public function testUploadAttachmentsV3()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

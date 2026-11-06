@@ -16,7 +16,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**serpClusterSplitToSubClusters()**](SERPApi.md#serpClusterSplitToSubClusters) | **POST** /v2/serp/clusters/split_sub_clusters | Serp Cluster Split To Sub Clusters |
 | [**serpSearch()**](SERPApi.md#serpSearch) | **POST** /v2/serp/serp/search | Serp Search |
 | [**serpVolumes()**](SERPApi.md#serpVolumes) | **POST** /v2/serp/serp/volumes | Serp Volumes |
-| [**serpVolumesPingback()**](SERPApi.md#serpVolumesPingback) | **GET** /v2/serp/serp/volumes/pingback/{id}/{tag} | Serp Volumes Pingback |
+| [**serpVolumesPingback()**](SERPApi.md#serpVolumesPingback) | **GET** /v2/serp/serp/volumes/pingback/{token}/{id}/{tag} | Serp Volumes Pingback |
 
 
 ## `searchClusterQuery()`
@@ -820,7 +820,7 @@ try {
 ## `serpVolumesPingback()`
 
 ```php
-serpVolumesPingback($id, $tag): \FlowHunt\Model\TaskResponse
+serpVolumesPingback($token, $id, $tag): \FlowHunt\Model\TaskResponse
 ```
 
 Serp Volumes Pingback
@@ -838,11 +838,12 @@ $apiInstance = new FlowHunt\Api\SERPApi(
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client()
 );
+$token = 'token_example'; // string
 $id = 'id_example'; // string
 $tag = 'tag_example'; // string
 
 try {
-    $result = $apiInstance->serpVolumesPingback($id, $tag);
+    $result = $apiInstance->serpVolumesPingback($token, $id, $tag);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SERPApi->serpVolumesPingback: ', $e->getMessage(), PHP_EOL;
@@ -853,6 +854,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
+| **token** | **string**|  | |
 | **id** | **string**|  | |
 | **tag** | **string**|  | |
 

@@ -132,12 +132,48 @@ class ProjectIssuesApiTest extends TestCase
     }
 
     /**
+     * Test case for deleteIssuesByStatus
+     *
+     * Delete Issues By Status.
+     *
+     */
+    public function testDeleteIssuesByStatus()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for dispatchIssue
+     *
+     * Dispatch Issue.
+     *
+     */
+    public function testDispatchIssue()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getProjectIssue
      *
      * Get Project Issue.
      *
      */
     public function testGetProjectIssue()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for reopenIssuesByStatus
+     *
+     * Reopen Issues By Status.
+     *
+     */
+    public function testReopenIssuesByStatus()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -162,6 +198,18 @@ class ProjectIssuesApiTest extends TestCase
      *
      */
     public function testUpdateProjectIssue()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for uploadArtefact
+     *
+     * Upload Artefact.
+     *
+     */
+    public function testUploadArtefact()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

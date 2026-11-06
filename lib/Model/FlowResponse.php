@@ -62,12 +62,11 @@ class FlowResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'description' => 'string',
         'flow_type' => '\FlowHunt\Model\FlowType',
         'component_count' => 'int',
-        'executed_at' => '\DateTime',
+        'executed_at' => 'string',
         'category_id' => 'string',
         'enable_cache' => 'bool',
-        'last_modified' => '\DateTime',
-        'engine_version' => 'string',
-        'integration_slugs' => 'string[]'
+        'last_modified' => 'string',
+        'engine_version' => 'string'
     ];
 
     /**
@@ -83,12 +82,11 @@ class FlowResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'description' => null,
         'flow_type' => null,
         'component_count' => null,
-        'executed_at' => 'date-time',
+        'executed_at' => null,
         'category_id' => 'uuid',
         'enable_cache' => null,
-        'last_modified' => 'date-time',
-        'engine_version' => null,
-        'integration_slugs' => null
+        'last_modified' => null,
+        'engine_version' => null
     ];
 
     /**
@@ -106,8 +104,7 @@ class FlowResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'category_id' => true,
         'enable_cache' => false,
         'last_modified' => true,
-        'engine_version' => true,
-        'integration_slugs' => true
+        'engine_version' => true
     ];
 
     /**
@@ -205,8 +202,7 @@ class FlowResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'category_id' => 'category_id',
         'enable_cache' => 'enable_cache',
         'last_modified' => 'last_modified',
-        'engine_version' => 'engine_version',
-        'integration_slugs' => 'integration_slugs'
+        'engine_version' => 'engine_version'
     ];
 
     /**
@@ -224,8 +220,7 @@ class FlowResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'category_id' => 'setCategoryId',
         'enable_cache' => 'setEnableCache',
         'last_modified' => 'setLastModified',
-        'engine_version' => 'setEngineVersion',
-        'integration_slugs' => 'setIntegrationSlugs'
+        'engine_version' => 'setEngineVersion'
     ];
 
     /**
@@ -243,8 +238,7 @@ class FlowResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'category_id' => 'getCategoryId',
         'enable_cache' => 'getEnableCache',
         'last_modified' => 'getLastModified',
-        'engine_version' => 'getEngineVersion',
-        'integration_slugs' => 'getIntegrationSlugs'
+        'engine_version' => 'getEngineVersion'
     ];
 
     /**
@@ -314,7 +308,6 @@ class FlowResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('enable_cache', $data ?? [], null);
         $this->setIfExists('last_modified', $data ?? [], null);
         $this->setIfExists('engine_version', $data ?? [], null);
-        $this->setIfExists('integration_slugs', $data ?? [], null);
     }
 
     /**
@@ -471,7 +464,7 @@ class FlowResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets flow_type
      *
-     * @param \FlowHunt\Model\FlowType $flow_type Agent type
+     * @param \FlowHunt\Model\FlowType $flow_type Agent type. `p` is a public agent from the FlowHunt library; `v` is a private agent that belongs to a workspace.
      *
      * @return self
      */
@@ -498,7 +491,7 @@ class FlowResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets component_count
      *
-     * @param int $component_count Component count
+     * @param int $component_count Number of components (nodes) on the published version. Edits made in the draft are not counted until the agent is published.
      *
      * @return self
      */
@@ -515,7 +508,7 @@ class FlowResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets executed_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getExecutedAt()
     {
@@ -525,7 +518,7 @@ class FlowResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets executed_at
      *
-     * @param \DateTime|null $executed_at executed_at
+     * @param string|null $executed_at executed_at
      *
      * @return self
      */
@@ -610,7 +603,7 @@ class FlowResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets last_modified
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastModified()
     {
@@ -620,7 +613,7 @@ class FlowResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets last_modified
      *
-     * @param \DateTime|null $last_modified last_modified
+     * @param string|null $last_modified last_modified
      *
      * @return self
      */
@@ -671,40 +664,6 @@ class FlowResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['engine_version'] = $engine_version;
-
-        return $this;
-    }
-
-    /**
-     * Gets integration_slugs
-     *
-     * @return string[]|null
-     */
-    public function getIntegrationSlugs()
-    {
-        return $this->container['integration_slugs'];
-    }
-
-    /**
-     * Sets integration_slugs
-     *
-     * @param string[]|null $integration_slugs integration_slugs
-     *
-     * @return self
-     */
-    public function setIntegrationSlugs($integration_slugs)
-    {
-        if (is_null($integration_slugs)) {
-            array_push($this->openAPINullablesSetToNull, 'integration_slugs');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('integration_slugs', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['integration_slugs'] = $integration_slugs;
 
         return $this;
     }

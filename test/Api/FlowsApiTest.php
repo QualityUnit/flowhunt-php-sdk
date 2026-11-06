@@ -108,12 +108,36 @@ class FlowsApiTest extends TestCase
     }
 
     /**
+     * Test case for cancelFlowSessionV3
+     *
+     * Cancel Flow Session V3.
+     *
+     */
+    public function testCancelFlowSessionV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for createChatbotSession
      *
      * Create Chatbot Session.
      *
      */
     public function testCreateChatbotSession()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for createChatbotSessionV3
+     *
+     * Create Chatbot Session V3.
+     *
+     */
+    public function testCreateChatbotSessionV3()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -168,6 +192,18 @@ class FlowsApiTest extends TestCase
     }
 
     /**
+     * Test case for createFlowSessionV3
+     *
+     * Create Flow Session V3.
+     *
+     */
+    public function testCreateFlowSessionV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for createMessageFeedback
      *
      * Create Message Feedback.
@@ -180,12 +216,36 @@ class FlowsApiTest extends TestCase
     }
 
     /**
+     * Test case for createMessageFeedbackV3
+     *
+     * Create Message Feedback V3.
+     *
+     */
+    public function testCreateMessageFeedbackV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for deleteAttachment
      *
      * Delete Attachment.
      *
      */
     public function testDeleteAttachment()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for deleteAttachmentV3
+     *
+     * Delete Attachment V3.
+     *
+     */
+    public function testDeleteAttachmentV3()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -264,6 +324,18 @@ class FlowsApiTest extends TestCase
     }
 
     /**
+     * Test case for fireChatHookV3
+     *
+     * Fire Chat Hook V3.
+     *
+     */
+    public function testFireChatHookV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for generateCommitMessage
      *
      * Generate Commit Message.
@@ -312,12 +384,36 @@ class FlowsApiTest extends TestCase
     }
 
     /**
+     * Test case for getArtefactContentV3
+     *
+     * Get artefact content.
+     *
+     */
+    public function testGetArtefactContentV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getAttachments
      *
      * Get Attachments.
      *
      */
     public function testGetAttachments()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getAttachmentsV3
+     *
+     * Get Attachments V3.
+     *
+     */
+    public function testGetAttachmentsV3()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -372,6 +468,30 @@ class FlowsApiTest extends TestCase
     }
 
     /**
+     * Test case for goBack
+     *
+     * Go Back.
+     *
+     */
+    public function testGoBack()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for goBackV3
+     *
+     * Go Back V3.
+     *
+     */
+    public function testGoBackV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for invokeFlow
      *
      * Invoke Flow.
@@ -396,6 +516,18 @@ class FlowsApiTest extends TestCase
     }
 
     /**
+     * Test case for invokeFlowResponseV3
+     *
+     * Invoke Flow Response V3.
+     *
+     */
+    public function testInvokeFlowResponseV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for invokeFlowSingleton
      *
      * Invoke Flow Singleton.
@@ -408,12 +540,36 @@ class FlowsApiTest extends TestCase
     }
 
     /**
+     * Test case for invokeSearchV3
+     *
+     * Invoke Search V3.
+     *
+     */
+    public function testInvokeSearchV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for pollFlowResponse
      *
      * Poll Flow Response.
      *
      */
     public function testPollFlowResponse()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for pollFlowResponseV3
+     *
+     * Poll Flow Response V3.
+     *
+     */
+    public function testPollFlowResponseV3()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -450,6 +606,18 @@ class FlowsApiTest extends TestCase
      *
      */
     public function testResumeHook()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for resumeHookV3
+     *
+     * Resume Hook V3.
+     *
+     */
+    public function testResumeHookV3()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -552,12 +720,36 @@ class FlowsApiTest extends TestCase
     }
 
     /**
+     * Test case for updateSessionVariablesV3
+     *
+     * Update Session Variables V3.
+     *
+     */
+    public function testUpdateSessionVariablesV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for uploadAttachments
      *
      * Upload Attachments.
      *
      */
     public function testUploadAttachments()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for uploadAttachmentsV3
+     *
+     * Upload Attachments V3.
+     *
+     */
+    public function testUploadAttachmentsV3()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

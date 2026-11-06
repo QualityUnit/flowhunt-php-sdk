@@ -105,4 +105,31 @@ class OnboardingStateResponseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "amicited_integrations"
+     */
+    public function testPropertyAmicitedIntegrations()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "aistudio_integrations"
+     */
+    public function testPropertyAistudioIntegrations()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "aistudio_completed"
+     */
+    public function testPropertyAistudioCompleted()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

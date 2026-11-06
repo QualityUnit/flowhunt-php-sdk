@@ -108,12 +108,36 @@ class MCPConnectorsApiTest extends TestCase
     }
 
     /**
+     * Test case for mcpConnectorOauthAuthorizationUrl
+     *
+     * Mcp Connector Oauth Authorization Url.
+     *
+     */
+    public function testMcpConnectorOauthAuthorizationUrl()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for searchMcpConnectors
      *
      * Search Mcp Connectors.
      *
      */
     public function testSearchMcpConnectors()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for startMcpConnectorOauth
+     *
+     * Start Mcp Connector Oauth.
+     *
+     */
+    public function testStartMcpConnectorOauth()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

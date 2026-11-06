@@ -56,6 +56,10 @@ class ScheduleType
 
     public const Z = 'Z';
 
+    public const P = 'P';
+
+    public const C = 'C';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -69,7 +73,9 @@ class ScheduleType
             self::Y,
             self::L,
             self::X,
-            self::Z
+            self::Z,
+            self::P,
+            self::C
         ];
     }
 }

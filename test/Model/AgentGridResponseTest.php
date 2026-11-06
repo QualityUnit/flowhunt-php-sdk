@@ -150,4 +150,31 @@ class AgentGridResponseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "row_count"
+     */
+    public function testPropertyRowCount()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "free_row_allowance"
+     */
+    public function testPropertyFreeRowAllowance()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "projected_monthly_overage_credits"
+     */
+    public function testPropertyProjectedMonthlyOverageCredits()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

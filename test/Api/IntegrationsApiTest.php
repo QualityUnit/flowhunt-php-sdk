@@ -72,24 +72,12 @@ class IntegrationsApiTest extends TestCase
     }
 
     /**
-     * Test case for adminUi
+     * Test case for contentUpdated
      *
-     * Admin Ui.
-     *
-     */
-    public function testAdminUi()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for channelback
-     *
-     * Channelback.
+     * Content Updated.
      *
      */
-    public function testChannelback()
+    public function testContentUpdated()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -150,18 +138,6 @@ class IntegrationsApiTest extends TestCase
      *
      */
     public function testDeleteJiraWebhook()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for eventsCallback
-     *
-     * Events Callback.
-     *
-     */
-    public function testEventsCallback()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -612,6 +588,30 @@ class IntegrationsApiTest extends TestCase
     }
 
     /**
+     * Test case for listProductFruitsKbCategories
+     *
+     * List Product Fruits Kb Categories.
+     *
+     */
+    public function testListProductFruitsKbCategories()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for listProductFruitsKbLanguages
+     *
+     * List Product Fruits Kb Languages.
+     *
+     */
+    public function testListProductFruitsKbLanguages()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for listZendeskKbCategories
      *
      * List Zendesk Kb Categories.
@@ -636,24 +636,24 @@ class IntegrationsApiTest extends TestCase
     }
 
     /**
-     * Test case for listZendeskKbSections
+     * Test case for listZendeskKbLocales
      *
-     * List Zendesk Kb Sections.
+     * List Zendesk Kb Locales.
      *
      */
-    public function testListZendeskKbSections()
+    public function testListZendeskKbLocales()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for manifest
+     * Test case for listZendeskKbSections
      *
-     * Manifest.
+     * List Zendesk Kb Sections.
      *
      */
-    public function testManifest()
+    public function testListZendeskKbSections()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -714,30 +714,6 @@ class IntegrationsApiTest extends TestCase
      *
      */
     public function testShopRedact()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for subscriptionCancel
-     *
-     * Subscription Cancel.
-     *
-     */
-    public function testSubscriptionCancel()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for subscriptionUpdate
-     *
-     * Subscription Update.
-     *
-     */
-    public function testSubscriptionUpdate()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

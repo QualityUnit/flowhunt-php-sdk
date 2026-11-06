@@ -168,4 +168,22 @@ class ImageInferenceResponseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "created_by"
+     */
+    public function testPropertyCreatedBy()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "created_by_flow"
+     */
+    public function testPropertyCreatedByFlow()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

@@ -168,4 +168,22 @@ class LogsSearchRequestTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "cursor_created_at"
+     */
+    public function testPropertyCursorCreatedAt()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "cursor_log_id"
+     */
+    public function testPropertyCursorLogId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

@@ -6,7 +6,9 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | ------------- | ------------- | ------------- |
 | [**createV3FlowAssistantSession()**](FlowAssistantV3Api.md#createV3FlowAssistantSession) | **POST** /v3/flow-assistants/create | Create V3 Flow Assistant Session |
 | [**invokeV3FlowAssistantResponse()**](FlowAssistantV3Api.md#invokeV3FlowAssistantResponse) | **POST** /v3/flow-assistants/{session_id}/invoke | Invoke V3 Flow Assistant Response |
+| [**pollUiElementAssistant()**](FlowAssistantV3Api.md#pollUiElementAssistant) | **POST** /v3/flow-assistants/ui-element/{session_id}/events/{from_timestamp} | Poll Ui Element Assistant |
 | [**pollV3FlowAssistantResponse()**](FlowAssistantV3Api.md#pollV3FlowAssistantResponse) | **POST** /v3/flow-assistants/{session_id}/invocation_response/{from_timestamp} | Poll V3 Flow Assistant Response |
+| [**startUiElementAssistant()**](FlowAssistantV3Api.md#startUiElementAssistant) | **POST** /v3/flow-assistants/ui-element | Start Ui Element Assistant |
 
 
 ## `createV3FlowAssistantSession()`
@@ -88,11 +90,15 @@ Start an assistant invocation.  Returns immediately - client polls for events vi
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
 
 $apiInstance = new FlowHunt\Api\FlowAssistantV3Api(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
+    new GuzzleHttp\Client(),
+    $config
 );
 $session_id = 'session_id_example'; // string
 $flow_assistant_invoke_request = new \FlowHunt\Model\FlowAssistantInvokeRequest(); // \FlowHunt\Model\FlowAssistantInvokeRequest
@@ -118,11 +124,75 @@ try {
 
 ### Authorization
 
-No authorization required
+[HTTPBearer](../../README.md#HTTPBearer)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `pollUiElementAssistant()`
+
+```php
+pollUiElementAssistant($session_id, $from_timestamp, $workspace_id): \FlowHunt\Model\FlowSessionEvent[]
+```
+
+Poll Ui Element Assistant
+
+Poll the UI element assistant's events after the given timestamp.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\FlowAssistantV3Api(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$session_id = 'session_id_example'; // string
+$from_timestamp = 56; // int
+$workspace_id = 'workspace_id_example'; // string
+
+try {
+    $result = $apiInstance->pollUiElementAssistant($session_id, $from_timestamp, $workspace_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FlowAssistantV3Api->pollUiElementAssistant: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **session_id** | **string**|  | |
+| **from_timestamp** | **int**|  | |
+| **workspace_id** | **string**|  | |
+
+### Return type
+
+[**\FlowHunt\Model\FlowSessionEvent[]**](../Model/FlowSessionEvent.md)
+
+### Authorization
+
+[HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -146,14 +216,18 @@ Poll for events after the given timestamp.  Used by client to receive streamed r
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
 
 $apiInstance = new FlowHunt\Api\FlowAssistantV3Api(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
+    new GuzzleHttp\Client(),
+    $config
 );
 $session_id = 'session_id_example'; // string
-$from_timestamp = 'from_timestamp_example'; // string
+$from_timestamp = 56; // int
 
 try {
     $result = $apiInstance->pollV3FlowAssistantResponse($session_id, $from_timestamp);
@@ -168,7 +242,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **session_id** | **string**|  | |
-| **from_timestamp** | **string**|  | |
+| **from_timestamp** | **int**|  | |
 
 ### Return type
 
@@ -176,11 +250,73 @@ try {
 
 ### Authorization
 
-No authorization required
+[HTTPBearer](../../README.md#HTTPBearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `startUiElementAssistant()`
+
+```php
+startUiElementAssistant($workspace_id, $ui_element_assistant_request): \FlowHunt\Model\FlowSessionResponse
+```
+
+Start Ui Element Assistant
+
+Start writing a UI Element step's element from a description.  Returns immediately - client polls the events endpoint for the element.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\FlowAssistantV3Api(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$workspace_id = 'workspace_id_example'; // string
+$ui_element_assistant_request = new \FlowHunt\Model\UiElementAssistantRequest(); // \FlowHunt\Model\UiElementAssistantRequest
+
+try {
+    $result = $apiInstance->startUiElementAssistant($workspace_id, $ui_element_assistant_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FlowAssistantV3Api->startUiElementAssistant: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **workspace_id** | **string**|  | |
+| **ui_element_assistant_request** | [**\FlowHunt\Model\UiElementAssistantRequest**](../Model/UiElementAssistantRequest.md)|  | |
+
+### Return type
+
+[**\FlowHunt\Model\FlowSessionResponse**](../Model/FlowSessionResponse.md)
+
+### Authorization
+
+[HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

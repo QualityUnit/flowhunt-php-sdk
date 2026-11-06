@@ -74,13 +74,7 @@ class FineTuningsApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'createImageFt' => [
-            'application/json',
-        ],
         'deleteFileFt' => [
-            'application/json',
-        ],
-        'deleteImageFt' => [
             'application/json',
         ],
         'generateImagePrompt' => [
@@ -95,16 +89,13 @@ class FineTuningsApi
         'getInferenceResults' => [
             'application/json',
         ],
-        'handleReplicateWebhook' => [
-            'application/json',
-        ],
-        'searchImageFts' => [
+        'handleReplicateInferenceWebhook' => [
             'application/json',
         ],
         'searchInferenceHistory' => [
             'application/json',
         ],
-        'updateImageFt' => [
+        'uploadGeneratedVideoToVimeo' => [
             'application/json',
         ],
         'uploadImageFt' => [
@@ -156,317 +147,6 @@ class FineTuningsApi
     public function getConfig()
     {
         return $this->config;
-    }
-
-    /**
-     * Operation createImageFt
-     *
-     * Create Image Ft
-     *
-     * @param  string $workspace_id workspace_id (required)
-     * @param  \FlowHunt\Model\ImageFTCreateRequest $image_ft_create_request image_ft_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createImageFt'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\ImageFTResponse|\FlowHunt\Model\HTTPValidationError
-     */
-    public function createImageFt($workspace_id, $image_ft_create_request, string $contentType = self::contentTypes['createImageFt'][0])
-    {
-        list($response) = $this->createImageFtWithHttpInfo($workspace_id, $image_ft_create_request, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation createImageFtWithHttpInfo
-     *
-     * Create Image Ft
-     *
-     * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ImageFTCreateRequest $image_ft_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createImageFt'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\ImageFTResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function createImageFtWithHttpInfo($workspace_id, $image_ft_create_request, string $contentType = self::contentTypes['createImageFt'][0])
-    {
-        $request = $this->createImageFtRequest($workspace_id, $image_ft_create_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\ImageFTResponse',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\ImageFTResponse',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\ImageFTResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation createImageFtAsync
-     *
-     * Create Image Ft
-     *
-     * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ImageFTCreateRequest $image_ft_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createImageFt'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function createImageFtAsync($workspace_id, $image_ft_create_request, string $contentType = self::contentTypes['createImageFt'][0])
-    {
-        return $this->createImageFtAsyncWithHttpInfo($workspace_id, $image_ft_create_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation createImageFtAsyncWithHttpInfo
-     *
-     * Create Image Ft
-     *
-     * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ImageFTCreateRequest $image_ft_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createImageFt'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function createImageFtAsyncWithHttpInfo($workspace_id, $image_ft_create_request, string $contentType = self::contentTypes['createImageFt'][0])
-    {
-        $returnType = '\FlowHunt\Model\ImageFTResponse';
-        $request = $this->createImageFtRequest($workspace_id, $image_ft_create_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'createImageFt'
-     *
-     * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ImageFTCreateRequest $image_ft_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createImageFt'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function createImageFtRequest($workspace_id, $image_ft_create_request, string $contentType = self::contentTypes['createImageFt'][0])
-    {
-
-        // verify the required parameter 'workspace_id' is set
-        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling createImageFt'
-            );
-        }
-
-        // verify the required parameter 'image_ft_create_request' is set
-        if ($image_ft_create_request === null || (is_array($image_ft_create_request) && count($image_ft_create_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $image_ft_create_request when calling createImageFt'
-            );
-        }
-
-
-        $resourcePath = '/v2/photo_ai/images/';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $workspace_id,
-            'workspace_id', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            true // required
-        ) ?? []);
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($image_ft_create_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($image_ft_create_request));
-            } else {
-                $httpBody = $image_ft_create_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires API key authentication
-        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
-        if ($apiKey !== null) {
-            $headers['Api-Key'] = $apiKey;
-        }
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
     }
 
     /**
@@ -735,318 +415,6 @@ class FineTuningsApi
             $resourcePath = str_replace(
                 '{' . 'file_key' . '}',
                 ObjectSerializer::toPathValue($file_key),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires API key authentication
-        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
-        if ($apiKey !== null) {
-            $headers['Api-Key'] = $apiKey;
-        }
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'DELETE',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation deleteImageFt
-     *
-     * Delete Image Ft
-     *
-     * @param  string $ft_id ft_id (required)
-     * @param  string $workspace_id workspace_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteImageFt'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError
-     */
-    public function deleteImageFt($ft_id, $workspace_id, string $contentType = self::contentTypes['deleteImageFt'][0])
-    {
-        list($response) = $this->deleteImageFtWithHttpInfo($ft_id, $workspace_id, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation deleteImageFtWithHttpInfo
-     *
-     * Delete Image Ft
-     *
-     * @param  string $ft_id (required)
-     * @param  string $workspace_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteImageFt'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function deleteImageFtWithHttpInfo($ft_id, $workspace_id, string $contentType = self::contentTypes['deleteImageFt'][0])
-    {
-        $request = $this->deleteImageFtRequest($ft_id, $workspace_id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\Completed',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\Completed',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\Completed',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation deleteImageFtAsync
-     *
-     * Delete Image Ft
-     *
-     * @param  string $ft_id (required)
-     * @param  string $workspace_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteImageFt'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function deleteImageFtAsync($ft_id, $workspace_id, string $contentType = self::contentTypes['deleteImageFt'][0])
-    {
-        return $this->deleteImageFtAsyncWithHttpInfo($ft_id, $workspace_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation deleteImageFtAsyncWithHttpInfo
-     *
-     * Delete Image Ft
-     *
-     * @param  string $ft_id (required)
-     * @param  string $workspace_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteImageFt'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function deleteImageFtAsyncWithHttpInfo($ft_id, $workspace_id, string $contentType = self::contentTypes['deleteImageFt'][0])
-    {
-        $returnType = '\FlowHunt\Model\Completed';
-        $request = $this->deleteImageFtRequest($ft_id, $workspace_id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'deleteImageFt'
-     *
-     * @param  string $ft_id (required)
-     * @param  string $workspace_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteImageFt'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function deleteImageFtRequest($ft_id, $workspace_id, string $contentType = self::contentTypes['deleteImageFt'][0])
-    {
-
-        // verify the required parameter 'ft_id' is set
-        if ($ft_id === null || (is_array($ft_id) && count($ft_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $ft_id when calling deleteImageFt'
-            );
-        }
-
-        // verify the required parameter 'workspace_id' is set
-        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling deleteImageFt'
-            );
-        }
-
-
-        $resourcePath = '/v2/photo_ai/images/{ft_id}';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $workspace_id,
-            'workspace_id', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            true // required
-        ) ?? []);
-
-
-        // path params
-        if ($ft_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'ft_id' . '}',
-                ObjectSerializer::toPathValue($ft_id),
                 $resourcePath
             );
         }
@@ -2382,40 +1750,40 @@ class FineTuningsApi
     }
 
     /**
-     * Operation handleReplicateWebhook
+     * Operation handleReplicateInferenceWebhook
      *
-     * Handle Replicate Webhook
+     * Handle Replicate Inference Webhook
      *
      * @param  string $workspace_id workspace_id (required)
-     * @param  string $ft_id ft_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['handleReplicateWebhook'] to see the possible values for this operation
+     * @param  string $inference_id inference_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['handleReplicateInferenceWebhook'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError
      */
-    public function handleReplicateWebhook($workspace_id, $ft_id, string $contentType = self::contentTypes['handleReplicateWebhook'][0])
+    public function handleReplicateInferenceWebhook($workspace_id, $inference_id, string $contentType = self::contentTypes['handleReplicateInferenceWebhook'][0])
     {
-        list($response) = $this->handleReplicateWebhookWithHttpInfo($workspace_id, $ft_id, $contentType);
+        list($response) = $this->handleReplicateInferenceWebhookWithHttpInfo($workspace_id, $inference_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation handleReplicateWebhookWithHttpInfo
+     * Operation handleReplicateInferenceWebhookWithHttpInfo
      *
-     * Handle Replicate Webhook
+     * Handle Replicate Inference Webhook
      *
      * @param  string $workspace_id (required)
-     * @param  string $ft_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['handleReplicateWebhook'] to see the possible values for this operation
+     * @param  string $inference_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['handleReplicateInferenceWebhook'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function handleReplicateWebhookWithHttpInfo($workspace_id, $ft_id, string $contentType = self::contentTypes['handleReplicateWebhook'][0])
+    public function handleReplicateInferenceWebhookWithHttpInfo($workspace_id, $inference_id, string $contentType = self::contentTypes['handleReplicateInferenceWebhook'][0])
     {
-        $request = $this->handleReplicateWebhookRequest($workspace_id, $ft_id, $contentType);
+        $request = $this->handleReplicateInferenceWebhookRequest($workspace_id, $inference_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2501,20 +1869,20 @@ class FineTuningsApi
     }
 
     /**
-     * Operation handleReplicateWebhookAsync
+     * Operation handleReplicateInferenceWebhookAsync
      *
-     * Handle Replicate Webhook
+     * Handle Replicate Inference Webhook
      *
      * @param  string $workspace_id (required)
-     * @param  string $ft_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['handleReplicateWebhook'] to see the possible values for this operation
+     * @param  string $inference_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['handleReplicateInferenceWebhook'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function handleReplicateWebhookAsync($workspace_id, $ft_id, string $contentType = self::contentTypes['handleReplicateWebhook'][0])
+    public function handleReplicateInferenceWebhookAsync($workspace_id, $inference_id, string $contentType = self::contentTypes['handleReplicateInferenceWebhook'][0])
     {
-        return $this->handleReplicateWebhookAsyncWithHttpInfo($workspace_id, $ft_id, $contentType)
+        return $this->handleReplicateInferenceWebhookAsyncWithHttpInfo($workspace_id, $inference_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2523,21 +1891,21 @@ class FineTuningsApi
     }
 
     /**
-     * Operation handleReplicateWebhookAsyncWithHttpInfo
+     * Operation handleReplicateInferenceWebhookAsyncWithHttpInfo
      *
-     * Handle Replicate Webhook
+     * Handle Replicate Inference Webhook
      *
      * @param  string $workspace_id (required)
-     * @param  string $ft_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['handleReplicateWebhook'] to see the possible values for this operation
+     * @param  string $inference_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['handleReplicateInferenceWebhook'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function handleReplicateWebhookAsyncWithHttpInfo($workspace_id, $ft_id, string $contentType = self::contentTypes['handleReplicateWebhook'][0])
+    public function handleReplicateInferenceWebhookAsyncWithHttpInfo($workspace_id, $inference_id, string $contentType = self::contentTypes['handleReplicateInferenceWebhook'][0])
     {
         $returnType = '\FlowHunt\Model\Completed';
-        $request = $this->handleReplicateWebhookRequest($workspace_id, $ft_id, $contentType);
+        $request = $this->handleReplicateInferenceWebhookRequest($workspace_id, $inference_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2576,34 +1944,34 @@ class FineTuningsApi
     }
 
     /**
-     * Create request for operation 'handleReplicateWebhook'
+     * Create request for operation 'handleReplicateInferenceWebhook'
      *
      * @param  string $workspace_id (required)
-     * @param  string $ft_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['handleReplicateWebhook'] to see the possible values for this operation
+     * @param  string $inference_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['handleReplicateInferenceWebhook'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function handleReplicateWebhookRequest($workspace_id, $ft_id, string $contentType = self::contentTypes['handleReplicateWebhook'][0])
+    public function handleReplicateInferenceWebhookRequest($workspace_id, $inference_id, string $contentType = self::contentTypes['handleReplicateInferenceWebhook'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling handleReplicateWebhook'
+                'Missing the required parameter $workspace_id when calling handleReplicateInferenceWebhook'
             );
         }
 
-        // verify the required parameter 'ft_id' is set
-        if ($ft_id === null || (is_array($ft_id) && count($ft_id) === 0)) {
+        // verify the required parameter 'inference_id' is set
+        if ($inference_id === null || (is_array($inference_id) && count($inference_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $ft_id when calling handleReplicateWebhook'
+                'Missing the required parameter $inference_id when calling handleReplicateInferenceWebhook'
             );
         }
 
 
-        $resourcePath = '/v2/photo_ai/webhooks/replicate';
+        $resourcePath = '/v2/photo_ai/webhooks/replicate/inference';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -2621,8 +1989,8 @@ class FineTuningsApi
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $ft_id,
-            'ft_id', // param base name
+            $inference_id,
+            'inference_id', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -2663,317 +2031,6 @@ class FineTuningsApi
             }
         }
 
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation searchImageFts
-     *
-     * Search Image Fts
-     *
-     * @param  string $workspace_id workspace_id (required)
-     * @param  \FlowHunt\Model\ImageFTSearchRequest $image_ft_search_request image_ft_search_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchImageFts'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\ImageFTResponse[]|\FlowHunt\Model\HTTPValidationError
-     */
-    public function searchImageFts($workspace_id, $image_ft_search_request, string $contentType = self::contentTypes['searchImageFts'][0])
-    {
-        list($response) = $this->searchImageFtsWithHttpInfo($workspace_id, $image_ft_search_request, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation searchImageFtsWithHttpInfo
-     *
-     * Search Image Fts
-     *
-     * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ImageFTSearchRequest $image_ft_search_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchImageFts'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\ImageFTResponse[]|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function searchImageFtsWithHttpInfo($workspace_id, $image_ft_search_request, string $contentType = self::contentTypes['searchImageFts'][0])
-    {
-        $request = $this->searchImageFtsRequest($workspace_id, $image_ft_search_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\ImageFTResponse[]',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\ImageFTResponse[]',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\ImageFTResponse[]',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation searchImageFtsAsync
-     *
-     * Search Image Fts
-     *
-     * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ImageFTSearchRequest $image_ft_search_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchImageFts'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function searchImageFtsAsync($workspace_id, $image_ft_search_request, string $contentType = self::contentTypes['searchImageFts'][0])
-    {
-        return $this->searchImageFtsAsyncWithHttpInfo($workspace_id, $image_ft_search_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation searchImageFtsAsyncWithHttpInfo
-     *
-     * Search Image Fts
-     *
-     * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ImageFTSearchRequest $image_ft_search_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchImageFts'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function searchImageFtsAsyncWithHttpInfo($workspace_id, $image_ft_search_request, string $contentType = self::contentTypes['searchImageFts'][0])
-    {
-        $returnType = '\FlowHunt\Model\ImageFTResponse[]';
-        $request = $this->searchImageFtsRequest($workspace_id, $image_ft_search_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'searchImageFts'
-     *
-     * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ImageFTSearchRequest $image_ft_search_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchImageFts'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function searchImageFtsRequest($workspace_id, $image_ft_search_request, string $contentType = self::contentTypes['searchImageFts'][0])
-    {
-
-        // verify the required parameter 'workspace_id' is set
-        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling searchImageFts'
-            );
-        }
-
-        // verify the required parameter 'image_ft_search_request' is set
-        if ($image_ft_search_request === null || (is_array($image_ft_search_request) && count($image_ft_search_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $image_ft_search_request when calling searchImageFts'
-            );
-        }
-
-
-        $resourcePath = '/v2/photo_ai/images/search';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $workspace_id,
-            'workspace_id', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            true // required
-        ) ?? []);
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($image_ft_search_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($image_ft_search_request));
-            } else {
-                $httpBody = $image_ft_search_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires API key authentication
-        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
-        if ($apiKey !== null) {
-            $headers['Api-Key'] = $apiKey;
-        }
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {
@@ -3308,42 +2365,40 @@ class FineTuningsApi
     }
 
     /**
-     * Operation updateImageFt
+     * Operation uploadGeneratedVideoToVimeo
      *
-     * Update Image Ft
+     * Upload Generated Video To Vimeo
      *
-     * @param  string $ft_id ft_id (required)
      * @param  string $workspace_id workspace_id (required)
-     * @param  \FlowHunt\Model\ImageFTUpdateRequest $image_ft_update_request image_ft_update_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateImageFt'] to see the possible values for this operation
+     * @param  \FlowHunt\Model\VimeoUploadRequest $vimeo_upload_request vimeo_upload_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadGeneratedVideoToVimeo'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\ImageFTResponse|\FlowHunt\Model\HTTPValidationError
+     * @return \FlowHunt\Model\VimeoUploadResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function updateImageFt($ft_id, $workspace_id, $image_ft_update_request, string $contentType = self::contentTypes['updateImageFt'][0])
+    public function uploadGeneratedVideoToVimeo($workspace_id, $vimeo_upload_request, string $contentType = self::contentTypes['uploadGeneratedVideoToVimeo'][0])
     {
-        list($response) = $this->updateImageFtWithHttpInfo($ft_id, $workspace_id, $image_ft_update_request, $contentType);
+        list($response) = $this->uploadGeneratedVideoToVimeoWithHttpInfo($workspace_id, $vimeo_upload_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation updateImageFtWithHttpInfo
+     * Operation uploadGeneratedVideoToVimeoWithHttpInfo
      *
-     * Update Image Ft
+     * Upload Generated Video To Vimeo
      *
-     * @param  string $ft_id (required)
      * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ImageFTUpdateRequest $image_ft_update_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateImageFt'] to see the possible values for this operation
+     * @param  \FlowHunt\Model\VimeoUploadRequest $vimeo_upload_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadGeneratedVideoToVimeo'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\ImageFTResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \FlowHunt\Model\VimeoUploadResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateImageFtWithHttpInfo($ft_id, $workspace_id, $image_ft_update_request, string $contentType = self::contentTypes['updateImageFt'][0])
+    public function uploadGeneratedVideoToVimeoWithHttpInfo($workspace_id, $vimeo_upload_request, string $contentType = self::contentTypes['uploadGeneratedVideoToVimeo'][0])
     {
-        $request = $this->updateImageFtRequest($ft_id, $workspace_id, $image_ft_update_request, $contentType);
+        $request = $this->uploadGeneratedVideoToVimeoRequest($workspace_id, $vimeo_upload_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3371,7 +2426,7 @@ class FineTuningsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\ImageFTResponse',
+                        '\FlowHunt\Model\VimeoUploadResponse',
                         $request,
                         $response,
                     );
@@ -3399,7 +2454,7 @@ class FineTuningsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\ImageFTResponse',
+                '\FlowHunt\Model\VimeoUploadResponse',
                 $request,
                 $response,
             );
@@ -3408,7 +2463,7 @@ class FineTuningsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\FlowHunt\Model\ImageFTResponse',
+                        '\FlowHunt\Model\VimeoUploadResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3429,21 +2484,20 @@ class FineTuningsApi
     }
 
     /**
-     * Operation updateImageFtAsync
+     * Operation uploadGeneratedVideoToVimeoAsync
      *
-     * Update Image Ft
+     * Upload Generated Video To Vimeo
      *
-     * @param  string $ft_id (required)
      * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ImageFTUpdateRequest $image_ft_update_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateImageFt'] to see the possible values for this operation
+     * @param  \FlowHunt\Model\VimeoUploadRequest $vimeo_upload_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadGeneratedVideoToVimeo'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateImageFtAsync($ft_id, $workspace_id, $image_ft_update_request, string $contentType = self::contentTypes['updateImageFt'][0])
+    public function uploadGeneratedVideoToVimeoAsync($workspace_id, $vimeo_upload_request, string $contentType = self::contentTypes['uploadGeneratedVideoToVimeo'][0])
     {
-        return $this->updateImageFtAsyncWithHttpInfo($ft_id, $workspace_id, $image_ft_update_request, $contentType)
+        return $this->uploadGeneratedVideoToVimeoAsyncWithHttpInfo($workspace_id, $vimeo_upload_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3452,22 +2506,21 @@ class FineTuningsApi
     }
 
     /**
-     * Operation updateImageFtAsyncWithHttpInfo
+     * Operation uploadGeneratedVideoToVimeoAsyncWithHttpInfo
      *
-     * Update Image Ft
+     * Upload Generated Video To Vimeo
      *
-     * @param  string $ft_id (required)
      * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ImageFTUpdateRequest $image_ft_update_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateImageFt'] to see the possible values for this operation
+     * @param  \FlowHunt\Model\VimeoUploadRequest $vimeo_upload_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadGeneratedVideoToVimeo'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateImageFtAsyncWithHttpInfo($ft_id, $workspace_id, $image_ft_update_request, string $contentType = self::contentTypes['updateImageFt'][0])
+    public function uploadGeneratedVideoToVimeoAsyncWithHttpInfo($workspace_id, $vimeo_upload_request, string $contentType = self::contentTypes['uploadGeneratedVideoToVimeo'][0])
     {
-        $returnType = '\FlowHunt\Model\ImageFTResponse';
-        $request = $this->updateImageFtRequest($ft_id, $workspace_id, $image_ft_update_request, $contentType);
+        $returnType = '\FlowHunt\Model\VimeoUploadResponse';
+        $request = $this->uploadGeneratedVideoToVimeoRequest($workspace_id, $vimeo_upload_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3506,42 +2559,34 @@ class FineTuningsApi
     }
 
     /**
-     * Create request for operation 'updateImageFt'
+     * Create request for operation 'uploadGeneratedVideoToVimeo'
      *
-     * @param  string $ft_id (required)
      * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ImageFTUpdateRequest $image_ft_update_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateImageFt'] to see the possible values for this operation
+     * @param  \FlowHunt\Model\VimeoUploadRequest $vimeo_upload_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadGeneratedVideoToVimeo'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateImageFtRequest($ft_id, $workspace_id, $image_ft_update_request, string $contentType = self::contentTypes['updateImageFt'][0])
+    public function uploadGeneratedVideoToVimeoRequest($workspace_id, $vimeo_upload_request, string $contentType = self::contentTypes['uploadGeneratedVideoToVimeo'][0])
     {
-
-        // verify the required parameter 'ft_id' is set
-        if ($ft_id === null || (is_array($ft_id) && count($ft_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $ft_id when calling updateImageFt'
-            );
-        }
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling updateImageFt'
+                'Missing the required parameter $workspace_id when calling uploadGeneratedVideoToVimeo'
             );
         }
 
-        // verify the required parameter 'image_ft_update_request' is set
-        if ($image_ft_update_request === null || (is_array($image_ft_update_request) && count($image_ft_update_request) === 0)) {
+        // verify the required parameter 'vimeo_upload_request' is set
+        if ($vimeo_upload_request === null || (is_array($vimeo_upload_request) && count($vimeo_upload_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $image_ft_update_request when calling updateImageFt'
+                'Missing the required parameter $vimeo_upload_request when calling uploadGeneratedVideoToVimeo'
             );
         }
 
 
-        $resourcePath = '/v2/photo_ai/images/{ft_id}';
+        $resourcePath = '/v2/photo_ai/inference/upload-to-vimeo';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -3559,14 +2604,6 @@ class FineTuningsApi
         ) ?? []);
 
 
-        // path params
-        if ($ft_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'ft_id' . '}',
-                ObjectSerializer::toPathValue($ft_id),
-                $resourcePath
-            );
-        }
 
 
         $headers = $this->headerSelector->selectHeaders(
@@ -3576,12 +2613,12 @@ class FineTuningsApi
         );
 
         // for model (json/xml)
-        if (isset($image_ft_update_request)) {
+        if (isset($vimeo_upload_request)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($image_ft_update_request));
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($vimeo_upload_request));
             } else {
-                $httpBody = $image_ft_update_request;
+                $httpBody = $vimeo_upload_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -3631,7 +2668,7 @@ class FineTuningsApi
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
-            'PUT',
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

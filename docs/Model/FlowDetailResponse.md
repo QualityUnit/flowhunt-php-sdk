@@ -10,14 +10,14 @@ Name | Type | Description | Notes
 **detailed_description** | **string** |  | [optional]
 **config** | [**\FlowHunt\Model\FlowConfig**](FlowConfig.md) | Agent configuration |
 **flow_type** | [**\FlowHunt\Model\FlowType**](FlowType.md) | Agent type |
-**executed_at** | **\DateTime** |  | [optional]
+**executed_at** | **string** |  | [optional]
 **category_id** | **string** |  | [optional]
 **branch** | **string** | Agent branch |
 **enable_cache** | **bool** | Enable cache |
 **draft_version_nr** | **int** |  | [optional]
 **prod_version_nr** | **int** |  | [optional]
 **engine_version** | **string** |  | [optional]
-**last_modified** | **\DateTime** |  | [optional]
+**last_modified** | **string** |  | [optional]
 **integration_slugs** | **string[]** |  | [optional]
 **webhook_base_url** | **string** |  | [optional]
 **try_flow_input_placeholder** | **string** |  | [optional]

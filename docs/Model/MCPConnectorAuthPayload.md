@@ -14,5 +14,6 @@ Name | Type | Description | Notes
 **client_secret** | **string** |  | [optional]
 **scope** | **string** |  | [optional]
 **grant_type** | **string** |  | [optional]
+**provider_label** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

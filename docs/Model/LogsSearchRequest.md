@@ -14,5 +14,7 @@ Name | Type | Description | Notes
 **page_size** | **int** | Number of results per page | [optional] [default to 50]
 **sort_by** | **string** | Field to sort results by | [optional] [default to 'created_at']
 **sort_direction** | [**\FlowHunt\Model\SortDirection**](SortDirection.md) | Sort direction (asc or desc) | [optional]
+**cursor_created_at** | **string** |  | [optional]
+**cursor_log_id** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

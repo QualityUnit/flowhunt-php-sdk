@@ -70,10 +70,13 @@ class FlowSessionViewSearchRequest implements ModelInterface, ArrayAccess, \Json
         'flow_name' => 'string',
         'ipaddress_filter' => 'array<string,mixed>',
         'pagination' => '\FlowHunt\Model\Pagination',
+        'stable_session_cursor' => 'bool',
         'positive_feedback' => 'int',
         'negative_feedback' => 'int',
         'error_message' => 'int',
-        'status_filter' => 'string'
+        'status_filter' => 'string',
+        'escalated_filter' => 'bool',
+        'exclude_tags' => 'string[]'
     ];
 
     /**
@@ -97,10 +100,13 @@ class FlowSessionViewSearchRequest implements ModelInterface, ArrayAccess, \Json
         'flow_name' => null,
         'ipaddress_filter' => null,
         'pagination' => null,
+        'stable_session_cursor' => null,
         'positive_feedback' => null,
         'negative_feedback' => null,
         'error_message' => null,
-        'status_filter' => null
+        'status_filter' => null,
+        'escalated_filter' => null,
+        'exclude_tags' => null
     ];
 
     /**
@@ -122,10 +128,13 @@ class FlowSessionViewSearchRequest implements ModelInterface, ArrayAccess, \Json
         'flow_name' => true,
         'ipaddress_filter' => true,
         'pagination' => true,
+        'stable_session_cursor' => false,
         'positive_feedback' => true,
         'negative_feedback' => true,
         'error_message' => true,
-        'status_filter' => true
+        'status_filter' => true,
+        'escalated_filter' => true,
+        'exclude_tags' => true
     ];
 
     /**
@@ -227,10 +236,13 @@ class FlowSessionViewSearchRequest implements ModelInterface, ArrayAccess, \Json
         'flow_name' => 'flow_name',
         'ipaddress_filter' => 'ipaddress_filter',
         'pagination' => 'pagination',
+        'stable_session_cursor' => 'stable_session_cursor',
         'positive_feedback' => 'positive_feedback',
         'negative_feedback' => 'negative_feedback',
         'error_message' => 'error_message',
-        'status_filter' => 'status_filter'
+        'status_filter' => 'status_filter',
+        'escalated_filter' => 'escalated_filter',
+        'exclude_tags' => 'exclude_tags'
     ];
 
     /**
@@ -252,10 +264,13 @@ class FlowSessionViewSearchRequest implements ModelInterface, ArrayAccess, \Json
         'flow_name' => 'setFlowName',
         'ipaddress_filter' => 'setIpaddressFilter',
         'pagination' => 'setPagination',
+        'stable_session_cursor' => 'setStableSessionCursor',
         'positive_feedback' => 'setPositiveFeedback',
         'negative_feedback' => 'setNegativeFeedback',
         'error_message' => 'setErrorMessage',
-        'status_filter' => 'setStatusFilter'
+        'status_filter' => 'setStatusFilter',
+        'escalated_filter' => 'setEscalatedFilter',
+        'exclude_tags' => 'setExcludeTags'
     ];
 
     /**
@@ -277,10 +292,13 @@ class FlowSessionViewSearchRequest implements ModelInterface, ArrayAccess, \Json
         'flow_name' => 'getFlowName',
         'ipaddress_filter' => 'getIpaddressFilter',
         'pagination' => 'getPagination',
+        'stable_session_cursor' => 'getStableSessionCursor',
         'positive_feedback' => 'getPositiveFeedback',
         'negative_feedback' => 'getNegativeFeedback',
         'error_message' => 'getErrorMessage',
-        'status_filter' => 'getStatusFilter'
+        'status_filter' => 'getStatusFilter',
+        'escalated_filter' => 'getEscalatedFilter',
+        'exclude_tags' => 'getExcludeTags'
     ];
 
     /**
@@ -353,10 +371,13 @@ class FlowSessionViewSearchRequest implements ModelInterface, ArrayAccess, \Json
         $this->setIfExists('flow_name', $data ?? [], null);
         $this->setIfExists('ipaddress_filter', $data ?? [], null);
         $this->setIfExists('pagination', $data ?? [], null);
+        $this->setIfExists('stable_session_cursor', $data ?? [], false);
         $this->setIfExists('positive_feedback', $data ?? [], null);
         $this->setIfExists('negative_feedback', $data ?? [], null);
         $this->setIfExists('error_message', $data ?? [], null);
         $this->setIfExists('status_filter', $data ?? [], null);
+        $this->setIfExists('escalated_filter', $data ?? [], null);
+        $this->setIfExists('exclude_tags', $data ?? [], null);
     }
 
     /**
@@ -853,6 +874,33 @@ class FlowSessionViewSearchRequest implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
+     * Gets stable_session_cursor
+     *
+     * @return bool|null
+     */
+    public function getStableSessionCursor()
+    {
+        return $this->container['stable_session_cursor'];
+    }
+
+    /**
+     * Sets stable_session_cursor
+     *
+     * @param bool|null $stable_session_cursor Use session_id as the unique cursor tie-breaker. When enabled, pagination.scroll_id must be the last returned session_id.
+     *
+     * @return self
+     */
+    public function setStableSessionCursor($stable_session_cursor)
+    {
+        if (is_null($stable_session_cursor)) {
+            throw new \InvalidArgumentException('non-nullable stable_session_cursor cannot be null');
+        }
+        $this->container['stable_session_cursor'] = $stable_session_cursor;
+
+        return $this;
+    }
+
+    /**
      * Gets positive_feedback
      *
      * @return int|null
@@ -984,6 +1032,74 @@ class FlowSessionViewSearchRequest implements ModelInterface, ArrayAccess, \Json
             }
         }
         $this->container['status_filter'] = $status_filter;
+
+        return $this;
+    }
+
+    /**
+     * Gets escalated_filter
+     *
+     * @return bool|null
+     */
+    public function getEscalatedFilter()
+    {
+        return $this->container['escalated_filter'];
+    }
+
+    /**
+     * Sets escalated_filter
+     *
+     * @param bool|null $escalated_filter escalated_filter
+     *
+     * @return self
+     */
+    public function setEscalatedFilter($escalated_filter)
+    {
+        if (is_null($escalated_filter)) {
+            array_push($this->openAPINullablesSetToNull, 'escalated_filter');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('escalated_filter', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['escalated_filter'] = $escalated_filter;
+
+        return $this;
+    }
+
+    /**
+     * Gets exclude_tags
+     *
+     * @return string[]|null
+     */
+    public function getExcludeTags()
+    {
+        return $this->container['exclude_tags'];
+    }
+
+    /**
+     * Sets exclude_tags
+     *
+     * @param string[]|null $exclude_tags exclude_tags
+     *
+     * @return self
+     */
+    public function setExcludeTags($exclude_tags)
+    {
+        if (is_null($exclude_tags)) {
+            array_push($this->openAPINullablesSetToNull, 'exclude_tags');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('exclude_tags', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['exclude_tags'] = $exclude_tags;
 
         return $this;
     }

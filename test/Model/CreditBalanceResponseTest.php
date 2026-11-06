@@ -96,4 +96,13 @@ class CreditBalanceResponseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "credit_allowance"
+     */
+    public function testPropertyCreditAllowance()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

@@ -74,6 +74,9 @@ class FlowSessionsApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
+        'applyImprovedPrompt' => [
+            'application/json',
+        ],
         'deleteChatbotSessionView' => [
             'application/json',
         ],
@@ -86,13 +89,25 @@ class FlowSessionsApi
         'getChatbotSessionView' => [
             'application/json',
         ],
+        'getChatbotSessionsCsvExportStatus' => [
+            'application/json',
+        ],
         'getToolCallsChartFeedback' => [
+            'application/json',
+        ],
+        'improvePromptFromHistory' => [
+            'application/json',
+        ],
+        'pollImprovedPrompt' => [
             'application/json',
         ],
         'searchChatbotSessionsView' => [
             'application/json',
         ],
         'searchFlowEvent' => [
+            'application/json',
+        ],
+        'startChatbotSessionsCsvExport' => [
             'application/json',
         ],
         'updateChatbotSessionView' => [
@@ -144,6 +159,337 @@ class FlowSessionsApi
     public function getConfig()
     {
         return $this->config;
+    }
+
+    /**
+     * Operation applyImprovedPrompt
+     *
+     * Apply Improved Prompt
+     *
+     * @param  string $session_id session_id (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  \FlowHunt\Model\ApplyImprovedPromptRequest $apply_improved_prompt_request apply_improved_prompt_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['applyImprovedPrompt'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError
+     */
+    public function applyImprovedPrompt($session_id, $workspace_id, $apply_improved_prompt_request, string $contentType = self::contentTypes['applyImprovedPrompt'][0])
+    {
+        list($response) = $this->applyImprovedPromptWithHttpInfo($session_id, $workspace_id, $apply_improved_prompt_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation applyImprovedPromptWithHttpInfo
+     *
+     * Apply Improved Prompt
+     *
+     * @param  string $session_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\ApplyImprovedPromptRequest $apply_improved_prompt_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['applyImprovedPrompt'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function applyImprovedPromptWithHttpInfo($session_id, $workspace_id, $apply_improved_prompt_request, string $contentType = self::contentTypes['applyImprovedPrompt'][0])
+    {
+        $request = $this->applyImprovedPromptRequest($session_id, $workspace_id, $apply_improved_prompt_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\Completed',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\Completed',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\Completed',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation applyImprovedPromptAsync
+     *
+     * Apply Improved Prompt
+     *
+     * @param  string $session_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\ApplyImprovedPromptRequest $apply_improved_prompt_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['applyImprovedPrompt'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function applyImprovedPromptAsync($session_id, $workspace_id, $apply_improved_prompt_request, string $contentType = self::contentTypes['applyImprovedPrompt'][0])
+    {
+        return $this->applyImprovedPromptAsyncWithHttpInfo($session_id, $workspace_id, $apply_improved_prompt_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation applyImprovedPromptAsyncWithHttpInfo
+     *
+     * Apply Improved Prompt
+     *
+     * @param  string $session_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\ApplyImprovedPromptRequest $apply_improved_prompt_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['applyImprovedPrompt'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function applyImprovedPromptAsyncWithHttpInfo($session_id, $workspace_id, $apply_improved_prompt_request, string $contentType = self::contentTypes['applyImprovedPrompt'][0])
+    {
+        $returnType = '\FlowHunt\Model\Completed';
+        $request = $this->applyImprovedPromptRequest($session_id, $workspace_id, $apply_improved_prompt_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'applyImprovedPrompt'
+     *
+     * @param  string $session_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\ApplyImprovedPromptRequest $apply_improved_prompt_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['applyImprovedPrompt'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function applyImprovedPromptRequest($session_id, $workspace_id, $apply_improved_prompt_request, string $contentType = self::contentTypes['applyImprovedPrompt'][0])
+    {
+
+        // verify the required parameter 'session_id' is set
+        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $session_id when calling applyImprovedPrompt'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling applyImprovedPrompt'
+            );
+        }
+
+        // verify the required parameter 'apply_improved_prompt_request' is set
+        if ($apply_improved_prompt_request === null || (is_array($apply_improved_prompt_request) && count($apply_improved_prompt_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $apply_improved_prompt_request when calling applyImprovedPrompt'
+            );
+        }
+
+
+        $resourcePath = '/v2/chatbots/sessions/{session_id}/improve_prompt/apply';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($session_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'session_id' . '}',
+                ObjectSerializer::toPathValue($session_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($apply_improved_prompt_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($apply_improved_prompt_request));
+            } else {
+                $httpBody = $apply_improved_prompt_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
     }
 
     /**
@@ -464,16 +810,16 @@ class FlowSessionsApi
      * Get Chart Feedback
      *
      * @param  string $workspace_id workspace_id (required)
-     * @param  \FlowHunt\Model\ChartsFeedbackRequest $charts_feedback_request charts_feedback_request (required)
+     * @param  \FlowHunt\Model\SessionChartsRequest $session_charts_request session_charts_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getChartFeedback'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\FeedbackChartResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function getChartFeedback($workspace_id, $charts_feedback_request, string $contentType = self::contentTypes['getChartFeedback'][0])
+    public function getChartFeedback($workspace_id, $session_charts_request, string $contentType = self::contentTypes['getChartFeedback'][0])
     {
-        list($response) = $this->getChartFeedbackWithHttpInfo($workspace_id, $charts_feedback_request, $contentType);
+        list($response) = $this->getChartFeedbackWithHttpInfo($workspace_id, $session_charts_request, $contentType);
         return $response;
     }
 
@@ -483,16 +829,16 @@ class FlowSessionsApi
      * Get Chart Feedback
      *
      * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ChartsFeedbackRequest $charts_feedback_request (required)
+     * @param  \FlowHunt\Model\SessionChartsRequest $session_charts_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getChartFeedback'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\FeedbackChartResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getChartFeedbackWithHttpInfo($workspace_id, $charts_feedback_request, string $contentType = self::contentTypes['getChartFeedback'][0])
+    public function getChartFeedbackWithHttpInfo($workspace_id, $session_charts_request, string $contentType = self::contentTypes['getChartFeedback'][0])
     {
-        $request = $this->getChartFeedbackRequest($workspace_id, $charts_feedback_request, $contentType);
+        $request = $this->getChartFeedbackRequest($workspace_id, $session_charts_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -583,15 +929,15 @@ class FlowSessionsApi
      * Get Chart Feedback
      *
      * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ChartsFeedbackRequest $charts_feedback_request (required)
+     * @param  \FlowHunt\Model\SessionChartsRequest $session_charts_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getChartFeedback'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getChartFeedbackAsync($workspace_id, $charts_feedback_request, string $contentType = self::contentTypes['getChartFeedback'][0])
+    public function getChartFeedbackAsync($workspace_id, $session_charts_request, string $contentType = self::contentTypes['getChartFeedback'][0])
     {
-        return $this->getChartFeedbackAsyncWithHttpInfo($workspace_id, $charts_feedback_request, $contentType)
+        return $this->getChartFeedbackAsyncWithHttpInfo($workspace_id, $session_charts_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -605,16 +951,16 @@ class FlowSessionsApi
      * Get Chart Feedback
      *
      * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ChartsFeedbackRequest $charts_feedback_request (required)
+     * @param  \FlowHunt\Model\SessionChartsRequest $session_charts_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getChartFeedback'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getChartFeedbackAsyncWithHttpInfo($workspace_id, $charts_feedback_request, string $contentType = self::contentTypes['getChartFeedback'][0])
+    public function getChartFeedbackAsyncWithHttpInfo($workspace_id, $session_charts_request, string $contentType = self::contentTypes['getChartFeedback'][0])
     {
         $returnType = '\FlowHunt\Model\FeedbackChartResponse';
-        $request = $this->getChartFeedbackRequest($workspace_id, $charts_feedback_request, $contentType);
+        $request = $this->getChartFeedbackRequest($workspace_id, $session_charts_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -656,13 +1002,13 @@ class FlowSessionsApi
      * Create request for operation 'getChartFeedback'
      *
      * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ChartsFeedbackRequest $charts_feedback_request (required)
+     * @param  \FlowHunt\Model\SessionChartsRequest $session_charts_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getChartFeedback'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getChartFeedbackRequest($workspace_id, $charts_feedback_request, string $contentType = self::contentTypes['getChartFeedback'][0])
+    public function getChartFeedbackRequest($workspace_id, $session_charts_request, string $contentType = self::contentTypes['getChartFeedback'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
@@ -672,10 +1018,10 @@ class FlowSessionsApi
             );
         }
 
-        // verify the required parameter 'charts_feedback_request' is set
-        if ($charts_feedback_request === null || (is_array($charts_feedback_request) && count($charts_feedback_request) === 0)) {
+        // verify the required parameter 'session_charts_request' is set
+        if ($session_charts_request === null || (is_array($session_charts_request) && count($session_charts_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $charts_feedback_request when calling getChartFeedback'
+                'Missing the required parameter $session_charts_request when calling getChartFeedback'
             );
         }
 
@@ -707,12 +1053,12 @@ class FlowSessionsApi
         );
 
         // for model (json/xml)
-        if (isset($charts_feedback_request)) {
+        if (isset($session_charts_request)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($charts_feedback_request));
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($session_charts_request));
             } else {
-                $httpBody = $charts_feedback_request;
+                $httpBody = $session_charts_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -775,16 +1121,16 @@ class FlowSessionsApi
      * Get Chart Session Duration
      *
      * @param  string $workspace_id workspace_id (required)
-     * @param  \FlowHunt\Model\ChartsFeedbackRequest $charts_feedback_request charts_feedback_request (required)
+     * @param  \FlowHunt\Model\SessionChartsRequest $session_charts_request session_charts_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getChartSessionDuration'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\ChartSessionDurationResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function getChartSessionDuration($workspace_id, $charts_feedback_request, string $contentType = self::contentTypes['getChartSessionDuration'][0])
+    public function getChartSessionDuration($workspace_id, $session_charts_request, string $contentType = self::contentTypes['getChartSessionDuration'][0])
     {
-        list($response) = $this->getChartSessionDurationWithHttpInfo($workspace_id, $charts_feedback_request, $contentType);
+        list($response) = $this->getChartSessionDurationWithHttpInfo($workspace_id, $session_charts_request, $contentType);
         return $response;
     }
 
@@ -794,16 +1140,16 @@ class FlowSessionsApi
      * Get Chart Session Duration
      *
      * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ChartsFeedbackRequest $charts_feedback_request (required)
+     * @param  \FlowHunt\Model\SessionChartsRequest $session_charts_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getChartSessionDuration'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\ChartSessionDurationResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getChartSessionDurationWithHttpInfo($workspace_id, $charts_feedback_request, string $contentType = self::contentTypes['getChartSessionDuration'][0])
+    public function getChartSessionDurationWithHttpInfo($workspace_id, $session_charts_request, string $contentType = self::contentTypes['getChartSessionDuration'][0])
     {
-        $request = $this->getChartSessionDurationRequest($workspace_id, $charts_feedback_request, $contentType);
+        $request = $this->getChartSessionDurationRequest($workspace_id, $session_charts_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -894,15 +1240,15 @@ class FlowSessionsApi
      * Get Chart Session Duration
      *
      * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ChartsFeedbackRequest $charts_feedback_request (required)
+     * @param  \FlowHunt\Model\SessionChartsRequest $session_charts_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getChartSessionDuration'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getChartSessionDurationAsync($workspace_id, $charts_feedback_request, string $contentType = self::contentTypes['getChartSessionDuration'][0])
+    public function getChartSessionDurationAsync($workspace_id, $session_charts_request, string $contentType = self::contentTypes['getChartSessionDuration'][0])
     {
-        return $this->getChartSessionDurationAsyncWithHttpInfo($workspace_id, $charts_feedback_request, $contentType)
+        return $this->getChartSessionDurationAsyncWithHttpInfo($workspace_id, $session_charts_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -916,16 +1262,16 @@ class FlowSessionsApi
      * Get Chart Session Duration
      *
      * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ChartsFeedbackRequest $charts_feedback_request (required)
+     * @param  \FlowHunt\Model\SessionChartsRequest $session_charts_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getChartSessionDuration'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getChartSessionDurationAsyncWithHttpInfo($workspace_id, $charts_feedback_request, string $contentType = self::contentTypes['getChartSessionDuration'][0])
+    public function getChartSessionDurationAsyncWithHttpInfo($workspace_id, $session_charts_request, string $contentType = self::contentTypes['getChartSessionDuration'][0])
     {
         $returnType = '\FlowHunt\Model\ChartSessionDurationResponse';
-        $request = $this->getChartSessionDurationRequest($workspace_id, $charts_feedback_request, $contentType);
+        $request = $this->getChartSessionDurationRequest($workspace_id, $session_charts_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -967,13 +1313,13 @@ class FlowSessionsApi
      * Create request for operation 'getChartSessionDuration'
      *
      * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\ChartsFeedbackRequest $charts_feedback_request (required)
+     * @param  \FlowHunt\Model\SessionChartsRequest $session_charts_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getChartSessionDuration'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getChartSessionDurationRequest($workspace_id, $charts_feedback_request, string $contentType = self::contentTypes['getChartSessionDuration'][0])
+    public function getChartSessionDurationRequest($workspace_id, $session_charts_request, string $contentType = self::contentTypes['getChartSessionDuration'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
@@ -983,10 +1329,10 @@ class FlowSessionsApi
             );
         }
 
-        // verify the required parameter 'charts_feedback_request' is set
-        if ($charts_feedback_request === null || (is_array($charts_feedback_request) && count($charts_feedback_request) === 0)) {
+        // verify the required parameter 'session_charts_request' is set
+        if ($session_charts_request === null || (is_array($session_charts_request) && count($session_charts_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $charts_feedback_request when calling getChartSessionDuration'
+                'Missing the required parameter $session_charts_request when calling getChartSessionDuration'
             );
         }
 
@@ -1018,12 +1364,12 @@ class FlowSessionsApi
         );
 
         // for model (json/xml)
-        if (isset($charts_feedback_request)) {
+        if (isset($session_charts_request)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($charts_feedback_request));
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($session_charts_request));
             } else {
-                $httpBody = $charts_feedback_request;
+                $httpBody = $session_charts_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -1393,6 +1739,318 @@ class FlowSessionsApi
     }
 
     /**
+     * Operation getChatbotSessionsCsvExportStatus
+     *
+     * Get Chatbot Sessions Csv Export Status
+     *
+     * @param  string $task_id task_id (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getChatbotSessionsCsvExportStatus'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function getChatbotSessionsCsvExportStatus($task_id, $workspace_id, string $contentType = self::contentTypes['getChatbotSessionsCsvExportStatus'][0])
+    {
+        list($response) = $this->getChatbotSessionsCsvExportStatusWithHttpInfo($task_id, $workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getChatbotSessionsCsvExportStatusWithHttpInfo
+     *
+     * Get Chatbot Sessions Csv Export Status
+     *
+     * @param  string $task_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getChatbotSessionsCsvExportStatus'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getChatbotSessionsCsvExportStatusWithHttpInfo($task_id, $workspace_id, string $contentType = self::contentTypes['getChatbotSessionsCsvExportStatus'][0])
+    {
+        $request = $this->getChatbotSessionsCsvExportStatusRequest($task_id, $workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\TaskResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\TaskResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\TaskResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getChatbotSessionsCsvExportStatusAsync
+     *
+     * Get Chatbot Sessions Csv Export Status
+     *
+     * @param  string $task_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getChatbotSessionsCsvExportStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getChatbotSessionsCsvExportStatusAsync($task_id, $workspace_id, string $contentType = self::contentTypes['getChatbotSessionsCsvExportStatus'][0])
+    {
+        return $this->getChatbotSessionsCsvExportStatusAsyncWithHttpInfo($task_id, $workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getChatbotSessionsCsvExportStatusAsyncWithHttpInfo
+     *
+     * Get Chatbot Sessions Csv Export Status
+     *
+     * @param  string $task_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getChatbotSessionsCsvExportStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getChatbotSessionsCsvExportStatusAsyncWithHttpInfo($task_id, $workspace_id, string $contentType = self::contentTypes['getChatbotSessionsCsvExportStatus'][0])
+    {
+        $returnType = '\FlowHunt\Model\TaskResponse';
+        $request = $this->getChatbotSessionsCsvExportStatusRequest($task_id, $workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getChatbotSessionsCsvExportStatus'
+     *
+     * @param  string $task_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getChatbotSessionsCsvExportStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getChatbotSessionsCsvExportStatusRequest($task_id, $workspace_id, string $contentType = self::contentTypes['getChatbotSessionsCsvExportStatus'][0])
+    {
+
+        // verify the required parameter 'task_id' is set
+        if ($task_id === null || (is_array($task_id) && count($task_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $task_id when calling getChatbotSessionsCsvExportStatus'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling getChatbotSessionsCsvExportStatus'
+            );
+        }
+
+
+        $resourcePath = '/v2/chatbots/sessions/search/export-csv/{task_id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($task_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'task_id' . '}',
+                ObjectSerializer::toPathValue($task_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation getToolCallsChartFeedback
      *
      * Get Tool Calls Chart Feedback
@@ -1647,6 +2305,668 @@ class FlowSessionsApi
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($charts_feedback_request));
             } else {
                 $httpBody = $charts_feedback_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation improvePromptFromHistory
+     *
+     * Improve Prompt From History
+     *
+     * @param  string $session_id session_id (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  \FlowHunt\Model\ImprovePromptFromHistoryRequest $improve_prompt_from_history_request improve_prompt_from_history_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['improvePromptFromHistory'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\ImprovedPromptFromHistoryResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function improvePromptFromHistory($session_id, $workspace_id, $improve_prompt_from_history_request, string $contentType = self::contentTypes['improvePromptFromHistory'][0])
+    {
+        list($response) = $this->improvePromptFromHistoryWithHttpInfo($session_id, $workspace_id, $improve_prompt_from_history_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation improvePromptFromHistoryWithHttpInfo
+     *
+     * Improve Prompt From History
+     *
+     * @param  string $session_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\ImprovePromptFromHistoryRequest $improve_prompt_from_history_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['improvePromptFromHistory'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\ImprovedPromptFromHistoryResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function improvePromptFromHistoryWithHttpInfo($session_id, $workspace_id, $improve_prompt_from_history_request, string $contentType = self::contentTypes['improvePromptFromHistory'][0])
+    {
+        $request = $this->improvePromptFromHistoryRequest($session_id, $workspace_id, $improve_prompt_from_history_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\ImprovedPromptFromHistoryResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\ImprovedPromptFromHistoryResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\ImprovedPromptFromHistoryResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation improvePromptFromHistoryAsync
+     *
+     * Improve Prompt From History
+     *
+     * @param  string $session_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\ImprovePromptFromHistoryRequest $improve_prompt_from_history_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['improvePromptFromHistory'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function improvePromptFromHistoryAsync($session_id, $workspace_id, $improve_prompt_from_history_request, string $contentType = self::contentTypes['improvePromptFromHistory'][0])
+    {
+        return $this->improvePromptFromHistoryAsyncWithHttpInfo($session_id, $workspace_id, $improve_prompt_from_history_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation improvePromptFromHistoryAsyncWithHttpInfo
+     *
+     * Improve Prompt From History
+     *
+     * @param  string $session_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\ImprovePromptFromHistoryRequest $improve_prompt_from_history_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['improvePromptFromHistory'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function improvePromptFromHistoryAsyncWithHttpInfo($session_id, $workspace_id, $improve_prompt_from_history_request, string $contentType = self::contentTypes['improvePromptFromHistory'][0])
+    {
+        $returnType = '\FlowHunt\Model\ImprovedPromptFromHistoryResponse';
+        $request = $this->improvePromptFromHistoryRequest($session_id, $workspace_id, $improve_prompt_from_history_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'improvePromptFromHistory'
+     *
+     * @param  string $session_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\ImprovePromptFromHistoryRequest $improve_prompt_from_history_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['improvePromptFromHistory'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function improvePromptFromHistoryRequest($session_id, $workspace_id, $improve_prompt_from_history_request, string $contentType = self::contentTypes['improvePromptFromHistory'][0])
+    {
+
+        // verify the required parameter 'session_id' is set
+        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $session_id when calling improvePromptFromHistory'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling improvePromptFromHistory'
+            );
+        }
+
+        // verify the required parameter 'improve_prompt_from_history_request' is set
+        if ($improve_prompt_from_history_request === null || (is_array($improve_prompt_from_history_request) && count($improve_prompt_from_history_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $improve_prompt_from_history_request when calling improvePromptFromHistory'
+            );
+        }
+
+
+        $resourcePath = '/v2/chatbots/sessions/{session_id}/improve_prompt';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($session_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'session_id' . '}',
+                ObjectSerializer::toPathValue($session_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($improve_prompt_from_history_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($improve_prompt_from_history_request));
+            } else {
+                $httpBody = $improve_prompt_from_history_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation pollImprovedPrompt
+     *
+     * Poll Improved Prompt
+     *
+     * @param  string $session_id session_id (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  \FlowHunt\Model\PollImprovedPromptRequest $poll_improved_prompt_request poll_improved_prompt_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollImprovedPrompt'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\ImprovedPromptFromHistoryResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function pollImprovedPrompt($session_id, $workspace_id, $poll_improved_prompt_request, string $contentType = self::contentTypes['pollImprovedPrompt'][0])
+    {
+        list($response) = $this->pollImprovedPromptWithHttpInfo($session_id, $workspace_id, $poll_improved_prompt_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation pollImprovedPromptWithHttpInfo
+     *
+     * Poll Improved Prompt
+     *
+     * @param  string $session_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\PollImprovedPromptRequest $poll_improved_prompt_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollImprovedPrompt'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\ImprovedPromptFromHistoryResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function pollImprovedPromptWithHttpInfo($session_id, $workspace_id, $poll_improved_prompt_request, string $contentType = self::contentTypes['pollImprovedPrompt'][0])
+    {
+        $request = $this->pollImprovedPromptRequest($session_id, $workspace_id, $poll_improved_prompt_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\ImprovedPromptFromHistoryResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\ImprovedPromptFromHistoryResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\ImprovedPromptFromHistoryResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation pollImprovedPromptAsync
+     *
+     * Poll Improved Prompt
+     *
+     * @param  string $session_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\PollImprovedPromptRequest $poll_improved_prompt_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollImprovedPrompt'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pollImprovedPromptAsync($session_id, $workspace_id, $poll_improved_prompt_request, string $contentType = self::contentTypes['pollImprovedPrompt'][0])
+    {
+        return $this->pollImprovedPromptAsyncWithHttpInfo($session_id, $workspace_id, $poll_improved_prompt_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation pollImprovedPromptAsyncWithHttpInfo
+     *
+     * Poll Improved Prompt
+     *
+     * @param  string $session_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\PollImprovedPromptRequest $poll_improved_prompt_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollImprovedPrompt'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pollImprovedPromptAsyncWithHttpInfo($session_id, $workspace_id, $poll_improved_prompt_request, string $contentType = self::contentTypes['pollImprovedPrompt'][0])
+    {
+        $returnType = '\FlowHunt\Model\ImprovedPromptFromHistoryResponse';
+        $request = $this->pollImprovedPromptRequest($session_id, $workspace_id, $poll_improved_prompt_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'pollImprovedPrompt'
+     *
+     * @param  string $session_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\PollImprovedPromptRequest $poll_improved_prompt_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollImprovedPrompt'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function pollImprovedPromptRequest($session_id, $workspace_id, $poll_improved_prompt_request, string $contentType = self::contentTypes['pollImprovedPrompt'][0])
+    {
+
+        // verify the required parameter 'session_id' is set
+        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $session_id when calling pollImprovedPrompt'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling pollImprovedPrompt'
+            );
+        }
+
+        // verify the required parameter 'poll_improved_prompt_request' is set
+        if ($poll_improved_prompt_request === null || (is_array($poll_improved_prompt_request) && count($poll_improved_prompt_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $poll_improved_prompt_request when calling pollImprovedPrompt'
+            );
+        }
+
+
+        $resourcePath = '/v2/chatbots/sessions/{session_id}/improve_prompt/status';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($session_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'session_id' . '}',
+                ObjectSerializer::toPathValue($session_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($poll_improved_prompt_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($poll_improved_prompt_request));
+            } else {
+                $httpBody = $poll_improved_prompt_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -2269,6 +3589,317 @@ class FlowSessionsApi
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_events_search_request));
             } else {
                 $httpBody = $flow_events_search_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation startChatbotSessionsCsvExport
+     *
+     * Start Chatbot Sessions Csv Export
+     *
+     * @param  string $workspace_id workspace_id (required)
+     * @param  \FlowHunt\Model\FlowSessionViewExportRequest $flow_session_view_export_request flow_session_view_export_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startChatbotSessionsCsvExport'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function startChatbotSessionsCsvExport($workspace_id, $flow_session_view_export_request, string $contentType = self::contentTypes['startChatbotSessionsCsvExport'][0])
+    {
+        list($response) = $this->startChatbotSessionsCsvExportWithHttpInfo($workspace_id, $flow_session_view_export_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation startChatbotSessionsCsvExportWithHttpInfo
+     *
+     * Start Chatbot Sessions Csv Export
+     *
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowSessionViewExportRequest $flow_session_view_export_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startChatbotSessionsCsvExport'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function startChatbotSessionsCsvExportWithHttpInfo($workspace_id, $flow_session_view_export_request, string $contentType = self::contentTypes['startChatbotSessionsCsvExport'][0])
+    {
+        $request = $this->startChatbotSessionsCsvExportRequest($workspace_id, $flow_session_view_export_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\TaskResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\TaskResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\TaskResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation startChatbotSessionsCsvExportAsync
+     *
+     * Start Chatbot Sessions Csv Export
+     *
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowSessionViewExportRequest $flow_session_view_export_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startChatbotSessionsCsvExport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function startChatbotSessionsCsvExportAsync($workspace_id, $flow_session_view_export_request, string $contentType = self::contentTypes['startChatbotSessionsCsvExport'][0])
+    {
+        return $this->startChatbotSessionsCsvExportAsyncWithHttpInfo($workspace_id, $flow_session_view_export_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation startChatbotSessionsCsvExportAsyncWithHttpInfo
+     *
+     * Start Chatbot Sessions Csv Export
+     *
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowSessionViewExportRequest $flow_session_view_export_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startChatbotSessionsCsvExport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function startChatbotSessionsCsvExportAsyncWithHttpInfo($workspace_id, $flow_session_view_export_request, string $contentType = self::contentTypes['startChatbotSessionsCsvExport'][0])
+    {
+        $returnType = '\FlowHunt\Model\TaskResponse';
+        $request = $this->startChatbotSessionsCsvExportRequest($workspace_id, $flow_session_view_export_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'startChatbotSessionsCsvExport'
+     *
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowSessionViewExportRequest $flow_session_view_export_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startChatbotSessionsCsvExport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function startChatbotSessionsCsvExportRequest($workspace_id, $flow_session_view_export_request, string $contentType = self::contentTypes['startChatbotSessionsCsvExport'][0])
+    {
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling startChatbotSessionsCsvExport'
+            );
+        }
+
+        // verify the required parameter 'flow_session_view_export_request' is set
+        if ($flow_session_view_export_request === null || (is_array($flow_session_view_export_request) && count($flow_session_view_export_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $flow_session_view_export_request when calling startChatbotSessionsCsvExport'
+            );
+        }
+
+
+        $resourcePath = '/v2/chatbots/sessions/search/export-csv';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($flow_session_view_export_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_session_view_export_request));
+            } else {
+                $httpBody = $flow_session_view_export_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {

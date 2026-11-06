@@ -4081,6 +4081,7 @@ class SERPApi
      *
      * Serp Volumes Pingback
      *
+     * @param  string $token token (required)
      * @param  string $id id (required)
      * @param  string $tag tag (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['serpVolumesPingback'] to see the possible values for this operation
@@ -4089,9 +4090,9 @@ class SERPApi
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function serpVolumesPingback($id, $tag, string $contentType = self::contentTypes['serpVolumesPingback'][0])
+    public function serpVolumesPingback($token, $id, $tag, string $contentType = self::contentTypes['serpVolumesPingback'][0])
     {
-        list($response) = $this->serpVolumesPingbackWithHttpInfo($id, $tag, $contentType);
+        list($response) = $this->serpVolumesPingbackWithHttpInfo($token, $id, $tag, $contentType);
         return $response;
     }
 
@@ -4100,6 +4101,7 @@ class SERPApi
      *
      * Serp Volumes Pingback
      *
+     * @param  string $token (required)
      * @param  string $id (required)
      * @param  string $tag (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['serpVolumesPingback'] to see the possible values for this operation
@@ -4108,9 +4110,9 @@ class SERPApi
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function serpVolumesPingbackWithHttpInfo($id, $tag, string $contentType = self::contentTypes['serpVolumesPingback'][0])
+    public function serpVolumesPingbackWithHttpInfo($token, $id, $tag, string $contentType = self::contentTypes['serpVolumesPingback'][0])
     {
-        $request = $this->serpVolumesPingbackRequest($id, $tag, $contentType);
+        $request = $this->serpVolumesPingbackRequest($token, $id, $tag, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4200,6 +4202,7 @@ class SERPApi
      *
      * Serp Volumes Pingback
      *
+     * @param  string $token (required)
      * @param  string $id (required)
      * @param  string $tag (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['serpVolumesPingback'] to see the possible values for this operation
@@ -4207,9 +4210,9 @@ class SERPApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function serpVolumesPingbackAsync($id, $tag, string $contentType = self::contentTypes['serpVolumesPingback'][0])
+    public function serpVolumesPingbackAsync($token, $id, $tag, string $contentType = self::contentTypes['serpVolumesPingback'][0])
     {
-        return $this->serpVolumesPingbackAsyncWithHttpInfo($id, $tag, $contentType)
+        return $this->serpVolumesPingbackAsyncWithHttpInfo($token, $id, $tag, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4222,6 +4225,7 @@ class SERPApi
      *
      * Serp Volumes Pingback
      *
+     * @param  string $token (required)
      * @param  string $id (required)
      * @param  string $tag (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['serpVolumesPingback'] to see the possible values for this operation
@@ -4229,10 +4233,10 @@ class SERPApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function serpVolumesPingbackAsyncWithHttpInfo($id, $tag, string $contentType = self::contentTypes['serpVolumesPingback'][0])
+    public function serpVolumesPingbackAsyncWithHttpInfo($token, $id, $tag, string $contentType = self::contentTypes['serpVolumesPingback'][0])
     {
         $returnType = '\FlowHunt\Model\TaskResponse';
-        $request = $this->serpVolumesPingbackRequest($id, $tag, $contentType);
+        $request = $this->serpVolumesPingbackRequest($token, $id, $tag, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4273,6 +4277,7 @@ class SERPApi
     /**
      * Create request for operation 'serpVolumesPingback'
      *
+     * @param  string $token (required)
      * @param  string $id (required)
      * @param  string $tag (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['serpVolumesPingback'] to see the possible values for this operation
@@ -4280,8 +4285,15 @@ class SERPApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function serpVolumesPingbackRequest($id, $tag, string $contentType = self::contentTypes['serpVolumesPingback'][0])
+    public function serpVolumesPingbackRequest($token, $id, $tag, string $contentType = self::contentTypes['serpVolumesPingback'][0])
     {
+
+        // verify the required parameter 'token' is set
+        if ($token === null || (is_array($token) && count($token) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $token when calling serpVolumesPingback'
+            );
+        }
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -4298,7 +4310,7 @@ class SERPApi
         }
 
 
-        $resourcePath = '/v2/serp/serp/volumes/pingback/{id}/{tag}';
+        $resourcePath = '/v2/serp/serp/volumes/pingback/{token}/{id}/{tag}';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -4307,6 +4319,14 @@ class SERPApi
 
 
 
+        // path params
+        if ($token !== null) {
+            $resourcePath = str_replace(
+                '{' . 'token' . '}',
+                ObjectSerializer::toPathValue($token),
+                $resourcePath
+            );
+        }
         // path params
         if ($id !== null) {
             $resourcePath = str_replace(

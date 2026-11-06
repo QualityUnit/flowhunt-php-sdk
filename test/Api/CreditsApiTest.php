@@ -84,12 +84,36 @@ class CreditsApiTest extends TestCase
     }
 
     /**
+     * Test case for getCreditSettings
+     *
+     * Get Credit Settings.
+     *
+     */
+    public function testGetCreditSettings()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getDailyChartData
      *
      * Get Daily Chart Data.
      *
      */
     public function testGetDailyChartData()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getDailyFlowChartData
+     *
+     * Get Daily Flow Chart Data.
+     *
+     */
+    public function testGetDailyFlowChartData()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -126,6 +150,30 @@ class CreditsApiTest extends TestCase
      *
      */
     public function testSearchDailyCreditTransactions()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for updateAutoRecharge
+     *
+     * Update Auto Recharge.
+     *
+     */
+    public function testUpdateAutoRecharge()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for updateCreditAlert
+     *
+     * Update Credit Alert.
+     *
+     */
+    public function testUpdateCreditAlert()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

@@ -77,7 +77,13 @@ class CreditsApi
         'getCreditBalance' => [
             'application/json',
         ],
+        'getCreditSettings' => [
+            'application/json',
+        ],
         'getDailyChartData' => [
+            'application/json',
+        ],
+        'getDailyFlowChartData' => [
             'application/json',
         ],
         'getWorkspaceCreditBalance' => [
@@ -87,6 +93,12 @@ class CreditsApi
             'application/json',
         ],
         'searchDailyCreditTransactions' => [
+            'application/json',
+        ],
+        'updateAutoRecharge' => [
+            'application/json',
+        ],
+        'updateCreditAlert' => [
             'application/json',
         ],
     ];
@@ -395,6 +407,263 @@ class CreditsApi
     }
 
     /**
+     * Operation getCreditSettings
+     *
+     * Get Credit Settings
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCreditSettings'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\CreditSettingsResponse
+     */
+    public function getCreditSettings(string $contentType = self::contentTypes['getCreditSettings'][0])
+    {
+        list($response) = $this->getCreditSettingsWithHttpInfo($contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getCreditSettingsWithHttpInfo
+     *
+     * Get Credit Settings
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCreditSettings'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\CreditSettingsResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getCreditSettingsWithHttpInfo(string $contentType = self::contentTypes['getCreditSettings'][0])
+    {
+        $request = $this->getCreditSettingsRequest($contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\CreditSettingsResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\CreditSettingsResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\CreditSettingsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getCreditSettingsAsync
+     *
+     * Get Credit Settings
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCreditSettings'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getCreditSettingsAsync(string $contentType = self::contentTypes['getCreditSettings'][0])
+    {
+        return $this->getCreditSettingsAsyncWithHttpInfo($contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getCreditSettingsAsyncWithHttpInfo
+     *
+     * Get Credit Settings
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCreditSettings'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getCreditSettingsAsyncWithHttpInfo(string $contentType = self::contentTypes['getCreditSettings'][0])
+    {
+        $returnType = '\FlowHunt\Model\CreditSettingsResponse';
+        $request = $this->getCreditSettingsRequest($contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getCreditSettings'
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCreditSettings'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getCreditSettingsRequest(string $contentType = self::contentTypes['getCreditSettings'][0])
+    {
+
+
+        $resourcePath = '/v2/credits/settings';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation getDailyChartData
      *
      * Get Daily Chart Data
@@ -617,6 +886,317 @@ class CreditsApi
 
 
         $resourcePath = '/v2/credits/daily/chart';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($credit_daily_chart_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($credit_daily_chart_request));
+            } else {
+                $httpBody = $credit_daily_chart_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getDailyFlowChartData
+     *
+     * Get Daily Flow Chart Data
+     *
+     * @param  string $workspace_id workspace_id (required)
+     * @param  \FlowHunt\Model\CreditDailyChartRequest $credit_daily_chart_request credit_daily_chart_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDailyFlowChartData'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\CreditDailyFlowChartResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function getDailyFlowChartData($workspace_id, $credit_daily_chart_request, string $contentType = self::contentTypes['getDailyFlowChartData'][0])
+    {
+        list($response) = $this->getDailyFlowChartDataWithHttpInfo($workspace_id, $credit_daily_chart_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getDailyFlowChartDataWithHttpInfo
+     *
+     * Get Daily Flow Chart Data
+     *
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\CreditDailyChartRequest $credit_daily_chart_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDailyFlowChartData'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\CreditDailyFlowChartResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getDailyFlowChartDataWithHttpInfo($workspace_id, $credit_daily_chart_request, string $contentType = self::contentTypes['getDailyFlowChartData'][0])
+    {
+        $request = $this->getDailyFlowChartDataRequest($workspace_id, $credit_daily_chart_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\CreditDailyFlowChartResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\CreditDailyFlowChartResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\CreditDailyFlowChartResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getDailyFlowChartDataAsync
+     *
+     * Get Daily Flow Chart Data
+     *
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\CreditDailyChartRequest $credit_daily_chart_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDailyFlowChartData'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getDailyFlowChartDataAsync($workspace_id, $credit_daily_chart_request, string $contentType = self::contentTypes['getDailyFlowChartData'][0])
+    {
+        return $this->getDailyFlowChartDataAsyncWithHttpInfo($workspace_id, $credit_daily_chart_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getDailyFlowChartDataAsyncWithHttpInfo
+     *
+     * Get Daily Flow Chart Data
+     *
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\CreditDailyChartRequest $credit_daily_chart_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDailyFlowChartData'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getDailyFlowChartDataAsyncWithHttpInfo($workspace_id, $credit_daily_chart_request, string $contentType = self::contentTypes['getDailyFlowChartData'][0])
+    {
+        $returnType = '\FlowHunt\Model\CreditDailyFlowChartResponse';
+        $request = $this->getDailyFlowChartDataRequest($workspace_id, $credit_daily_chart_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getDailyFlowChartData'
+     *
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\CreditDailyChartRequest $credit_daily_chart_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDailyFlowChartData'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getDailyFlowChartDataRequest($workspace_id, $credit_daily_chart_request, string $contentType = self::contentTypes['getDailyFlowChartData'][0])
+    {
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling getDailyFlowChartData'
+            );
+        }
+
+        // verify the required parameter 'credit_daily_chart_request' is set
+        if ($credit_daily_chart_request === null || (is_array($credit_daily_chart_request) && count($credit_daily_chart_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $credit_daily_chart_request when calling getDailyFlowChartData'
+            );
+        }
+
+
+        $resourcePath = '/v2/credits/daily/flow_chart';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -1613,6 +2193,586 @@ class CreditsApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateAutoRecharge
+     *
+     * Update Auto Recharge
+     *
+     * @param  \FlowHunt\Model\AutoRechargeSettingsRequest $auto_recharge_settings_request auto_recharge_settings_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAutoRecharge'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\CreditSettingsResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function updateAutoRecharge($auto_recharge_settings_request, string $contentType = self::contentTypes['updateAutoRecharge'][0])
+    {
+        list($response) = $this->updateAutoRechargeWithHttpInfo($auto_recharge_settings_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateAutoRechargeWithHttpInfo
+     *
+     * Update Auto Recharge
+     *
+     * @param  \FlowHunt\Model\AutoRechargeSettingsRequest $auto_recharge_settings_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAutoRecharge'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\CreditSettingsResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateAutoRechargeWithHttpInfo($auto_recharge_settings_request, string $contentType = self::contentTypes['updateAutoRecharge'][0])
+    {
+        $request = $this->updateAutoRechargeRequest($auto_recharge_settings_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\CreditSettingsResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\CreditSettingsResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\CreditSettingsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateAutoRechargeAsync
+     *
+     * Update Auto Recharge
+     *
+     * @param  \FlowHunt\Model\AutoRechargeSettingsRequest $auto_recharge_settings_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAutoRecharge'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateAutoRechargeAsync($auto_recharge_settings_request, string $contentType = self::contentTypes['updateAutoRecharge'][0])
+    {
+        return $this->updateAutoRechargeAsyncWithHttpInfo($auto_recharge_settings_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateAutoRechargeAsyncWithHttpInfo
+     *
+     * Update Auto Recharge
+     *
+     * @param  \FlowHunt\Model\AutoRechargeSettingsRequest $auto_recharge_settings_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAutoRecharge'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateAutoRechargeAsyncWithHttpInfo($auto_recharge_settings_request, string $contentType = self::contentTypes['updateAutoRecharge'][0])
+    {
+        $returnType = '\FlowHunt\Model\CreditSettingsResponse';
+        $request = $this->updateAutoRechargeRequest($auto_recharge_settings_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateAutoRecharge'
+     *
+     * @param  \FlowHunt\Model\AutoRechargeSettingsRequest $auto_recharge_settings_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAutoRecharge'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateAutoRechargeRequest($auto_recharge_settings_request, string $contentType = self::contentTypes['updateAutoRecharge'][0])
+    {
+
+        // verify the required parameter 'auto_recharge_settings_request' is set
+        if ($auto_recharge_settings_request === null || (is_array($auto_recharge_settings_request) && count($auto_recharge_settings_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $auto_recharge_settings_request when calling updateAutoRecharge'
+            );
+        }
+
+
+        $resourcePath = '/v2/credits/auto-recharge';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($auto_recharge_settings_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($auto_recharge_settings_request));
+            } else {
+                $httpBody = $auto_recharge_settings_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateCreditAlert
+     *
+     * Update Credit Alert
+     *
+     * @param  \FlowHunt\Model\CreditAlertSettingsRequest $credit_alert_settings_request credit_alert_settings_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateCreditAlert'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\CreditSettingsResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function updateCreditAlert($credit_alert_settings_request, string $contentType = self::contentTypes['updateCreditAlert'][0])
+    {
+        list($response) = $this->updateCreditAlertWithHttpInfo($credit_alert_settings_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateCreditAlertWithHttpInfo
+     *
+     * Update Credit Alert
+     *
+     * @param  \FlowHunt\Model\CreditAlertSettingsRequest $credit_alert_settings_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateCreditAlert'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\CreditSettingsResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateCreditAlertWithHttpInfo($credit_alert_settings_request, string $contentType = self::contentTypes['updateCreditAlert'][0])
+    {
+        $request = $this->updateCreditAlertRequest($credit_alert_settings_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\CreditSettingsResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\CreditSettingsResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\CreditSettingsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateCreditAlertAsync
+     *
+     * Update Credit Alert
+     *
+     * @param  \FlowHunt\Model\CreditAlertSettingsRequest $credit_alert_settings_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateCreditAlert'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateCreditAlertAsync($credit_alert_settings_request, string $contentType = self::contentTypes['updateCreditAlert'][0])
+    {
+        return $this->updateCreditAlertAsyncWithHttpInfo($credit_alert_settings_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateCreditAlertAsyncWithHttpInfo
+     *
+     * Update Credit Alert
+     *
+     * @param  \FlowHunt\Model\CreditAlertSettingsRequest $credit_alert_settings_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateCreditAlert'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateCreditAlertAsyncWithHttpInfo($credit_alert_settings_request, string $contentType = self::contentTypes['updateCreditAlert'][0])
+    {
+        $returnType = '\FlowHunt\Model\CreditSettingsResponse';
+        $request = $this->updateCreditAlertRequest($credit_alert_settings_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateCreditAlert'
+     *
+     * @param  \FlowHunt\Model\CreditAlertSettingsRequest $credit_alert_settings_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateCreditAlert'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateCreditAlertRequest($credit_alert_settings_request, string $contentType = self::contentTypes['updateCreditAlert'][0])
+    {
+
+        // verify the required parameter 'credit_alert_settings_request' is set
+        if ($credit_alert_settings_request === null || (is_array($credit_alert_settings_request) && count($credit_alert_settings_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $credit_alert_settings_request when calling updateCreditAlert'
+            );
+        }
+
+
+        $resourcePath = '/v2/credits/alert';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($credit_alert_settings_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($credit_alert_settings_request));
+            } else {
+                $httpBody = $credit_alert_settings_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

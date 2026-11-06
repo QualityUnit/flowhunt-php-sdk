@@ -116,16 +116,22 @@ class FlowBatchApi
         'executeRow_0' => [
             'application/json',
         ],
-        'exportCsv' => [
+        'exportXlsx' => [
             'application/json',
         ],
-        'exportCsv_0' => [
+        'exportXlsx_0' => [
             'application/json',
         ],
         'getBatchRun' => [
             'application/json',
         ],
         'getBatchRun_0' => [
+            'application/json',
+        ],
+        'getExportCsvStatus' => [
+            'application/json',
+        ],
+        'getExportCsvStatus_0' => [
             'application/json',
         ],
         'getExportZipStatus' => [
@@ -150,6 +156,12 @@ class FlowBatchApi
             'application/json',
         ],
         'searchBatchRun_0' => [
+            'application/json',
+        ],
+        'startExportCsv' => [
+            'application/json',
+        ],
+        'startExportCsv_0' => [
             'application/json',
         ],
         'startExportZip' => [
@@ -2970,16 +2982,16 @@ class FlowBatchApi
      * @param  string $flow_id flow_id (required)
      * @param  string $batch_run_id batch_run_id (required)
      * @param  string $workspace_id workspace_id (required)
-     * @param  bool|null $rerun_all rerun_all (optional, default to false)
+     * @param  \FlowHunt\Model\FlowBatchExecuteRequest $flow_batch_execute_request flow_batch_execute_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['executeBatch'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\FlowBatchRunResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function executeBatch($flow_id, $batch_run_id, $workspace_id, $rerun_all = false, string $contentType = self::contentTypes['executeBatch'][0])
+    public function executeBatch($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, string $contentType = self::contentTypes['executeBatch'][0])
     {
-        list($response) = $this->executeBatchWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $rerun_all, $contentType);
+        list($response) = $this->executeBatchWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, $contentType);
         return $response;
     }
 
@@ -2991,16 +3003,16 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  bool|null $rerun_all (optional, default to false)
+     * @param  \FlowHunt\Model\FlowBatchExecuteRequest $flow_batch_execute_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['executeBatch'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\FlowBatchRunResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function executeBatchWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $rerun_all = false, string $contentType = self::contentTypes['executeBatch'][0])
+    public function executeBatchWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, string $contentType = self::contentTypes['executeBatch'][0])
     {
-        $request = $this->executeBatchRequest($flow_id, $batch_run_id, $workspace_id, $rerun_all, $contentType);
+        $request = $this->executeBatchRequest($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3093,15 +3105,15 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  bool|null $rerun_all (optional, default to false)
+     * @param  \FlowHunt\Model\FlowBatchExecuteRequest $flow_batch_execute_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['executeBatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function executeBatchAsync($flow_id, $batch_run_id, $workspace_id, $rerun_all = false, string $contentType = self::contentTypes['executeBatch'][0])
+    public function executeBatchAsync($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, string $contentType = self::contentTypes['executeBatch'][0])
     {
-        return $this->executeBatchAsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $rerun_all, $contentType)
+        return $this->executeBatchAsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3117,16 +3129,16 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  bool|null $rerun_all (optional, default to false)
+     * @param  \FlowHunt\Model\FlowBatchExecuteRequest $flow_batch_execute_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['executeBatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function executeBatchAsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $rerun_all = false, string $contentType = self::contentTypes['executeBatch'][0])
+    public function executeBatchAsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, string $contentType = self::contentTypes['executeBatch'][0])
     {
         $returnType = '\FlowHunt\Model\FlowBatchRunResponse';
-        $request = $this->executeBatchRequest($flow_id, $batch_run_id, $workspace_id, $rerun_all, $contentType);
+        $request = $this->executeBatchRequest($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3170,13 +3182,13 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  bool|null $rerun_all (optional, default to false)
+     * @param  \FlowHunt\Model\FlowBatchExecuteRequest $flow_batch_execute_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['executeBatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function executeBatchRequest($flow_id, $batch_run_id, $workspace_id, $rerun_all = false, string $contentType = self::contentTypes['executeBatch'][0])
+    public function executeBatchRequest($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, string $contentType = self::contentTypes['executeBatch'][0])
     {
 
         // verify the required parameter 'flow_id' is set
@@ -3200,6 +3212,12 @@ class FlowBatchApi
             );
         }
 
+        // verify the required parameter 'flow_batch_execute_request' is set
+        if ($flow_batch_execute_request === null || (is_array($flow_batch_execute_request) && count($flow_batch_execute_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $flow_batch_execute_request when calling executeBatch'
+            );
+        }
 
 
         $resourcePath = '/v2/flows/{flow_id}/batch/{batch_run_id}/execute';
@@ -3217,15 +3235,6 @@ class FlowBatchApi
             'form', // style
             true, // explode
             true // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $rerun_all,
-            'rerun_all', // param base name
-            'boolean', // openApiType
-            'form', // style
-            true, // explode
-            false // required
         ) ?? []);
 
 
@@ -3254,7 +3263,14 @@ class FlowBatchApi
         );
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($flow_batch_execute_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_batch_execute_request));
+            } else {
+                $httpBody = $flow_batch_execute_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3317,16 +3333,16 @@ class FlowBatchApi
      * @param  string $flow_id flow_id (required)
      * @param  string $batch_run_id batch_run_id (required)
      * @param  string $workspace_id workspace_id (required)
-     * @param  bool|null $rerun_all rerun_all (optional, default to false)
+     * @param  \FlowHunt\Model\FlowBatchExecuteRequest $flow_batch_execute_request flow_batch_execute_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['executeBatch_0'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\FlowBatchRunResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function executeBatch_0($flow_id, $batch_run_id, $workspace_id, $rerun_all = false, string $contentType = self::contentTypes['executeBatch_0'][0])
+    public function executeBatch_0($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, string $contentType = self::contentTypes['executeBatch_0'][0])
     {
-        list($response) = $this->executeBatch_0WithHttpInfo($flow_id, $batch_run_id, $workspace_id, $rerun_all, $contentType);
+        list($response) = $this->executeBatch_0WithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, $contentType);
         return $response;
     }
 
@@ -3338,16 +3354,16 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  bool|null $rerun_all (optional, default to false)
+     * @param  \FlowHunt\Model\FlowBatchExecuteRequest $flow_batch_execute_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['executeBatch_0'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\FlowBatchRunResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function executeBatch_0WithHttpInfo($flow_id, $batch_run_id, $workspace_id, $rerun_all = false, string $contentType = self::contentTypes['executeBatch_0'][0])
+    public function executeBatch_0WithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, string $contentType = self::contentTypes['executeBatch_0'][0])
     {
-        $request = $this->executeBatch_0Request($flow_id, $batch_run_id, $workspace_id, $rerun_all, $contentType);
+        $request = $this->executeBatch_0Request($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3440,15 +3456,15 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  bool|null $rerun_all (optional, default to false)
+     * @param  \FlowHunt\Model\FlowBatchExecuteRequest $flow_batch_execute_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['executeBatch_0'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function executeBatch_0Async($flow_id, $batch_run_id, $workspace_id, $rerun_all = false, string $contentType = self::contentTypes['executeBatch_0'][0])
+    public function executeBatch_0Async($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, string $contentType = self::contentTypes['executeBatch_0'][0])
     {
-        return $this->executeBatch_0AsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $rerun_all, $contentType)
+        return $this->executeBatch_0AsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3464,16 +3480,16 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  bool|null $rerun_all (optional, default to false)
+     * @param  \FlowHunt\Model\FlowBatchExecuteRequest $flow_batch_execute_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['executeBatch_0'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function executeBatch_0AsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $rerun_all = false, string $contentType = self::contentTypes['executeBatch_0'][0])
+    public function executeBatch_0AsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, string $contentType = self::contentTypes['executeBatch_0'][0])
     {
         $returnType = '\FlowHunt\Model\FlowBatchRunResponse';
-        $request = $this->executeBatch_0Request($flow_id, $batch_run_id, $workspace_id, $rerun_all, $contentType);
+        $request = $this->executeBatch_0Request($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3517,13 +3533,13 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  bool|null $rerun_all (optional, default to false)
+     * @param  \FlowHunt\Model\FlowBatchExecuteRequest $flow_batch_execute_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['executeBatch_0'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function executeBatch_0Request($flow_id, $batch_run_id, $workspace_id, $rerun_all = false, string $contentType = self::contentTypes['executeBatch_0'][0])
+    public function executeBatch_0Request($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request, string $contentType = self::contentTypes['executeBatch_0'][0])
     {
 
         // verify the required parameter 'flow_id' is set
@@ -3547,6 +3563,12 @@ class FlowBatchApi
             );
         }
 
+        // verify the required parameter 'flow_batch_execute_request' is set
+        if ($flow_batch_execute_request === null || (is_array($flow_batch_execute_request) && count($flow_batch_execute_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $flow_batch_execute_request when calling executeBatch_0'
+            );
+        }
 
 
         $resourcePath = '/v2/flows/{flow_id}/batch/{batch_run_id}/execute';
@@ -3564,15 +3586,6 @@ class FlowBatchApi
             'form', // style
             true, // explode
             true // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $rerun_all,
-            'rerun_all', // param base name
-            'boolean', // openApiType
-            'form', // style
-            true, // explode
-            false // required
         ) ?? []);
 
 
@@ -3601,7 +3614,14 @@ class FlowBatchApi
         );
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($flow_batch_execute_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_batch_execute_request));
+            } else {
+                $httpBody = $flow_batch_execute_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5063,42 +5083,44 @@ class FlowBatchApi
     }
 
     /**
-     * Operation exportCsv
+     * Operation exportXlsx
      *
-     * Export Csv
+     * Export Xlsx
      *
      * @param  string $flow_id flow_id (required)
      * @param  string $batch_run_id batch_run_id (required)
      * @param  string $workspace_id workspace_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportCsv'] to see the possible values for this operation
+     * @param  string[]|null $exclude_columns Fieldnames to omit; omit the param to export all columns (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportXlsx'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return mixed|\FlowHunt\Model\HTTPValidationError
      */
-    public function exportCsv($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['exportCsv'][0])
+    public function exportXlsx($flow_id, $batch_run_id, $workspace_id, $exclude_columns = null, string $contentType = self::contentTypes['exportXlsx'][0])
     {
-        list($response) = $this->exportCsvWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $contentType);
+        list($response) = $this->exportXlsxWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $exclude_columns, $contentType);
         return $response;
     }
 
     /**
-     * Operation exportCsvWithHttpInfo
+     * Operation exportXlsxWithHttpInfo
      *
-     * Export Csv
+     * Export Xlsx
      *
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportCsv'] to see the possible values for this operation
+     * @param  string[]|null $exclude_columns Fieldnames to omit; omit the param to export all columns (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportXlsx'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of mixed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function exportCsvWithHttpInfo($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['exportCsv'][0])
+    public function exportXlsxWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $exclude_columns = null, string $contentType = self::contentTypes['exportXlsx'][0])
     {
-        $request = $this->exportCsvRequest($flow_id, $batch_run_id, $workspace_id, $contentType);
+        $request = $this->exportXlsxRequest($flow_id, $batch_run_id, $workspace_id, $exclude_columns, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5184,21 +5206,22 @@ class FlowBatchApi
     }
 
     /**
-     * Operation exportCsvAsync
+     * Operation exportXlsxAsync
      *
-     * Export Csv
+     * Export Xlsx
      *
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportCsv'] to see the possible values for this operation
+     * @param  string[]|null $exclude_columns Fieldnames to omit; omit the param to export all columns (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportXlsx'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function exportCsvAsync($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['exportCsv'][0])
+    public function exportXlsxAsync($flow_id, $batch_run_id, $workspace_id, $exclude_columns = null, string $contentType = self::contentTypes['exportXlsx'][0])
     {
-        return $this->exportCsvAsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $contentType)
+        return $this->exportXlsxAsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $exclude_columns, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5207,22 +5230,23 @@ class FlowBatchApi
     }
 
     /**
-     * Operation exportCsvAsyncWithHttpInfo
+     * Operation exportXlsxAsyncWithHttpInfo
      *
-     * Export Csv
+     * Export Xlsx
      *
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportCsv'] to see the possible values for this operation
+     * @param  string[]|null $exclude_columns Fieldnames to omit; omit the param to export all columns (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportXlsx'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function exportCsvAsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['exportCsv'][0])
+    public function exportXlsxAsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $exclude_columns = null, string $contentType = self::contentTypes['exportXlsx'][0])
     {
         $returnType = 'mixed';
-        $request = $this->exportCsvRequest($flow_id, $batch_run_id, $workspace_id, $contentType);
+        $request = $this->exportXlsxRequest($flow_id, $batch_run_id, $workspace_id, $exclude_columns, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5261,42 +5285,44 @@ class FlowBatchApi
     }
 
     /**
-     * Create request for operation 'exportCsv'
+     * Create request for operation 'exportXlsx'
      *
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportCsv'] to see the possible values for this operation
+     * @param  string[]|null $exclude_columns Fieldnames to omit; omit the param to export all columns (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportXlsx'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function exportCsvRequest($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['exportCsv'][0])
+    public function exportXlsxRequest($flow_id, $batch_run_id, $workspace_id, $exclude_columns = null, string $contentType = self::contentTypes['exportXlsx'][0])
     {
 
         // verify the required parameter 'flow_id' is set
         if ($flow_id === null || (is_array($flow_id) && count($flow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $flow_id when calling exportCsv'
+                'Missing the required parameter $flow_id when calling exportXlsx'
             );
         }
 
         // verify the required parameter 'batch_run_id' is set
         if ($batch_run_id === null || (is_array($batch_run_id) && count($batch_run_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $batch_run_id when calling exportCsv'
+                'Missing the required parameter $batch_run_id when calling exportXlsx'
             );
         }
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling exportCsv'
+                'Missing the required parameter $workspace_id when calling exportXlsx'
             );
         }
 
 
-        $resourcePath = '/v2/flows/{flow_id}/batch/{batch_run_id}/export-csv';
+
+        $resourcePath = '/v2/flows/{flow_id}/batch/{batch_run_id}/export-xlsx';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -5311,6 +5337,15 @@ class FlowBatchApi
             'form', // style
             true, // explode
             true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $exclude_columns,
+            'exclude_columns', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
         ) ?? []);
 
 
@@ -5395,42 +5430,44 @@ class FlowBatchApi
     }
 
     /**
-     * Operation exportCsv_0
+     * Operation exportXlsx_0
      *
-     * Export Csv
+     * Export Xlsx
      *
      * @param  string $flow_id flow_id (required)
      * @param  string $batch_run_id batch_run_id (required)
      * @param  string $workspace_id workspace_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportCsv_0'] to see the possible values for this operation
+     * @param  string[]|null $exclude_columns Fieldnames to omit; omit the param to export all columns (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportXlsx_0'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return mixed|\FlowHunt\Model\HTTPValidationError
      */
-    public function exportCsv_0($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['exportCsv_0'][0])
+    public function exportXlsx_0($flow_id, $batch_run_id, $workspace_id, $exclude_columns = null, string $contentType = self::contentTypes['exportXlsx_0'][0])
     {
-        list($response) = $this->exportCsv_0WithHttpInfo($flow_id, $batch_run_id, $workspace_id, $contentType);
+        list($response) = $this->exportXlsx_0WithHttpInfo($flow_id, $batch_run_id, $workspace_id, $exclude_columns, $contentType);
         return $response;
     }
 
     /**
-     * Operation exportCsv_0WithHttpInfo
+     * Operation exportXlsx_0WithHttpInfo
      *
-     * Export Csv
+     * Export Xlsx
      *
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportCsv_0'] to see the possible values for this operation
+     * @param  string[]|null $exclude_columns Fieldnames to omit; omit the param to export all columns (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportXlsx_0'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of mixed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function exportCsv_0WithHttpInfo($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['exportCsv_0'][0])
+    public function exportXlsx_0WithHttpInfo($flow_id, $batch_run_id, $workspace_id, $exclude_columns = null, string $contentType = self::contentTypes['exportXlsx_0'][0])
     {
-        $request = $this->exportCsv_0Request($flow_id, $batch_run_id, $workspace_id, $contentType);
+        $request = $this->exportXlsx_0Request($flow_id, $batch_run_id, $workspace_id, $exclude_columns, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5516,21 +5553,22 @@ class FlowBatchApi
     }
 
     /**
-     * Operation exportCsv_0Async
+     * Operation exportXlsx_0Async
      *
-     * Export Csv
+     * Export Xlsx
      *
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportCsv_0'] to see the possible values for this operation
+     * @param  string[]|null $exclude_columns Fieldnames to omit; omit the param to export all columns (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportXlsx_0'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function exportCsv_0Async($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['exportCsv_0'][0])
+    public function exportXlsx_0Async($flow_id, $batch_run_id, $workspace_id, $exclude_columns = null, string $contentType = self::contentTypes['exportXlsx_0'][0])
     {
-        return $this->exportCsv_0AsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $contentType)
+        return $this->exportXlsx_0AsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $exclude_columns, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5539,22 +5577,23 @@ class FlowBatchApi
     }
 
     /**
-     * Operation exportCsv_0AsyncWithHttpInfo
+     * Operation exportXlsx_0AsyncWithHttpInfo
      *
-     * Export Csv
+     * Export Xlsx
      *
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportCsv_0'] to see the possible values for this operation
+     * @param  string[]|null $exclude_columns Fieldnames to omit; omit the param to export all columns (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportXlsx_0'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function exportCsv_0AsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['exportCsv_0'][0])
+    public function exportXlsx_0AsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $exclude_columns = null, string $contentType = self::contentTypes['exportXlsx_0'][0])
     {
         $returnType = 'mixed';
-        $request = $this->exportCsv_0Request($flow_id, $batch_run_id, $workspace_id, $contentType);
+        $request = $this->exportXlsx_0Request($flow_id, $batch_run_id, $workspace_id, $exclude_columns, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5593,42 +5632,44 @@ class FlowBatchApi
     }
 
     /**
-     * Create request for operation 'exportCsv_0'
+     * Create request for operation 'exportXlsx_0'
      *
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportCsv_0'] to see the possible values for this operation
+     * @param  string[]|null $exclude_columns Fieldnames to omit; omit the param to export all columns (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportXlsx_0'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function exportCsv_0Request($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['exportCsv_0'][0])
+    public function exportXlsx_0Request($flow_id, $batch_run_id, $workspace_id, $exclude_columns = null, string $contentType = self::contentTypes['exportXlsx_0'][0])
     {
 
         // verify the required parameter 'flow_id' is set
         if ($flow_id === null || (is_array($flow_id) && count($flow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $flow_id when calling exportCsv_0'
+                'Missing the required parameter $flow_id when calling exportXlsx_0'
             );
         }
 
         // verify the required parameter 'batch_run_id' is set
         if ($batch_run_id === null || (is_array($batch_run_id) && count($batch_run_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $batch_run_id when calling exportCsv_0'
+                'Missing the required parameter $batch_run_id when calling exportXlsx_0'
             );
         }
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling exportCsv_0'
+                'Missing the required parameter $workspace_id when calling exportXlsx_0'
             );
         }
 
 
-        $resourcePath = '/v2/flows/{flow_id}/batch/{batch_run_id}/export-csv';
+
+        $resourcePath = '/v2/flows/{flow_id}/batch/{batch_run_id}/export-xlsx';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -5643,6 +5684,15 @@ class FlowBatchApi
             'form', // style
             true, // explode
             true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $exclude_columns,
+            'exclude_columns', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
         ) ?? []);
 
 
@@ -6413,6 +6463,710 @@ class FlowBatchApi
             $resourcePath = str_replace(
                 '{' . 'batch_run_id' . '}',
                 ObjectSerializer::toPathValue($batch_run_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getExportCsvStatus
+     *
+     * Get Export Csv Status
+     *
+     * @param  string $flow_id flow_id (required)
+     * @param  string $batch_run_id batch_run_id (required)
+     * @param  string $task_id task_id (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getExportCsvStatus'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function getExportCsvStatus($flow_id, $batch_run_id, $task_id, $workspace_id, string $contentType = self::contentTypes['getExportCsvStatus'][0])
+    {
+        list($response) = $this->getExportCsvStatusWithHttpInfo($flow_id, $batch_run_id, $task_id, $workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getExportCsvStatusWithHttpInfo
+     *
+     * Get Export Csv Status
+     *
+     * @param  string $flow_id (required)
+     * @param  string $batch_run_id (required)
+     * @param  string $task_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getExportCsvStatus'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getExportCsvStatusWithHttpInfo($flow_id, $batch_run_id, $task_id, $workspace_id, string $contentType = self::contentTypes['getExportCsvStatus'][0])
+    {
+        $request = $this->getExportCsvStatusRequest($flow_id, $batch_run_id, $task_id, $workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\TaskResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\TaskResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\TaskResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getExportCsvStatusAsync
+     *
+     * Get Export Csv Status
+     *
+     * @param  string $flow_id (required)
+     * @param  string $batch_run_id (required)
+     * @param  string $task_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getExportCsvStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getExportCsvStatusAsync($flow_id, $batch_run_id, $task_id, $workspace_id, string $contentType = self::contentTypes['getExportCsvStatus'][0])
+    {
+        return $this->getExportCsvStatusAsyncWithHttpInfo($flow_id, $batch_run_id, $task_id, $workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getExportCsvStatusAsyncWithHttpInfo
+     *
+     * Get Export Csv Status
+     *
+     * @param  string $flow_id (required)
+     * @param  string $batch_run_id (required)
+     * @param  string $task_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getExportCsvStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getExportCsvStatusAsyncWithHttpInfo($flow_id, $batch_run_id, $task_id, $workspace_id, string $contentType = self::contentTypes['getExportCsvStatus'][0])
+    {
+        $returnType = '\FlowHunt\Model\TaskResponse';
+        $request = $this->getExportCsvStatusRequest($flow_id, $batch_run_id, $task_id, $workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getExportCsvStatus'
+     *
+     * @param  string $flow_id (required)
+     * @param  string $batch_run_id (required)
+     * @param  string $task_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getExportCsvStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getExportCsvStatusRequest($flow_id, $batch_run_id, $task_id, $workspace_id, string $contentType = self::contentTypes['getExportCsvStatus'][0])
+    {
+
+        // verify the required parameter 'flow_id' is set
+        if ($flow_id === null || (is_array($flow_id) && count($flow_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $flow_id when calling getExportCsvStatus'
+            );
+        }
+
+        // verify the required parameter 'batch_run_id' is set
+        if ($batch_run_id === null || (is_array($batch_run_id) && count($batch_run_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $batch_run_id when calling getExportCsvStatus'
+            );
+        }
+
+        // verify the required parameter 'task_id' is set
+        if ($task_id === null || (is_array($task_id) && count($task_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $task_id when calling getExportCsvStatus'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling getExportCsvStatus'
+            );
+        }
+
+
+        $resourcePath = '/v2/flows/{flow_id}/batch/{batch_run_id}/export-csv/{task_id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($flow_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'flow_id' . '}',
+                ObjectSerializer::toPathValue($flow_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($batch_run_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'batch_run_id' . '}',
+                ObjectSerializer::toPathValue($batch_run_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($task_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'task_id' . '}',
+                ObjectSerializer::toPathValue($task_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getExportCsvStatus_0
+     *
+     * Get Export Csv Status
+     *
+     * @param  string $flow_id flow_id (required)
+     * @param  string $batch_run_id batch_run_id (required)
+     * @param  string $task_id task_id (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getExportCsvStatus_0'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function getExportCsvStatus_0($flow_id, $batch_run_id, $task_id, $workspace_id, string $contentType = self::contentTypes['getExportCsvStatus_0'][0])
+    {
+        list($response) = $this->getExportCsvStatus_0WithHttpInfo($flow_id, $batch_run_id, $task_id, $workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getExportCsvStatus_0WithHttpInfo
+     *
+     * Get Export Csv Status
+     *
+     * @param  string $flow_id (required)
+     * @param  string $batch_run_id (required)
+     * @param  string $task_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getExportCsvStatus_0'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getExportCsvStatus_0WithHttpInfo($flow_id, $batch_run_id, $task_id, $workspace_id, string $contentType = self::contentTypes['getExportCsvStatus_0'][0])
+    {
+        $request = $this->getExportCsvStatus_0Request($flow_id, $batch_run_id, $task_id, $workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\TaskResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\TaskResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\TaskResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getExportCsvStatus_0Async
+     *
+     * Get Export Csv Status
+     *
+     * @param  string $flow_id (required)
+     * @param  string $batch_run_id (required)
+     * @param  string $task_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getExportCsvStatus_0'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getExportCsvStatus_0Async($flow_id, $batch_run_id, $task_id, $workspace_id, string $contentType = self::contentTypes['getExportCsvStatus_0'][0])
+    {
+        return $this->getExportCsvStatus_0AsyncWithHttpInfo($flow_id, $batch_run_id, $task_id, $workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getExportCsvStatus_0AsyncWithHttpInfo
+     *
+     * Get Export Csv Status
+     *
+     * @param  string $flow_id (required)
+     * @param  string $batch_run_id (required)
+     * @param  string $task_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getExportCsvStatus_0'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getExportCsvStatus_0AsyncWithHttpInfo($flow_id, $batch_run_id, $task_id, $workspace_id, string $contentType = self::contentTypes['getExportCsvStatus_0'][0])
+    {
+        $returnType = '\FlowHunt\Model\TaskResponse';
+        $request = $this->getExportCsvStatus_0Request($flow_id, $batch_run_id, $task_id, $workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getExportCsvStatus_0'
+     *
+     * @param  string $flow_id (required)
+     * @param  string $batch_run_id (required)
+     * @param  string $task_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getExportCsvStatus_0'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getExportCsvStatus_0Request($flow_id, $batch_run_id, $task_id, $workspace_id, string $contentType = self::contentTypes['getExportCsvStatus_0'][0])
+    {
+
+        // verify the required parameter 'flow_id' is set
+        if ($flow_id === null || (is_array($flow_id) && count($flow_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $flow_id when calling getExportCsvStatus_0'
+            );
+        }
+
+        // verify the required parameter 'batch_run_id' is set
+        if ($batch_run_id === null || (is_array($batch_run_id) && count($batch_run_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $batch_run_id when calling getExportCsvStatus_0'
+            );
+        }
+
+        // verify the required parameter 'task_id' is set
+        if ($task_id === null || (is_array($task_id) && count($task_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $task_id when calling getExportCsvStatus_0'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling getExportCsvStatus_0'
+            );
+        }
+
+
+        $resourcePath = '/v2/flows/{flow_id}/batch/{batch_run_id}/export-csv/{task_id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($flow_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'flow_id' . '}',
+                ObjectSerializer::toPathValue($flow_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($batch_run_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'batch_run_id' . '}',
+                ObjectSerializer::toPathValue($batch_run_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($task_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'task_id' . '}',
+                ObjectSerializer::toPathValue($task_id),
                 $resourcePath
             );
         }
@@ -9279,6 +10033,696 @@ class FlowBatchApi
     }
 
     /**
+     * Operation startExportCsv
+     *
+     * Start Export Csv
+     *
+     * @param  string $flow_id flow_id (required)
+     * @param  string $batch_run_id batch_run_id (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchCsvExportRequest|null $flow_batch_csv_export_request flow_batch_csv_export_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportCsv'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function startExportCsv($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request = null, string $contentType = self::contentTypes['startExportCsv'][0])
+    {
+        list($response) = $this->startExportCsvWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation startExportCsvWithHttpInfo
+     *
+     * Start Export Csv
+     *
+     * @param  string $flow_id (required)
+     * @param  string $batch_run_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchCsvExportRequest|null $flow_batch_csv_export_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportCsv'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function startExportCsvWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request = null, string $contentType = self::contentTypes['startExportCsv'][0])
+    {
+        $request = $this->startExportCsvRequest($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\TaskResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\TaskResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\TaskResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation startExportCsvAsync
+     *
+     * Start Export Csv
+     *
+     * @param  string $flow_id (required)
+     * @param  string $batch_run_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchCsvExportRequest|null $flow_batch_csv_export_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportCsv'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function startExportCsvAsync($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request = null, string $contentType = self::contentTypes['startExportCsv'][0])
+    {
+        return $this->startExportCsvAsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation startExportCsvAsyncWithHttpInfo
+     *
+     * Start Export Csv
+     *
+     * @param  string $flow_id (required)
+     * @param  string $batch_run_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchCsvExportRequest|null $flow_batch_csv_export_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportCsv'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function startExportCsvAsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request = null, string $contentType = self::contentTypes['startExportCsv'][0])
+    {
+        $returnType = '\FlowHunt\Model\TaskResponse';
+        $request = $this->startExportCsvRequest($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'startExportCsv'
+     *
+     * @param  string $flow_id (required)
+     * @param  string $batch_run_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchCsvExportRequest|null $flow_batch_csv_export_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportCsv'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function startExportCsvRequest($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request = null, string $contentType = self::contentTypes['startExportCsv'][0])
+    {
+
+        // verify the required parameter 'flow_id' is set
+        if ($flow_id === null || (is_array($flow_id) && count($flow_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $flow_id when calling startExportCsv'
+            );
+        }
+
+        // verify the required parameter 'batch_run_id' is set
+        if ($batch_run_id === null || (is_array($batch_run_id) && count($batch_run_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $batch_run_id when calling startExportCsv'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling startExportCsv'
+            );
+        }
+
+
+
+        $resourcePath = '/v2/flows/{flow_id}/batch/{batch_run_id}/export-csv';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($flow_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'flow_id' . '}',
+                ObjectSerializer::toPathValue($flow_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($batch_run_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'batch_run_id' . '}',
+                ObjectSerializer::toPathValue($batch_run_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($flow_batch_csv_export_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_batch_csv_export_request));
+            } else {
+                $httpBody = $flow_batch_csv_export_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation startExportCsv_0
+     *
+     * Start Export Csv
+     *
+     * @param  string $flow_id flow_id (required)
+     * @param  string $batch_run_id batch_run_id (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchCsvExportRequest|null $flow_batch_csv_export_request flow_batch_csv_export_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportCsv_0'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function startExportCsv_0($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request = null, string $contentType = self::contentTypes['startExportCsv_0'][0])
+    {
+        list($response) = $this->startExportCsv_0WithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation startExportCsv_0WithHttpInfo
+     *
+     * Start Export Csv
+     *
+     * @param  string $flow_id (required)
+     * @param  string $batch_run_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchCsvExportRequest|null $flow_batch_csv_export_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportCsv_0'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function startExportCsv_0WithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request = null, string $contentType = self::contentTypes['startExportCsv_0'][0])
+    {
+        $request = $this->startExportCsv_0Request($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\TaskResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\TaskResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\TaskResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation startExportCsv_0Async
+     *
+     * Start Export Csv
+     *
+     * @param  string $flow_id (required)
+     * @param  string $batch_run_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchCsvExportRequest|null $flow_batch_csv_export_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportCsv_0'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function startExportCsv_0Async($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request = null, string $contentType = self::contentTypes['startExportCsv_0'][0])
+    {
+        return $this->startExportCsv_0AsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation startExportCsv_0AsyncWithHttpInfo
+     *
+     * Start Export Csv
+     *
+     * @param  string $flow_id (required)
+     * @param  string $batch_run_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchCsvExportRequest|null $flow_batch_csv_export_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportCsv_0'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function startExportCsv_0AsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request = null, string $contentType = self::contentTypes['startExportCsv_0'][0])
+    {
+        $returnType = '\FlowHunt\Model\TaskResponse';
+        $request = $this->startExportCsv_0Request($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'startExportCsv_0'
+     *
+     * @param  string $flow_id (required)
+     * @param  string $batch_run_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchCsvExportRequest|null $flow_batch_csv_export_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportCsv_0'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function startExportCsv_0Request($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request = null, string $contentType = self::contentTypes['startExportCsv_0'][0])
+    {
+
+        // verify the required parameter 'flow_id' is set
+        if ($flow_id === null || (is_array($flow_id) && count($flow_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $flow_id when calling startExportCsv_0'
+            );
+        }
+
+        // verify the required parameter 'batch_run_id' is set
+        if ($batch_run_id === null || (is_array($batch_run_id) && count($batch_run_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $batch_run_id when calling startExportCsv_0'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling startExportCsv_0'
+            );
+        }
+
+
+
+        $resourcePath = '/v2/flows/{flow_id}/batch/{batch_run_id}/export-csv';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($flow_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'flow_id' . '}',
+                ObjectSerializer::toPathValue($flow_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($batch_run_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'batch_run_id' . '}',
+                ObjectSerializer::toPathValue($batch_run_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($flow_batch_csv_export_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_batch_csv_export_request));
+            } else {
+                $httpBody = $flow_batch_csv_export_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation startExportZip
      *
      * Start Export Zip
@@ -9286,15 +10730,16 @@ class FlowBatchApi
      * @param  string $flow_id flow_id (required)
      * @param  string $batch_run_id batch_run_id (required)
      * @param  string $workspace_id workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchExportRequest|null $flow_batch_export_request flow_batch_export_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportZip'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function startExportZip($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['startExportZip'][0])
+    public function startExportZip($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request = null, string $contentType = self::contentTypes['startExportZip'][0])
     {
-        list($response) = $this->startExportZipWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $contentType);
+        list($response) = $this->startExportZipWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request, $contentType);
         return $response;
     }
 
@@ -9306,15 +10751,16 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchExportRequest|null $flow_batch_export_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportZip'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function startExportZipWithHttpInfo($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['startExportZip'][0])
+    public function startExportZipWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request = null, string $contentType = self::contentTypes['startExportZip'][0])
     {
-        $request = $this->startExportZipRequest($flow_id, $batch_run_id, $workspace_id, $contentType);
+        $request = $this->startExportZipRequest($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9407,14 +10853,15 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchExportRequest|null $flow_batch_export_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportZip'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function startExportZipAsync($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['startExportZip'][0])
+    public function startExportZipAsync($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request = null, string $contentType = self::contentTypes['startExportZip'][0])
     {
-        return $this->startExportZipAsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $contentType)
+        return $this->startExportZipAsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9430,15 +10877,16 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchExportRequest|null $flow_batch_export_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportZip'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function startExportZipAsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['startExportZip'][0])
+    public function startExportZipAsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request = null, string $contentType = self::contentTypes['startExportZip'][0])
     {
         $returnType = '\FlowHunt\Model\TaskResponse';
-        $request = $this->startExportZipRequest($flow_id, $batch_run_id, $workspace_id, $contentType);
+        $request = $this->startExportZipRequest($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9482,12 +10930,13 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchExportRequest|null $flow_batch_export_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportZip'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function startExportZipRequest($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['startExportZip'][0])
+    public function startExportZipRequest($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request = null, string $contentType = self::contentTypes['startExportZip'][0])
     {
 
         // verify the required parameter 'flow_id' is set
@@ -9510,6 +10959,7 @@ class FlowBatchApi
                 'Missing the required parameter $workspace_id when calling startExportZip'
             );
         }
+
 
 
         $resourcePath = '/v2/flows/{flow_id}/batch/{batch_run_id}/export-zip';
@@ -9555,7 +11005,14 @@ class FlowBatchApi
         );
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($flow_batch_export_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_batch_export_request));
+            } else {
+                $httpBody = $flow_batch_export_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -9618,15 +11075,16 @@ class FlowBatchApi
      * @param  string $flow_id flow_id (required)
      * @param  string $batch_run_id batch_run_id (required)
      * @param  string $workspace_id workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchExportRequest|null $flow_batch_export_request flow_batch_export_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportZip_0'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function startExportZip_0($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['startExportZip_0'][0])
+    public function startExportZip_0($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request = null, string $contentType = self::contentTypes['startExportZip_0'][0])
     {
-        list($response) = $this->startExportZip_0WithHttpInfo($flow_id, $batch_run_id, $workspace_id, $contentType);
+        list($response) = $this->startExportZip_0WithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request, $contentType);
         return $response;
     }
 
@@ -9638,15 +11096,16 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchExportRequest|null $flow_batch_export_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportZip_0'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function startExportZip_0WithHttpInfo($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['startExportZip_0'][0])
+    public function startExportZip_0WithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request = null, string $contentType = self::contentTypes['startExportZip_0'][0])
     {
-        $request = $this->startExportZip_0Request($flow_id, $batch_run_id, $workspace_id, $contentType);
+        $request = $this->startExportZip_0Request($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9739,14 +11198,15 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchExportRequest|null $flow_batch_export_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportZip_0'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function startExportZip_0Async($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['startExportZip_0'][0])
+    public function startExportZip_0Async($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request = null, string $contentType = self::contentTypes['startExportZip_0'][0])
     {
-        return $this->startExportZip_0AsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $contentType)
+        return $this->startExportZip_0AsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9762,15 +11222,16 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchExportRequest|null $flow_batch_export_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportZip_0'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function startExportZip_0AsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['startExportZip_0'][0])
+    public function startExportZip_0AsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request = null, string $contentType = self::contentTypes['startExportZip_0'][0])
     {
         $returnType = '\FlowHunt\Model\TaskResponse';
-        $request = $this->startExportZip_0Request($flow_id, $batch_run_id, $workspace_id, $contentType);
+        $request = $this->startExportZip_0Request($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9814,12 +11275,13 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowBatchExportRequest|null $flow_batch_export_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExportZip_0'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function startExportZip_0Request($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['startExportZip_0'][0])
+    public function startExportZip_0Request($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request = null, string $contentType = self::contentTypes['startExportZip_0'][0])
     {
 
         // verify the required parameter 'flow_id' is set
@@ -9842,6 +11304,7 @@ class FlowBatchApi
                 'Missing the required parameter $workspace_id when calling startExportZip_0'
             );
         }
+
 
 
         $resourcePath = '/v2/flows/{flow_id}/batch/{batch_run_id}/export-zip';
@@ -9887,7 +11350,14 @@ class FlowBatchApi
         );
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($flow_batch_export_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_batch_export_request));
+            } else {
+                $httpBody = $flow_batch_export_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -9954,7 +11424,7 @@ class FlowBatchApi
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError
+     * @return \FlowHunt\Model\FlowBatchStopAllResponse|\FlowHunt\Model\HTTPValidationError
      */
     public function stopAllRows($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['stopAllRows'][0])
     {
@@ -9974,7 +11444,7 @@ class FlowBatchApi
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \FlowHunt\Model\FlowBatchStopAllResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
     public function stopAllRowsWithHttpInfo($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['stopAllRows'][0])
     {
@@ -10006,7 +11476,7 @@ class FlowBatchApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\Completed',
+                        '\FlowHunt\Model\FlowBatchStopAllResponse',
                         $request,
                         $response,
                     );
@@ -10034,7 +11504,7 @@ class FlowBatchApi
             }
 
             return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\Completed',
+                '\FlowHunt\Model\FlowBatchStopAllResponse',
                 $request,
                 $response,
             );
@@ -10043,7 +11513,7 @@ class FlowBatchApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\FlowHunt\Model\Completed',
+                        '\FlowHunt\Model\FlowBatchStopAllResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10101,7 +11571,7 @@ class FlowBatchApi
      */
     public function stopAllRowsAsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['stopAllRows'][0])
     {
-        $returnType = '\FlowHunt\Model\Completed';
+        $returnType = '\FlowHunt\Model\FlowBatchStopAllResponse';
         $request = $this->stopAllRowsRequest($flow_id, $batch_run_id, $workspace_id, $contentType);
 
         return $this->client
@@ -10286,7 +11756,7 @@ class FlowBatchApi
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError
+     * @return \FlowHunt\Model\FlowBatchStopAllResponse|\FlowHunt\Model\HTTPValidationError
      */
     public function stopAllRows_0($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['stopAllRows_0'][0])
     {
@@ -10306,7 +11776,7 @@ class FlowBatchApi
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \FlowHunt\Model\FlowBatchStopAllResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
     public function stopAllRows_0WithHttpInfo($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['stopAllRows_0'][0])
     {
@@ -10338,7 +11808,7 @@ class FlowBatchApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\Completed',
+                        '\FlowHunt\Model\FlowBatchStopAllResponse',
                         $request,
                         $response,
                     );
@@ -10366,7 +11836,7 @@ class FlowBatchApi
             }
 
             return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\Completed',
+                '\FlowHunt\Model\FlowBatchStopAllResponse',
                 $request,
                 $response,
             );
@@ -10375,7 +11845,7 @@ class FlowBatchApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\FlowHunt\Model\Completed',
+                        '\FlowHunt\Model\FlowBatchStopAllResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10433,7 +11903,7 @@ class FlowBatchApi
      */
     public function stopAllRows_0AsyncWithHttpInfo($flow_id, $batch_run_id, $workspace_id, string $contentType = self::contentTypes['stopAllRows_0'][0])
     {
-        $returnType = '\FlowHunt\Model\Completed';
+        $returnType = '\FlowHunt\Model\FlowBatchStopAllResponse';
         $request = $this->stopAllRows_0Request($flow_id, $batch_run_id, $workspace_id, $contentType);
 
         return $this->client

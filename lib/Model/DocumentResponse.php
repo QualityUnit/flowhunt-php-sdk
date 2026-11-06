@@ -65,7 +65,7 @@ class DocumentResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'doc_type' => 'string',
         'user_status' => 'string',
         'status' => 'string',
-        'updated_at' => '\DateTime'
+        'updated_at' => 'string'
     ];
 
     /**
@@ -84,7 +84,7 @@ class DocumentResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'doc_type' => null,
         'user_status' => null,
         'status' => null,
-        'updated_at' => 'date-time'
+        'updated_at' => null
     ];
 
     /**
@@ -595,7 +595,7 @@ class DocumentResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -605,7 +605,7 @@ class DocumentResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at Document updated at
+     * @param string $updated_at Document updated at
      *
      * @return self
      */

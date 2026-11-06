@@ -323,6 +323,96 @@ class ChatbotUpdateRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "search_button_text"
+     */
+    public function testPropertySearchButtonText()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "search_input_placeholder"
+     */
+    public function testPropertySearchInputPlaceholder()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "search_button_inside_input"
+     */
+    public function testPropertySearchButtonInsideInput()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "search_input_border_color"
+     */
+    public function testPropertySearchInputBorderColor()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "search_input_background_color"
+     */
+    public function testPropertySearchInputBackgroundColor()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "search_input_text_color"
+     */
+    public function testPropertySearchInputTextColor()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "search_input_border_radius"
+     */
+    public function testPropertySearchInputBorderRadius()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "search_button_background_color"
+     */
+    public function testPropertySearchButtonBackgroundColor()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "search_button_text_color"
+     */
+    public function testPropertySearchButtonTextColor()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "search_sample_queries"
+     */
+    public function testPropertySearchSampleQueries()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "session_message_history"
      */
     public function testPropertySessionMessageHistory()

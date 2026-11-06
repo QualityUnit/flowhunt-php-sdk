@@ -35,6 +35,7 @@ use \FlowHunt\ObjectSerializer;
  * CustomerRedactPayload Class Doc Comment
  *
  * @category Class
+ * @description Body of Shopify&#39;s &#x60;&#x60;customers/redact&#x60;&#x60; compliance webhook.
  * @package  FlowHunt
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -301,12 +302,6 @@ class CustomerRedactPayload implements ModelInterface, ArrayAccess, \JsonSeriali
         if ($this->container['shop_domain'] === null) {
             $invalidProperties[] = "'shop_domain' can't be null";
         }
-        if ($this->container['customer'] === null) {
-            $invalidProperties[] = "'customer' can't be null";
-        }
-        if ($this->container['orders_to_redact'] === null) {
-            $invalidProperties[] = "'orders_to_redact' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -379,7 +374,7 @@ class CustomerRedactPayload implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets customer
      *
-     * @return array<string,mixed>
+     * @return array<string,mixed>|null
      */
     public function getCustomer()
     {
@@ -389,7 +384,7 @@ class CustomerRedactPayload implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets customer
      *
-     * @param array<string,mixed> $customer customer
+     * @param array<string,mixed>|null $customer customer
      *
      * @return self
      */
@@ -406,7 +401,7 @@ class CustomerRedactPayload implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets orders_to_redact
      *
-     * @return int[]
+     * @return int[]|null
      */
     public function getOrdersToRedact()
     {
@@ -416,7 +411,7 @@ class CustomerRedactPayload implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets orders_to_redact
      *
-     * @param int[] $orders_to_redact orders_to_redact
+     * @param int[]|null $orders_to_redact orders_to_redact
      *
      * @return self
      */

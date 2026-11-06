@@ -14,8 +14,8 @@ Name | Type | Description | Notes
 **min_impressions** | **int** | Minimum Impressions |
 **min_clicks** | **int** | Minimum Clicks |
 **process_negative_keywords** | [**\FlowHunt\Model\BoolChar**](BoolChar.md) |  | [optional]
-**last_update** | **\DateTime** |  | [optional]
-**next_update** | **\DateTime** |  | [optional]
+**last_update** | **string** |  | [optional]
+**next_update** | **string** |  | [optional]
 **cron_settings** | **string** |  | [optional]
 **action_type** | [**\FlowHunt\Model\GoogleAdsActionType**](GoogleAdsActionType.md) | Action Type |
 **ga_measurement_id** | **string** |  | [optional]

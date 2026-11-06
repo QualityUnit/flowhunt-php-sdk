@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * IntegrationSlugTest Class Doc Comment
  *
  * @category    Class
- * @description IntegrationSlug
+ * @description A workspace integration&#39;s wire identifier.  &#x60;&#x60;str(slug)&#x60;&#x60; and &#x60;&#x60;f\&quot;{slug}\&quot;&#x60;&#x60; yield the value, not &#x60;&#x60;\&quot;IntegrationSlug.NAME\&quot;&#x60;&#x60;. Python 3.11 changed &#x60;&#x60;Enum.__str__&#x60;&#x60; for mixin enums, which silently turned every f-string of a member into a Python repr — that is how ~20 integration handlers ended up putting &#x60;&#x60;?integration&#x3D;IntegrationSlug.SHOPIFY_INTEGRATION&#x60;&#x60; in their redirect URLs, and how #5637 broke the post-OAuth modal. Restoring &#x60;&#x60;str&#x60;&#x60; semantics here fixes those sites and any added later, instead of asking every caller to remember &#x60;&#x60;.value&#x60;&#x60;.
  * @package     FlowHunt
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

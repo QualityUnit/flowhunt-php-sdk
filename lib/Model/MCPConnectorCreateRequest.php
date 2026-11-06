@@ -443,7 +443,7 @@ class MCPConnectorCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets auth_type
      *
-     * @param string|null $auth_type Auth type: 'none' | 'bearer' | 'basic' | 'custom_header' | 'oauth'
+     * @param string|null $auth_type Auth type: 'none' | 'bearer' | 'basic' | 'custom_header' | 'oauth' | 'oauth_authorization_code'
      *
      * @return self
      */

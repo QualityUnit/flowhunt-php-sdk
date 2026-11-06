@@ -305,6 +305,24 @@ class YoutubeContentTest extends TestCase
     }
 
     /**
+     * Test attribute "llm_credits"
+     */
+    public function testPropertyLlmCredits()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "llm_credits_multiplier"
+     */
+    public function testPropertyLlmCreditsMultiplier()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "url_content"
      */
     public function testPropertyUrlContent()
@@ -317,6 +335,33 @@ class YoutubeContentTest extends TestCase
      * Test attribute "merchant_metadata"
      */
     public function testPropertyMerchantMetadata()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "etag"
+     */
+    public function testPropertyEtag()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "http_last_modified"
+     */
+    public function testPropertyHttpLastModified()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "variant_key"
+     */
+    public function testPropertyVariantKey()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

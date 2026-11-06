@@ -63,7 +63,7 @@ class GoogleAdsGroupResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'group_id' => 'string',
         'group_name' => 'string',
         'group_status' => '\FlowHunt\Model\GoogleAdsGroupStatus',
-        'last_update' => '\DateTime',
+        'last_update' => 'string',
         'action_type' => '\FlowHunt\Model\GoogleAdsActionType',
         'language_code' => 'string',
         'country' => 'string'
@@ -83,7 +83,7 @@ class GoogleAdsGroupResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'group_id' => null,
         'group_name' => null,
         'group_status' => null,
-        'last_update' => 'date-time',
+        'last_update' => null,
         'action_type' => null,
         'language_code' => null,
         'country' => null
@@ -538,7 +538,7 @@ class GoogleAdsGroupResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets last_update
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastUpdate()
     {
@@ -548,7 +548,7 @@ class GoogleAdsGroupResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets last_update
      *
-     * @param \DateTime|null $last_update last_update
+     * @param string|null $last_update last_update
      *
      * @return self
      */

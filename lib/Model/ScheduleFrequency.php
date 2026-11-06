@@ -48,6 +48,8 @@ class ScheduleFrequency
 
     public const M = 'M';
 
+    public const Q = 'Q';
+
     public const Y = 'Y';
 
     /**
@@ -60,6 +62,7 @@ class ScheduleFrequency
             self::D,
             self::W,
             self::M,
+            self::Q,
             self::Y
         ];
     }

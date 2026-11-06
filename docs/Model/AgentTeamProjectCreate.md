@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **sandbox_enabled** | **bool** |  | [optional]
 **sandbox_clone_url** | **string** |  | [optional]
 **sandbox_clone_ref** | **string** |  | [optional]
+**runner_priority** | [**\FlowHunt\Model\RunnerPriorityEntry[]**](RunnerPriorityEntry.md) |  | [optional]
 **template_id** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

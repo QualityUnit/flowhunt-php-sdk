@@ -58,7 +58,9 @@ class FlowValidateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var string[]
       */
     protected static $openAPITypes = [
-        'nodes' => '\FlowHunt\Model\FlowNode[]'
+        'nodes' => '\FlowHunt\Model\FlowNode[]',
+        'workspace_id' => 'string',
+        'branch' => 'string'
     ];
 
     /**
@@ -69,7 +71,9 @@ class FlowValidateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'nodes' => null
+        'nodes' => null,
+        'workspace_id' => 'uuid',
+        'branch' => null
     ];
 
     /**
@@ -78,7 +82,9 @@ class FlowValidateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'nodes' => false
+        'nodes' => false,
+        'workspace_id' => true,
+        'branch' => false
     ];
 
     /**
@@ -167,7 +173,9 @@ class FlowValidateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $attributeMap = [
-        'nodes' => 'nodes'
+        'nodes' => 'nodes',
+        'workspace_id' => 'workspace_id',
+        'branch' => 'branch'
     ];
 
     /**
@@ -176,7 +184,9 @@ class FlowValidateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $setters = [
-        'nodes' => 'setNodes'
+        'nodes' => 'setNodes',
+        'workspace_id' => 'setWorkspaceId',
+        'branch' => 'setBranch'
     ];
 
     /**
@@ -185,7 +195,9 @@ class FlowValidateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $getters = [
-        'nodes' => 'getNodes'
+        'nodes' => 'getNodes',
+        'workspace_id' => 'getWorkspaceId',
+        'branch' => 'getBranch'
     ];
 
     /**
@@ -246,6 +258,8 @@ class FlowValidateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     public function __construct(?array $data = null)
     {
         $this->setIfExists('nodes', $data ?? [], null);
+        $this->setIfExists('workspace_id', $data ?? [], null);
+        $this->setIfExists('branch', $data ?? [], 'D');
     }
 
     /**
@@ -278,6 +292,14 @@ class FlowValidateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         if ($this->container['nodes'] === null) {
             $invalidProperties[] = "'nodes' can't be null";
         }
+        if ((count($this->container['nodes']) > 1000)) {
+            $invalidProperties[] = "invalid value for 'nodes', number of items must be less than or equal to 1000.";
+        }
+
+        if (!is_null($this->container['branch']) && !preg_match("/^[PD]$/", $this->container['branch'])) {
+            $invalidProperties[] = "invalid value for 'branch', must be conform to the pattern /^[PD]$/.";
+        }
+
         return $invalidProperties;
     }
 
@@ -306,7 +328,7 @@ class FlowValidateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets nodes
      *
-     * @param \FlowHunt\Model\FlowNode[] $nodes List of nodes to validate
+     * @param \FlowHunt\Model\FlowNode[] $nodes List of nodes to validate (max 1000)
      *
      * @return self
      */
@@ -315,7 +337,77 @@ class FlowValidateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         if (is_null($nodes)) {
             throw new \InvalidArgumentException('non-nullable nodes cannot be null');
         }
+
+        if ((count($nodes) > 1000)) {
+            throw new \InvalidArgumentException('invalid value for $nodes when calling FlowValidateRequest., number of items must be less than or equal to 1000.');
+        }
         $this->container['nodes'] = $nodes;
+
+        return $this;
+    }
+
+    /**
+     * Gets workspace_id
+     *
+     * @return string|null
+     */
+    public function getWorkspaceId()
+    {
+        return $this->container['workspace_id'];
+    }
+
+    /**
+     * Sets workspace_id
+     *
+     * @param string|null $workspace_id workspace_id
+     *
+     * @return self
+     */
+    public function setWorkspaceId($workspace_id)
+    {
+        if (is_null($workspace_id)) {
+            array_push($this->openAPINullablesSetToNull, 'workspace_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('workspace_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['workspace_id'] = $workspace_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets branch
+     *
+     * @return string|null
+     */
+    public function getBranch()
+    {
+        return $this->container['branch'];
+    }
+
+    /**
+     * Sets branch
+     *
+     * @param string|null $branch Branch used when resolving nested flow references
+     *
+     * @return self
+     */
+    public function setBranch($branch)
+    {
+        if (is_null($branch)) {
+            throw new \InvalidArgumentException('non-nullable branch cannot be null');
+        }
+
+        if ((!preg_match("/^[PD]$/", ObjectSerializer::toString($branch)))) {
+            throw new \InvalidArgumentException("invalid value for \$branch when calling FlowValidateRequest., must conform to the pattern /^[PD]$/.");
+        }
+
+        $this->container['branch'] = $branch;
 
         return $this;
     }

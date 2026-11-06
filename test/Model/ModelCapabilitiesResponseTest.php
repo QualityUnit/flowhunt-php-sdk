@@ -80,15 +80,6 @@ class ModelCapabilitiesResponseTest extends TestCase
     }
 
     /**
-     * Test attribute "supports_loras"
-     */
-    public function testPropertySupportsLoras()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "supports_guidance"
      */
     public function testPropertySupportsGuidance()
@@ -128,15 +119,6 @@ class ModelCapabilitiesResponseTest extends TestCase
      * Test attribute "supports_aspect_ratio"
      */
     public function testPropertySupportsAspectRatio()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "supports_characters"
-     */
-    public function testPropertySupportsCharacters()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

@@ -98,6 +98,15 @@ class WorkspaceSearchRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "role"
+     */
+    public function testPropertyRole()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "pagination"
      */
     public function testPropertyPagination()

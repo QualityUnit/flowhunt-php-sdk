@@ -118,6 +118,10 @@ class BaseFoundationModel
 
     public const NANO_BANANA_PRO = 'nano-banana-pro';
 
+    public const NANO_BANANA_2 = 'nano-banana-2';
+
+    public const NANO_BANANA_2_LITE = 'nano-banana-2-lite';
+
     public const GEMINI_2_5_FLASH = 'gemini-2.5-flash';
 
     public const QWEN_IMAGE_EDIT_PLUS = 'qwen-image-edit-plus';
@@ -198,6 +202,8 @@ class BaseFoundationModel
 
     public const SEEDANCE_1_PRO_FAST = 'seedance-1-pro-fast';
 
+    public const SEEDANCE_2_0 = 'seedance-2.0';
+
     public const WAN_2_2_ANIMATE_REPLACE = 'wan-2.2-animate-replace';
 
     public const WAN_2_5_T2V_FAST = 'wan-2.5-t2v-fast';
@@ -207,6 +213,8 @@ class BaseFoundationModel
     public const WAN_2_5_I2V_FAST = 'wan-2.5-i2v-fast';
 
     public const WAN_2_5_I2V = 'wan-2.5-i2v';
+
+    public const HAPPYHORSE_1_0 = 'happyhorse-1.0';
 
     public const VEO_3_1 = 'veo-3.1';
 
@@ -257,6 +265,8 @@ class BaseFoundationModel
             self::SORA_2,
             self::NANO_BANANA,
             self::NANO_BANANA_PRO,
+            self::NANO_BANANA_2,
+            self::NANO_BANANA_2_LITE,
             self::GEMINI_2_5_FLASH,
             self::QWEN_IMAGE_EDIT_PLUS,
             self::QWEN_IMAGE,
@@ -297,11 +307,13 @@ class BaseFoundationModel
             self::SEEDANCE_1_PRO,
             self::SEEDANCE_1_LITE,
             self::SEEDANCE_1_PRO_FAST,
+            self::SEEDANCE_2_0,
             self::WAN_2_2_ANIMATE_REPLACE,
             self::WAN_2_5_T2V_FAST,
             self::WAN_2_2_ANIMATE_ANIMATION,
             self::WAN_2_5_I2V_FAST,
             self::WAN_2_5_I2V,
+            self::HAPPYHORSE_1_0,
             self::VEO_3_1,
             self::VEO_3_1_FAST
         ];

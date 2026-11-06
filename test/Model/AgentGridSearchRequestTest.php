@@ -107,9 +107,9 @@ class AgentGridSearchRequestTest extends TestCase
     }
 
     /**
-     * Test attribute "offset"
+     * Test attribute "pagination"
      */
-    public function testPropertyOffset()
+    public function testPropertyPagination()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

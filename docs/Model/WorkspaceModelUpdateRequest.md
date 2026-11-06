@@ -1,0 +1,11 @@
+# # WorkspaceModelUpdateRequest
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**name** | **string** |  | [optional]
+**config** | [**\FlowHunt\Model\WorkspaceModelConfigEntry[]**](WorkspaceModelConfigEntry.md) |  | [optional]
+**is_default** | **bool** |  | [optional]
+
+[[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

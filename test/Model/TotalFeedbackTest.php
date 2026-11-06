@@ -98,6 +98,15 @@ class TotalFeedbackTest extends TestCase
     }
 
     /**
+     * Test attribute "error"
+     */
+    public function testPropertyError()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "session_count"
      */
     public function testPropertySessionCount()
@@ -107,27 +116,27 @@ class TotalFeedbackTest extends TestCase
     }
 
     /**
-     * Test attribute "human_message_count"
+     * Test attribute "avg_messages_per_session"
      */
-    public function testPropertyHumanMessageCount()
+    public function testPropertyAvgMessagesPerSession()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "tool_calling_count"
+     * Test attribute "avg_cost_per_session"
      */
-    public function testPropertyToolCallingCount()
+    public function testPropertyAvgCostPerSession()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "avg_error_message"
+     * Test attribute "escalated"
      */
-    public function testPropertyAvgErrorMessage()
+    public function testPropertyEscalated()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

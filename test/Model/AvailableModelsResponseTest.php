@@ -105,4 +105,31 @@ class AvailableModelsResponseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "workspace_default_model"
+     */
+    public function testPropertyWorkspaceDefaultModel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "workspace_model_primary"
+     */
+    public function testPropertyWorkspaceModelPrimary()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "flowhunt_auto_models"
+     */
+    public function testPropertyFlowhuntAutoModels()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

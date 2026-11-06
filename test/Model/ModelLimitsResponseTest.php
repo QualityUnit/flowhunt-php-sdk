@@ -116,6 +116,15 @@ class ModelLimitsResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "aspect_ratio_options"
+     */
+    public function testPropertyAspectRatioOptions()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "default_steps"
      */
     public function testPropertyDefaultSteps()

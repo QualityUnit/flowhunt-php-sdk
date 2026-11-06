@@ -64,6 +64,7 @@ class BrandingResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'show_ads_ai' => 'bool',
         'show_photomatic_ai' => 'bool',
         'show_ai_factory' => 'bool',
+        'show_amicited' => 'bool',
         'custom_my_agents_label' => 'string',
         'custom_my_assistants_label' => 'string',
         'custom_active_services_label' => 'string',
@@ -97,6 +98,7 @@ class BrandingResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'show_ads_ai' => null,
         'show_photomatic_ai' => null,
         'show_ai_factory' => null,
+        'show_amicited' => null,
         'custom_my_agents_label' => null,
         'custom_my_assistants_label' => null,
         'custom_active_services_label' => null,
@@ -128,6 +130,7 @@ class BrandingResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'show_ads_ai' => false,
         'show_photomatic_ai' => false,
         'show_ai_factory' => false,
+        'show_amicited' => false,
         'custom_my_agents_label' => true,
         'custom_my_assistants_label' => true,
         'custom_active_services_label' => true,
@@ -239,6 +242,7 @@ class BrandingResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'show_ads_ai' => 'show_ads_ai',
         'show_photomatic_ai' => 'show_photomatic_ai',
         'show_ai_factory' => 'show_ai_factory',
+        'show_amicited' => 'show_amicited',
         'custom_my_agents_label' => 'custom_my_agents_label',
         'custom_my_assistants_label' => 'custom_my_assistants_label',
         'custom_active_services_label' => 'custom_active_services_label',
@@ -270,6 +274,7 @@ class BrandingResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'show_ads_ai' => 'setShowAdsAi',
         'show_photomatic_ai' => 'setShowPhotomaticAi',
         'show_ai_factory' => 'setShowAiFactory',
+        'show_amicited' => 'setShowAmicited',
         'custom_my_agents_label' => 'setCustomMyAgentsLabel',
         'custom_my_assistants_label' => 'setCustomMyAssistantsLabel',
         'custom_active_services_label' => 'setCustomActiveServicesLabel',
@@ -301,6 +306,7 @@ class BrandingResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'show_ads_ai' => 'getShowAdsAi',
         'show_photomatic_ai' => 'getShowPhotomaticAi',
         'show_ai_factory' => 'getShowAiFactory',
+        'show_amicited' => 'getShowAmicited',
         'custom_my_agents_label' => 'getCustomMyAgentsLabel',
         'custom_my_assistants_label' => 'getCustomMyAssistantsLabel',
         'custom_active_services_label' => 'getCustomActiveServicesLabel',
@@ -383,6 +389,7 @@ class BrandingResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('show_ads_ai', $data ?? [], true);
         $this->setIfExists('show_photomatic_ai', $data ?? [], true);
         $this->setIfExists('show_ai_factory', $data ?? [], true);
+        $this->setIfExists('show_amicited', $data ?? [], true);
         $this->setIfExists('custom_my_agents_label', $data ?? [], null);
         $this->setIfExists('custom_my_assistants_label', $data ?? [], null);
         $this->setIfExists('custom_active_services_label', $data ?? [], null);
@@ -656,6 +663,33 @@ class BrandingResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable show_ai_factory cannot be null');
         }
         $this->container['show_ai_factory'] = $show_ai_factory;
+
+        return $this;
+    }
+
+    /**
+     * Gets show_amicited
+     *
+     * @return bool|null
+     */
+    public function getShowAmicited()
+    {
+        return $this->container['show_amicited'];
+    }
+
+    /**
+     * Sets show_amicited
+     *
+     * @param bool|null $show_amicited show_amicited
+     *
+     * @return self
+     */
+    public function setShowAmicited($show_amicited)
+    {
+        if (is_null($show_amicited)) {
+            throw new \InvalidArgumentException('non-nullable show_amicited cannot be null');
+        }
+        $this->container['show_amicited'] = $show_amicited;
 
         return $this;
     }

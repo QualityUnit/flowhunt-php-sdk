@@ -63,7 +63,8 @@ class PromptSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'description' => 'string',
         'prompt_text' => 'string',
         'prompt_url' => 'string',
-        'limit' => 'int'
+        'limit' => 'int',
+        'offset' => 'int'
     ];
 
     /**
@@ -80,7 +81,8 @@ class PromptSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'description' => null,
         'prompt_text' => null,
         'prompt_url' => null,
-        'limit' => null
+        'limit' => null,
+        'offset' => null
     ];
 
     /**
@@ -95,7 +97,8 @@ class PromptSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'description' => true,
         'prompt_text' => true,
         'prompt_url' => true,
-        'limit' => true
+        'limit' => true,
+        'offset' => true
     ];
 
     /**
@@ -190,7 +193,8 @@ class PromptSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'description' => 'description',
         'prompt_text' => 'prompt_text',
         'prompt_url' => 'prompt_url',
-        'limit' => 'limit'
+        'limit' => 'limit',
+        'offset' => 'offset'
     ];
 
     /**
@@ -205,7 +209,8 @@ class PromptSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'description' => 'setDescription',
         'prompt_text' => 'setPromptText',
         'prompt_url' => 'setPromptUrl',
-        'limit' => 'setLimit'
+        'limit' => 'setLimit',
+        'offset' => 'setOffset'
     ];
 
     /**
@@ -220,7 +225,8 @@ class PromptSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'description' => 'getDescription',
         'prompt_text' => 'getPromptText',
         'prompt_url' => 'getPromptUrl',
-        'limit' => 'getLimit'
+        'limit' => 'getLimit',
+        'offset' => 'getOffset'
     ];
 
     /**
@@ -287,6 +293,7 @@ class PromptSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('prompt_text', $data ?? [], null);
         $this->setIfExists('prompt_url', $data ?? [], null);
         $this->setIfExists('limit', $data ?? [], null);
+        $this->setIfExists('offset', $data ?? [], null);
     }
 
     /**
@@ -315,6 +322,10 @@ class PromptSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['offset']) && ($this->container['offset'] < 0)) {
+            $invalidProperties[] = "invalid value for 'offset', must be bigger than or equal to 0.";
+        }
 
         return $invalidProperties;
     }
@@ -565,6 +576,45 @@ class PromptSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializa
             }
         }
         $this->container['limit'] = $limit;
+
+        return $this;
+    }
+
+    /**
+     * Gets offset
+     *
+     * @return int|null
+     */
+    public function getOffset()
+    {
+        return $this->container['offset'];
+    }
+
+    /**
+     * Sets offset
+     *
+     * @param int|null $offset offset
+     *
+     * @return self
+     */
+    public function setOffset($offset)
+    {
+        if (is_null($offset)) {
+            array_push($this->openAPINullablesSetToNull, 'offset');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('offset', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($offset) && ($offset < 0)) {
+            throw new \InvalidArgumentException('invalid value for $offset when calling PromptSearchRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['offset'] = $offset;
 
         return $this;
     }

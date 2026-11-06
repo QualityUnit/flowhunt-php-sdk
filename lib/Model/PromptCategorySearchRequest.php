@@ -60,7 +60,8 @@ class PromptCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonS
         'cat_id' => 'string',
         'cat_name' => 'string',
         'description' => 'string',
-        'limit' => 'int'
+        'limit' => 'int',
+        'offset' => 'int'
     ];
 
     /**
@@ -74,7 +75,8 @@ class PromptCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonS
         'cat_id' => 'uuid',
         'cat_name' => null,
         'description' => null,
-        'limit' => null
+        'limit' => null,
+        'offset' => null
     ];
 
     /**
@@ -86,7 +88,8 @@ class PromptCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonS
         'cat_id' => true,
         'cat_name' => true,
         'description' => true,
-        'limit' => true
+        'limit' => true,
+        'offset' => true
     ];
 
     /**
@@ -178,7 +181,8 @@ class PromptCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonS
         'cat_id' => 'cat_id',
         'cat_name' => 'cat_name',
         'description' => 'description',
-        'limit' => 'limit'
+        'limit' => 'limit',
+        'offset' => 'offset'
     ];
 
     /**
@@ -190,7 +194,8 @@ class PromptCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonS
         'cat_id' => 'setCatId',
         'cat_name' => 'setCatName',
         'description' => 'setDescription',
-        'limit' => 'setLimit'
+        'limit' => 'setLimit',
+        'offset' => 'setOffset'
     ];
 
     /**
@@ -202,7 +207,8 @@ class PromptCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonS
         'cat_id' => 'getCatId',
         'cat_name' => 'getCatName',
         'description' => 'getDescription',
-        'limit' => 'getLimit'
+        'limit' => 'getLimit',
+        'offset' => 'getOffset'
     ];
 
     /**
@@ -266,6 +272,7 @@ class PromptCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonS
         $this->setIfExists('cat_name', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('limit', $data ?? [], null);
+        $this->setIfExists('offset', $data ?? [], null);
     }
 
     /**
@@ -294,6 +301,10 @@ class PromptCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonS
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['offset']) && ($this->container['offset'] < 0)) {
+            $invalidProperties[] = "invalid value for 'offset', must be bigger than or equal to 0.";
+        }
 
         return $invalidProperties;
     }
@@ -442,6 +453,45 @@ class PromptCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonS
             }
         }
         $this->container['limit'] = $limit;
+
+        return $this;
+    }
+
+    /**
+     * Gets offset
+     *
+     * @return int|null
+     */
+    public function getOffset()
+    {
+        return $this->container['offset'];
+    }
+
+    /**
+     * Sets offset
+     *
+     * @param int|null $offset offset
+     *
+     * @return self
+     */
+    public function setOffset($offset)
+    {
+        if (is_null($offset)) {
+            array_push($this->openAPINullablesSetToNull, 'offset');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('offset', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($offset) && ($offset < 0)) {
+            throw new \InvalidArgumentException('invalid value for $offset when calling PromptCategorySearchRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['offset'] = $offset;
 
         return $this;
     }

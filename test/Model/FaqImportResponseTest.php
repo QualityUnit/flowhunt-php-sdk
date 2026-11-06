@@ -98,6 +98,15 @@ class FaqImportResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "sanitized"
+     */
+    public function testPropertySanitized()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "total_attempted"
      */
     public function testPropertyTotalAttempted()
@@ -119,6 +128,24 @@ class FaqImportResponseTest extends TestCase
      * Test attribute "total_failed"
      */
     public function testPropertyTotalFailed()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "total_sanitized"
+     */
+    public function testPropertyTotalSanitized()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "created_categories"
+     */
+    public function testPropertyCreatedCategories()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

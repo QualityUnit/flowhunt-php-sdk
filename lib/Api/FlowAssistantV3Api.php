@@ -80,7 +80,13 @@ class FlowAssistantV3Api
         'invokeV3FlowAssistantResponse' => [
             'application/json',
         ],
+        'pollUiElementAssistant' => [
+            'application/json',
+        ],
         'pollV3FlowAssistantResponse' => [
+            'application/json',
+        ],
+        'startUiElementAssistant' => [
             'application/json',
         ],
     ];
@@ -716,6 +722,337 @@ class FlowAssistantV3Api
             }
         }
 
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation pollUiElementAssistant
+     *
+     * Poll Ui Element Assistant
+     *
+     * @param  string $session_id session_id (required)
+     * @param  int $from_timestamp from_timestamp (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollUiElementAssistant'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\FlowSessionEvent[]|\FlowHunt\Model\HTTPValidationError
+     */
+    public function pollUiElementAssistant($session_id, $from_timestamp, $workspace_id, string $contentType = self::contentTypes['pollUiElementAssistant'][0])
+    {
+        list($response) = $this->pollUiElementAssistantWithHttpInfo($session_id, $from_timestamp, $workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation pollUiElementAssistantWithHttpInfo
+     *
+     * Poll Ui Element Assistant
+     *
+     * @param  string $session_id (required)
+     * @param  int $from_timestamp (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollUiElementAssistant'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\FlowSessionEvent[]|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function pollUiElementAssistantWithHttpInfo($session_id, $from_timestamp, $workspace_id, string $contentType = self::contentTypes['pollUiElementAssistant'][0])
+    {
+        $request = $this->pollUiElementAssistantRequest($session_id, $from_timestamp, $workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\FlowSessionEvent[]',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\FlowSessionEvent[]',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\FlowSessionEvent[]',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation pollUiElementAssistantAsync
+     *
+     * Poll Ui Element Assistant
+     *
+     * @param  string $session_id (required)
+     * @param  int $from_timestamp (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollUiElementAssistant'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pollUiElementAssistantAsync($session_id, $from_timestamp, $workspace_id, string $contentType = self::contentTypes['pollUiElementAssistant'][0])
+    {
+        return $this->pollUiElementAssistantAsyncWithHttpInfo($session_id, $from_timestamp, $workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation pollUiElementAssistantAsyncWithHttpInfo
+     *
+     * Poll Ui Element Assistant
+     *
+     * @param  string $session_id (required)
+     * @param  int $from_timestamp (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollUiElementAssistant'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pollUiElementAssistantAsyncWithHttpInfo($session_id, $from_timestamp, $workspace_id, string $contentType = self::contentTypes['pollUiElementAssistant'][0])
+    {
+        $returnType = '\FlowHunt\Model\FlowSessionEvent[]';
+        $request = $this->pollUiElementAssistantRequest($session_id, $from_timestamp, $workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'pollUiElementAssistant'
+     *
+     * @param  string $session_id (required)
+     * @param  int $from_timestamp (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollUiElementAssistant'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function pollUiElementAssistantRequest($session_id, $from_timestamp, $workspace_id, string $contentType = self::contentTypes['pollUiElementAssistant'][0])
+    {
+
+        // verify the required parameter 'session_id' is set
+        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $session_id when calling pollUiElementAssistant'
+            );
+        }
+
+        // verify the required parameter 'from_timestamp' is set
+        if ($from_timestamp === null || (is_array($from_timestamp) && count($from_timestamp) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $from_timestamp when calling pollUiElementAssistant'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling pollUiElementAssistant'
+            );
+        }
+
+
+        $resourcePath = '/v3/flow-assistants/ui-element/{session_id}/events/{from_timestamp}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($session_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'session_id' . '}',
+                ObjectSerializer::toPathValue($session_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($from_timestamp !== null) {
+            $resourcePath = str_replace(
+                '{' . 'from_timestamp' . '}',
+                ObjectSerializer::toPathValue($from_timestamp),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {
@@ -744,7 +1081,7 @@ class FlowAssistantV3Api
      * Poll V3 Flow Assistant Response
      *
      * @param  string $session_id session_id (required)
-     * @param  string $from_timestamp from_timestamp (required)
+     * @param  int $from_timestamp from_timestamp (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollV3FlowAssistantResponse'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -763,7 +1100,7 @@ class FlowAssistantV3Api
      * Poll V3 Flow Assistant Response
      *
      * @param  string $session_id (required)
-     * @param  string $from_timestamp (required)
+     * @param  int $from_timestamp (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollV3FlowAssistantResponse'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -863,7 +1200,7 @@ class FlowAssistantV3Api
      * Poll V3 Flow Assistant Response
      *
      * @param  string $session_id (required)
-     * @param  string $from_timestamp (required)
+     * @param  int $from_timestamp (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollV3FlowAssistantResponse'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -885,7 +1222,7 @@ class FlowAssistantV3Api
      * Poll V3 Flow Assistant Response
      *
      * @param  string $session_id (required)
-     * @param  string $from_timestamp (required)
+     * @param  int $from_timestamp (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollV3FlowAssistantResponse'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -936,7 +1273,7 @@ class FlowAssistantV3Api
      * Create request for operation 'pollV3FlowAssistantResponse'
      *
      * @param  string $session_id (required)
-     * @param  string $from_timestamp (required)
+     * @param  int $from_timestamp (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollV3FlowAssistantResponse'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1018,6 +1355,316 @@ class FlowAssistantV3Api
             }
         }
 
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation startUiElementAssistant
+     *
+     * Start Ui Element Assistant
+     *
+     * @param  string $workspace_id workspace_id (required)
+     * @param  \FlowHunt\Model\UiElementAssistantRequest $ui_element_assistant_request ui_element_assistant_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startUiElementAssistant'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\FlowSessionResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function startUiElementAssistant($workspace_id, $ui_element_assistant_request, string $contentType = self::contentTypes['startUiElementAssistant'][0])
+    {
+        list($response) = $this->startUiElementAssistantWithHttpInfo($workspace_id, $ui_element_assistant_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation startUiElementAssistantWithHttpInfo
+     *
+     * Start Ui Element Assistant
+     *
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\UiElementAssistantRequest $ui_element_assistant_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startUiElementAssistant'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\FlowSessionResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function startUiElementAssistantWithHttpInfo($workspace_id, $ui_element_assistant_request, string $contentType = self::contentTypes['startUiElementAssistant'][0])
+    {
+        $request = $this->startUiElementAssistantRequest($workspace_id, $ui_element_assistant_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 201:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\FlowSessionResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\FlowSessionResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\FlowSessionResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation startUiElementAssistantAsync
+     *
+     * Start Ui Element Assistant
+     *
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\UiElementAssistantRequest $ui_element_assistant_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startUiElementAssistant'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function startUiElementAssistantAsync($workspace_id, $ui_element_assistant_request, string $contentType = self::contentTypes['startUiElementAssistant'][0])
+    {
+        return $this->startUiElementAssistantAsyncWithHttpInfo($workspace_id, $ui_element_assistant_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation startUiElementAssistantAsyncWithHttpInfo
+     *
+     * Start Ui Element Assistant
+     *
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\UiElementAssistantRequest $ui_element_assistant_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startUiElementAssistant'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function startUiElementAssistantAsyncWithHttpInfo($workspace_id, $ui_element_assistant_request, string $contentType = self::contentTypes['startUiElementAssistant'][0])
+    {
+        $returnType = '\FlowHunt\Model\FlowSessionResponse';
+        $request = $this->startUiElementAssistantRequest($workspace_id, $ui_element_assistant_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'startUiElementAssistant'
+     *
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\UiElementAssistantRequest $ui_element_assistant_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startUiElementAssistant'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function startUiElementAssistantRequest($workspace_id, $ui_element_assistant_request, string $contentType = self::contentTypes['startUiElementAssistant'][0])
+    {
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling startUiElementAssistant'
+            );
+        }
+
+        // verify the required parameter 'ui_element_assistant_request' is set
+        if ($ui_element_assistant_request === null || (is_array($ui_element_assistant_request) && count($ui_element_assistant_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $ui_element_assistant_request when calling startUiElementAssistant'
+            );
+        }
+
+
+        $resourcePath = '/v3/flow-assistants/ui-element';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($ui_element_assistant_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($ui_element_assistant_request));
+            } else {
+                $httpBody = $ui_element_assistant_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {

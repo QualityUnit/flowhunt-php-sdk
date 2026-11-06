@@ -67,7 +67,8 @@ class MCPConnectorAuthPayload implements ModelInterface, ArrayAccess, \JsonSeria
         'client_id' => 'string',
         'client_secret' => 'string',
         'scope' => 'string',
-        'grant_type' => 'string'
+        'grant_type' => 'string',
+        'provider_label' => 'string'
     ];
 
     /**
@@ -87,7 +88,8 @@ class MCPConnectorAuthPayload implements ModelInterface, ArrayAccess, \JsonSeria
         'client_id' => null,
         'client_secret' => null,
         'scope' => null,
-        'grant_type' => null
+        'grant_type' => null,
+        'provider_label' => null
     ];
 
     /**
@@ -105,7 +107,8 @@ class MCPConnectorAuthPayload implements ModelInterface, ArrayAccess, \JsonSeria
         'client_id' => true,
         'client_secret' => true,
         'scope' => true,
-        'grant_type' => true
+        'grant_type' => true,
+        'provider_label' => true
     ];
 
     /**
@@ -203,7 +206,8 @@ class MCPConnectorAuthPayload implements ModelInterface, ArrayAccess, \JsonSeria
         'client_id' => 'client_id',
         'client_secret' => 'client_secret',
         'scope' => 'scope',
-        'grant_type' => 'grant_type'
+        'grant_type' => 'grant_type',
+        'provider_label' => 'provider_label'
     ];
 
     /**
@@ -221,7 +225,8 @@ class MCPConnectorAuthPayload implements ModelInterface, ArrayAccess, \JsonSeria
         'client_id' => 'setClientId',
         'client_secret' => 'setClientSecret',
         'scope' => 'setScope',
-        'grant_type' => 'setGrantType'
+        'grant_type' => 'setGrantType',
+        'provider_label' => 'setProviderLabel'
     ];
 
     /**
@@ -239,7 +244,8 @@ class MCPConnectorAuthPayload implements ModelInterface, ArrayAccess, \JsonSeria
         'client_id' => 'getClientId',
         'client_secret' => 'getClientSecret',
         'scope' => 'getScope',
-        'grant_type' => 'getGrantType'
+        'grant_type' => 'getGrantType',
+        'provider_label' => 'getProviderLabel'
     ];
 
     /**
@@ -309,6 +315,7 @@ class MCPConnectorAuthPayload implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('client_secret', $data ?? [], null);
         $this->setIfExists('scope', $data ?? [], null);
         $this->setIfExists('grant_type', $data ?? [], null);
+        $this->setIfExists('provider_label', $data ?? [], null);
     }
 
     /**
@@ -337,6 +344,10 @@ class MCPConnectorAuthPayload implements ModelInterface, ArrayAccess, \JsonSeria
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['provider_label']) && (mb_strlen($this->container['provider_label']) > 100)) {
+            $invalidProperties[] = "invalid value for 'provider_label', the character length must be smaller than or equal to 100.";
+        }
 
         return $invalidProperties;
     }
@@ -689,6 +700,44 @@ class MCPConnectorAuthPayload implements ModelInterface, ArrayAccess, \JsonSeria
             }
         }
         $this->container['grant_type'] = $grant_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets provider_label
+     *
+     * @return string|null
+     */
+    public function getProviderLabel()
+    {
+        return $this->container['provider_label'];
+    }
+
+    /**
+     * Sets provider_label
+     *
+     * @param string|null $provider_label provider_label
+     *
+     * @return self
+     */
+    public function setProviderLabel($provider_label)
+    {
+        if (is_null($provider_label)) {
+            array_push($this->openAPINullablesSetToNull, 'provider_label');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('provider_label', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($provider_label) && (mb_strlen($provider_label) > 100)) {
+            throw new \InvalidArgumentException('invalid length for $provider_label when calling MCPConnectorAuthPayload., must be smaller than or equal to 100.');
+        }
+
+        $this->container['provider_label'] = $provider_label;
 
         return $this;
     }

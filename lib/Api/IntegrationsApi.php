@@ -74,10 +74,7 @@ class IntegrationsApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'adminUi' => [
-            'application/json',
-        ],
-        'channelback' => [
+        'contentUpdated' => [
             'application/json',
         ],
         'createIntegration' => [
@@ -93,9 +90,6 @@ class IntegrationsApi
             'application/json',
         ],
         'deleteJiraWebhook' => [
-            'application/json',
-        ],
-        'eventsCallback' => [
             'application/json',
         ],
         'getActors' => [
@@ -209,16 +203,22 @@ class IntegrationsApi
         'listJiraWebhooks' => [
             'application/json',
         ],
+        'listProductFruitsKbCategories' => [
+            'application/json',
+        ],
+        'listProductFruitsKbLanguages' => [
+            'application/json',
+        ],
         'listZendeskKbCategories' => [
             'application/json',
         ],
         'listZendeskKbLabels' => [
             'application/json',
         ],
-        'listZendeskKbSections' => [
+        'listZendeskKbLocales' => [
             'application/json',
         ],
-        'manifest' => [
+        'listZendeskKbSections' => [
             'application/json',
         ],
         'messagingWebhook' => [
@@ -234,12 +234,6 @@ class IntegrationsApi
             'application/json',
         ],
         'shopRedact' => [
-            'application/json',
-        ],
-        'subscriptionCancel' => [
-            'application/json',
-        ],
-        'subscriptionUpdate' => [
             'application/json',
         ],
         'updateAdminConsent' => [
@@ -297,284 +291,44 @@ class IntegrationsApi
     }
 
     /**
-     * Operation adminUi
+     * Operation contentUpdated
      *
-     * Admin Ui
+     * Content Updated
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminUi'] to see the possible values for this operation
+     * @param  \FlowHunt\Model\ContentUpdatePayload $content_update_payload content_update_payload (required)
+     * @param  string|null $x_shopify_topic x_shopify_topic (optional, default to '')
+     * @param  string|null $x_shopify_shop_domain x_shopify_shop_domain (optional, default to '')
+     * @param  string|null $x_shopify_hmac_sha256 x_shopify_hmac_sha256 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['contentUpdated'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return string
+     * @return mixed|\FlowHunt\Model\HTTPValidationError
      */
-    public function adminUi(string $contentType = self::contentTypes['adminUi'][0])
+    public function contentUpdated($content_update_payload, $x_shopify_topic = '', $x_shopify_shop_domain = '', $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['contentUpdated'][0])
     {
-        list($response) = $this->adminUiWithHttpInfo($contentType);
+        list($response) = $this->contentUpdatedWithHttpInfo($content_update_payload, $x_shopify_topic, $x_shopify_shop_domain, $x_shopify_hmac_sha256, $contentType);
         return $response;
     }
 
     /**
-     * Operation adminUiWithHttpInfo
+     * Operation contentUpdatedWithHttpInfo
      *
-     * Admin Ui
+     * Content Updated
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminUi'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of string, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function adminUiWithHttpInfo(string $contentType = self::contentTypes['adminUi'][0])
-    {
-        $request = $this->adminUiRequest($contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        'string',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                'string',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        'string',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation adminUiAsync
-     *
-     * Admin Ui
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminUi'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function adminUiAsync(string $contentType = self::contentTypes['adminUi'][0])
-    {
-        return $this->adminUiAsyncWithHttpInfo($contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation adminUiAsyncWithHttpInfo
-     *
-     * Admin Ui
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminUi'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function adminUiAsyncWithHttpInfo(string $contentType = self::contentTypes['adminUi'][0])
-    {
-        $returnType = 'string';
-        $request = $this->adminUiRequest($contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'adminUi'
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminUi'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function adminUiRequest(string $contentType = self::contentTypes['adminUi'][0])
-    {
-
-
-        $resourcePath = '/v2/integrations/zendesk_channel/admin_ui';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['text/html', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation channelback
-     *
-     * Channelback
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['channelback'] to see the possible values for this operation
+     * @param  \FlowHunt\Model\ContentUpdatePayload $content_update_payload (required)
+     * @param  string|null $x_shopify_topic (optional, default to '')
+     * @param  string|null $x_shopify_shop_domain (optional, default to '')
+     * @param  string|null $x_shopify_hmac_sha256 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['contentUpdated'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return mixed
+     * @return array of mixed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function channelback(string $contentType = self::contentTypes['channelback'][0])
+    public function contentUpdatedWithHttpInfo($content_update_payload, $x_shopify_topic = '', $x_shopify_shop_domain = '', $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['contentUpdated'][0])
     {
-        list($response) = $this->channelbackWithHttpInfo($contentType);
-        return $response;
-    }
-
-    /**
-     * Operation channelbackWithHttpInfo
-     *
-     * Channelback
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['channelback'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of mixed, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function channelbackWithHttpInfo(string $contentType = self::contentTypes['channelback'][0])
-    {
-        $request = $this->channelbackRequest($contentType);
+        $request = $this->contentUpdatedRequest($content_update_payload, $x_shopify_topic, $x_shopify_shop_domain, $x_shopify_hmac_sha256, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -603,6 +357,12 @@ class IntegrationsApi
                 case 200:
                     return $this->handleResponseWithDataType(
                         'mixed',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
                         $request,
                         $response,
                     );
@@ -638,6 +398,14 @@ class IntegrationsApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
             }
         
 
@@ -646,18 +414,22 @@ class IntegrationsApi
     }
 
     /**
-     * Operation channelbackAsync
+     * Operation contentUpdatedAsync
      *
-     * Channelback
+     * Content Updated
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['channelback'] to see the possible values for this operation
+     * @param  \FlowHunt\Model\ContentUpdatePayload $content_update_payload (required)
+     * @param  string|null $x_shopify_topic (optional, default to '')
+     * @param  string|null $x_shopify_shop_domain (optional, default to '')
+     * @param  string|null $x_shopify_hmac_sha256 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['contentUpdated'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function channelbackAsync(string $contentType = self::contentTypes['channelback'][0])
+    public function contentUpdatedAsync($content_update_payload, $x_shopify_topic = '', $x_shopify_shop_domain = '', $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['contentUpdated'][0])
     {
-        return $this->channelbackAsyncWithHttpInfo($contentType)
+        return $this->contentUpdatedAsyncWithHttpInfo($content_update_payload, $x_shopify_topic, $x_shopify_shop_domain, $x_shopify_hmac_sha256, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -666,19 +438,23 @@ class IntegrationsApi
     }
 
     /**
-     * Operation channelbackAsyncWithHttpInfo
+     * Operation contentUpdatedAsyncWithHttpInfo
      *
-     * Channelback
+     * Content Updated
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['channelback'] to see the possible values for this operation
+     * @param  \FlowHunt\Model\ContentUpdatePayload $content_update_payload (required)
+     * @param  string|null $x_shopify_topic (optional, default to '')
+     * @param  string|null $x_shopify_shop_domain (optional, default to '')
+     * @param  string|null $x_shopify_hmac_sha256 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['contentUpdated'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function channelbackAsyncWithHttpInfo(string $contentType = self::contentTypes['channelback'][0])
+    public function contentUpdatedAsyncWithHttpInfo($content_update_payload, $x_shopify_topic = '', $x_shopify_shop_domain = '', $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['contentUpdated'][0])
     {
         $returnType = 'mixed';
-        $request = $this->channelbackRequest($contentType);
+        $request = $this->contentUpdatedRequest($content_update_payload, $x_shopify_topic, $x_shopify_shop_domain, $x_shopify_hmac_sha256, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -717,18 +493,32 @@ class IntegrationsApi
     }
 
     /**
-     * Create request for operation 'channelback'
+     * Create request for operation 'contentUpdated'
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['channelback'] to see the possible values for this operation
+     * @param  \FlowHunt\Model\ContentUpdatePayload $content_update_payload (required)
+     * @param  string|null $x_shopify_topic (optional, default to '')
+     * @param  string|null $x_shopify_shop_domain (optional, default to '')
+     * @param  string|null $x_shopify_hmac_sha256 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['contentUpdated'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function channelbackRequest(string $contentType = self::contentTypes['channelback'][0])
+    public function contentUpdatedRequest($content_update_payload, $x_shopify_topic = '', $x_shopify_shop_domain = '', $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['contentUpdated'][0])
     {
 
+        // verify the required parameter 'content_update_payload' is set
+        if ($content_update_payload === null || (is_array($content_update_payload) && count($content_update_payload) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $content_update_payload when calling contentUpdated'
+            );
+        }
 
-        $resourcePath = '/v2/integrations/zendesk_channel/channelback';
+
+
+
+
+        $resourcePath = '/v2/integrations/shopify/webhooks/content';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -736,6 +526,18 @@ class IntegrationsApi
         $multipart = false;
 
 
+        // header params
+        if ($x_shopify_topic !== null) {
+            $headerParams['x-shopify-topic'] = ObjectSerializer::toHeaderValue($x_shopify_topic);
+        }
+        // header params
+        if ($x_shopify_shop_domain !== null) {
+            $headerParams['x-shopify-shop-domain'] = ObjectSerializer::toHeaderValue($x_shopify_shop_domain);
+        }
+        // header params
+        if ($x_shopify_hmac_sha256 !== null) {
+            $headerParams['x-shopify-hmac-sha256'] = ObjectSerializer::toHeaderValue($x_shopify_hmac_sha256);
+        }
 
 
 
@@ -746,7 +548,14 @@ class IntegrationsApi
         );
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($content_update_payload)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($content_update_payload));
+            } else {
+                $httpBody = $content_update_payload;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1120,15 +929,16 @@ class IntegrationsApi
      * Customer Data Request
      *
      * @param  \FlowHunt\Model\CustomerDataRequestPayload $customer_data_request_payload customer_data_request_payload (required)
+     * @param  string|null $x_shopify_hmac_sha256 x_shopify_hmac_sha256 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['customerDataRequest'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return mixed|\FlowHunt\Model\HTTPValidationError
      */
-    public function customerDataRequest($customer_data_request_payload, string $contentType = self::contentTypes['customerDataRequest'][0])
+    public function customerDataRequest($customer_data_request_payload, $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['customerDataRequest'][0])
     {
-        list($response) = $this->customerDataRequestWithHttpInfo($customer_data_request_payload, $contentType);
+        list($response) = $this->customerDataRequestWithHttpInfo($customer_data_request_payload, $x_shopify_hmac_sha256, $contentType);
         return $response;
     }
 
@@ -1138,15 +948,16 @@ class IntegrationsApi
      * Customer Data Request
      *
      * @param  \FlowHunt\Model\CustomerDataRequestPayload $customer_data_request_payload (required)
+     * @param  string|null $x_shopify_hmac_sha256 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['customerDataRequest'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of mixed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function customerDataRequestWithHttpInfo($customer_data_request_payload, string $contentType = self::contentTypes['customerDataRequest'][0])
+    public function customerDataRequestWithHttpInfo($customer_data_request_payload, $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['customerDataRequest'][0])
     {
-        $request = $this->customerDataRequestRequest($customer_data_request_payload, $contentType);
+        $request = $this->customerDataRequestRequest($customer_data_request_payload, $x_shopify_hmac_sha256, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1237,14 +1048,15 @@ class IntegrationsApi
      * Customer Data Request
      *
      * @param  \FlowHunt\Model\CustomerDataRequestPayload $customer_data_request_payload (required)
+     * @param  string|null $x_shopify_hmac_sha256 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['customerDataRequest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function customerDataRequestAsync($customer_data_request_payload, string $contentType = self::contentTypes['customerDataRequest'][0])
+    public function customerDataRequestAsync($customer_data_request_payload, $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['customerDataRequest'][0])
     {
-        return $this->customerDataRequestAsyncWithHttpInfo($customer_data_request_payload, $contentType)
+        return $this->customerDataRequestAsyncWithHttpInfo($customer_data_request_payload, $x_shopify_hmac_sha256, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1258,15 +1070,16 @@ class IntegrationsApi
      * Customer Data Request
      *
      * @param  \FlowHunt\Model\CustomerDataRequestPayload $customer_data_request_payload (required)
+     * @param  string|null $x_shopify_hmac_sha256 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['customerDataRequest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function customerDataRequestAsyncWithHttpInfo($customer_data_request_payload, string $contentType = self::contentTypes['customerDataRequest'][0])
+    public function customerDataRequestAsyncWithHttpInfo($customer_data_request_payload, $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['customerDataRequest'][0])
     {
         $returnType = 'mixed';
-        $request = $this->customerDataRequestRequest($customer_data_request_payload, $contentType);
+        $request = $this->customerDataRequestRequest($customer_data_request_payload, $x_shopify_hmac_sha256, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1308,12 +1121,13 @@ class IntegrationsApi
      * Create request for operation 'customerDataRequest'
      *
      * @param  \FlowHunt\Model\CustomerDataRequestPayload $customer_data_request_payload (required)
+     * @param  string|null $x_shopify_hmac_sha256 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['customerDataRequest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function customerDataRequestRequest($customer_data_request_payload, string $contentType = self::contentTypes['customerDataRequest'][0])
+    public function customerDataRequestRequest($customer_data_request_payload, $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['customerDataRequest'][0])
     {
 
         // verify the required parameter 'customer_data_request_payload' is set
@@ -1324,6 +1138,7 @@ class IntegrationsApi
         }
 
 
+
         $resourcePath = '/v2/integrations/shopify/webhooks/customers/data_request';
         $formParams = [];
         $queryParams = [];
@@ -1332,6 +1147,10 @@ class IntegrationsApi
         $multipart = false;
 
 
+        // header params
+        if ($x_shopify_hmac_sha256 !== null) {
+            $headerParams['x-shopify-hmac-sha256'] = ObjectSerializer::toHeaderValue($x_shopify_hmac_sha256);
+        }
 
 
 
@@ -1373,10 +1192,6 @@ class IntegrationsApi
             }
         }
 
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {
@@ -1405,15 +1220,16 @@ class IntegrationsApi
      * Customer Redact
      *
      * @param  \FlowHunt\Model\CustomerRedactPayload $customer_redact_payload customer_redact_payload (required)
+     * @param  string|null $x_shopify_hmac_sha256 x_shopify_hmac_sha256 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['customerRedact'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return mixed|\FlowHunt\Model\HTTPValidationError
      */
-    public function customerRedact($customer_redact_payload, string $contentType = self::contentTypes['customerRedact'][0])
+    public function customerRedact($customer_redact_payload, $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['customerRedact'][0])
     {
-        list($response) = $this->customerRedactWithHttpInfo($customer_redact_payload, $contentType);
+        list($response) = $this->customerRedactWithHttpInfo($customer_redact_payload, $x_shopify_hmac_sha256, $contentType);
         return $response;
     }
 
@@ -1423,15 +1239,16 @@ class IntegrationsApi
      * Customer Redact
      *
      * @param  \FlowHunt\Model\CustomerRedactPayload $customer_redact_payload (required)
+     * @param  string|null $x_shopify_hmac_sha256 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['customerRedact'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of mixed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function customerRedactWithHttpInfo($customer_redact_payload, string $contentType = self::contentTypes['customerRedact'][0])
+    public function customerRedactWithHttpInfo($customer_redact_payload, $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['customerRedact'][0])
     {
-        $request = $this->customerRedactRequest($customer_redact_payload, $contentType);
+        $request = $this->customerRedactRequest($customer_redact_payload, $x_shopify_hmac_sha256, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1522,14 +1339,15 @@ class IntegrationsApi
      * Customer Redact
      *
      * @param  \FlowHunt\Model\CustomerRedactPayload $customer_redact_payload (required)
+     * @param  string|null $x_shopify_hmac_sha256 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['customerRedact'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function customerRedactAsync($customer_redact_payload, string $contentType = self::contentTypes['customerRedact'][0])
+    public function customerRedactAsync($customer_redact_payload, $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['customerRedact'][0])
     {
-        return $this->customerRedactAsyncWithHttpInfo($customer_redact_payload, $contentType)
+        return $this->customerRedactAsyncWithHttpInfo($customer_redact_payload, $x_shopify_hmac_sha256, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1543,15 +1361,16 @@ class IntegrationsApi
      * Customer Redact
      *
      * @param  \FlowHunt\Model\CustomerRedactPayload $customer_redact_payload (required)
+     * @param  string|null $x_shopify_hmac_sha256 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['customerRedact'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function customerRedactAsyncWithHttpInfo($customer_redact_payload, string $contentType = self::contentTypes['customerRedact'][0])
+    public function customerRedactAsyncWithHttpInfo($customer_redact_payload, $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['customerRedact'][0])
     {
         $returnType = 'mixed';
-        $request = $this->customerRedactRequest($customer_redact_payload, $contentType);
+        $request = $this->customerRedactRequest($customer_redact_payload, $x_shopify_hmac_sha256, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1593,12 +1412,13 @@ class IntegrationsApi
      * Create request for operation 'customerRedact'
      *
      * @param  \FlowHunt\Model\CustomerRedactPayload $customer_redact_payload (required)
+     * @param  string|null $x_shopify_hmac_sha256 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['customerRedact'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function customerRedactRequest($customer_redact_payload, string $contentType = self::contentTypes['customerRedact'][0])
+    public function customerRedactRequest($customer_redact_payload, $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['customerRedact'][0])
     {
 
         // verify the required parameter 'customer_redact_payload' is set
@@ -1609,6 +1429,7 @@ class IntegrationsApi
         }
 
 
+
         $resourcePath = '/v2/integrations/shopify/webhooks/customers/redact';
         $formParams = [];
         $queryParams = [];
@@ -1617,6 +1438,10 @@ class IntegrationsApi
         $multipart = false;
 
 
+        // header params
+        if ($x_shopify_hmac_sha256 !== null) {
+            $headerParams['x-shopify-hmac-sha256'] = ObjectSerializer::toHeaderValue($x_shopify_hmac_sha256);
+        }
 
 
 
@@ -1658,10 +1483,6 @@ class IntegrationsApi
             }
         }
 
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {
@@ -2256,254 +2077,6 @@ class IntegrationsApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'DELETE',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation eventsCallback
-     *
-     * Events Callback
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsCallback'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return mixed
-     */
-    public function eventsCallback(string $contentType = self::contentTypes['eventsCallback'][0])
-    {
-        list($response) = $this->eventsCallbackWithHttpInfo($contentType);
-        return $response;
-    }
-
-    /**
-     * Operation eventsCallbackWithHttpInfo
-     *
-     * Events Callback
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsCallback'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of mixed, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function eventsCallbackWithHttpInfo(string $contentType = self::contentTypes['eventsCallback'][0])
-    {
-        $request = $this->eventsCallbackRequest($contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        'mixed',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                'mixed',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        'mixed',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation eventsCallbackAsync
-     *
-     * Events Callback
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsCallback'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function eventsCallbackAsync(string $contentType = self::contentTypes['eventsCallback'][0])
-    {
-        return $this->eventsCallbackAsyncWithHttpInfo($contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation eventsCallbackAsyncWithHttpInfo
-     *
-     * Events Callback
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsCallback'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function eventsCallbackAsyncWithHttpInfo(string $contentType = self::contentTypes['eventsCallback'][0])
-    {
-        $returnType = 'mixed';
-        $request = $this->eventsCallbackRequest($contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'eventsCallback'
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsCallback'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function eventsCallbackRequest(string $contentType = self::contentTypes['eventsCallback'][0])
-    {
-
-
-        $resourcePath = '/v2/integrations/zendesk_channel/events';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -13462,6 +13035,590 @@ class IntegrationsApi
     }
 
     /**
+     * Operation listProductFruitsKbCategories
+     *
+     * List Product Fruits Kb Categories
+     *
+     * @param  string $workspace_id workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listProductFruitsKbCategories'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\ProductFruitsKBCategoryResponse[]|\FlowHunt\Model\HTTPValidationError
+     */
+    public function listProductFruitsKbCategories($workspace_id, string $contentType = self::contentTypes['listProductFruitsKbCategories'][0])
+    {
+        list($response) = $this->listProductFruitsKbCategoriesWithHttpInfo($workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listProductFruitsKbCategoriesWithHttpInfo
+     *
+     * List Product Fruits Kb Categories
+     *
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listProductFruitsKbCategories'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\ProductFruitsKBCategoryResponse[]|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listProductFruitsKbCategoriesWithHttpInfo($workspace_id, string $contentType = self::contentTypes['listProductFruitsKbCategories'][0])
+    {
+        $request = $this->listProductFruitsKbCategoriesRequest($workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\ProductFruitsKBCategoryResponse[]',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\ProductFruitsKBCategoryResponse[]',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\ProductFruitsKBCategoryResponse[]',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listProductFruitsKbCategoriesAsync
+     *
+     * List Product Fruits Kb Categories
+     *
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listProductFruitsKbCategories'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listProductFruitsKbCategoriesAsync($workspace_id, string $contentType = self::contentTypes['listProductFruitsKbCategories'][0])
+    {
+        return $this->listProductFruitsKbCategoriesAsyncWithHttpInfo($workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listProductFruitsKbCategoriesAsyncWithHttpInfo
+     *
+     * List Product Fruits Kb Categories
+     *
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listProductFruitsKbCategories'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listProductFruitsKbCategoriesAsyncWithHttpInfo($workspace_id, string $contentType = self::contentTypes['listProductFruitsKbCategories'][0])
+    {
+        $returnType = '\FlowHunt\Model\ProductFruitsKBCategoryResponse[]';
+        $request = $this->listProductFruitsKbCategoriesRequest($workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listProductFruitsKbCategories'
+     *
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listProductFruitsKbCategories'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listProductFruitsKbCategoriesRequest($workspace_id, string $contentType = self::contentTypes['listProductFruitsKbCategories'][0])
+    {
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling listProductFruitsKbCategories'
+            );
+        }
+
+
+        $resourcePath = '/v2/integrations/product-fruits/kb/categories';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation listProductFruitsKbLanguages
+     *
+     * List Product Fruits Kb Languages
+     *
+     * @param  string $workspace_id workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listProductFruitsKbLanguages'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\ProductFruitsKBLanguagesResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function listProductFruitsKbLanguages($workspace_id, string $contentType = self::contentTypes['listProductFruitsKbLanguages'][0])
+    {
+        list($response) = $this->listProductFruitsKbLanguagesWithHttpInfo($workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listProductFruitsKbLanguagesWithHttpInfo
+     *
+     * List Product Fruits Kb Languages
+     *
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listProductFruitsKbLanguages'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\ProductFruitsKBLanguagesResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listProductFruitsKbLanguagesWithHttpInfo($workspace_id, string $contentType = self::contentTypes['listProductFruitsKbLanguages'][0])
+    {
+        $request = $this->listProductFruitsKbLanguagesRequest($workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\ProductFruitsKBLanguagesResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\ProductFruitsKBLanguagesResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\ProductFruitsKBLanguagesResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listProductFruitsKbLanguagesAsync
+     *
+     * List Product Fruits Kb Languages
+     *
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listProductFruitsKbLanguages'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listProductFruitsKbLanguagesAsync($workspace_id, string $contentType = self::contentTypes['listProductFruitsKbLanguages'][0])
+    {
+        return $this->listProductFruitsKbLanguagesAsyncWithHttpInfo($workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listProductFruitsKbLanguagesAsyncWithHttpInfo
+     *
+     * List Product Fruits Kb Languages
+     *
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listProductFruitsKbLanguages'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listProductFruitsKbLanguagesAsyncWithHttpInfo($workspace_id, string $contentType = self::contentTypes['listProductFruitsKbLanguages'][0])
+    {
+        $returnType = '\FlowHunt\Model\ProductFruitsKBLanguagesResponse';
+        $request = $this->listProductFruitsKbLanguagesRequest($workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listProductFruitsKbLanguages'
+     *
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listProductFruitsKbLanguages'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listProductFruitsKbLanguagesRequest($workspace_id, string $contentType = self::contentTypes['listProductFruitsKbLanguages'][0])
+    {
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling listProductFruitsKbLanguages'
+            );
+        }
+
+
+        $resourcePath = '/v2/integrations/product-fruits/kb/languages';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation listZendeskKbCategories
      *
      * List Zendesk Kb Categories
@@ -14061,6 +14218,298 @@ class IntegrationsApi
     }
 
     /**
+     * Operation listZendeskKbLocales
+     *
+     * List Zendesk Kb Locales
+     *
+     * @param  string $workspace_id workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listZendeskKbLocales'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\ZendeskKBLocalesResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function listZendeskKbLocales($workspace_id, string $contentType = self::contentTypes['listZendeskKbLocales'][0])
+    {
+        list($response) = $this->listZendeskKbLocalesWithHttpInfo($workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listZendeskKbLocalesWithHttpInfo
+     *
+     * List Zendesk Kb Locales
+     *
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listZendeskKbLocales'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\ZendeskKBLocalesResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listZendeskKbLocalesWithHttpInfo($workspace_id, string $contentType = self::contentTypes['listZendeskKbLocales'][0])
+    {
+        $request = $this->listZendeskKbLocalesRequest($workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\ZendeskKBLocalesResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\ZendeskKBLocalesResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\ZendeskKBLocalesResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listZendeskKbLocalesAsync
+     *
+     * List Zendesk Kb Locales
+     *
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listZendeskKbLocales'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listZendeskKbLocalesAsync($workspace_id, string $contentType = self::contentTypes['listZendeskKbLocales'][0])
+    {
+        return $this->listZendeskKbLocalesAsyncWithHttpInfo($workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listZendeskKbLocalesAsyncWithHttpInfo
+     *
+     * List Zendesk Kb Locales
+     *
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listZendeskKbLocales'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listZendeskKbLocalesAsyncWithHttpInfo($workspace_id, string $contentType = self::contentTypes['listZendeskKbLocales'][0])
+    {
+        $returnType = '\FlowHunt\Model\ZendeskKBLocalesResponse';
+        $request = $this->listZendeskKbLocalesRequest($workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listZendeskKbLocales'
+     *
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listZendeskKbLocales'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listZendeskKbLocalesRequest($workspace_id, string $contentType = self::contentTypes['listZendeskKbLocales'][0])
+    {
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling listZendeskKbLocales'
+            );
+        }
+
+
+        $resourcePath = '/v2/integrations/zendesk/kb/locales';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation listZendeskKbSections
      *
      * List Zendesk Kb Sections
@@ -14345,254 +14794,6 @@ class IntegrationsApi
         if (!empty($this->config->getAccessToken())) {
             $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
         }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation manifest
-     *
-     * Manifest
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['manifest'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return mixed
-     */
-    public function manifest(string $contentType = self::contentTypes['manifest'][0])
-    {
-        list($response) = $this->manifestWithHttpInfo($contentType);
-        return $response;
-    }
-
-    /**
-     * Operation manifestWithHttpInfo
-     *
-     * Manifest
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['manifest'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of mixed, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function manifestWithHttpInfo(string $contentType = self::contentTypes['manifest'][0])
-    {
-        $request = $this->manifestRequest($contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        'mixed',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                'mixed',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        'mixed',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation manifestAsync
-     *
-     * Manifest
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['manifest'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function manifestAsync(string $contentType = self::contentTypes['manifest'][0])
-    {
-        return $this->manifestAsyncWithHttpInfo($contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation manifestAsyncWithHttpInfo
-     *
-     * Manifest
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['manifest'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function manifestAsyncWithHttpInfo(string $contentType = self::contentTypes['manifest'][0])
-    {
-        $returnType = 'mixed';
-        $request = $this->manifestRequest($contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'manifest'
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['manifest'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function manifestRequest(string $contentType = self::contentTypes['manifest'][0])
-    {
-
-
-        $resourcePath = '/v2/integrations/zendesk_channel/manifest.json';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {
@@ -15725,15 +15926,16 @@ class IntegrationsApi
      * Shop Redact
      *
      * @param  \FlowHunt\Model\ShopRedactPayload $shop_redact_payload shop_redact_payload (required)
+     * @param  string|null $x_shopify_hmac_sha256 x_shopify_hmac_sha256 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['shopRedact'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return mixed|\FlowHunt\Model\HTTPValidationError
      */
-    public function shopRedact($shop_redact_payload, string $contentType = self::contentTypes['shopRedact'][0])
+    public function shopRedact($shop_redact_payload, $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['shopRedact'][0])
     {
-        list($response) = $this->shopRedactWithHttpInfo($shop_redact_payload, $contentType);
+        list($response) = $this->shopRedactWithHttpInfo($shop_redact_payload, $x_shopify_hmac_sha256, $contentType);
         return $response;
     }
 
@@ -15743,15 +15945,16 @@ class IntegrationsApi
      * Shop Redact
      *
      * @param  \FlowHunt\Model\ShopRedactPayload $shop_redact_payload (required)
+     * @param  string|null $x_shopify_hmac_sha256 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['shopRedact'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of mixed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function shopRedactWithHttpInfo($shop_redact_payload, string $contentType = self::contentTypes['shopRedact'][0])
+    public function shopRedactWithHttpInfo($shop_redact_payload, $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['shopRedact'][0])
     {
-        $request = $this->shopRedactRequest($shop_redact_payload, $contentType);
+        $request = $this->shopRedactRequest($shop_redact_payload, $x_shopify_hmac_sha256, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -15842,14 +16045,15 @@ class IntegrationsApi
      * Shop Redact
      *
      * @param  \FlowHunt\Model\ShopRedactPayload $shop_redact_payload (required)
+     * @param  string|null $x_shopify_hmac_sha256 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['shopRedact'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function shopRedactAsync($shop_redact_payload, string $contentType = self::contentTypes['shopRedact'][0])
+    public function shopRedactAsync($shop_redact_payload, $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['shopRedact'][0])
     {
-        return $this->shopRedactAsyncWithHttpInfo($shop_redact_payload, $contentType)
+        return $this->shopRedactAsyncWithHttpInfo($shop_redact_payload, $x_shopify_hmac_sha256, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -15863,15 +16067,16 @@ class IntegrationsApi
      * Shop Redact
      *
      * @param  \FlowHunt\Model\ShopRedactPayload $shop_redact_payload (required)
+     * @param  string|null $x_shopify_hmac_sha256 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['shopRedact'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function shopRedactAsyncWithHttpInfo($shop_redact_payload, string $contentType = self::contentTypes['shopRedact'][0])
+    public function shopRedactAsyncWithHttpInfo($shop_redact_payload, $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['shopRedact'][0])
     {
         $returnType = 'mixed';
-        $request = $this->shopRedactRequest($shop_redact_payload, $contentType);
+        $request = $this->shopRedactRequest($shop_redact_payload, $x_shopify_hmac_sha256, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -15913,12 +16118,13 @@ class IntegrationsApi
      * Create request for operation 'shopRedact'
      *
      * @param  \FlowHunt\Model\ShopRedactPayload $shop_redact_payload (required)
+     * @param  string|null $x_shopify_hmac_sha256 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['shopRedact'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function shopRedactRequest($shop_redact_payload, string $contentType = self::contentTypes['shopRedact'][0])
+    public function shopRedactRequest($shop_redact_payload, $x_shopify_hmac_sha256 = null, string $contentType = self::contentTypes['shopRedact'][0])
     {
 
         // verify the required parameter 'shop_redact_payload' is set
@@ -15929,6 +16135,7 @@ class IntegrationsApi
         }
 
 
+
         $resourcePath = '/v2/integrations/shopify/webhooks/shop/redact';
         $formParams = [];
         $queryParams = [];
@@ -15937,6 +16144,10 @@ class IntegrationsApi
         $multipart = false;
 
 
+        // header params
+        if ($x_shopify_hmac_sha256 !== null) {
+            $headerParams['x-shopify-hmac-sha256'] = ObjectSerializer::toHeaderValue($x_shopify_hmac_sha256);
+        }
 
 
 
@@ -15978,582 +16189,6 @@ class IntegrationsApi
             }
         }
 
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation subscriptionCancel
-     *
-     * Subscription Cancel
-     *
-     * @param  string|null $x_shopify_hmac_sha256 x_shopify_hmac_sha256 (optional)
-     * @param  string|null $x_shopify_topic x_shopify_topic (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionCancel'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return mixed|\FlowHunt\Model\HTTPValidationError
-     */
-    public function subscriptionCancel($x_shopify_hmac_sha256 = null, $x_shopify_topic = null, string $contentType = self::contentTypes['subscriptionCancel'][0])
-    {
-        list($response) = $this->subscriptionCancelWithHttpInfo($x_shopify_hmac_sha256, $x_shopify_topic, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation subscriptionCancelWithHttpInfo
-     *
-     * Subscription Cancel
-     *
-     * @param  string|null $x_shopify_hmac_sha256 (optional)
-     * @param  string|null $x_shopify_topic (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionCancel'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of mixed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function subscriptionCancelWithHttpInfo($x_shopify_hmac_sha256 = null, $x_shopify_topic = null, string $contentType = self::contentTypes['subscriptionCancel'][0])
-    {
-        $request = $this->subscriptionCancelRequest($x_shopify_hmac_sha256, $x_shopify_topic, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        'mixed',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                'mixed',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        'mixed',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation subscriptionCancelAsync
-     *
-     * Subscription Cancel
-     *
-     * @param  string|null $x_shopify_hmac_sha256 (optional)
-     * @param  string|null $x_shopify_topic (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionCancel'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function subscriptionCancelAsync($x_shopify_hmac_sha256 = null, $x_shopify_topic = null, string $contentType = self::contentTypes['subscriptionCancel'][0])
-    {
-        return $this->subscriptionCancelAsyncWithHttpInfo($x_shopify_hmac_sha256, $x_shopify_topic, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation subscriptionCancelAsyncWithHttpInfo
-     *
-     * Subscription Cancel
-     *
-     * @param  string|null $x_shopify_hmac_sha256 (optional)
-     * @param  string|null $x_shopify_topic (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionCancel'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function subscriptionCancelAsyncWithHttpInfo($x_shopify_hmac_sha256 = null, $x_shopify_topic = null, string $contentType = self::contentTypes['subscriptionCancel'][0])
-    {
-        $returnType = 'mixed';
-        $request = $this->subscriptionCancelRequest($x_shopify_hmac_sha256, $x_shopify_topic, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'subscriptionCancel'
-     *
-     * @param  string|null $x_shopify_hmac_sha256 (optional)
-     * @param  string|null $x_shopify_topic (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionCancel'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function subscriptionCancelRequest($x_shopify_hmac_sha256 = null, $x_shopify_topic = null, string $contentType = self::contentTypes['subscriptionCancel'][0])
-    {
-
-
-
-
-        $resourcePath = '/v2/integrations/shopify/webhooks/billing/subscription_cancel';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-        // header params
-        if ($x_shopify_hmac_sha256 !== null) {
-            $headerParams['x-shopify-hmac-sha256'] = ObjectSerializer::toHeaderValue($x_shopify_hmac_sha256);
-        }
-        // header params
-        if ($x_shopify_topic !== null) {
-            $headerParams['x-shopify-topic'] = ObjectSerializer::toHeaderValue($x_shopify_topic);
-        }
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation subscriptionUpdate
-     *
-     * Subscription Update
-     *
-     * @param  string|null $x_shopify_hmac_sha256 x_shopify_hmac_sha256 (optional)
-     * @param  string|null $x_shopify_topic x_shopify_topic (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionUpdate'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return mixed|\FlowHunt\Model\HTTPValidationError
-     */
-    public function subscriptionUpdate($x_shopify_hmac_sha256 = null, $x_shopify_topic = null, string $contentType = self::contentTypes['subscriptionUpdate'][0])
-    {
-        list($response) = $this->subscriptionUpdateWithHttpInfo($x_shopify_hmac_sha256, $x_shopify_topic, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation subscriptionUpdateWithHttpInfo
-     *
-     * Subscription Update
-     *
-     * @param  string|null $x_shopify_hmac_sha256 (optional)
-     * @param  string|null $x_shopify_topic (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionUpdate'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of mixed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function subscriptionUpdateWithHttpInfo($x_shopify_hmac_sha256 = null, $x_shopify_topic = null, string $contentType = self::contentTypes['subscriptionUpdate'][0])
-    {
-        $request = $this->subscriptionUpdateRequest($x_shopify_hmac_sha256, $x_shopify_topic, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        'mixed',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                'mixed',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        'mixed',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation subscriptionUpdateAsync
-     *
-     * Subscription Update
-     *
-     * @param  string|null $x_shopify_hmac_sha256 (optional)
-     * @param  string|null $x_shopify_topic (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionUpdate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function subscriptionUpdateAsync($x_shopify_hmac_sha256 = null, $x_shopify_topic = null, string $contentType = self::contentTypes['subscriptionUpdate'][0])
-    {
-        return $this->subscriptionUpdateAsyncWithHttpInfo($x_shopify_hmac_sha256, $x_shopify_topic, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation subscriptionUpdateAsyncWithHttpInfo
-     *
-     * Subscription Update
-     *
-     * @param  string|null $x_shopify_hmac_sha256 (optional)
-     * @param  string|null $x_shopify_topic (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionUpdate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function subscriptionUpdateAsyncWithHttpInfo($x_shopify_hmac_sha256 = null, $x_shopify_topic = null, string $contentType = self::contentTypes['subscriptionUpdate'][0])
-    {
-        $returnType = 'mixed';
-        $request = $this->subscriptionUpdateRequest($x_shopify_hmac_sha256, $x_shopify_topic, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'subscriptionUpdate'
-     *
-     * @param  string|null $x_shopify_hmac_sha256 (optional)
-     * @param  string|null $x_shopify_topic (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionUpdate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function subscriptionUpdateRequest($x_shopify_hmac_sha256 = null, $x_shopify_topic = null, string $contentType = self::contentTypes['subscriptionUpdate'][0])
-    {
-
-
-
-
-        $resourcePath = '/v2/integrations/shopify/webhooks/billing/subscription_update';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-        // header params
-        if ($x_shopify_hmac_sha256 !== null) {
-            $headerParams['x-shopify-hmac-sha256'] = ObjectSerializer::toHeaderValue($x_shopify_hmac_sha256);
-        }
-        // header params
-        if ($x_shopify_topic !== null) {
-            $headerParams['x-shopify-topic'] = ObjectSerializer::toHeaderValue($x_shopify_topic);
-        }
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {

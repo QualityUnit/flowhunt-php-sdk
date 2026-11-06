@@ -74,6 +74,9 @@ class AgentGridsApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
+        'bulkDeleteAgentGridRows' => [
+            'application/json',
+        ],
         'createAgentGrid' => [
             'application/json',
         ],
@@ -86,7 +89,7 @@ class AgentGridsApi
         'getAgentGrid' => [
             'application/json',
         ],
-        'getAgentGridPreview' => [
+        'getAgentGridCsvExportStatus' => [
             'application/json',
         ],
         'getImportStatus' => [
@@ -108,6 +111,15 @@ class AgentGridsApi
             'application/json',
         ],
         'searchRows' => [
+            'application/json',
+        ],
+        'startAgentGridCsvExport' => [
+            'application/json',
+        ],
+        'updateAgentGrid' => [
+            'application/json',
+        ],
+        'updateAgentGridRow' => [
             'application/json',
         ],
     ];
@@ -156,6 +168,337 @@ class AgentGridsApi
     public function getConfig()
     {
         return $this->config;
+    }
+
+    /**
+     * Operation bulkDeleteAgentGridRows
+     *
+     * Bulk-delete rows
+     *
+     * @param  string $agent_grid_id agent_grid_id (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridRowsBulkDeleteRequest $agent_grid_rows_bulk_delete_request agent_grid_rows_bulk_delete_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkDeleteAgentGridRows'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\AgentGridBulkDeleteResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function bulkDeleteAgentGridRows($agent_grid_id, $workspace_id, $agent_grid_rows_bulk_delete_request, string $contentType = self::contentTypes['bulkDeleteAgentGridRows'][0])
+    {
+        list($response) = $this->bulkDeleteAgentGridRowsWithHttpInfo($agent_grid_id, $workspace_id, $agent_grid_rows_bulk_delete_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation bulkDeleteAgentGridRowsWithHttpInfo
+     *
+     * Bulk-delete rows
+     *
+     * @param  string $agent_grid_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridRowsBulkDeleteRequest $agent_grid_rows_bulk_delete_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkDeleteAgentGridRows'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\AgentGridBulkDeleteResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function bulkDeleteAgentGridRowsWithHttpInfo($agent_grid_id, $workspace_id, $agent_grid_rows_bulk_delete_request, string $contentType = self::contentTypes['bulkDeleteAgentGridRows'][0])
+    {
+        $request = $this->bulkDeleteAgentGridRowsRequest($agent_grid_id, $workspace_id, $agent_grid_rows_bulk_delete_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\AgentGridBulkDeleteResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\AgentGridBulkDeleteResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\AgentGridBulkDeleteResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation bulkDeleteAgentGridRowsAsync
+     *
+     * Bulk-delete rows
+     *
+     * @param  string $agent_grid_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridRowsBulkDeleteRequest $agent_grid_rows_bulk_delete_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkDeleteAgentGridRows'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function bulkDeleteAgentGridRowsAsync($agent_grid_id, $workspace_id, $agent_grid_rows_bulk_delete_request, string $contentType = self::contentTypes['bulkDeleteAgentGridRows'][0])
+    {
+        return $this->bulkDeleteAgentGridRowsAsyncWithHttpInfo($agent_grid_id, $workspace_id, $agent_grid_rows_bulk_delete_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation bulkDeleteAgentGridRowsAsyncWithHttpInfo
+     *
+     * Bulk-delete rows
+     *
+     * @param  string $agent_grid_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridRowsBulkDeleteRequest $agent_grid_rows_bulk_delete_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkDeleteAgentGridRows'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function bulkDeleteAgentGridRowsAsyncWithHttpInfo($agent_grid_id, $workspace_id, $agent_grid_rows_bulk_delete_request, string $contentType = self::contentTypes['bulkDeleteAgentGridRows'][0])
+    {
+        $returnType = '\FlowHunt\Model\AgentGridBulkDeleteResponse';
+        $request = $this->bulkDeleteAgentGridRowsRequest($agent_grid_id, $workspace_id, $agent_grid_rows_bulk_delete_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'bulkDeleteAgentGridRows'
+     *
+     * @param  string $agent_grid_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridRowsBulkDeleteRequest $agent_grid_rows_bulk_delete_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkDeleteAgentGridRows'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function bulkDeleteAgentGridRowsRequest($agent_grid_id, $workspace_id, $agent_grid_rows_bulk_delete_request, string $contentType = self::contentTypes['bulkDeleteAgentGridRows'][0])
+    {
+
+        // verify the required parameter 'agent_grid_id' is set
+        if ($agent_grid_id === null || (is_array($agent_grid_id) && count($agent_grid_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $agent_grid_id when calling bulkDeleteAgentGridRows'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling bulkDeleteAgentGridRows'
+            );
+        }
+
+        // verify the required parameter 'agent_grid_rows_bulk_delete_request' is set
+        if ($agent_grid_rows_bulk_delete_request === null || (is_array($agent_grid_rows_bulk_delete_request) && count($agent_grid_rows_bulk_delete_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $agent_grid_rows_bulk_delete_request when calling bulkDeleteAgentGridRows'
+            );
+        }
+
+
+        $resourcePath = '/v2/agent_grids/{agent_grid_id}/rows/bulk-delete';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($agent_grid_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'agent_grid_id' . '}',
+                ObjectSerializer::toPathValue($agent_grid_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($agent_grid_rows_bulk_delete_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($agent_grid_rows_bulk_delete_request));
+            } else {
+                $httpBody = $agent_grid_rows_bulk_delete_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
     }
 
     /**
@@ -1426,42 +1769,42 @@ class AgentGridsApi
     }
 
     /**
-     * Operation getAgentGridPreview
+     * Operation getAgentGridCsvExportStatus
      *
-     * Get Flow Table preview
+     * Poll async CSV export status
      *
      * @param  string $agent_grid_id agent_grid_id (required)
+     * @param  string $task_id task_id (required)
      * @param  string $workspace_id workspace_id (required)
-     * @param  int|null $limit Number of rows to return (optional, default to 50)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAgentGridPreview'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAgentGridCsvExportStatus'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\AgentGridPreviewResponse|\FlowHunt\Model\HTTPValidationError
+     * @return \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function getAgentGridPreview($agent_grid_id, $workspace_id, $limit = 50, string $contentType = self::contentTypes['getAgentGridPreview'][0])
+    public function getAgentGridCsvExportStatus($agent_grid_id, $task_id, $workspace_id, string $contentType = self::contentTypes['getAgentGridCsvExportStatus'][0])
     {
-        list($response) = $this->getAgentGridPreviewWithHttpInfo($agent_grid_id, $workspace_id, $limit, $contentType);
+        list($response) = $this->getAgentGridCsvExportStatusWithHttpInfo($agent_grid_id, $task_id, $workspace_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getAgentGridPreviewWithHttpInfo
+     * Operation getAgentGridCsvExportStatusWithHttpInfo
      *
-     * Get Flow Table preview
+     * Poll async CSV export status
      *
      * @param  string $agent_grid_id (required)
+     * @param  string $task_id (required)
      * @param  string $workspace_id (required)
-     * @param  int|null $limit Number of rows to return (optional, default to 50)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAgentGridPreview'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAgentGridCsvExportStatus'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\AgentGridPreviewResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getAgentGridPreviewWithHttpInfo($agent_grid_id, $workspace_id, $limit = 50, string $contentType = self::contentTypes['getAgentGridPreview'][0])
+    public function getAgentGridCsvExportStatusWithHttpInfo($agent_grid_id, $task_id, $workspace_id, string $contentType = self::contentTypes['getAgentGridCsvExportStatus'][0])
     {
-        $request = $this->getAgentGridPreviewRequest($agent_grid_id, $workspace_id, $limit, $contentType);
+        $request = $this->getAgentGridCsvExportStatusRequest($agent_grid_id, $task_id, $workspace_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1489,7 +1832,7 @@ class AgentGridsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\AgentGridPreviewResponse',
+                        '\FlowHunt\Model\TaskResponse',
                         $request,
                         $response,
                     );
@@ -1517,7 +1860,7 @@ class AgentGridsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\AgentGridPreviewResponse',
+                '\FlowHunt\Model\TaskResponse',
                 $request,
                 $response,
             );
@@ -1526,7 +1869,7 @@ class AgentGridsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\FlowHunt\Model\AgentGridPreviewResponse',
+                        '\FlowHunt\Model\TaskResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1547,21 +1890,21 @@ class AgentGridsApi
     }
 
     /**
-     * Operation getAgentGridPreviewAsync
+     * Operation getAgentGridCsvExportStatusAsync
      *
-     * Get Flow Table preview
+     * Poll async CSV export status
      *
      * @param  string $agent_grid_id (required)
+     * @param  string $task_id (required)
      * @param  string $workspace_id (required)
-     * @param  int|null $limit Number of rows to return (optional, default to 50)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAgentGridPreview'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAgentGridCsvExportStatus'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getAgentGridPreviewAsync($agent_grid_id, $workspace_id, $limit = 50, string $contentType = self::contentTypes['getAgentGridPreview'][0])
+    public function getAgentGridCsvExportStatusAsync($agent_grid_id, $task_id, $workspace_id, string $contentType = self::contentTypes['getAgentGridCsvExportStatus'][0])
     {
-        return $this->getAgentGridPreviewAsyncWithHttpInfo($agent_grid_id, $workspace_id, $limit, $contentType)
+        return $this->getAgentGridCsvExportStatusAsyncWithHttpInfo($agent_grid_id, $task_id, $workspace_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1570,22 +1913,22 @@ class AgentGridsApi
     }
 
     /**
-     * Operation getAgentGridPreviewAsyncWithHttpInfo
+     * Operation getAgentGridCsvExportStatusAsyncWithHttpInfo
      *
-     * Get Flow Table preview
+     * Poll async CSV export status
      *
      * @param  string $agent_grid_id (required)
+     * @param  string $task_id (required)
      * @param  string $workspace_id (required)
-     * @param  int|null $limit Number of rows to return (optional, default to 50)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAgentGridPreview'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAgentGridCsvExportStatus'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getAgentGridPreviewAsyncWithHttpInfo($agent_grid_id, $workspace_id, $limit = 50, string $contentType = self::contentTypes['getAgentGridPreview'][0])
+    public function getAgentGridCsvExportStatusAsyncWithHttpInfo($agent_grid_id, $task_id, $workspace_id, string $contentType = self::contentTypes['getAgentGridCsvExportStatus'][0])
     {
-        $returnType = '\FlowHunt\Model\AgentGridPreviewResponse';
-        $request = $this->getAgentGridPreviewRequest($agent_grid_id, $workspace_id, $limit, $contentType);
+        $returnType = '\FlowHunt\Model\TaskResponse';
+        $request = $this->getAgentGridCsvExportStatusRequest($agent_grid_id, $task_id, $workspace_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1624,42 +1967,42 @@ class AgentGridsApi
     }
 
     /**
-     * Create request for operation 'getAgentGridPreview'
+     * Create request for operation 'getAgentGridCsvExportStatus'
      *
      * @param  string $agent_grid_id (required)
+     * @param  string $task_id (required)
      * @param  string $workspace_id (required)
-     * @param  int|null $limit Number of rows to return (optional, default to 50)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAgentGridPreview'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAgentGridCsvExportStatus'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getAgentGridPreviewRequest($agent_grid_id, $workspace_id, $limit = 50, string $contentType = self::contentTypes['getAgentGridPreview'][0])
+    public function getAgentGridCsvExportStatusRequest($agent_grid_id, $task_id, $workspace_id, string $contentType = self::contentTypes['getAgentGridCsvExportStatus'][0])
     {
 
         // verify the required parameter 'agent_grid_id' is set
         if ($agent_grid_id === null || (is_array($agent_grid_id) && count($agent_grid_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $agent_grid_id when calling getAgentGridPreview'
+                'Missing the required parameter $agent_grid_id when calling getAgentGridCsvExportStatus'
+            );
+        }
+
+        // verify the required parameter 'task_id' is set
+        if ($task_id === null || (is_array($task_id) && count($task_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $task_id when calling getAgentGridCsvExportStatus'
             );
         }
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling getAgentGridPreview'
+                'Missing the required parameter $workspace_id when calling getAgentGridCsvExportStatus'
             );
         }
 
-        if ($limit !== null && $limit > 50) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling AgentGridsApi.getAgentGridPreview, must be smaller than or equal to 50.');
-        }
-        if ($limit !== null && $limit < 1) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling AgentGridsApi.getAgentGridPreview, must be bigger than or equal to 1.');
-        }
-        
 
-        $resourcePath = '/v2/agent_grids/{agent_grid_id}/preview';
+        $resourcePath = '/v2/agent_grids/{agent_grid_id}/export-csv/{task_id}';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -1675,15 +2018,6 @@ class AgentGridsApi
             true, // explode
             true // required
         ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $limit,
-            'limit', // param base name
-            'integer', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
 
 
         // path params
@@ -1691,6 +2025,14 @@ class AgentGridsApi
             $resourcePath = str_replace(
                 '{' . 'agent_grid_id' . '}',
                 ObjectSerializer::toPathValue($agent_grid_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($task_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'task_id' . '}',
+                ObjectSerializer::toPathValue($task_id),
                 $resourcePath
             );
         }
@@ -4014,6 +4356,1019 @@ class AgentGridsApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation startAgentGridCsvExport
+     *
+     * Start async CSV export
+     *
+     * @param  string $agent_grid_id agent_grid_id (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridExportCsvRequest $agent_grid_export_csv_request agent_grid_export_csv_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startAgentGridCsvExport'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function startAgentGridCsvExport($agent_grid_id, $workspace_id, $agent_grid_export_csv_request, string $contentType = self::contentTypes['startAgentGridCsvExport'][0])
+    {
+        list($response) = $this->startAgentGridCsvExportWithHttpInfo($agent_grid_id, $workspace_id, $agent_grid_export_csv_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation startAgentGridCsvExportWithHttpInfo
+     *
+     * Start async CSV export
+     *
+     * @param  string $agent_grid_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridExportCsvRequest $agent_grid_export_csv_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startAgentGridCsvExport'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\TaskResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function startAgentGridCsvExportWithHttpInfo($agent_grid_id, $workspace_id, $agent_grid_export_csv_request, string $contentType = self::contentTypes['startAgentGridCsvExport'][0])
+    {
+        $request = $this->startAgentGridCsvExportRequest($agent_grid_id, $workspace_id, $agent_grid_export_csv_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\TaskResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\TaskResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\TaskResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation startAgentGridCsvExportAsync
+     *
+     * Start async CSV export
+     *
+     * @param  string $agent_grid_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridExportCsvRequest $agent_grid_export_csv_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startAgentGridCsvExport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function startAgentGridCsvExportAsync($agent_grid_id, $workspace_id, $agent_grid_export_csv_request, string $contentType = self::contentTypes['startAgentGridCsvExport'][0])
+    {
+        return $this->startAgentGridCsvExportAsyncWithHttpInfo($agent_grid_id, $workspace_id, $agent_grid_export_csv_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation startAgentGridCsvExportAsyncWithHttpInfo
+     *
+     * Start async CSV export
+     *
+     * @param  string $agent_grid_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridExportCsvRequest $agent_grid_export_csv_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startAgentGridCsvExport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function startAgentGridCsvExportAsyncWithHttpInfo($agent_grid_id, $workspace_id, $agent_grid_export_csv_request, string $contentType = self::contentTypes['startAgentGridCsvExport'][0])
+    {
+        $returnType = '\FlowHunt\Model\TaskResponse';
+        $request = $this->startAgentGridCsvExportRequest($agent_grid_id, $workspace_id, $agent_grid_export_csv_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'startAgentGridCsvExport'
+     *
+     * @param  string $agent_grid_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridExportCsvRequest $agent_grid_export_csv_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startAgentGridCsvExport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function startAgentGridCsvExportRequest($agent_grid_id, $workspace_id, $agent_grid_export_csv_request, string $contentType = self::contentTypes['startAgentGridCsvExport'][0])
+    {
+
+        // verify the required parameter 'agent_grid_id' is set
+        if ($agent_grid_id === null || (is_array($agent_grid_id) && count($agent_grid_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $agent_grid_id when calling startAgentGridCsvExport'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling startAgentGridCsvExport'
+            );
+        }
+
+        // verify the required parameter 'agent_grid_export_csv_request' is set
+        if ($agent_grid_export_csv_request === null || (is_array($agent_grid_export_csv_request) && count($agent_grid_export_csv_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $agent_grid_export_csv_request when calling startAgentGridCsvExport'
+            );
+        }
+
+
+        $resourcePath = '/v2/agent_grids/{agent_grid_id}/export-csv';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($agent_grid_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'agent_grid_id' . '}',
+                ObjectSerializer::toPathValue($agent_grid_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($agent_grid_export_csv_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($agent_grid_export_csv_request));
+            } else {
+                $httpBody = $agent_grid_export_csv_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateAgentGrid
+     *
+     * Update a Flow Table
+     *
+     * @param  string $agent_grid_id agent_grid_id (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridUpdateRequest $agent_grid_update_request agent_grid_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAgentGrid'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\AgentGridResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function updateAgentGrid($agent_grid_id, $workspace_id, $agent_grid_update_request, string $contentType = self::contentTypes['updateAgentGrid'][0])
+    {
+        list($response) = $this->updateAgentGridWithHttpInfo($agent_grid_id, $workspace_id, $agent_grid_update_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateAgentGridWithHttpInfo
+     *
+     * Update a Flow Table
+     *
+     * @param  string $agent_grid_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridUpdateRequest $agent_grid_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAgentGrid'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\AgentGridResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateAgentGridWithHttpInfo($agent_grid_id, $workspace_id, $agent_grid_update_request, string $contentType = self::contentTypes['updateAgentGrid'][0])
+    {
+        $request = $this->updateAgentGridRequest($agent_grid_id, $workspace_id, $agent_grid_update_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\AgentGridResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\AgentGridResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\AgentGridResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateAgentGridAsync
+     *
+     * Update a Flow Table
+     *
+     * @param  string $agent_grid_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridUpdateRequest $agent_grid_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAgentGrid'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateAgentGridAsync($agent_grid_id, $workspace_id, $agent_grid_update_request, string $contentType = self::contentTypes['updateAgentGrid'][0])
+    {
+        return $this->updateAgentGridAsyncWithHttpInfo($agent_grid_id, $workspace_id, $agent_grid_update_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateAgentGridAsyncWithHttpInfo
+     *
+     * Update a Flow Table
+     *
+     * @param  string $agent_grid_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridUpdateRequest $agent_grid_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAgentGrid'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateAgentGridAsyncWithHttpInfo($agent_grid_id, $workspace_id, $agent_grid_update_request, string $contentType = self::contentTypes['updateAgentGrid'][0])
+    {
+        $returnType = '\FlowHunt\Model\AgentGridResponse';
+        $request = $this->updateAgentGridRequest($agent_grid_id, $workspace_id, $agent_grid_update_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateAgentGrid'
+     *
+     * @param  string $agent_grid_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridUpdateRequest $agent_grid_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAgentGrid'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateAgentGridRequest($agent_grid_id, $workspace_id, $agent_grid_update_request, string $contentType = self::contentTypes['updateAgentGrid'][0])
+    {
+
+        // verify the required parameter 'agent_grid_id' is set
+        if ($agent_grid_id === null || (is_array($agent_grid_id) && count($agent_grid_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $agent_grid_id when calling updateAgentGrid'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling updateAgentGrid'
+            );
+        }
+
+        // verify the required parameter 'agent_grid_update_request' is set
+        if ($agent_grid_update_request === null || (is_array($agent_grid_update_request) && count($agent_grid_update_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $agent_grid_update_request when calling updateAgentGrid'
+            );
+        }
+
+
+        $resourcePath = '/v2/agent_grids/{agent_grid_id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($agent_grid_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'agent_grid_id' . '}',
+                ObjectSerializer::toPathValue($agent_grid_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($agent_grid_update_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($agent_grid_update_request));
+            } else {
+                $httpBody = $agent_grid_update_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateAgentGridRow
+     *
+     * Update a row
+     *
+     * @param  string $agent_grid_id agent_grid_id (required)
+     * @param  string $row_id row_id (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridRowUpdateRequest $agent_grid_row_update_request agent_grid_row_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAgentGridRow'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array<string,mixed>|\FlowHunt\Model\HTTPValidationError
+     */
+    public function updateAgentGridRow($agent_grid_id, $row_id, $workspace_id, $agent_grid_row_update_request, string $contentType = self::contentTypes['updateAgentGridRow'][0])
+    {
+        list($response) = $this->updateAgentGridRowWithHttpInfo($agent_grid_id, $row_id, $workspace_id, $agent_grid_row_update_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateAgentGridRowWithHttpInfo
+     *
+     * Update a row
+     *
+     * @param  string $agent_grid_id (required)
+     * @param  string $row_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridRowUpdateRequest $agent_grid_row_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAgentGridRow'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of array<string,mixed>|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateAgentGridRowWithHttpInfo($agent_grid_id, $row_id, $workspace_id, $agent_grid_row_update_request, string $contentType = self::contentTypes['updateAgentGridRow'][0])
+    {
+        $request = $this->updateAgentGridRowRequest($agent_grid_id, $row_id, $workspace_id, $agent_grid_row_update_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'array<string,mixed>',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'array<string,mixed>',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateAgentGridRowAsync
+     *
+     * Update a row
+     *
+     * @param  string $agent_grid_id (required)
+     * @param  string $row_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridRowUpdateRequest $agent_grid_row_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAgentGridRow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateAgentGridRowAsync($agent_grid_id, $row_id, $workspace_id, $agent_grid_row_update_request, string $contentType = self::contentTypes['updateAgentGridRow'][0])
+    {
+        return $this->updateAgentGridRowAsyncWithHttpInfo($agent_grid_id, $row_id, $workspace_id, $agent_grid_row_update_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateAgentGridRowAsyncWithHttpInfo
+     *
+     * Update a row
+     *
+     * @param  string $agent_grid_id (required)
+     * @param  string $row_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridRowUpdateRequest $agent_grid_row_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAgentGridRow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateAgentGridRowAsyncWithHttpInfo($agent_grid_id, $row_id, $workspace_id, $agent_grid_row_update_request, string $contentType = self::contentTypes['updateAgentGridRow'][0])
+    {
+        $returnType = 'array<string,mixed>';
+        $request = $this->updateAgentGridRowRequest($agent_grid_id, $row_id, $workspace_id, $agent_grid_row_update_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateAgentGridRow'
+     *
+     * @param  string $agent_grid_id (required)
+     * @param  string $row_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AgentGridRowUpdateRequest $agent_grid_row_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAgentGridRow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateAgentGridRowRequest($agent_grid_id, $row_id, $workspace_id, $agent_grid_row_update_request, string $contentType = self::contentTypes['updateAgentGridRow'][0])
+    {
+
+        // verify the required parameter 'agent_grid_id' is set
+        if ($agent_grid_id === null || (is_array($agent_grid_id) && count($agent_grid_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $agent_grid_id when calling updateAgentGridRow'
+            );
+        }
+
+        // verify the required parameter 'row_id' is set
+        if ($row_id === null || (is_array($row_id) && count($row_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $row_id when calling updateAgentGridRow'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling updateAgentGridRow'
+            );
+        }
+
+        // verify the required parameter 'agent_grid_row_update_request' is set
+        if ($agent_grid_row_update_request === null || (is_array($agent_grid_row_update_request) && count($agent_grid_row_update_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $agent_grid_row_update_request when calling updateAgentGridRow'
+            );
+        }
+
+
+        $resourcePath = '/v2/agent_grids/{agent_grid_id}/rows/{row_id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($agent_grid_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'agent_grid_id' . '}',
+                ObjectSerializer::toPathValue($agent_grid_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($row_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'row_id' . '}',
+                ObjectSerializer::toPathValue($row_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($agent_grid_row_update_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($agent_grid_row_update_request));
+            } else {
+                $httpBody = $agent_grid_row_update_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

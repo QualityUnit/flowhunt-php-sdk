@@ -33,6 +33,7 @@ use \FlowHunt\ObjectSerializer;
  * FlowCronStatus Class Doc Comment
  *
  * @category Class
+ * @description Lifecycle status of a flow cron.  ENABLED crons are picked up by the scheduler, PAUSED crons were switched off by the user, and DEACTIVATED crons were switched off by the system (e.g. the workspace ran out of credits) and require the user to re-enable them.
  * @package  FlowHunt
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -46,6 +47,8 @@ class FlowCronStatus
 
     public const P = 'P';
 
+    public const D = 'D';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -54,7 +57,8 @@ class FlowCronStatus
     {
         return [
             self::E,
-            self::P
+            self::P,
+            self::D
         ];
     }
 }

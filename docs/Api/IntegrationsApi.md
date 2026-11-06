@@ -4,14 +4,12 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**adminUi()**](IntegrationsApi.md#adminUi) | **POST** /v2/integrations/zendesk_channel/admin_ui | Admin Ui |
-| [**channelback()**](IntegrationsApi.md#channelback) | **POST** /v2/integrations/zendesk_channel/channelback | Channelback |
+| [**contentUpdated()**](IntegrationsApi.md#contentUpdated) | **POST** /v2/integrations/shopify/webhooks/content | Content Updated |
 | [**createIntegration()**](IntegrationsApi.md#createIntegration) | **POST** /v2/integrations/{slug}/integrate | Create Integration |
 | [**customerDataRequest()**](IntegrationsApi.md#customerDataRequest) | **POST** /v2/integrations/shopify/webhooks/customers/data_request | Customer Data Request |
 | [**customerRedact()**](IntegrationsApi.md#customerRedact) | **POST** /v2/integrations/shopify/webhooks/customers/redact | Customer Redact |
 | [**deleteIntegration()**](IntegrationsApi.md#deleteIntegration) | **DELETE** /v2/integrations/{slug}/{integration_id} | Delete Integration |
 | [**deleteJiraWebhook()**](IntegrationsApi.md#deleteJiraWebhook) | **DELETE** /v2/integrations/atlassian/jira/webhooks/{webhook_id} | Delete Jira Webhook |
-| [**eventsCallback()**](IntegrationsApi.md#eventsCallback) | **POST** /v2/integrations/zendesk_channel/events | Events Callback |
 | [**getActors()**](IntegrationsApi.md#getActors) | **GET** /v2/integrations/hubspot/actors/ | Get Actors |
 | [**getAirtableBases()**](IntegrationsApi.md#getAirtableBases) | **GET** /v2/integrations/airtable/ | Get Airtable Bases |
 | [**getAirtableTables()**](IntegrationsApi.md#getAirtableTables) | **GET** /v2/integrations/airtable/bases/{base_id}/tables | Get Airtable Tables |
@@ -49,30 +47,30 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**getWordpressSites()**](IntegrationsApi.md#getWordpressSites) | **GET** /v2/integrations/wordpress/sites | Get Wordpress Sites |
 | [**integrationCallback()**](IntegrationsApi.md#integrationCallback) | **GET** /v2/integrations/{slug}/callback | Integration Callback |
 | [**listJiraWebhooks()**](IntegrationsApi.md#listJiraWebhooks) | **GET** /v2/integrations/atlassian/jira/webhooks | List Jira Webhooks |
+| [**listProductFruitsKbCategories()**](IntegrationsApi.md#listProductFruitsKbCategories) | **GET** /v2/integrations/product-fruits/kb/categories | List Product Fruits Kb Categories |
+| [**listProductFruitsKbLanguages()**](IntegrationsApi.md#listProductFruitsKbLanguages) | **GET** /v2/integrations/product-fruits/kb/languages | List Product Fruits Kb Languages |
 | [**listZendeskKbCategories()**](IntegrationsApi.md#listZendeskKbCategories) | **GET** /v2/integrations/zendesk/kb/categories | List Zendesk Kb Categories |
 | [**listZendeskKbLabels()**](IntegrationsApi.md#listZendeskKbLabels) | **GET** /v2/integrations/zendesk/kb/labels | List Zendesk Kb Labels |
+| [**listZendeskKbLocales()**](IntegrationsApi.md#listZendeskKbLocales) | **GET** /v2/integrations/zendesk/kb/locales | List Zendesk Kb Locales |
 | [**listZendeskKbSections()**](IntegrationsApi.md#listZendeskKbSections) | **GET** /v2/integrations/zendesk/kb/sections | List Zendesk Kb Sections |
-| [**manifest()**](IntegrationsApi.md#manifest) | **GET** /v2/integrations/zendesk_channel/manifest.json | Manifest |
 | [**messagingWebhook()**](IntegrationsApi.md#messagingWebhook) | **POST** /v2/integrations/zendesk_channel/messaging_webhook | Messaging Webhook |
 | [**messagingWebhookHead()**](IntegrationsApi.md#messagingWebhookHead) | **HEAD** /v2/integrations/zendesk_channel/messaging_webhook | Messaging Webhook Head |
 | [**resolveIntegrationGatewayToken()**](IntegrationsApi.md#resolveIntegrationGatewayToken) | **GET** /v2/integrations/integrate/gateway/{token} | Resolve an integration gateway token |
 | [**searchIntegrations()**](IntegrationsApi.md#searchIntegrations) | **POST** /v2/integrations/{slug} | Search Integrations |
 | [**shopRedact()**](IntegrationsApi.md#shopRedact) | **POST** /v2/integrations/shopify/webhooks/shop/redact | Shop Redact |
-| [**subscriptionCancel()**](IntegrationsApi.md#subscriptionCancel) | **POST** /v2/integrations/shopify/webhooks/billing/subscription_cancel | Subscription Cancel |
-| [**subscriptionUpdate()**](IntegrationsApi.md#subscriptionUpdate) | **POST** /v2/integrations/shopify/webhooks/billing/subscription_update | Subscription Update |
 | [**updateAdminConsent()**](IntegrationsApi.md#updateAdminConsent) | **POST** /v2/integrations/microsoft_entra_id/admin_consent | Update Admin Consent |
 | [**updateAllowedDirectories()**](IntegrationsApi.md#updateAllowedDirectories) | **PUT** /v2/integrations/google/allowed_directories | Update Allowed Directories |
 
 
-## `adminUi()`
+## `contentUpdated()`
 
 ```php
-adminUi(): string
+contentUpdated($content_update_payload, $x_shopify_topic, $x_shopify_shop_domain, $x_shopify_hmac_sha256): mixed
 ```
 
-Admin Ui
+Content Updated
 
-Zendesk Channel Framework admin UI callback.  Zendesk sends a URL-encoded form POST with account information.  We persist the push credentials on the matching integration record and return a small HTML page that auto-submits back to Zendesk's ``return_url``.
+Queue a re-apply for a product, collection, page or article that changed.  An unknown topic is acknowledged and dropped rather than refused, so a subscription added on the Shopify side ahead of a deploy does not pile up retries.
 
 ### Example
 
@@ -87,71 +85,27 @@ $apiInstance = new FlowHunt\Api\IntegrationsApi(
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client()
 );
+$content_update_payload = new \FlowHunt\Model\ContentUpdatePayload(); // \FlowHunt\Model\ContentUpdatePayload
+$x_shopify_topic = ''; // string
+$x_shopify_shop_domain = ''; // string
+$x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example'; // string
 
 try {
-    $result = $apiInstance->adminUi();
+    $result = $apiInstance->contentUpdated($content_update_payload, $x_shopify_topic, $x_shopify_shop_domain, $x_shopify_hmac_sha256);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling IntegrationsApi->adminUi: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling IntegrationsApi->contentUpdated: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
 ### Parameters
 
-This endpoint does not need any parameter.
-
-### Return type
-
-**string**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `text/html`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `channelback()`
-
-```php
-channelback(): mixed
-```
-
-Channelback
-
-Zendesk Channel Framework channelback endpoint.  Called by Zendesk when an agent replies to a ticket that was created via the Channel Framework push API.  The agent's message is routed back to the originating chat session.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\IntegrationsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-
-try {
-    $result = $apiInstance->channelback();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling IntegrationsApi->channelback: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **content_update_payload** | [**\FlowHunt\Model\ContentUpdatePayload**](../Model/ContentUpdatePayload.md)|  | |
+| **x_shopify_topic** | **string**|  | [optional] [default to &#39;&#39;] |
+| **x_shopify_shop_domain** | **string**|  | [optional] [default to &#39;&#39;] |
+| **x_shopify_hmac_sha256** | **string**|  | [optional] |
 
 ### Return type
 
@@ -163,7 +117,7 @@ No authorization required
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -235,12 +189,12 @@ try {
 ## `customerDataRequest()`
 
 ```php
-customerDataRequest($customer_data_request_payload): mixed
+customerDataRequest($customer_data_request_payload, $x_shopify_hmac_sha256): mixed
 ```
 
 Customer Data Request
 
-Handle customer data request webhooks from Shopify.  This endpoint is called when a customer requests their data from a Shopify store.  Args:     request: The FastAPI request object     payload: The webhook payload  Returns:     A 200 OK response if the webhook is valid and processed successfully
+Handle a ``customers/data_request`` webhook from Shopify.  Called when a shopper asks the store owner for the data an app holds on them.
 
 ### Example
 
@@ -249,20 +203,17 @@ Handle customer data request webhooks from Shopify.  This endpoint is called whe
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer authorization: HTTPBearer
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
 
 $apiInstance = new FlowHunt\Api\IntegrationsApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
+    new GuzzleHttp\Client()
 );
 $customer_data_request_payload = new \FlowHunt\Model\CustomerDataRequestPayload(); // \FlowHunt\Model\CustomerDataRequestPayload
+$x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example'; // string
 
 try {
-    $result = $apiInstance->customerDataRequest($customer_data_request_payload);
+    $result = $apiInstance->customerDataRequest($customer_data_request_payload, $x_shopify_hmac_sha256);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling IntegrationsApi->customerDataRequest: ', $e->getMessage(), PHP_EOL;
@@ -274,6 +225,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **customer_data_request_payload** | [**\FlowHunt\Model\CustomerDataRequestPayload**](../Model/CustomerDataRequestPayload.md)|  | |
+| **x_shopify_hmac_sha256** | **string**|  | [optional] |
 
 ### Return type
 
@@ -281,7 +233,7 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+No authorization required
 
 ### HTTP request headers
 
@@ -295,12 +247,12 @@ try {
 ## `customerRedact()`
 
 ```php
-customerRedact($customer_redact_payload): mixed
+customerRedact($customer_redact_payload, $x_shopify_hmac_sha256): mixed
 ```
 
 Customer Redact
 
-Handle customer redact webhooks from Shopify.  This endpoint is called when a customer requests their data to be deleted from a Shopify store.  Args:     request: The FastAPI request object     payload: The webhook payload  Returns:     A 200 OK response if the webhook is valid and processed successfully
+Handle a ``customers/redact`` webhook from Shopify.  Called when a shopper asks for their data to be erased.
 
 ### Example
 
@@ -309,20 +261,17 @@ Handle customer redact webhooks from Shopify.  This endpoint is called when a cu
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer authorization: HTTPBearer
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
 
 $apiInstance = new FlowHunt\Api\IntegrationsApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
+    new GuzzleHttp\Client()
 );
 $customer_redact_payload = new \FlowHunt\Model\CustomerRedactPayload(); // \FlowHunt\Model\CustomerRedactPayload
+$x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example'; // string
 
 try {
-    $result = $apiInstance->customerRedact($customer_redact_payload);
+    $result = $apiInstance->customerRedact($customer_redact_payload, $x_shopify_hmac_sha256);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling IntegrationsApi->customerRedact: ', $e->getMessage(), PHP_EOL;
@@ -334,6 +283,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **customer_redact_payload** | [**\FlowHunt\Model\CustomerRedactPayload**](../Model/CustomerRedactPayload.md)|  | |
+| **x_shopify_hmac_sha256** | **string**|  | [optional] |
 
 ### Return type
 
@@ -341,7 +291,7 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+No authorization required
 
 ### HTTP request headers
 
@@ -465,59 +415,6 @@ void (empty response body)
 ### Authorization
 
 [HTTPBearer](../../README.md#HTTPBearer)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `eventsCallback()`
-
-```php
-eventsCallback(): mixed
-```
-
-Events Callback
-
-Zendesk Channel Framework event callback.  Receives event notifications from Zendesk (e.g. resource lifecycle events).  Logged for debugging and acknowledged with 200 OK.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\IntegrationsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-
-try {
-    $result = $apiInstance->eventsCallback();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling IntegrationsApi->eventsCallback: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-This endpoint does not need any parameter.
-
-### Return type
-
-**mixed**
-
-### Authorization
-
-No authorization required
 
 ### HTTP request headers
 
@@ -2737,6 +2634,136 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `listProductFruitsKbCategories()`
+
+```php
+listProductFruitsKbCategories($workspace_id): \FlowHunt\Model\ProductFruitsKBCategoryResponse[]
+```
+
+List Product Fruits Kb Categories
+
+List the workspace's Product Fruits knowledge base categories.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\IntegrationsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$workspace_id = 'workspace_id_example'; // string
+
+try {
+    $result = $apiInstance->listProductFruitsKbCategories($workspace_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling IntegrationsApi->listProductFruitsKbCategories: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **workspace_id** | **string**|  | |
+
+### Return type
+
+[**\FlowHunt\Model\ProductFruitsKBCategoryResponse[]**](../Model/ProductFruitsKBCategoryResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `listProductFruitsKbLanguages()`
+
+```php
+listProductFruitsKbLanguages($workspace_id): \FlowHunt\Model\ProductFruitsKBLanguagesResponse
+```
+
+List Product Fruits Kb Languages
+
+List the language codes the workspace's knowledge base publishes in.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\IntegrationsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$workspace_id = 'workspace_id_example'; // string
+
+try {
+    $result = $apiInstance->listProductFruitsKbLanguages($workspace_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling IntegrationsApi->listProductFruitsKbLanguages: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **workspace_id** | **string**|  | |
+
+### Return type
+
+[**\FlowHunt\Model\ProductFruitsKBLanguagesResponse**](../Model/ProductFruitsKBLanguagesResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `listZendeskKbCategories()`
 
 ```php
@@ -2744,6 +2771,8 @@ listZendeskKbCategories($workspace_id, $locale): \FlowHunt\Model\ZendeskKBCatego
 ```
 
 List Zendesk Kb Categories
+
+List the workspace's Zendesk knowledge base categories.
 
 ### Example
 
@@ -2810,6 +2839,8 @@ listZendeskKbLabels($workspace_id): \FlowHunt\Model\ZendeskKBLabelResponse[]
 
 List Zendesk Kb Labels
 
+List the labels the workspace's Zendesk knowledge base articles use.
+
 ### Example
 
 ```php
@@ -2865,6 +2896,71 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `listZendeskKbLocales()`
+
+```php
+listZendeskKbLocales($workspace_id): \FlowHunt\Model\ZendeskKBLocalesResponse
+```
+
+List Zendesk Kb Locales
+
+List the locales the workspace's Zendesk knowledge base publishes in.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\IntegrationsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$workspace_id = 'workspace_id_example'; // string
+
+try {
+    $result = $apiInstance->listZendeskKbLocales($workspace_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling IntegrationsApi->listZendeskKbLocales: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **workspace_id** | **string**|  | |
+
+### Return type
+
+[**\FlowHunt\Model\ZendeskKBLocalesResponse**](../Model/ZendeskKBLocalesResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `listZendeskKbSections()`
 
 ```php
@@ -2872,6 +2968,8 @@ listZendeskKbSections($workspace_id, $category_id): \FlowHunt\Model\ZendeskKBSec
 ```
 
 List Zendesk Kb Sections
+
+List the workspace's Zendesk knowledge base sections.
 
 ### Example
 
@@ -2920,59 +3018,6 @@ try {
 ### Authorization
 
 [APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `manifest()`
-
-```php
-manifest(): mixed
-```
-
-Manifest
-
-Return the Zendesk Channel Framework manifest.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\IntegrationsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-
-try {
-    $result = $apiInstance->manifest();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling IntegrationsApi->manifest: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-This endpoint does not need any parameter.
-
-### Return type
-
-**mixed**
-
-### Authorization
-
-No authorization required
 
 ### HTTP request headers
 
@@ -3210,12 +3255,12 @@ try {
 ## `shopRedact()`
 
 ```php
-shopRedact($shop_redact_payload): mixed
+shopRedact($shop_redact_payload, $x_shopify_hmac_sha256): mixed
 ```
 
 Shop Redact
 
-Handle shop redact webhooks from Shopify.  This endpoint is called 48 hours after a store owner uninstalls the app.  Args:     request: The FastAPI request object     payload: The webhook payload  Returns:     A 200 OK response if the webhook is valid and processed successfully
+Handle a ``shop/redact`` webhook from Shopify.  Sent 48 hours after a store owner uninstalls the app.
 
 ### Example
 
@@ -3224,20 +3269,17 @@ Handle shop redact webhooks from Shopify.  This endpoint is called 48 hours afte
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer authorization: HTTPBearer
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
 
 $apiInstance = new FlowHunt\Api\IntegrationsApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
+    new GuzzleHttp\Client()
 );
 $shop_redact_payload = new \FlowHunt\Model\ShopRedactPayload(); // \FlowHunt\Model\ShopRedactPayload
+$x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example'; // string
 
 try {
-    $result = $apiInstance->shopRedact($shop_redact_payload);
+    $result = $apiInstance->shopRedact($shop_redact_payload, $x_shopify_hmac_sha256);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling IntegrationsApi->shopRedact: ', $e->getMessage(), PHP_EOL;
@@ -3249,6 +3291,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **shop_redact_payload** | [**\FlowHunt\Model\ShopRedactPayload**](../Model/ShopRedactPayload.md)|  | |
+| **x_shopify_hmac_sha256** | **string**|  | [optional] |
 
 ### Return type
 
@@ -3256,135 +3299,11 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+No authorization required
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `subscriptionCancel()`
-
-```php
-subscriptionCancel($x_shopify_hmac_sha256, $x_shopify_topic): mixed
-```
-
-Subscription Cancel
-
-Handle subscription cancellation webhooks from Shopify.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer authorization: HTTPBearer
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new FlowHunt\Api\IntegrationsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example'; // string
-$x_shopify_topic = 'x_shopify_topic_example'; // string
-
-try {
-    $result = $apiInstance->subscriptionCancel($x_shopify_hmac_sha256, $x_shopify_topic);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling IntegrationsApi->subscriptionCancel: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **x_shopify_hmac_sha256** | **string**|  | [optional] |
-| **x_shopify_topic** | **string**|  | [optional] |
-
-### Return type
-
-**mixed**
-
-### Authorization
-
-[HTTPBearer](../../README.md#HTTPBearer)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `subscriptionUpdate()`
-
-```php
-subscriptionUpdate($x_shopify_hmac_sha256, $x_shopify_topic): mixed
-```
-
-Subscription Update
-
-Handle subscription update webhooks from Shopify.  This is called when a subscription is created, updated, or activated.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer authorization: HTTPBearer
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new FlowHunt\Api\IntegrationsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example'; // string
-$x_shopify_topic = 'x_shopify_topic_example'; // string
-
-try {
-    $result = $apiInstance->subscriptionUpdate($x_shopify_hmac_sha256, $x_shopify_topic);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling IntegrationsApi->subscriptionUpdate: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **x_shopify_hmac_sha256** | **string**|  | [optional] |
-| **x_shopify_topic** | **string**|  | [optional] |
-
-### Return type
-
-**mixed**
-
-### Authorization
-
-[HTTPBearer](../../README.md#HTTPBearer)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

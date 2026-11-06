@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **category_id** | **string** |  | [optional]
 **log_level** | [**\FlowHunt\Model\LogEntryLevel**](LogEntryLevel.md) | Log level (e.g., &#39;info&#39;, &#39;warning&#39;, &#39;error&#39;, &#39;debug&#39;) |
 **message** | **string** | Log message content |
-**created_at** | **\DateTime** | Timestamp when the log was created |
+**created_at** | **string** | Timestamp when the log was created |
 **metadata** | **array<string,mixed>** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

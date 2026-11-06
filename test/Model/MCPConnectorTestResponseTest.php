@@ -105,4 +105,13 @@ class MCPConnectorTestResponseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "oauth_ready"
+     */
+    public function testPropertyOauthReady()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

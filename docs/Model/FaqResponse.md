@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **answer** | **string** |  | [optional]
 **parent_faq_id** | **string** |  | [optional]
 **status** | [**\FlowHunt\Model\FaqStatus**](FaqStatus.md) | FAQ status |
-**updated_at** | **\DateTime** | FAQ updated at |
-**indexed_at** | **\DateTime** |  | [optional]
+**updated_at** | **string** | FAQ updated at |
+**indexed_at** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

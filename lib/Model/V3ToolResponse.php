@@ -67,6 +67,7 @@ class V3ToolResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'beta' => 'bool',
         'available_plans' => 'string[]',
         'is_hitl' => 'bool',
+        'returns_example' => 'array<string,mixed>',
         'parameters' => '\FlowHunt\Model\V3ToolParameterResponse[]',
         'exclusive_groups' => 'array<string,\FlowHunt\Model\V3ExclusiveGroupResponse>'
     ];
@@ -88,6 +89,7 @@ class V3ToolResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'beta' => null,
         'available_plans' => null,
         'is_hitl' => null,
+        'returns_example' => null,
         'parameters' => null,
         'exclusive_groups' => null
     ];
@@ -107,6 +109,7 @@ class V3ToolResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'beta' => false,
         'available_plans' => false,
         'is_hitl' => false,
+        'returns_example' => true,
         'parameters' => false,
         'exclusive_groups' => true
     ];
@@ -206,6 +209,7 @@ class V3ToolResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'beta' => 'beta',
         'available_plans' => 'available_plans',
         'is_hitl' => 'is_hitl',
+        'returns_example' => 'returns_example',
         'parameters' => 'parameters',
         'exclusive_groups' => 'exclusive_groups'
     ];
@@ -225,6 +229,7 @@ class V3ToolResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'beta' => 'setBeta',
         'available_plans' => 'setAvailablePlans',
         'is_hitl' => 'setIsHitl',
+        'returns_example' => 'setReturnsExample',
         'parameters' => 'setParameters',
         'exclusive_groups' => 'setExclusiveGroups'
     ];
@@ -244,6 +249,7 @@ class V3ToolResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'beta' => 'getBeta',
         'available_plans' => 'getAvailablePlans',
         'is_hitl' => 'getIsHitl',
+        'returns_example' => 'getReturnsExample',
         'parameters' => 'getParameters',
         'exclusive_groups' => 'getExclusiveGroups'
     ];
@@ -314,6 +320,7 @@ class V3ToolResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('beta', $data ?? [], false);
         $this->setIfExists('available_plans', $data ?? [], null);
         $this->setIfExists('is_hitl', $data ?? [], false);
+        $this->setIfExists('returns_example', $data ?? [], null);
         $this->setIfExists('parameters', $data ?? [], null);
         $this->setIfExists('exclusive_groups', $data ?? [], null);
     }
@@ -617,6 +624,40 @@ class V3ToolResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable is_hitl cannot be null');
         }
         $this->container['is_hitl'] = $is_hitl;
+
+        return $this;
+    }
+
+    /**
+     * Gets returns_example
+     *
+     * @return array<string,mixed>|null
+     */
+    public function getReturnsExample()
+    {
+        return $this->container['returns_example'];
+    }
+
+    /**
+     * Sets returns_example
+     *
+     * @param array<string,mixed>|null $returns_example returns_example
+     *
+     * @return self
+     */
+    public function setReturnsExample($returns_example)
+    {
+        if (is_null($returns_example)) {
+            array_push($this->openAPINullablesSetToNull, 'returns_example');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('returns_example', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['returns_example'] = $returns_example;
 
         return $this;
     }

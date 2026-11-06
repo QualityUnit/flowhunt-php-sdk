@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * ShopRedactPayloadTest Class Doc Comment
  *
  * @category    Class
- * @description ShopRedactPayload
+ * @description Body of Shopify&#39;s &#x60;&#x60;shop/redact&#x60;&#x60; compliance webhook.
  * @package     FlowHunt
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

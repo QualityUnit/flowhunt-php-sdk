@@ -281,6 +281,10 @@ class FlowBulkUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
             $invalidProperties[] = "invalid value for 'items', number of items must be less than or equal to 30.";
         }
 
+        if ((count($this->container['items']) < 1)) {
+            $invalidProperties[] = "invalid value for 'items', number of items must be greater than or equal to 1.";
+        }
+
         return $invalidProperties;
     }
 
@@ -321,6 +325,9 @@ class FlowBulkUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
 
         if ((count($items) > 30)) {
             throw new \InvalidArgumentException('invalid value for $items when calling FlowBulkUpdateRequest., number of items must be less than or equal to 30.');
+        }
+        if ((count($items) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $items when calling FlowBulkUpdateRequest., number of items must be greater than or equal to 1.');
         }
         $this->container['items'] = $items;
 

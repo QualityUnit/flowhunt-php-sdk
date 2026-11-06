@@ -91,6 +91,11 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'hook_id' => 'string',
         'hook_name' => 'string',
         'prompt_message' => 'string',
+        'can_go_back' => 'bool',
+        'back_keywords' => 'string[]',
+        'went_back' => 'bool',
+        'asks_again' => 'bool',
+        'replay_message_ids' => 'string[]',
         'script' => 'string',
         'timeout_ms' => 'int',
         'request_id' => 'string',
@@ -118,7 +123,13 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'document_type' => 'string',
         'slug' => 'string',
         'integration_url' => 'string',
-        'document_id' => 'string'
+        'document_id' => 'string',
+        'auth_request_id' => 'string',
+        'connector_id' => 'string',
+        'connector_name' => 'string',
+        'provider_label' => 'string',
+        'authorization_url' => 'string',
+        'expires_at' => 'string'
     ];
 
     /**
@@ -162,6 +173,11 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'hook_id' => null,
         'hook_name' => null,
         'prompt_message' => null,
+        'can_go_back' => null,
+        'back_keywords' => null,
+        'went_back' => null,
+        'asks_again' => null,
+        'replay_message_ids' => null,
         'script' => null,
         'timeout_ms' => null,
         'request_id' => null,
@@ -189,7 +205,13 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'document_type' => null,
         'slug' => null,
         'integration_url' => null,
-        'document_id' => null
+        'document_id' => null,
+        'auth_request_id' => null,
+        'connector_id' => null,
+        'connector_name' => null,
+        'provider_label' => null,
+        'authorization_url' => null,
+        'expires_at' => null
     ];
 
     /**
@@ -231,6 +253,11 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'hook_id' => false,
         'hook_name' => false,
         'prompt_message' => false,
+        'can_go_back' => false,
+        'back_keywords' => false,
+        'went_back' => false,
+        'asks_again' => false,
+        'replay_message_ids' => false,
         'script' => false,
         'timeout_ms' => false,
         'request_id' => false,
@@ -258,7 +285,13 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'document_type' => false,
         'slug' => false,
         'integration_url' => false,
-        'document_id' => false
+        'document_id' => false,
+        'auth_request_id' => false,
+        'connector_id' => false,
+        'connector_name' => false,
+        'provider_label' => false,
+        'authorization_url' => false,
+        'expires_at' => false
     ];
 
     /**
@@ -380,6 +413,11 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'hook_id' => 'hook_id',
         'hook_name' => 'hook_name',
         'prompt_message' => 'prompt_message',
+        'can_go_back' => 'can_go_back',
+        'back_keywords' => 'back_keywords',
+        'went_back' => 'went_back',
+        'asks_again' => 'asks_again',
+        'replay_message_ids' => 'replay_message_ids',
         'script' => 'script',
         'timeout_ms' => 'timeout_ms',
         'request_id' => 'request_id',
@@ -407,7 +445,13 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'document_type' => 'document_type',
         'slug' => 'slug',
         'integration_url' => 'integration_url',
-        'document_id' => 'document_id'
+        'document_id' => 'document_id',
+        'auth_request_id' => 'auth_request_id',
+        'connector_id' => 'connector_id',
+        'connector_name' => 'connector_name',
+        'provider_label' => 'provider_label',
+        'authorization_url' => 'authorization_url',
+        'expires_at' => 'expires_at'
     ];
 
     /**
@@ -449,6 +493,11 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'hook_id' => 'setHookId',
         'hook_name' => 'setHookName',
         'prompt_message' => 'setPromptMessage',
+        'can_go_back' => 'setCanGoBack',
+        'back_keywords' => 'setBackKeywords',
+        'went_back' => 'setWentBack',
+        'asks_again' => 'setAsksAgain',
+        'replay_message_ids' => 'setReplayMessageIds',
         'script' => 'setScript',
         'timeout_ms' => 'setTimeoutMs',
         'request_id' => 'setRequestId',
@@ -476,7 +525,13 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'document_type' => 'setDocumentType',
         'slug' => 'setSlug',
         'integration_url' => 'setIntegrationUrl',
-        'document_id' => 'setDocumentId'
+        'document_id' => 'setDocumentId',
+        'auth_request_id' => 'setAuthRequestId',
+        'connector_id' => 'setConnectorId',
+        'connector_name' => 'setConnectorName',
+        'provider_label' => 'setProviderLabel',
+        'authorization_url' => 'setAuthorizationUrl',
+        'expires_at' => 'setExpiresAt'
     ];
 
     /**
@@ -518,6 +573,11 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'hook_id' => 'getHookId',
         'hook_name' => 'getHookName',
         'prompt_message' => 'getPromptMessage',
+        'can_go_back' => 'getCanGoBack',
+        'back_keywords' => 'getBackKeywords',
+        'went_back' => 'getWentBack',
+        'asks_again' => 'getAsksAgain',
+        'replay_message_ids' => 'getReplayMessageIds',
         'script' => 'getScript',
         'timeout_ms' => 'getTimeoutMs',
         'request_id' => 'getRequestId',
@@ -545,7 +605,13 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'document_type' => 'getDocumentType',
         'slug' => 'getSlug',
         'integration_url' => 'getIntegrationUrl',
-        'document_id' => 'getDocumentId'
+        'document_id' => 'getDocumentId',
+        'auth_request_id' => 'getAuthRequestId',
+        'connector_id' => 'getConnectorId',
+        'connector_name' => 'getConnectorName',
+        'provider_label' => 'getProviderLabel',
+        'authorization_url' => 'getAuthorizationUrl',
+        'expires_at' => 'getExpiresAt'
     ];
 
     /**
@@ -638,6 +704,11 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('hook_id', $data ?? [], null);
         $this->setIfExists('hook_name', $data ?? [], null);
         $this->setIfExists('prompt_message', $data ?? [], null);
+        $this->setIfExists('can_go_back', $data ?? [], null);
+        $this->setIfExists('back_keywords', $data ?? [], null);
+        $this->setIfExists('went_back', $data ?? [], false);
+        $this->setIfExists('asks_again', $data ?? [], false);
+        $this->setIfExists('replay_message_ids', $data ?? [], null);
         $this->setIfExists('script', $data ?? [], null);
         $this->setIfExists('timeout_ms', $data ?? [], 5000);
         $this->setIfExists('request_id', $data ?? [], null);
@@ -666,6 +737,12 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('slug', $data ?? [], null);
         $this->setIfExists('integration_url', $data ?? [], null);
         $this->setIfExists('document_id', $data ?? [], null);
+        $this->setIfExists('auth_request_id', $data ?? [], null);
+        $this->setIfExists('connector_id', $data ?? [], null);
+        $this->setIfExists('connector_name', $data ?? [], null);
+        $this->setIfExists('provider_label', $data ?? [], null);
+        $this->setIfExists('authorization_url', $data ?? [], '');
+        $this->setIfExists('expires_at', $data ?? [], null);
     }
 
     /**
@@ -773,6 +850,9 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['prompt_message'] === null) {
             $invalidProperties[] = "'prompt_message' can't be null";
         }
+        if ($this->container['can_go_back'] === null) {
+            $invalidProperties[] = "'can_go_back' can't be null";
+        }
         if ($this->container['script'] === null) {
             $invalidProperties[] = "'script' can't be null";
         }
@@ -820,6 +900,18 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['document_id'] === null) {
             $invalidProperties[] = "'document_id' can't be null";
+        }
+        if ($this->container['auth_request_id'] === null) {
+            $invalidProperties[] = "'auth_request_id' can't be null";
+        }
+        if ($this->container['connector_id'] === null) {
+            $invalidProperties[] = "'connector_id' can't be null";
+        }
+        if ($this->container['connector_name'] === null) {
+            $invalidProperties[] = "'connector_name' can't be null";
+        }
+        if ($this->container['expires_at'] === null) {
+            $invalidProperties[] = "'expires_at' can't be null";
         }
         return $invalidProperties;
     }
@@ -1728,6 +1820,141 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets can_go_back
+     *
+     * @return bool
+     */
+    public function getCanGoBack()
+    {
+        return $this->container['can_go_back'];
+    }
+
+    /**
+     * Sets can_go_back
+     *
+     * @param bool $can_go_back Whether the visitor can go back to the previous anchor
+     *
+     * @return self
+     */
+    public function setCanGoBack($can_go_back)
+    {
+        if (is_null($can_go_back)) {
+            throw new \InvalidArgumentException('non-nullable can_go_back cannot be null');
+        }
+        $this->container['can_go_back'] = $can_go_back;
+
+        return $this;
+    }
+
+    /**
+     * Gets back_keywords
+     *
+     * @return string[]|null
+     */
+    public function getBackKeywords()
+    {
+        return $this->container['back_keywords'];
+    }
+
+    /**
+     * Sets back_keywords
+     *
+     * @param string[]|null $back_keywords The current anchor's Back Keywords, empty when it does not allow Back. The chat disables buttons that send one of them while ``can_go_back`` is false
+     *
+     * @return self
+     */
+    public function setBackKeywords($back_keywords)
+    {
+        if (is_null($back_keywords)) {
+            throw new \InvalidArgumentException('non-nullable back_keywords cannot be null');
+        }
+        $this->container['back_keywords'] = $back_keywords;
+
+        return $this;
+    }
+
+    /**
+     * Gets went_back
+     *
+     * @return bool|null
+     */
+    public function getWentBack()
+    {
+        return $this->container['went_back'];
+    }
+
+    /**
+     * Sets went_back
+     *
+     * @param bool|null $went_back True when a step back emitted the event. The chat ends the turn here unless ``asks_again`` is set
+     *
+     * @return self
+     */
+    public function setWentBack($went_back)
+    {
+        if (is_null($went_back)) {
+            throw new \InvalidArgumentException('non-nullable went_back cannot be null');
+        }
+        $this->container['went_back'] = $went_back;
+
+        return $this;
+    }
+
+    /**
+     * Gets asks_again
+     *
+     * @return bool|null
+     */
+    public function getAsksAgain()
+    {
+        return $this->container['asks_again'];
+    }
+
+    /**
+     * Sets asks_again
+     *
+     * @param bool|null $asks_again True when a run follows the step back to ask the previous anchor's question again, so the chat keeps waiting for it
+     *
+     * @return self
+     */
+    public function setAsksAgain($asks_again)
+    {
+        if (is_null($asks_again)) {
+            throw new \InvalidArgumentException('non-nullable asks_again cannot be null');
+        }
+        $this->container['asks_again'] = $asks_again;
+
+        return $this;
+    }
+
+    /**
+     * Gets replay_message_ids
+     *
+     * @return string[]|null
+     */
+    public function getReplayMessageIds()
+    {
+        return $this->container['replay_message_ids'];
+    }
+
+    /**
+     * Sets replay_message_ids
+     *
+     * @param string[]|null $replay_message_ids On a step back that does not ask again, the ``message_id`` of each message the bot sent right after the previous anchor, in order. The chat shows those messages again; no copies are sent
+     *
+     * @return self
+     */
+    public function setReplayMessageIds($replay_message_ids)
+    {
+        if (is_null($replay_message_ids)) {
+            throw new \InvalidArgumentException('non-nullable replay_message_ids cannot be null');
+        }
+        $this->container['replay_message_ids'] = $replay_message_ids;
+
+        return $this;
+    }
+
+    /**
      * Gets script
      *
      * @return string
@@ -2479,6 +2706,168 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable document_id cannot be null');
         }
         $this->container['document_id'] = $document_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets auth_request_id
+     *
+     * @return string
+     */
+    public function getAuthRequestId()
+    {
+        return $this->container['auth_request_id'];
+    }
+
+    /**
+     * Sets auth_request_id
+     *
+     * @param string $auth_request_id auth_request_id
+     *
+     * @return self
+     */
+    public function setAuthRequestId($auth_request_id)
+    {
+        if (is_null($auth_request_id)) {
+            throw new \InvalidArgumentException('non-nullable auth_request_id cannot be null');
+        }
+        $this->container['auth_request_id'] = $auth_request_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets connector_id
+     *
+     * @return string
+     */
+    public function getConnectorId()
+    {
+        return $this->container['connector_id'];
+    }
+
+    /**
+     * Sets connector_id
+     *
+     * @param string $connector_id connector_id
+     *
+     * @return self
+     */
+    public function setConnectorId($connector_id)
+    {
+        if (is_null($connector_id)) {
+            throw new \InvalidArgumentException('non-nullable connector_id cannot be null');
+        }
+        $this->container['connector_id'] = $connector_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets connector_name
+     *
+     * @return string
+     */
+    public function getConnectorName()
+    {
+        return $this->container['connector_name'];
+    }
+
+    /**
+     * Sets connector_name
+     *
+     * @param string $connector_name connector_name
+     *
+     * @return self
+     */
+    public function setConnectorName($connector_name)
+    {
+        if (is_null($connector_name)) {
+            throw new \InvalidArgumentException('non-nullable connector_name cannot be null');
+        }
+        $this->container['connector_name'] = $connector_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets provider_label
+     *
+     * @return string|null
+     */
+    public function getProviderLabel()
+    {
+        return $this->container['provider_label'];
+    }
+
+    /**
+     * Sets provider_label
+     *
+     * @param string|null $provider_label provider_label
+     *
+     * @return self
+     */
+    public function setProviderLabel($provider_label)
+    {
+        if (is_null($provider_label)) {
+            throw new \InvalidArgumentException('non-nullable provider_label cannot be null');
+        }
+        $this->container['provider_label'] = $provider_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets authorization_url
+     *
+     * @return string|null
+     */
+    public function getAuthorizationUrl()
+    {
+        return $this->container['authorization_url'];
+    }
+
+    /**
+     * Sets authorization_url
+     *
+     * @param string|null $authorization_url authorization_url
+     *
+     * @return self
+     */
+    public function setAuthorizationUrl($authorization_url)
+    {
+        if (is_null($authorization_url)) {
+            throw new \InvalidArgumentException('non-nullable authorization_url cannot be null');
+        }
+        $this->container['authorization_url'] = $authorization_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets expires_at
+     *
+     * @return string
+     */
+    public function getExpiresAt()
+    {
+        return $this->container['expires_at'];
+    }
+
+    /**
+     * Sets expires_at
+     *
+     * @param string $expires_at expires_at
+     *
+     * @return self
+     */
+    public function setExpiresAt($expires_at)
+    {
+        if (is_null($expires_at)) {
+            throw new \InvalidArgumentException('non-nullable expires_at cannot be null');
+        }
+        $this->container['expires_at'] = $expires_at;
 
         return $this;
     }

@@ -7,7 +7,6 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**bulkDeleteCustomModels()**](CustomModelsApi.md#bulkDeleteCustomModels) | **POST** /v2/custom-models/delete | Bulk Delete Custom Models |
 | [**createCustomModel()**](CustomModelsApi.md#createCustomModel) | **POST** /v2/custom-models/create | Create Custom Model |
 | [**deleteCustomModel()**](CustomModelsApi.md#deleteCustomModel) | **DELETE** /v2/custom-models/{custom_model_id} | Delete Custom Model |
-| [**getAvailableModels()**](CustomModelsApi.md#getAvailableModels) | **GET** /v2/custom-models/available | Get Available Models |
 | [**listOllamaModels()**](CustomModelsApi.md#listOllamaModels) | **POST** /v2/custom-models/list-ollama-models | List Ollama Models |
 | [**searchCustomModels()**](CustomModelsApi.md#searchCustomModels) | **POST** /v2/custom-models/search | Search Custom Models |
 | [**updateCustomModel()**](CustomModelsApi.md#updateCustomModel) | **PUT** /v2/custom-models/{custom_model_id} | Update Custom Model |
@@ -194,69 +193,6 @@ try {
 ### Return type
 
 [**\FlowHunt\Model\Completed**](../Model/Completed.md)
-
-### Authorization
-
-[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `getAvailableModels()`
-
-```php
-getAvailableModels($workspace_id): \FlowHunt\Model\AvailableModelsResponse
-```
-
-Get Available Models
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure API key authorization: APIKeyHeader
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
-
-// Configure Bearer authorization: HTTPBearer
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new FlowHunt\Api\CustomModelsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$workspace_id = 'workspace_id_example'; // string
-
-try {
-    $result = $apiInstance->getAvailableModels($workspace_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling CustomModelsApi->getAvailableModels: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **workspace_id** | **string**|  | |
-
-### Return type
-
-[**\FlowHunt\Model\AvailableModelsResponse**](../Model/AvailableModelsResponse.md)
 
 ### Authorization
 

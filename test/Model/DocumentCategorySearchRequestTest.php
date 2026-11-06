@@ -107,6 +107,15 @@ class DocumentCategorySearchRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "offset"
+     */
+    public function testPropertyOffset()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "cat_type"
      */
     public function testPropertyCatType()

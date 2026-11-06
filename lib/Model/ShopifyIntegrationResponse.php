@@ -58,7 +58,8 @@ class ShopifyIntegrationResponse implements ModelInterface, ArrayAccess, \JsonSe
       */
     protected static $openAPITypes = [
         'shop_url' => 'string',
-        'shopify_client_id' => 'string'
+        'shopify_client_id' => 'string',
+        'is_custom_app' => 'bool'
     ];
 
     /**
@@ -70,7 +71,8 @@ class ShopifyIntegrationResponse implements ModelInterface, ArrayAccess, \JsonSe
       */
     protected static $openAPIFormats = [
         'shop_url' => null,
-        'shopify_client_id' => null
+        'shopify_client_id' => null,
+        'is_custom_app' => null
     ];
 
     /**
@@ -80,7 +82,8 @@ class ShopifyIntegrationResponse implements ModelInterface, ArrayAccess, \JsonSe
       */
     protected static array $openAPINullables = [
         'shop_url' => true,
-        'shopify_client_id' => true
+        'shopify_client_id' => true,
+        'is_custom_app' => false
     ];
 
     /**
@@ -170,7 +173,8 @@ class ShopifyIntegrationResponse implements ModelInterface, ArrayAccess, \JsonSe
      */
     protected static $attributeMap = [
         'shop_url' => 'shop_url',
-        'shopify_client_id' => 'shopify_client_id'
+        'shopify_client_id' => 'shopify_client_id',
+        'is_custom_app' => 'is_custom_app'
     ];
 
     /**
@@ -180,7 +184,8 @@ class ShopifyIntegrationResponse implements ModelInterface, ArrayAccess, \JsonSe
      */
     protected static $setters = [
         'shop_url' => 'setShopUrl',
-        'shopify_client_id' => 'setShopifyClientId'
+        'shopify_client_id' => 'setShopifyClientId',
+        'is_custom_app' => 'setIsCustomApp'
     ];
 
     /**
@@ -190,7 +195,8 @@ class ShopifyIntegrationResponse implements ModelInterface, ArrayAccess, \JsonSe
      */
     protected static $getters = [
         'shop_url' => 'getShopUrl',
-        'shopify_client_id' => 'getShopifyClientId'
+        'shopify_client_id' => 'getShopifyClientId',
+        'is_custom_app' => 'getIsCustomApp'
     ];
 
     /**
@@ -252,6 +258,7 @@ class ShopifyIntegrationResponse implements ModelInterface, ArrayAccess, \JsonSe
     {
         $this->setIfExists('shop_url', $data ?? [], null);
         $this->setIfExists('shopify_client_id', $data ?? [], null);
+        $this->setIfExists('is_custom_app', $data ?? [], false);
     }
 
     /**
@@ -360,6 +367,33 @@ class ShopifyIntegrationResponse implements ModelInterface, ArrayAccess, \JsonSe
             }
         }
         $this->container['shopify_client_id'] = $shopify_client_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_custom_app
+     *
+     * @return bool|null
+     */
+    public function getIsCustomApp()
+    {
+        return $this->container['is_custom_app'];
+    }
+
+    /**
+     * Sets is_custom_app
+     *
+     * @param bool|null $is_custom_app True when the store was connected with the merchant's own Shopify app (Client ID and secret) rather than the FlowHunt app.
+     *
+     * @return self
+     */
+    public function setIsCustomApp($is_custom_app)
+    {
+        if (is_null($is_custom_app)) {
+            throw new \InvalidArgumentException('non-nullable is_custom_app cannot be null');
+        }
+        $this->container['is_custom_app'] = $is_custom_app;
 
         return $this;
     }

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **transaction_type** | [**\FlowHunt\Model\TransactionType**](TransactionType.md) |  | [optional]
 **context_id** | **string** |  | [optional]
 **context_desc** | **string** |  | [optional]
+**flow_id** | **string** |  | [optional]
 **limit** | **int** |  | [optional]
 **pagination** | [**\FlowHunt\Model\Pagination**](Pagination.md) |  | [optional]
 

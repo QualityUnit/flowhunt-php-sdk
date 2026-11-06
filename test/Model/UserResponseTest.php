@@ -152,6 +152,24 @@ class UserResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "billing_business_id"
+     */
+    public function testPropertyBillingBusinessId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "billing_tax_id"
+     */
+    public function testPropertyBillingTaxId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "sudoer"
      */
     public function testPropertySudoer()
@@ -164,6 +182,24 @@ class UserResponseTest extends TestCase
      * Test attribute "onboarding"
      */
     public function testPropertyOnboarding()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "account_just_created"
+     */
+    public function testPropertyAccountJustCreated()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "affiliate_referral_eligible"
+     */
+    public function testPropertyAffiliateReferralEligible()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

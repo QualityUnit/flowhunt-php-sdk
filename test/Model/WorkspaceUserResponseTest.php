@@ -123,4 +123,13 @@ class WorkspaceUserResponseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "activated"
+     */
+    public function testPropertyActivated()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

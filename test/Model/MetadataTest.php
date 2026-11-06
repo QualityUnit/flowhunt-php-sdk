@@ -377,6 +377,51 @@ class MetadataTest extends TestCase
     }
 
     /**
+     * Test attribute "can_go_back"
+     */
+    public function testPropertyCanGoBack()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "back_keywords"
+     */
+    public function testPropertyBackKeywords()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "went_back"
+     */
+    public function testPropertyWentBack()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "asks_again"
+     */
+    public function testPropertyAsksAgain()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "replay_message_ids"
+     */
+    public function testPropertyReplayMessageIds()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "script"
      */
     public function testPropertyScript()
@@ -623,6 +668,60 @@ class MetadataTest extends TestCase
      * Test attribute "document_id"
      */
     public function testPropertyDocumentId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "auth_request_id"
+     */
+    public function testPropertyAuthRequestId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "connector_id"
+     */
+    public function testPropertyConnectorId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "connector_name"
+     */
+    public function testPropertyConnectorName()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "provider_label"
+     */
+    public function testPropertyProviderLabel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "authorization_url"
+     */
+    public function testPropertyAuthorizationUrl()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "expires_at"
+     */
+    public function testPropertyExpiresAt()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

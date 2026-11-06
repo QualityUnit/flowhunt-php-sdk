@@ -60,8 +60,8 @@ class FlowCronResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'flow_id' => 'string',
         'cron_id' => 'string',
-        'last_run' => '\DateTime',
-        'next_run' => '\DateTime',
+        'last_run' => 'string',
+        'next_run' => 'string',
         'status' => '\FlowHunt\Model\FlowCronStatus',
         'input_text' => 'string',
         'interval_settings' => 'string',
@@ -79,8 +79,8 @@ class FlowCronResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'flow_id' => null,
         'cron_id' => null,
-        'last_run' => 'date-time',
-        'next_run' => 'date-time',
+        'last_run' => null,
+        'next_run' => null,
         'status' => null,
         'input_text' => null,
         'interval_settings' => null,
@@ -418,7 +418,7 @@ class FlowCronResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets last_run
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastRun()
     {
@@ -428,7 +428,7 @@ class FlowCronResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets last_run
      *
-     * @param \DateTime|null $last_run last_run
+     * @param string|null $last_run last_run
      *
      * @return self
      */
@@ -452,7 +452,7 @@ class FlowCronResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets next_run
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getNextRun()
     {
@@ -462,7 +462,7 @@ class FlowCronResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets next_run
      *
-     * @param \DateTime|null $next_run next_run
+     * @param string|null $next_run next_run
      *
      * @return self
      */

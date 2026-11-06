@@ -82,8 +82,13 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'keywords' => 'string[]',
         'doc_type' => '\FlowHunt\Model\DocumentType',
         'credits' => 'int',
+        'llm_credits' => 'int',
+        'llm_credits_multiplier' => 'string',
         'url_content' => 'array<string,mixed>',
-        'merchant_metadata' => '\FlowHunt\Model\MerchantMetadata'
+        'merchant_metadata' => '\FlowHunt\Model\MerchantMetadata',
+        'etag' => 'string',
+        'http_last_modified' => 'string',
+        'variant_key' => 'string'
     ];
 
     /**
@@ -119,8 +124,13 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'keywords' => null,
         'doc_type' => null,
         'credits' => null,
+        'llm_credits' => null,
+        'llm_credits_multiplier' => null,
         'url_content' => null,
-        'merchant_metadata' => null
+        'merchant_metadata' => null,
+        'etag' => null,
+        'http_last_modified' => null,
+        'variant_key' => null
     ];
 
     /**
@@ -154,8 +164,13 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'keywords' => true,
         'doc_type' => true,
         'credits' => true,
+        'llm_credits' => true,
+        'llm_credits_multiplier' => true,
         'url_content' => true,
-        'merchant_metadata' => true
+        'merchant_metadata' => true,
+        'etag' => true,
+        'http_last_modified' => true,
+        'variant_key' => true
     ];
 
     /**
@@ -269,8 +284,13 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'keywords' => 'keywords',
         'doc_type' => 'doc_type',
         'credits' => 'credits',
+        'llm_credits' => 'llm_credits',
+        'llm_credits_multiplier' => 'llm_credits_multiplier',
         'url_content' => 'url_content',
-        'merchant_metadata' => 'merchant_metadata'
+        'merchant_metadata' => 'merchant_metadata',
+        'etag' => 'etag',
+        'http_last_modified' => 'http_last_modified',
+        'variant_key' => 'variant_key'
     ];
 
     /**
@@ -304,8 +324,13 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'keywords' => 'setKeywords',
         'doc_type' => 'setDocType',
         'credits' => 'setCredits',
+        'llm_credits' => 'setLlmCredits',
+        'llm_credits_multiplier' => 'setLlmCreditsMultiplier',
         'url_content' => 'setUrlContent',
-        'merchant_metadata' => 'setMerchantMetadata'
+        'merchant_metadata' => 'setMerchantMetadata',
+        'etag' => 'setEtag',
+        'http_last_modified' => 'setHttpLastModified',
+        'variant_key' => 'setVariantKey'
     ];
 
     /**
@@ -339,8 +364,13 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'keywords' => 'getKeywords',
         'doc_type' => 'getDocType',
         'credits' => 'getCredits',
+        'llm_credits' => 'getLlmCredits',
+        'llm_credits_multiplier' => 'getLlmCreditsMultiplier',
         'url_content' => 'getUrlContent',
-        'merchant_metadata' => 'getMerchantMetadata'
+        'merchant_metadata' => 'getMerchantMetadata',
+        'etag' => 'getEtag',
+        'http_last_modified' => 'getHttpLastModified',
+        'variant_key' => 'getVariantKey'
     ];
 
     /**
@@ -425,8 +455,13 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('keywords', $data ?? [], null);
         $this->setIfExists('doc_type', $data ?? [], null);
         $this->setIfExists('credits', $data ?? [], null);
+        $this->setIfExists('llm_credits', $data ?? [], null);
+        $this->setIfExists('llm_credits_multiplier', $data ?? [], null);
         $this->setIfExists('url_content', $data ?? [], null);
         $this->setIfExists('merchant_metadata', $data ?? [], null);
+        $this->setIfExists('etag', $data ?? [], null);
+        $this->setIfExists('http_last_modified', $data ?? [], null);
+        $this->setIfExists('variant_key', $data ?? [], null);
     }
 
     /**
@@ -1322,6 +1357,74 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets llm_credits
+     *
+     * @return int|null
+     */
+    public function getLlmCredits()
+    {
+        return $this->container['llm_credits'];
+    }
+
+    /**
+     * Sets llm_credits
+     *
+     * @param int|null $llm_credits llm_credits
+     *
+     * @return self
+     */
+    public function setLlmCredits($llm_credits)
+    {
+        if (is_null($llm_credits)) {
+            array_push($this->openAPINullablesSetToNull, 'llm_credits');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('llm_credits', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['llm_credits'] = $llm_credits;
+
+        return $this;
+    }
+
+    /**
+     * Gets llm_credits_multiplier
+     *
+     * @return string|null
+     */
+    public function getLlmCreditsMultiplier()
+    {
+        return $this->container['llm_credits_multiplier'];
+    }
+
+    /**
+     * Sets llm_credits_multiplier
+     *
+     * @param string|null $llm_credits_multiplier llm_credits_multiplier
+     *
+     * @return self
+     */
+    public function setLlmCreditsMultiplier($llm_credits_multiplier)
+    {
+        if (is_null($llm_credits_multiplier)) {
+            array_push($this->openAPINullablesSetToNull, 'llm_credits_multiplier');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('llm_credits_multiplier', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['llm_credits_multiplier'] = $llm_credits_multiplier;
+
+        return $this;
+    }
+
+    /**
      * Gets url_content
      *
      * @return array<string,mixed>|null
@@ -1385,6 +1488,108 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['merchant_metadata'] = $merchant_metadata;
+
+        return $this;
+    }
+
+    /**
+     * Gets etag
+     *
+     * @return string|null
+     */
+    public function getEtag()
+    {
+        return $this->container['etag'];
+    }
+
+    /**
+     * Sets etag
+     *
+     * @param string|null $etag etag
+     *
+     * @return self
+     */
+    public function setEtag($etag)
+    {
+        if (is_null($etag)) {
+            array_push($this->openAPINullablesSetToNull, 'etag');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('etag', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['etag'] = $etag;
+
+        return $this;
+    }
+
+    /**
+     * Gets http_last_modified
+     *
+     * @return string|null
+     */
+    public function getHttpLastModified()
+    {
+        return $this->container['http_last_modified'];
+    }
+
+    /**
+     * Sets http_last_modified
+     *
+     * @param string|null $http_last_modified http_last_modified
+     *
+     * @return self
+     */
+    public function setHttpLastModified($http_last_modified)
+    {
+        if (is_null($http_last_modified)) {
+            array_push($this->openAPINullablesSetToNull, 'http_last_modified');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('http_last_modified', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['http_last_modified'] = $http_last_modified;
+
+        return $this;
+    }
+
+    /**
+     * Gets variant_key
+     *
+     * @return string|null
+     */
+    public function getVariantKey()
+    {
+        return $this->container['variant_key'];
+    }
+
+    /**
+     * Sets variant_key
+     *
+     * @param string|null $variant_key variant_key
+     *
+     * @return self
+     */
+    public function setVariantKey($variant_key)
+    {
+        if (is_null($variant_key)) {
+            array_push($this->openAPINullablesSetToNull, 'variant_key');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('variant_key', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['variant_key'] = $variant_key;
 
         return $this;
     }

@@ -60,7 +60,8 @@ class MCPConnectorTestResponse implements ModelInterface, ArrayAccess, \JsonSeri
     protected static $openAPITypes = [
         'success' => 'bool',
         'error' => 'string',
-        'tools' => '\FlowHunt\Model\MCPConnectorTestTool[]'
+        'tools' => '\FlowHunt\Model\MCPConnectorTestTool[]',
+        'oauth_ready' => 'bool'
     ];
 
     /**
@@ -73,7 +74,8 @@ class MCPConnectorTestResponse implements ModelInterface, ArrayAccess, \JsonSeri
     protected static $openAPIFormats = [
         'success' => null,
         'error' => null,
-        'tools' => null
+        'tools' => null,
+        'oauth_ready' => null
     ];
 
     /**
@@ -84,7 +86,8 @@ class MCPConnectorTestResponse implements ModelInterface, ArrayAccess, \JsonSeri
     protected static array $openAPINullables = [
         'success' => false,
         'error' => true,
-        'tools' => false
+        'tools' => false,
+        'oauth_ready' => false
     ];
 
     /**
@@ -175,7 +178,8 @@ class MCPConnectorTestResponse implements ModelInterface, ArrayAccess, \JsonSeri
     protected static $attributeMap = [
         'success' => 'success',
         'error' => 'error',
-        'tools' => 'tools'
+        'tools' => 'tools',
+        'oauth_ready' => 'oauth_ready'
     ];
 
     /**
@@ -186,7 +190,8 @@ class MCPConnectorTestResponse implements ModelInterface, ArrayAccess, \JsonSeri
     protected static $setters = [
         'success' => 'setSuccess',
         'error' => 'setError',
-        'tools' => 'setTools'
+        'tools' => 'setTools',
+        'oauth_ready' => 'setOauthReady'
     ];
 
     /**
@@ -197,7 +202,8 @@ class MCPConnectorTestResponse implements ModelInterface, ArrayAccess, \JsonSeri
     protected static $getters = [
         'success' => 'getSuccess',
         'error' => 'getError',
-        'tools' => 'getTools'
+        'tools' => 'getTools',
+        'oauth_ready' => 'getOauthReady'
     ];
 
     /**
@@ -260,6 +266,7 @@ class MCPConnectorTestResponse implements ModelInterface, ArrayAccess, \JsonSeri
         $this->setIfExists('success', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('tools', $data ?? [], null);
+        $this->setIfExists('oauth_ready', $data ?? [], false);
     }
 
     /**
@@ -391,6 +398,33 @@ class MCPConnectorTestResponse implements ModelInterface, ArrayAccess, \JsonSeri
             throw new \InvalidArgumentException('non-nullable tools cannot be null');
         }
         $this->container['tools'] = $tools;
+
+        return $this;
+    }
+
+    /**
+     * Gets oauth_ready
+     *
+     * @return bool|null
+     */
+    public function getOauthReady()
+    {
+        return $this->container['oauth_ready'];
+    }
+
+    /**
+     * Sets oauth_ready
+     *
+     * @param bool|null $oauth_ready True when a per-user OAuth connector is configured and ready for user authorization.
+     *
+     * @return self
+     */
+    public function setOauthReady($oauth_ready)
+    {
+        if (is_null($oauth_ready)) {
+            throw new \InvalidArgumentException('non-nullable oauth_ready cannot be null');
+        }
+        $this->container['oauth_ready'] = $oauth_ready;
 
         return $this;
     }

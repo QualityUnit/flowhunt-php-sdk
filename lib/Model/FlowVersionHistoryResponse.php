@@ -62,12 +62,12 @@ class FlowVersionHistoryResponse implements ModelInterface, ArrayAccess, \JsonSe
         'description' => 'string',
         'version_nr' => 'int',
         'flow_type' => '\FlowHunt\Model\FlowType',
-        'executed_at' => '\DateTime',
+        'executed_at' => 'string',
         'category_id' => 'string',
         'enable_cache' => 'bool',
         'user' => '\FlowHunt\Model\UserResponse',
         'branch' => 'string',
-        'created_at' => '\DateTime',
+        'created_at' => 'string',
         'commit_title' => 'string'
     ];
 
@@ -84,12 +84,12 @@ class FlowVersionHistoryResponse implements ModelInterface, ArrayAccess, \JsonSe
         'description' => null,
         'version_nr' => null,
         'flow_type' => null,
-        'executed_at' => 'date-time',
+        'executed_at' => null,
         'category_id' => 'uuid',
         'enable_cache' => null,
         'user' => null,
         'branch' => null,
-        'created_at' => 'date-time',
+        'created_at' => null,
         'commit_title' => null
     ];
 
@@ -529,7 +529,7 @@ class FlowVersionHistoryResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets executed_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getExecutedAt()
     {
@@ -539,7 +539,7 @@ class FlowVersionHistoryResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets executed_at
      *
-     * @param \DateTime|null $executed_at executed_at
+     * @param string|null $executed_at executed_at
      *
      * @return self
      */
@@ -685,7 +685,7 @@ class FlowVersionHistoryResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets created_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getCreatedAt()
     {
@@ -695,7 +695,7 @@ class FlowVersionHistoryResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets created_at
      *
-     * @param \DateTime|null $created_at created_at
+     * @param string|null $created_at created_at
      *
      * @return self
      */

@@ -65,8 +65,12 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'api_key_workspace_id' => 'string',
         'product_plans' => 'array<string,\FlowHunt\Model\SubscriptionPlan>',
         'billing_provider' => '\FlowHunt\Model\BillingProvider',
+        'billing_business_id' => 'string',
+        'billing_tax_id' => 'string',
         'sudoer' => 'bool',
-        'onboarding' => '\FlowHunt\Model\OnboardingStateResponse'
+        'onboarding' => '\FlowHunt\Model\OnboardingStateResponse',
+        'account_just_created' => 'bool',
+        'affiliate_referral_eligible' => 'bool'
     ];
 
     /**
@@ -85,8 +89,12 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'api_key_workspace_id' => 'uuid',
         'product_plans' => null,
         'billing_provider' => null,
+        'billing_business_id' => null,
+        'billing_tax_id' => null,
         'sudoer' => null,
-        'onboarding' => null
+        'onboarding' => null,
+        'account_just_created' => null,
+        'affiliate_referral_eligible' => null
     ];
 
     /**
@@ -103,8 +111,12 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'api_key_workspace_id' => true,
         'product_plans' => true,
         'billing_provider' => true,
+        'billing_business_id' => true,
+        'billing_tax_id' => true,
         'sudoer' => false,
-        'onboarding' => true
+        'onboarding' => true,
+        'account_just_created' => false,
+        'affiliate_referral_eligible' => true
     ];
 
     /**
@@ -201,8 +213,12 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'api_key_workspace_id' => 'api_key_workspace_id',
         'product_plans' => 'product_plans',
         'billing_provider' => 'billing_provider',
+        'billing_business_id' => 'billing_business_id',
+        'billing_tax_id' => 'billing_tax_id',
         'sudoer' => 'sudoer',
-        'onboarding' => 'onboarding'
+        'onboarding' => 'onboarding',
+        'account_just_created' => 'account_just_created',
+        'affiliate_referral_eligible' => 'affiliate_referral_eligible'
     ];
 
     /**
@@ -219,8 +235,12 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'api_key_workspace_id' => 'setApiKeyWorkspaceId',
         'product_plans' => 'setProductPlans',
         'billing_provider' => 'setBillingProvider',
+        'billing_business_id' => 'setBillingBusinessId',
+        'billing_tax_id' => 'setBillingTaxId',
         'sudoer' => 'setSudoer',
-        'onboarding' => 'setOnboarding'
+        'onboarding' => 'setOnboarding',
+        'account_just_created' => 'setAccountJustCreated',
+        'affiliate_referral_eligible' => 'setAffiliateReferralEligible'
     ];
 
     /**
@@ -237,8 +257,12 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'api_key_workspace_id' => 'getApiKeyWorkspaceId',
         'product_plans' => 'getProductPlans',
         'billing_provider' => 'getBillingProvider',
+        'billing_business_id' => 'getBillingBusinessId',
+        'billing_tax_id' => 'getBillingTaxId',
         'sudoer' => 'getSudoer',
-        'onboarding' => 'getOnboarding'
+        'onboarding' => 'getOnboarding',
+        'account_just_created' => 'getAccountJustCreated',
+        'affiliate_referral_eligible' => 'getAffiliateReferralEligible'
     ];
 
     /**
@@ -306,8 +330,12 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('api_key_workspace_id', $data ?? [], null);
         $this->setIfExists('product_plans', $data ?? [], null);
         $this->setIfExists('billing_provider', $data ?? [], null);
+        $this->setIfExists('billing_business_id', $data ?? [], null);
+        $this->setIfExists('billing_tax_id', $data ?? [], null);
         $this->setIfExists('sudoer', $data ?? [], false);
         $this->setIfExists('onboarding', $data ?? [], null);
+        $this->setIfExists('account_just_created', $data ?? [], false);
+        $this->setIfExists('affiliate_referral_eligible', $data ?? [], null);
     }
 
     /**
@@ -613,6 +641,74 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets billing_business_id
+     *
+     * @return string|null
+     */
+    public function getBillingBusinessId()
+    {
+        return $this->container['billing_business_id'];
+    }
+
+    /**
+     * Sets billing_business_id
+     *
+     * @param string|null $billing_business_id billing_business_id
+     *
+     * @return self
+     */
+    public function setBillingBusinessId($billing_business_id)
+    {
+        if (is_null($billing_business_id)) {
+            array_push($this->openAPINullablesSetToNull, 'billing_business_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('billing_business_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['billing_business_id'] = $billing_business_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets billing_tax_id
+     *
+     * @return string|null
+     */
+    public function getBillingTaxId()
+    {
+        return $this->container['billing_tax_id'];
+    }
+
+    /**
+     * Sets billing_tax_id
+     *
+     * @param string|null $billing_tax_id billing_tax_id
+     *
+     * @return self
+     */
+    public function setBillingTaxId($billing_tax_id)
+    {
+        if (is_null($billing_tax_id)) {
+            array_push($this->openAPINullablesSetToNull, 'billing_tax_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('billing_tax_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['billing_tax_id'] = $billing_tax_id;
+
+        return $this;
+    }
+
+    /**
      * Gets sudoer
      *
      * @return bool|null
@@ -669,6 +765,67 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['onboarding'] = $onboarding;
+
+        return $this;
+    }
+
+    /**
+     * Gets account_just_created
+     *
+     * @return bool|null
+     */
+    public function getAccountJustCreated()
+    {
+        return $this->container['account_just_created'];
+    }
+
+    /**
+     * Sets account_just_created
+     *
+     * @param bool|null $account_just_created True on the FIRST /v2/auth/me response after account creation, false thereafter. The frontend uses this one-shot flag to fire the Trial_sign_up GTM dataLayer event exactly once per account across concurrent tabs, reloads and devices (issue #6983). Always false for internal email domains configured via TRIAL_SIGN_UP_INTERNAL_EMAIL_DOMAINS.
+     *
+     * @return self
+     */
+    public function setAccountJustCreated($account_just_created)
+    {
+        if (is_null($account_just_created)) {
+            throw new \InvalidArgumentException('non-nullable account_just_created cannot be null');
+        }
+        $this->container['account_just_created'] = $account_just_created;
+
+        return $this;
+    }
+
+    /**
+     * Gets affiliate_referral_eligible
+     *
+     * @return bool|null
+     */
+    public function getAffiliateReferralEligible()
+    {
+        return $this->container['affiliate_referral_eligible'];
+    }
+
+    /**
+     * Sets affiliate_referral_eligible
+     *
+     * @param bool|null $affiliate_referral_eligible affiliate_referral_eligible
+     *
+     * @return self
+     */
+    public function setAffiliateReferralEligible($affiliate_referral_eligible)
+    {
+        if (is_null($affiliate_referral_eligible)) {
+            array_push($this->openAPINullablesSetToNull, 'affiliate_referral_eligible');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('affiliate_referral_eligible', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['affiliate_referral_eligible'] = $affiliate_referral_eligible;
 
         return $this;
     }

@@ -57,13 +57,11 @@ class ModelCapabilitiesResponse implements ModelInterface, ArrayAccess, \JsonSer
       * @var string[]
       */
     protected static $openAPITypes = [
-        'supports_loras' => 'bool',
         'supports_guidance' => 'bool',
         'supports_cfg' => 'bool',
         'supports_steps' => 'bool',
         'supports_multiple_outputs' => 'bool',
         'supports_aspect_ratio' => 'bool',
-        'supports_characters' => 'bool',
         'supports_resolution' => 'bool',
         'supports_duration' => 'bool',
         'supports_audio' => 'bool',
@@ -85,13 +83,11 @@ class ModelCapabilitiesResponse implements ModelInterface, ArrayAccess, \JsonSer
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'supports_loras' => null,
         'supports_guidance' => null,
         'supports_cfg' => null,
         'supports_steps' => null,
         'supports_multiple_outputs' => null,
         'supports_aspect_ratio' => null,
-        'supports_characters' => null,
         'supports_resolution' => null,
         'supports_duration' => null,
         'supports_audio' => null,
@@ -111,13 +107,11 @@ class ModelCapabilitiesResponse implements ModelInterface, ArrayAccess, \JsonSer
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'supports_loras' => false,
         'supports_guidance' => false,
         'supports_cfg' => false,
         'supports_steps' => false,
         'supports_multiple_outputs' => false,
         'supports_aspect_ratio' => false,
-        'supports_characters' => false,
         'supports_resolution' => false,
         'supports_duration' => false,
         'supports_audio' => false,
@@ -217,13 +211,11 @@ class ModelCapabilitiesResponse implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $attributeMap = [
-        'supports_loras' => 'supports_loras',
         'supports_guidance' => 'supports_guidance',
         'supports_cfg' => 'supports_cfg',
         'supports_steps' => 'supports_steps',
         'supports_multiple_outputs' => 'supports_multiple_outputs',
         'supports_aspect_ratio' => 'supports_aspect_ratio',
-        'supports_characters' => 'supports_characters',
         'supports_resolution' => 'supports_resolution',
         'supports_duration' => 'supports_duration',
         'supports_audio' => 'supports_audio',
@@ -243,13 +235,11 @@ class ModelCapabilitiesResponse implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $setters = [
-        'supports_loras' => 'setSupportsLoras',
         'supports_guidance' => 'setSupportsGuidance',
         'supports_cfg' => 'setSupportsCfg',
         'supports_steps' => 'setSupportsSteps',
         'supports_multiple_outputs' => 'setSupportsMultipleOutputs',
         'supports_aspect_ratio' => 'setSupportsAspectRatio',
-        'supports_characters' => 'setSupportsCharacters',
         'supports_resolution' => 'setSupportsResolution',
         'supports_duration' => 'setSupportsDuration',
         'supports_audio' => 'setSupportsAudio',
@@ -269,13 +259,11 @@ class ModelCapabilitiesResponse implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $getters = [
-        'supports_loras' => 'getSupportsLoras',
         'supports_guidance' => 'getSupportsGuidance',
         'supports_cfg' => 'getSupportsCfg',
         'supports_steps' => 'getSupportsSteps',
         'supports_multiple_outputs' => 'getSupportsMultipleOutputs',
         'supports_aspect_ratio' => 'getSupportsAspectRatio',
-        'supports_characters' => 'getSupportsCharacters',
         'supports_resolution' => 'getSupportsResolution',
         'supports_duration' => 'getSupportsDuration',
         'supports_audio' => 'getSupportsAudio',
@@ -346,13 +334,11 @@ class ModelCapabilitiesResponse implements ModelInterface, ArrayAccess, \JsonSer
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('supports_loras', $data ?? [], false);
         $this->setIfExists('supports_guidance', $data ?? [], false);
         $this->setIfExists('supports_cfg', $data ?? [], false);
         $this->setIfExists('supports_steps', $data ?? [], false);
         $this->setIfExists('supports_multiple_outputs', $data ?? [], false);
         $this->setIfExists('supports_aspect_ratio', $data ?? [], true);
-        $this->setIfExists('supports_characters', $data ?? [], false);
         $this->setIfExists('supports_resolution', $data ?? [], false);
         $this->setIfExists('supports_duration', $data ?? [], false);
         $this->setIfExists('supports_audio', $data ?? [], false);
@@ -407,33 +393,6 @@ class ModelCapabilitiesResponse implements ModelInterface, ArrayAccess, \JsonSer
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets supports_loras
-     *
-     * @return bool|null
-     */
-    public function getSupportsLoras()
-    {
-        return $this->container['supports_loras'];
-    }
-
-    /**
-     * Sets supports_loras
-     *
-     * @param bool|null $supports_loras supports_loras
-     *
-     * @return self
-     */
-    public function setSupportsLoras($supports_loras)
-    {
-        if (is_null($supports_loras)) {
-            throw new \InvalidArgumentException('non-nullable supports_loras cannot be null');
-        }
-        $this->container['supports_loras'] = $supports_loras;
-
-        return $this;
-    }
 
     /**
      * Gets supports_guidance
@@ -566,33 +525,6 @@ class ModelCapabilitiesResponse implements ModelInterface, ArrayAccess, \JsonSer
             throw new \InvalidArgumentException('non-nullable supports_aspect_ratio cannot be null');
         }
         $this->container['supports_aspect_ratio'] = $supports_aspect_ratio;
-
-        return $this;
-    }
-
-    /**
-     * Gets supports_characters
-     *
-     * @return bool|null
-     */
-    public function getSupportsCharacters()
-    {
-        return $this->container['supports_characters'];
-    }
-
-    /**
-     * Sets supports_characters
-     *
-     * @param bool|null $supports_characters supports_characters
-     *
-     * @return self
-     */
-    public function setSupportsCharacters($supports_characters)
-    {
-        if (is_null($supports_characters)) {
-            throw new \InvalidArgumentException('non-nullable supports_characters cannot be null');
-        }
-        $this->container['supports_characters'] = $supports_characters;
 
         return $this;
     }

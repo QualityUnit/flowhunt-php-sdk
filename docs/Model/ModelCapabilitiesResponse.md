@@ -4,13 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**supports_loras** | **bool** |  | [optional] [default to false]
 **supports_guidance** | **bool** |  | [optional] [default to false]
 **supports_cfg** | **bool** |  | [optional] [default to false]
 **supports_steps** | **bool** |  | [optional] [default to false]
 **supports_multiple_outputs** | **bool** |  | [optional] [default to false]
 **supports_aspect_ratio** | **bool** |  | [optional] [default to true]
-**supports_characters** | **bool** |  | [optional] [default to false]
 **supports_resolution** | **bool** |  | [optional] [default to false]
 **supports_duration** | **bool** |  | [optional] [default to false]
 **supports_audio** | **bool** |  | [optional] [default to false]

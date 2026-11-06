@@ -59,7 +59,8 @@ class TagSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'tag_id' => 'string',
         'tag_name' => 'string',
-        'limit' => 'int'
+        'limit' => 'int',
+        'offset' => 'int'
     ];
 
     /**
@@ -72,7 +73,8 @@ class TagSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'tag_id' => 'uuid',
         'tag_name' => null,
-        'limit' => null
+        'limit' => null,
+        'offset' => null
     ];
 
     /**
@@ -83,7 +85,8 @@ class TagSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'tag_id' => true,
         'tag_name' => true,
-        'limit' => true
+        'limit' => true,
+        'offset' => true
     ];
 
     /**
@@ -174,7 +177,8 @@ class TagSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'tag_id' => 'tag_id',
         'tag_name' => 'tag_name',
-        'limit' => 'limit'
+        'limit' => 'limit',
+        'offset' => 'offset'
     ];
 
     /**
@@ -185,7 +189,8 @@ class TagSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'tag_id' => 'setTagId',
         'tag_name' => 'setTagName',
-        'limit' => 'setLimit'
+        'limit' => 'setLimit',
+        'offset' => 'setOffset'
     ];
 
     /**
@@ -196,7 +201,8 @@ class TagSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'tag_id' => 'getTagId',
         'tag_name' => 'getTagName',
-        'limit' => 'getLimit'
+        'limit' => 'getLimit',
+        'offset' => 'getOffset'
     ];
 
     /**
@@ -259,6 +265,7 @@ class TagSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('tag_id', $data ?? [], null);
         $this->setIfExists('tag_name', $data ?? [], null);
         $this->setIfExists('limit', $data ?? [], null);
+        $this->setIfExists('offset', $data ?? [], null);
     }
 
     /**
@@ -287,6 +294,10 @@ class TagSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['offset']) && ($this->container['offset'] < 0)) {
+            $invalidProperties[] = "invalid value for 'offset', must be bigger than or equal to 0.";
+        }
 
         return $invalidProperties;
     }
@@ -401,6 +412,45 @@ class TagSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['limit'] = $limit;
+
+        return $this;
+    }
+
+    /**
+     * Gets offset
+     *
+     * @return int|null
+     */
+    public function getOffset()
+    {
+        return $this->container['offset'];
+    }
+
+    /**
+     * Sets offset
+     *
+     * @param int|null $offset offset
+     *
+     * @return self
+     */
+    public function setOffset($offset)
+    {
+        if (is_null($offset)) {
+            array_push($this->openAPINullablesSetToNull, 'offset');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('offset', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($offset) && ($offset < 0)) {
+            throw new \InvalidArgumentException('invalid value for $offset when calling TagSearchRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['offset'] = $offset;
 
         return $this;
     }

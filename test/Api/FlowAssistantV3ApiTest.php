@@ -96,12 +96,36 @@ class FlowAssistantV3ApiTest extends TestCase
     }
 
     /**
+     * Test case for pollUiElementAssistant
+     *
+     * Poll Ui Element Assistant.
+     *
+     */
+    public function testPollUiElementAssistant()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for pollV3FlowAssistantResponse
      *
      * Poll V3 Flow Assistant Response.
      *
      */
     public function testPollV3FlowAssistantResponse()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for startUiElementAssistant
+     *
+     * Start Ui Element Assistant.
+     *
+     */
+    public function testStartUiElementAssistant()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

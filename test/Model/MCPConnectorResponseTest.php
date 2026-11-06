@@ -143,6 +143,15 @@ class MCPConnectorResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "provider_label"
+     */
+    public function testPropertyProviderLabel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "headers"
      */
     public function testPropertyHeaders()

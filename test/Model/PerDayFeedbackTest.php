@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * PerDayFeedbackTest Class Doc Comment
  *
  * @category    Class
- * @description PerDayFeedback
+ * @description Per-day feedback event breakdown for the sessions chart.  Each signal segment sums the day&#39;s deduplicated per-message counts into an event total — a message toggled down→up→down contributes once, in its final state — so several signals on one session each add to their own segment. &#x60;&#x60;session_count&#x60;&#x60; is the day&#39;s session total and is rendered as its own chart segment. &#x60;&#x60;escalated&#x60;&#x60; counts sessions rather than events — a session that reached a human is one escalation however many assist steps ran.
  * @package     FlowHunt
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -107,6 +107,15 @@ class PerDayFeedbackTest extends TestCase
     }
 
     /**
+     * Test attribute "error"
+     */
+    public function testPropertyError()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "session_count"
      */
     public function testPropertySessionCount()
@@ -116,27 +125,9 @@ class PerDayFeedbackTest extends TestCase
     }
 
     /**
-     * Test attribute "human_message_count"
+     * Test attribute "escalated"
      */
-    public function testPropertyHumanMessageCount()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "tool_calling_count"
-     */
-    public function testPropertyToolCallingCount()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "error_message_count"
-     */
-    public function testPropertyErrorMessageCount()
+    public function testPropertyEscalated()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

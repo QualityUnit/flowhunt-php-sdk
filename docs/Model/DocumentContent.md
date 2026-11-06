@@ -29,7 +29,12 @@ Name | Type | Description | Notes
 **keywords** | **string[]** |  | [optional]
 **doc_type** | [**\FlowHunt\Model\DocumentType**](DocumentType.md) |  | [optional]
 **credits** | **int** |  | [optional]
+**llm_credits** | **int** |  | [optional]
+**llm_credits_multiplier** | **string** |  | [optional]
 **url_content** | **array<string,mixed>** |  | [optional]
 **merchant_metadata** | [**\FlowHunt\Model\MerchantMetadata**](MerchantMetadata.md) |  | [optional]
+**etag** | **string** |  | [optional]
+**http_last_modified** | **string** |  | [optional]
+**variant_key** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

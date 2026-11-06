@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **beta** | **bool** | Whether this tool is in beta | [optional] [default to false]
 **available_plans** | **string[]** | List of subscription plans this tool is available on | [optional]
 **is_hitl** | **bool** | Whether this tool requires human-in-the-loop approval | [optional] [default to false]
+**returns_example** | **array<string,mixed>** |  | [optional]
 **parameters** | [**\FlowHunt\Model\V3ToolParameterResponse[]**](V3ToolParameterResponse.md) | Tool parameters | [optional]
 **exclusive_groups** | [**array<string,\FlowHunt\Model\V3ExclusiveGroupResponse>**](V3ExclusiveGroupResponse.md) |  | [optional]
 

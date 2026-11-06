@@ -143,6 +143,24 @@ class FlowSessionEventTest extends TestCase
     }
 
     /**
+     * Test attribute "sequence"
+     */
+    public function testPropertySequence()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "llm_credits"
+     */
+    public function testPropertyLlmCredits()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "metadata"
      */
     public function testPropertyMetadata()

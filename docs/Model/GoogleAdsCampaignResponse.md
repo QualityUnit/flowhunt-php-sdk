@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **campaign_status** | [**\FlowHunt\Model\GoogleAdsCampaignStatus**](GoogleAdsCampaignStatus.md) | Campaign Status |
 **language_code** | **string** |  | [optional]
 **country** | **string** |  | [optional]
-**last_update** | **\DateTime** |  | [optional]
+**last_update** | **string** |  | [optional]
 **action_type** | [**\FlowHunt\Model\GoogleAdsActionType**](GoogleAdsActionType.md) | Action Type |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

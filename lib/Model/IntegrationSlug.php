@@ -33,6 +33,7 @@ use \FlowHunt\ObjectSerializer;
  * IntegrationSlug Class Doc Comment
  *
  * @category Class
+ * @description A workspace integration&#39;s wire identifier.  &#x60;&#x60;str(slug)&#x60;&#x60; and &#x60;&#x60;f\&quot;{slug}\&quot;&#x60;&#x60; yield the value, not &#x60;&#x60;\&quot;IntegrationSlug.NAME\&quot;&#x60;&#x60;. Python 3.11 changed &#x60;&#x60;Enum.__str__&#x60;&#x60; for mixin enums, which silently turned every f-string of a member into a Python repr — that is how ~20 integration handlers ended up putting &#x60;&#x60;?integration&#x3D;IntegrationSlug.SHOPIFY_INTEGRATION&#x60;&#x60; in their redirect URLs, and how #5637 broke the post-OAuth modal. Restoring &#x60;&#x60;str&#x60;&#x60; semantics here fixes those sites and any added later, instead of asking every caller to remember &#x60;&#x60;.value&#x60;&#x60;.
  * @package  FlowHunt
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -82,6 +83,14 @@ class IntegrationSlug
 
     public const BIZNISWEB_INTEGRATION = 'biznisweb_integration';
 
+    public const WOOCOMMERCE_INTEGRATION = 'woocommerce_integration';
+
+    public const STRIPE_INTEGRATION = 'stripe_integration';
+
+    public const PRESTASHOP_INTEGRATION = 'prestashop_integration';
+
+    public const SHOPTET_INTEGRATION = 'shoptet_integration';
+
     public const BITRIX24_INTEGRATION = 'bitrix24_integration';
 
     public const API_SPORTS_INTEGRATION = 'api_sports_integration';
@@ -130,9 +139,23 @@ class IntegrationSlug
 
     public const FINSTAT_INTEGRATION = 'finstat_integration';
 
+    public const VIMEO_INTEGRATION = 'vimeo_integration';
+
+    public const PRODUCT_FRUITS_INTEGRATION = 'product_fruits_integration';
+
+    public const FACEBOOK_ADS_INTEGRATION = 'facebook_ads_integration';
+
     public const KLAVIYO_INTEGRATION = 'klaviyo_integration';
 
     public const SMTP_MAIL_INTEGRATION = 'smtp_mail_integration';
+
+    public const S3_INTEGRATION = 's3_integration';
+
+    public const OPENAI_ADS_INTEGRATION = 'openai_ads_integration';
+
+    public const BING_WEBMASTERS_INTEGRATION = 'bing_webmasters_integration';
+
+    public const BING_ADS_INTEGRATION = 'bing_ads_integration';
 
     public const GOOGLE_CALENDAR_INTEGRATION = 'google_calendar_integration';
 
@@ -201,6 +224,10 @@ class IntegrationSlug
             self::ATLASSIAN_TOKEN_INTEGRATION,
             self::ATLASSIAN_OAUTH_INTEGRATION,
             self::BIZNISWEB_INTEGRATION,
+            self::WOOCOMMERCE_INTEGRATION,
+            self::STRIPE_INTEGRATION,
+            self::PRESTASHOP_INTEGRATION,
+            self::SHOPTET_INTEGRATION,
             self::BITRIX24_INTEGRATION,
             self::API_SPORTS_INTEGRATION,
             self::GITHUB_INTEGRATION,
@@ -225,8 +252,15 @@ class IntegrationSlug
             self::ASANA_INTEGRATION,
             self::SALESFORCE_INTEGRATION,
             self::FINSTAT_INTEGRATION,
+            self::VIMEO_INTEGRATION,
+            self::PRODUCT_FRUITS_INTEGRATION,
+            self::FACEBOOK_ADS_INTEGRATION,
             self::KLAVIYO_INTEGRATION,
             self::SMTP_MAIL_INTEGRATION,
+            self::S3_INTEGRATION,
+            self::OPENAI_ADS_INTEGRATION,
+            self::BING_WEBMASTERS_INTEGRATION,
+            self::BING_ADS_INTEGRATION,
             self::GOOGLE_CALENDAR_INTEGRATION,
             self::GOOGLE_ADS_INTEGRATION,
             self::GOOGLE_DOCS_INTEGRATION,

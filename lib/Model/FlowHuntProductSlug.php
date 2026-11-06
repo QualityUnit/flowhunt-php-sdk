@@ -49,6 +49,8 @@ class FlowHuntProductSlug
 
     public const A = 'A';
 
+    public const M = 'M';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -58,7 +60,8 @@ class FlowHuntProductSlug
         return [
             self::S,
             self::P,
-            self::A
+            self::A,
+            self::M
         ];
     }
 }

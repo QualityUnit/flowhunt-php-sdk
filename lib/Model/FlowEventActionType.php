@@ -72,7 +72,11 @@ class FlowEventActionType
 
     public const EVALUATE_CLIENT_JS = 'evaluate_client_js';
 
+    public const CONVERSATION_ANCHOR = 'conversation_anchor';
+
     public const SESSION_CLOSED = 'session_closed';
+
+    public const SESSION_ESCALATED = 'session_escalated';
 
     public const AGENT_INITIALIZED = 'agent_initialized';
 
@@ -83,6 +87,8 @@ class FlowEventActionType
     public const INTEGRATION_MISSING = 'integration_missing';
 
     public const FILE_ACCESS_REQUIRED = 'file_access_required';
+
+    public const MCP_AUTH_REQUIRED = 'mcp_auth_required';
 
     public const ADD_COMPONENT = 'add_component';
 
@@ -120,12 +126,15 @@ class FlowEventActionType
             self::V3_FLOW_ASSISTANT_INIT,
             self::HOOK_WAITING_FOR_INPUT,
             self::EVALUATE_CLIENT_JS,
+            self::CONVERSATION_ANCHOR,
             self::SESSION_CLOSED,
+            self::SESSION_ESCALATED,
             self::AGENT_INITIALIZED,
             self::SUBAGENT_PROMPT,
             self::HITL_APPROVAL_REQUESTED,
             self::INTEGRATION_MISSING,
             self::FILE_ACCESS_REQUIRED,
+            self::MCP_AUTH_REQUIRED,
             self::ADD_COMPONENT,
             self::DELETE_COMPONENT,
             self::CONNECT_COMPONENTS,

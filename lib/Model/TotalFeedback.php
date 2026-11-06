@@ -59,10 +59,11 @@ class TotalFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'positive' => 'int',
         'negative' => 'int',
+        'error' => 'int',
         'session_count' => 'int',
-        'human_message_count' => 'float',
-        'tool_calling_count' => 'float',
-        'avg_error_message' => 'float'
+        'avg_messages_per_session' => 'float',
+        'avg_cost_per_session' => 'float',
+        'escalated' => 'int'
     ];
 
     /**
@@ -75,10 +76,11 @@ class TotalFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'positive' => null,
         'negative' => null,
+        'error' => null,
         'session_count' => null,
-        'human_message_count' => null,
-        'tool_calling_count' => null,
-        'avg_error_message' => null
+        'avg_messages_per_session' => null,
+        'avg_cost_per_session' => null,
+        'escalated' => null
     ];
 
     /**
@@ -89,10 +91,11 @@ class TotalFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'positive' => false,
         'negative' => false,
+        'error' => false,
         'session_count' => false,
-        'human_message_count' => false,
-        'tool_calling_count' => false,
-        'avg_error_message' => false
+        'avg_messages_per_session' => false,
+        'avg_cost_per_session' => false,
+        'escalated' => false
     ];
 
     /**
@@ -183,10 +186,11 @@ class TotalFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'positive' => 'positive',
         'negative' => 'negative',
+        'error' => 'error',
         'session_count' => 'session_count',
-        'human_message_count' => 'human_message_count',
-        'tool_calling_count' => 'tool_calling_count',
-        'avg_error_message' => 'avg_error_message'
+        'avg_messages_per_session' => 'avg_messages_per_session',
+        'avg_cost_per_session' => 'avg_cost_per_session',
+        'escalated' => 'escalated'
     ];
 
     /**
@@ -197,10 +201,11 @@ class TotalFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'positive' => 'setPositive',
         'negative' => 'setNegative',
+        'error' => 'setError',
         'session_count' => 'setSessionCount',
-        'human_message_count' => 'setHumanMessageCount',
-        'tool_calling_count' => 'setToolCallingCount',
-        'avg_error_message' => 'setAvgErrorMessage'
+        'avg_messages_per_session' => 'setAvgMessagesPerSession',
+        'avg_cost_per_session' => 'setAvgCostPerSession',
+        'escalated' => 'setEscalated'
     ];
 
     /**
@@ -211,10 +216,11 @@ class TotalFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'positive' => 'getPositive',
         'negative' => 'getNegative',
+        'error' => 'getError',
         'session_count' => 'getSessionCount',
-        'human_message_count' => 'getHumanMessageCount',
-        'tool_calling_count' => 'getToolCallingCount',
-        'avg_error_message' => 'getAvgErrorMessage'
+        'avg_messages_per_session' => 'getAvgMessagesPerSession',
+        'avg_cost_per_session' => 'getAvgCostPerSession',
+        'escalated' => 'getEscalated'
     ];
 
     /**
@@ -276,10 +282,11 @@ class TotalFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('positive', $data ?? [], 0);
         $this->setIfExists('negative', $data ?? [], 0);
+        $this->setIfExists('error', $data ?? [], 0);
         $this->setIfExists('session_count', $data ?? [], 0);
-        $this->setIfExists('human_message_count', $data ?? [], 0.0);
-        $this->setIfExists('tool_calling_count', $data ?? [], 0.0);
-        $this->setIfExists('avg_error_message', $data ?? [], 0.0);
+        $this->setIfExists('avg_messages_per_session', $data ?? [], 0.0);
+        $this->setIfExists('avg_cost_per_session', $data ?? [], 0.0);
+        $this->setIfExists('escalated', $data ?? [], 0);
     }
 
     /**
@@ -337,7 +344,7 @@ class TotalFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets positive
      *
-     * @param int|null $positive Total count of positive feedback
+     * @param int|null $positive Total positive feedback events
      *
      * @return self
      */
@@ -364,7 +371,7 @@ class TotalFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets negative
      *
-     * @param int|null $negative Total count of negative feedback
+     * @param int|null $negative Total negative feedback events
      *
      * @return self
      */
@@ -374,6 +381,33 @@ class TotalFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable negative cannot be null');
         }
         $this->container['negative'] = $negative;
+
+        return $this;
+    }
+
+    /**
+     * Gets error
+     *
+     * @return int|null
+     */
+    public function getError()
+    {
+        return $this->container['error'];
+    }
+
+    /**
+     * Sets error
+     *
+     * @param int|null $error Total error messages
+     *
+     * @return self
+     */
+    public function setError($error)
+    {
+        if (is_null($error)) {
+            throw new \InvalidArgumentException('non-nullable error cannot be null');
+        }
+        $this->container['error'] = $error;
 
         return $this;
     }
@@ -391,7 +425,7 @@ class TotalFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets session_count
      *
-     * @param int|null $session_count Total count of unique sessions (visitor count)
+     * @param int|null $session_count Total sessions created in the range
      *
      * @return self
      */
@@ -406,82 +440,82 @@ class TotalFeedback implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets human_message_count
+     * Gets avg_messages_per_session
      *
      * @return float|null
      */
-    public function getHumanMessageCount()
+    public function getAvgMessagesPerSession()
     {
-        return $this->container['human_message_count'];
+        return $this->container['avg_messages_per_session'];
     }
 
     /**
-     * Sets human_message_count
+     * Sets avg_messages_per_session
      *
-     * @param float|null $human_message_count Average human messages per session
+     * @param float|null $avg_messages_per_session Average end-user messages per session in the range
      *
      * @return self
      */
-    public function setHumanMessageCount($human_message_count)
+    public function setAvgMessagesPerSession($avg_messages_per_session)
     {
-        if (is_null($human_message_count)) {
-            throw new \InvalidArgumentException('non-nullable human_message_count cannot be null');
+        if (is_null($avg_messages_per_session)) {
+            throw new \InvalidArgumentException('non-nullable avg_messages_per_session cannot be null');
         }
-        $this->container['human_message_count'] = $human_message_count;
+        $this->container['avg_messages_per_session'] = $avg_messages_per_session;
 
         return $this;
     }
 
     /**
-     * Gets tool_calling_count
+     * Gets avg_cost_per_session
      *
      * @return float|null
      */
-    public function getToolCallingCount()
+    public function getAvgCostPerSession()
     {
-        return $this->container['tool_calling_count'];
+        return $this->container['avg_cost_per_session'];
     }
 
     /**
-     * Sets tool_calling_count
+     * Sets avg_cost_per_session
      *
-     * @param float|null $tool_calling_count Average tool calls per session
+     * @param float|null $avg_cost_per_session Average credits spent per session in the range
      *
      * @return self
      */
-    public function setToolCallingCount($tool_calling_count)
+    public function setAvgCostPerSession($avg_cost_per_session)
     {
-        if (is_null($tool_calling_count)) {
-            throw new \InvalidArgumentException('non-nullable tool_calling_count cannot be null');
+        if (is_null($avg_cost_per_session)) {
+            throw new \InvalidArgumentException('non-nullable avg_cost_per_session cannot be null');
         }
-        $this->container['tool_calling_count'] = $tool_calling_count;
+        $this->container['avg_cost_per_session'] = $avg_cost_per_session;
 
         return $this;
     }
 
     /**
-     * Gets avg_error_message
+     * Gets escalated
      *
-     * @return float|null
+     * @return int|null
      */
-    public function getAvgErrorMessage()
+    public function getEscalated()
     {
-        return $this->container['avg_error_message'];
+        return $this->container['escalated'];
     }
 
     /**
-     * Sets avg_error_message
+     * Sets escalated
      *
-     * @param float|null $avg_error_message Average error messages per session
+     * @param int|null $escalated Total sessions escalated to a human
      *
      * @return self
      */
-    public function setAvgErrorMessage($avg_error_message)
+    public function setEscalated($escalated)
     {
-        if (is_null($avg_error_message)) {
-            throw new \InvalidArgumentException('non-nullable avg_error_message cannot be null');
+        if (is_null($escalated)) {
+            throw new \InvalidArgumentException('non-nullable escalated cannot be null');
         }
-        $this->container['avg_error_message'] = $avg_error_message;
+        $this->container['escalated'] = $escalated;
 
         return $this;
     }

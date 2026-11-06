@@ -58,7 +58,8 @@ class CreditBalanceResponse implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static $openAPITypes = [
         'user_id' => 'string',
-        'credits' => 'int'
+        'credits' => 'int',
+        'credit_allowance' => 'int'
     ];
 
     /**
@@ -70,7 +71,8 @@ class CreditBalanceResponse implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static $openAPIFormats = [
         'user_id' => null,
-        'credits' => null
+        'credits' => null,
+        'credit_allowance' => null
     ];
 
     /**
@@ -80,7 +82,8 @@ class CreditBalanceResponse implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static array $openAPINullables = [
         'user_id' => false,
-        'credits' => false
+        'credits' => false,
+        'credit_allowance' => true
     ];
 
     /**
@@ -170,7 +173,8 @@ class CreditBalanceResponse implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     protected static $attributeMap = [
         'user_id' => 'user_id',
-        'credits' => 'credits'
+        'credits' => 'credits',
+        'credit_allowance' => 'credit_allowance'
     ];
 
     /**
@@ -180,7 +184,8 @@ class CreditBalanceResponse implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     protected static $setters = [
         'user_id' => 'setUserId',
-        'credits' => 'setCredits'
+        'credits' => 'setCredits',
+        'credit_allowance' => 'setCreditAllowance'
     ];
 
     /**
@@ -190,7 +195,8 @@ class CreditBalanceResponse implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     protected static $getters = [
         'user_id' => 'getUserId',
-        'credits' => 'getCredits'
+        'credits' => 'getCredits',
+        'credit_allowance' => 'getCreditAllowance'
     ];
 
     /**
@@ -252,6 +258,7 @@ class CreditBalanceResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     {
         $this->setIfExists('user_id', $data ?? [], null);
         $this->setIfExists('credits', $data ?? [], null);
+        $this->setIfExists('credit_allowance', $data ?? [], null);
     }
 
     /**
@@ -352,6 +359,40 @@ class CreditBalanceResponse implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable credits cannot be null');
         }
         $this->container['credits'] = $credits;
+
+        return $this;
+    }
+
+    /**
+     * Gets credit_allowance
+     *
+     * @return int|null
+     */
+    public function getCreditAllowance()
+    {
+        return $this->container['credit_allowance'];
+    }
+
+    /**
+     * Sets credit_allowance
+     *
+     * @param int|null $credit_allowance credit_allowance
+     *
+     * @return self
+     */
+    public function setCreditAllowance($credit_allowance)
+    {
+        if (is_null($credit_allowance)) {
+            array_push($this->openAPINullablesSetToNull, 'credit_allowance');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('credit_allowance', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['credit_allowance'] = $credit_allowance;
 
         return $this;
     }

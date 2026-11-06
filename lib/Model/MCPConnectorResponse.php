@@ -65,9 +65,10 @@ class MCPConnectorResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'transport' => 'string',
         'auth_type' => 'string',
         'has_credentials' => 'bool',
+        'provider_label' => 'string',
         'headers' => 'array<string,string>',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -85,9 +86,10 @@ class MCPConnectorResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'transport' => null,
         'auth_type' => null,
         'has_credentials' => null,
+        'provider_label' => null,
         'headers' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -103,6 +105,7 @@ class MCPConnectorResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'transport' => false,
         'auth_type' => false,
         'has_credentials' => false,
+        'provider_label' => true,
         'headers' => true,
         'created_at' => false,
         'updated_at' => true
@@ -201,6 +204,7 @@ class MCPConnectorResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'transport' => 'transport',
         'auth_type' => 'auth_type',
         'has_credentials' => 'has_credentials',
+        'provider_label' => 'provider_label',
         'headers' => 'headers',
         'created_at' => 'created_at',
         'updated_at' => 'updated_at'
@@ -219,6 +223,7 @@ class MCPConnectorResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'transport' => 'setTransport',
         'auth_type' => 'setAuthType',
         'has_credentials' => 'setHasCredentials',
+        'provider_label' => 'setProviderLabel',
         'headers' => 'setHeaders',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt'
@@ -237,6 +242,7 @@ class MCPConnectorResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'transport' => 'getTransport',
         'auth_type' => 'getAuthType',
         'has_credentials' => 'getHasCredentials',
+        'provider_label' => 'getProviderLabel',
         'headers' => 'getHeaders',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt'
@@ -306,6 +312,7 @@ class MCPConnectorResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         $this->setIfExists('transport', $data ?? [], null);
         $this->setIfExists('auth_type', $data ?? [], null);
         $this->setIfExists('has_credentials', $data ?? [], null);
+        $this->setIfExists('provider_label', $data ?? [], null);
         $this->setIfExists('headers', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
@@ -567,6 +574,40 @@ class MCPConnectorResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     }
 
     /**
+     * Gets provider_label
+     *
+     * @return string|null
+     */
+    public function getProviderLabel()
+    {
+        return $this->container['provider_label'];
+    }
+
+    /**
+     * Sets provider_label
+     *
+     * @param string|null $provider_label provider_label
+     *
+     * @return self
+     */
+    public function setProviderLabel($provider_label)
+    {
+        if (is_null($provider_label)) {
+            array_push($this->openAPINullablesSetToNull, 'provider_label');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('provider_label', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['provider_label'] = $provider_label;
+
+        return $this;
+    }
+
+    /**
      * Gets headers
      *
      * @return array<string,string>|null
@@ -603,7 +644,7 @@ class MCPConnectorResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -613,7 +654,7 @@ class MCPConnectorResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -630,7 +671,7 @@ class MCPConnectorResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets updated_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getUpdatedAt()
     {
@@ -640,7 +681,7 @@ class MCPConnectorResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets updated_at
      *
-     * @param \DateTime|null $updated_at updated_at
+     * @param string|null $updated_at updated_at
      *
      * @return self
      */

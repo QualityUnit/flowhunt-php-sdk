@@ -3929,15 +3929,16 @@ class DocumentsApi
      *
      * @param  string $workspace_id workspace_id (required)
      * @param  string $file file (required)
+     * @param  string|null $cat_id cat_id (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importFaq'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\FaqImportResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function importFaq($workspace_id, $file, string $contentType = self::contentTypes['importFaq'][0])
+    public function importFaq($workspace_id, $file, $cat_id = null, string $contentType = self::contentTypes['importFaq'][0])
     {
-        list($response) = $this->importFaqWithHttpInfo($workspace_id, $file, $contentType);
+        list($response) = $this->importFaqWithHttpInfo($workspace_id, $file, $cat_id, $contentType);
         return $response;
     }
 
@@ -3948,15 +3949,16 @@ class DocumentsApi
      *
      * @param  string $workspace_id (required)
      * @param  string $file (required)
+     * @param  string|null $cat_id (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importFaq'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\FaqImportResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function importFaqWithHttpInfo($workspace_id, $file, string $contentType = self::contentTypes['importFaq'][0])
+    public function importFaqWithHttpInfo($workspace_id, $file, $cat_id = null, string $contentType = self::contentTypes['importFaq'][0])
     {
-        $request = $this->importFaqRequest($workspace_id, $file, $contentType);
+        $request = $this->importFaqRequest($workspace_id, $file, $cat_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4048,14 +4050,15 @@ class DocumentsApi
      *
      * @param  string $workspace_id (required)
      * @param  string $file (required)
+     * @param  string|null $cat_id (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importFaq'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function importFaqAsync($workspace_id, $file, string $contentType = self::contentTypes['importFaq'][0])
+    public function importFaqAsync($workspace_id, $file, $cat_id = null, string $contentType = self::contentTypes['importFaq'][0])
     {
-        return $this->importFaqAsyncWithHttpInfo($workspace_id, $file, $contentType)
+        return $this->importFaqAsyncWithHttpInfo($workspace_id, $file, $cat_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4070,15 +4073,16 @@ class DocumentsApi
      *
      * @param  string $workspace_id (required)
      * @param  string $file (required)
+     * @param  string|null $cat_id (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importFaq'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function importFaqAsyncWithHttpInfo($workspace_id, $file, string $contentType = self::contentTypes['importFaq'][0])
+    public function importFaqAsyncWithHttpInfo($workspace_id, $file, $cat_id = null, string $contentType = self::contentTypes['importFaq'][0])
     {
         $returnType = '\FlowHunt\Model\FaqImportResponse';
-        $request = $this->importFaqRequest($workspace_id, $file, $contentType);
+        $request = $this->importFaqRequest($workspace_id, $file, $cat_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4121,12 +4125,13 @@ class DocumentsApi
      *
      * @param  string $workspace_id (required)
      * @param  string $file (required)
+     * @param  string|null $cat_id (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importFaq'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function importFaqRequest($workspace_id, $file, string $contentType = self::contentTypes['importFaq'][0])
+    public function importFaqRequest($workspace_id, $file, $cat_id = null, string $contentType = self::contentTypes['importFaq'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
@@ -4144,6 +4149,7 @@ class DocumentsApi
         }
 
 
+
         $resourcePath = '/v2/documents/faqs/import';
         $formParams = [];
         $queryParams = [];
@@ -4159,6 +4165,15 @@ class DocumentsApi
             'form', // style
             true, // explode
             true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $cat_id,
+            'cat_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
         ) ?? []);
 
 

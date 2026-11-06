@@ -59,7 +59,6 @@ class ImageInferenceRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $openAPITypes = [
         'base_model' => '\FlowHunt\Model\BaseFoundationModel',
         'prompt' => 'string',
-        'image_fts' => 'string[]',
         'number_of_outputs' => 'int',
         'aspect_ratio' => '\FlowHunt\Model\AspecRatio',
         'steps' => 'int',
@@ -86,7 +85,6 @@ class ImageInferenceRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $openAPIFormats = [
         'base_model' => null,
         'prompt' => null,
-        'image_fts' => 'uuid',
         'number_of_outputs' => null,
         'aspect_ratio' => null,
         'steps' => null,
@@ -111,14 +109,13 @@ class ImageInferenceRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static array $openAPINullables = [
         'base_model' => false,
         'prompt' => false,
-        'image_fts' => false,
         'number_of_outputs' => false,
         'aspect_ratio' => false,
         'steps' => true,
         'guidance_scale' => true,
-        'styles' => true,
-        'effects' => true,
-        'use_ai_agent' => true,
+        'styles' => false,
+        'effects' => false,
+        'use_ai_agent' => false,
         'reference_images' => true,
         'reference_videos' => true,
         'duration' => true,
@@ -216,7 +213,6 @@ class ImageInferenceRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $attributeMap = [
         'base_model' => 'base_model',
         'prompt' => 'prompt',
-        'image_fts' => 'image_fts',
         'number_of_outputs' => 'number_of_outputs',
         'aspect_ratio' => 'aspect_ratio',
         'steps' => 'steps',
@@ -241,7 +237,6 @@ class ImageInferenceRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $setters = [
         'base_model' => 'setBaseModel',
         'prompt' => 'setPrompt',
-        'image_fts' => 'setImageFts',
         'number_of_outputs' => 'setNumberOfOutputs',
         'aspect_ratio' => 'setAspectRatio',
         'steps' => 'setSteps',
@@ -266,7 +261,6 @@ class ImageInferenceRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $getters = [
         'base_model' => 'getBaseModel',
         'prompt' => 'getPrompt',
-        'image_fts' => 'getImageFts',
         'number_of_outputs' => 'getNumberOfOutputs',
         'aspect_ratio' => 'getAspectRatio',
         'steps' => 'getSteps',
@@ -342,14 +336,13 @@ class ImageInferenceRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     {
         $this->setIfExists('base_model', $data ?? [], null);
         $this->setIfExists('prompt', $data ?? [], null);
-        $this->setIfExists('image_fts', $data ?? [], null);
         $this->setIfExists('number_of_outputs', $data ?? [], 1);
         $this->setIfExists('aspect_ratio', $data ?? [], null);
         $this->setIfExists('steps', $data ?? [], null);
         $this->setIfExists('guidance_scale', $data ?? [], null);
         $this->setIfExists('styles', $data ?? [], null);
         $this->setIfExists('effects', $data ?? [], null);
-        $this->setIfExists('use_ai_agent', $data ?? [], null);
+        $this->setIfExists('use_ai_agent', $data ?? [], false);
         $this->setIfExists('reference_images', $data ?? [], null);
         $this->setIfExists('reference_videos', $data ?? [], null);
         $this->setIfExists('duration', $data ?? [], null);
@@ -391,9 +384,6 @@ class ImageInferenceRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         }
         if ($this->container['prompt'] === null) {
             $invalidProperties[] = "'prompt' can't be null";
-        }
-        if ($this->container['image_fts'] === null) {
-            $invalidProperties[] = "'image_fts' can't be null";
         }
         if (!is_null($this->container['number_of_outputs']) && ($this->container['number_of_outputs'] > 4)) {
             $invalidProperties[] = "invalid value for 'number_of_outputs', must be smaller than or equal to 4.";
@@ -484,33 +474,6 @@ class ImageInferenceRequest implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable prompt cannot be null');
         }
         $this->container['prompt'] = $prompt;
-
-        return $this;
-    }
-
-    /**
-     * Gets image_fts
-     *
-     * @return string[]
-     */
-    public function getImageFts()
-    {
-        return $this->container['image_fts'];
-    }
-
-    /**
-     * Sets image_fts
-     *
-     * @param string[] $image_fts The list of image FTs to use for inference
-     *
-     * @return self
-     */
-    public function setImageFts($image_fts)
-    {
-        if (is_null($image_fts)) {
-            throw new \InvalidArgumentException('non-nullable image_fts cannot be null');
-        }
-        $this->container['image_fts'] = $image_fts;
 
         return $this;
     }
@@ -674,21 +637,14 @@ class ImageInferenceRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets styles
      *
-     * @param string[]|null $styles styles
+     * @param string[]|null $styles The list of styles to use in the inference process
      *
      * @return self
      */
     public function setStyles($styles)
     {
         if (is_null($styles)) {
-            array_push($this->openAPINullablesSetToNull, 'styles');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('styles', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable styles cannot be null');
         }
         $this->container['styles'] = $styles;
 
@@ -708,21 +664,14 @@ class ImageInferenceRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets effects
      *
-     * @param string[]|null $effects effects
+     * @param string[]|null $effects The list of effects to use in the inference process
      *
      * @return self
      */
     public function setEffects($effects)
     {
         if (is_null($effects)) {
-            array_push($this->openAPINullablesSetToNull, 'effects');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('effects', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable effects cannot be null');
         }
         $this->container['effects'] = $effects;
 
@@ -742,21 +691,14 @@ class ImageInferenceRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets use_ai_agent
      *
-     * @param bool|null $use_ai_agent use_ai_agent
+     * @param bool|null $use_ai_agent Whether to use the AI agent in the inference process
      *
      * @return self
      */
     public function setUseAiAgent($use_ai_agent)
     {
         if (is_null($use_ai_agent)) {
-            array_push($this->openAPINullablesSetToNull, 'use_ai_agent');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('use_ai_agent', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable use_ai_agent cannot be null');
         }
         $this->container['use_ai_agent'] = $use_ai_agent;
 

@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **flow_id** | **string** |  |
 **cron_id** | **string** |  |
-**last_run** | **\DateTime** |  | [optional]
-**next_run** | **\DateTime** |  | [optional]
+**last_run** | **string** |  | [optional]
+**next_run** | **string** |  | [optional]
 **status** | [**\FlowHunt\Model\FlowCronStatus**](FlowCronStatus.md) |  |
 **input_text** | **string** |  | [optional]
 **interval_settings** | **string** |  |

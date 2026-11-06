@@ -206,6 +206,15 @@ class AgentTeamProjectCreateTest extends TestCase
     }
 
     /**
+     * Test attribute "runner_priority"
+     */
+    public function testPropertyRunnerPriority()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "template_id"
      */
     public function testPropertyTemplateId()

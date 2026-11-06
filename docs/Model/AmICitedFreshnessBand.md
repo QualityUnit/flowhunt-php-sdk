@@ -1,0 +1,12 @@
+# # AmICitedFreshnessBand
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**band** | **string** |  |
+**url_count** | **int** |  |
+**citations** | **int** |  |
+**avg_position** | **float** |  | [optional]
+
+[[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -84,6 +84,16 @@ class ChatbotCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         'assistant_avatar_image_url' => 'string',
         'remove_branding' => 'bool',
         'chatbot_style' => 'string',
+        'search_button_text' => 'string',
+        'search_input_placeholder' => 'string',
+        'search_button_inside_input' => 'bool',
+        'search_input_border_color' => 'string',
+        'search_input_background_color' => 'string',
+        'search_input_text_color' => 'string',
+        'search_input_border_radius' => 'int',
+        'search_button_background_color' => 'string',
+        'search_button_text_color' => 'string',
+        'search_sample_queries' => 'string[]',
         'session_message_history' => 'bool',
         'show_embed_close_button' => 'bool',
         'chatbot_bubble_size' => 'int',
@@ -129,6 +139,16 @@ class ChatbotCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         'assistant_avatar_image_url' => null,
         'remove_branding' => null,
         'chatbot_style' => null,
+        'search_button_text' => null,
+        'search_input_placeholder' => null,
+        'search_button_inside_input' => null,
+        'search_input_border_color' => null,
+        'search_input_background_color' => null,
+        'search_input_text_color' => null,
+        'search_input_border_radius' => null,
+        'search_button_background_color' => null,
+        'search_button_text_color' => null,
+        'search_sample_queries' => null,
         'session_message_history' => null,
         'show_embed_close_button' => null,
         'chatbot_bubble_size' => null,
@@ -172,6 +192,16 @@ class ChatbotCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         'assistant_avatar_image_url' => true,
         'remove_branding' => true,
         'chatbot_style' => true,
+        'search_button_text' => true,
+        'search_input_placeholder' => true,
+        'search_button_inside_input' => true,
+        'search_input_border_color' => true,
+        'search_input_background_color' => true,
+        'search_input_text_color' => true,
+        'search_input_border_radius' => true,
+        'search_button_background_color' => true,
+        'search_button_text_color' => true,
+        'search_sample_queries' => true,
         'session_message_history' => true,
         'show_embed_close_button' => true,
         'chatbot_bubble_size' => true,
@@ -295,6 +325,16 @@ class ChatbotCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         'assistant_avatar_image_url' => 'assistant_avatar_image_url',
         'remove_branding' => 'remove_branding',
         'chatbot_style' => 'chatbot_style',
+        'search_button_text' => 'search_button_text',
+        'search_input_placeholder' => 'search_input_placeholder',
+        'search_button_inside_input' => 'search_button_inside_input',
+        'search_input_border_color' => 'search_input_border_color',
+        'search_input_background_color' => 'search_input_background_color',
+        'search_input_text_color' => 'search_input_text_color',
+        'search_input_border_radius' => 'search_input_border_radius',
+        'search_button_background_color' => 'search_button_background_color',
+        'search_button_text_color' => 'search_button_text_color',
+        'search_sample_queries' => 'search_sample_queries',
         'session_message_history' => 'session_message_history',
         'show_embed_close_button' => 'show_embed_close_button',
         'chatbot_bubble_size' => 'chatbot_bubble_size',
@@ -338,6 +378,16 @@ class ChatbotCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         'assistant_avatar_image_url' => 'setAssistantAvatarImageUrl',
         'remove_branding' => 'setRemoveBranding',
         'chatbot_style' => 'setChatbotStyle',
+        'search_button_text' => 'setSearchButtonText',
+        'search_input_placeholder' => 'setSearchInputPlaceholder',
+        'search_button_inside_input' => 'setSearchButtonInsideInput',
+        'search_input_border_color' => 'setSearchInputBorderColor',
+        'search_input_background_color' => 'setSearchInputBackgroundColor',
+        'search_input_text_color' => 'setSearchInputTextColor',
+        'search_input_border_radius' => 'setSearchInputBorderRadius',
+        'search_button_background_color' => 'setSearchButtonBackgroundColor',
+        'search_button_text_color' => 'setSearchButtonTextColor',
+        'search_sample_queries' => 'setSearchSampleQueries',
         'session_message_history' => 'setSessionMessageHistory',
         'show_embed_close_button' => 'setShowEmbedCloseButton',
         'chatbot_bubble_size' => 'setChatbotBubbleSize',
@@ -381,6 +431,16 @@ class ChatbotCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         'assistant_avatar_image_url' => 'getAssistantAvatarImageUrl',
         'remove_branding' => 'getRemoveBranding',
         'chatbot_style' => 'getChatbotStyle',
+        'search_button_text' => 'getSearchButtonText',
+        'search_input_placeholder' => 'getSearchInputPlaceholder',
+        'search_button_inside_input' => 'getSearchButtonInsideInput',
+        'search_input_border_color' => 'getSearchInputBorderColor',
+        'search_input_background_color' => 'getSearchInputBackgroundColor',
+        'search_input_text_color' => 'getSearchInputTextColor',
+        'search_input_border_radius' => 'getSearchInputBorderRadius',
+        'search_button_background_color' => 'getSearchButtonBackgroundColor',
+        'search_button_text_color' => 'getSearchButtonTextColor',
+        'search_sample_queries' => 'getSearchSampleQueries',
         'session_message_history' => 'getSessionMessageHistory',
         'show_embed_close_button' => 'getShowEmbedCloseButton',
         'chatbot_bubble_size' => 'getChatbotBubbleSize',
@@ -475,6 +535,16 @@ class ChatbotCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         $this->setIfExists('assistant_avatar_image_url', $data ?? [], null);
         $this->setIfExists('remove_branding', $data ?? [], null);
         $this->setIfExists('chatbot_style', $data ?? [], null);
+        $this->setIfExists('search_button_text', $data ?? [], null);
+        $this->setIfExists('search_input_placeholder', $data ?? [], null);
+        $this->setIfExists('search_button_inside_input', $data ?? [], null);
+        $this->setIfExists('search_input_border_color', $data ?? [], null);
+        $this->setIfExists('search_input_background_color', $data ?? [], null);
+        $this->setIfExists('search_input_text_color', $data ?? [], null);
+        $this->setIfExists('search_input_border_radius', $data ?? [], null);
+        $this->setIfExists('search_button_background_color', $data ?? [], null);
+        $this->setIfExists('search_button_text_color', $data ?? [], null);
+        $this->setIfExists('search_sample_queries', $data ?? [], null);
         $this->setIfExists('session_message_history', $data ?? [], null);
         $this->setIfExists('show_embed_close_button', $data ?? [], null);
         $this->setIfExists('chatbot_bubble_size', $data ?? [], null);
@@ -558,8 +628,8 @@ class ChatbotCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializ
             $invalidProperties[] = "invalid value for 'chatbot_theme', the character length must be smaller than or equal to 1.";
         }
 
-        if (!is_null($this->container['chatbot_position']) && (mb_strlen($this->container['chatbot_position']) > 2)) {
-            $invalidProperties[] = "invalid value for 'chatbot_position', the character length must be smaller than or equal to 2.";
+        if (!is_null($this->container['chatbot_position']) && !preg_match("/^(BR|BL|TR|TL)$/", $this->container['chatbot_position'])) {
+            $invalidProperties[] = "invalid value for 'chatbot_position', must be conform to the pattern /^(BR|BL|TR|TL)$/.";
         }
 
         if (!is_null($this->container['text_direction']) && (mb_strlen($this->container['text_direction']) > 1)) {
@@ -576,6 +646,46 @@ class ChatbotCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializ
 
         if (!is_null($this->container['chatbot_style']) && (mb_strlen($this->container['chatbot_style']) > 30)) {
             $invalidProperties[] = "invalid value for 'chatbot_style', the character length must be smaller than or equal to 30.";
+        }
+
+        if (!is_null($this->container['search_button_text']) && (mb_strlen($this->container['search_button_text']) > 255)) {
+            $invalidProperties[] = "invalid value for 'search_button_text', the character length must be smaller than or equal to 255.";
+        }
+
+        if (!is_null($this->container['search_input_placeholder']) && (mb_strlen($this->container['search_input_placeholder']) > 255)) {
+            $invalidProperties[] = "invalid value for 'search_input_placeholder', the character length must be smaller than or equal to 255.";
+        }
+
+        if (!is_null($this->container['search_input_border_color']) && (mb_strlen($this->container['search_input_border_color']) > 7)) {
+            $invalidProperties[] = "invalid value for 'search_input_border_color', the character length must be smaller than or equal to 7.";
+        }
+
+        if (!is_null($this->container['search_input_background_color']) && (mb_strlen($this->container['search_input_background_color']) > 7)) {
+            $invalidProperties[] = "invalid value for 'search_input_background_color', the character length must be smaller than or equal to 7.";
+        }
+
+        if (!is_null($this->container['search_input_text_color']) && (mb_strlen($this->container['search_input_text_color']) > 7)) {
+            $invalidProperties[] = "invalid value for 'search_input_text_color', the character length must be smaller than or equal to 7.";
+        }
+
+        if (!is_null($this->container['search_input_border_radius']) && ($this->container['search_input_border_radius'] > 50)) {
+            $invalidProperties[] = "invalid value for 'search_input_border_radius', must be smaller than or equal to 50.";
+        }
+
+        if (!is_null($this->container['search_input_border_radius']) && ($this->container['search_input_border_radius'] < 0)) {
+            $invalidProperties[] = "invalid value for 'search_input_border_radius', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['search_button_background_color']) && (mb_strlen($this->container['search_button_background_color']) > 7)) {
+            $invalidProperties[] = "invalid value for 'search_button_background_color', the character length must be smaller than or equal to 7.";
+        }
+
+        if (!is_null($this->container['search_button_text_color']) && (mb_strlen($this->container['search_button_text_color']) > 7)) {
+            $invalidProperties[] = "invalid value for 'search_button_text_color', the character length must be smaller than or equal to 7.";
+        }
+
+        if (!is_null($this->container['search_sample_queries']) && (count($this->container['search_sample_queries']) > 4)) {
+            $invalidProperties[] = "invalid value for 'search_sample_queries', number of items must be less than or equal to 4.";
         }
 
         if (!is_null($this->container['language']) && (mb_strlen($this->container['language']) > 10)) {
@@ -1291,8 +1401,9 @@ class ChatbotCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializ
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        if (!is_null($chatbot_position) && (mb_strlen($chatbot_position) > 2)) {
-            throw new \InvalidArgumentException('invalid length for $chatbot_position when calling ChatbotCreateRequest., must be smaller than or equal to 2.');
+
+        if (!is_null($chatbot_position) && (!preg_match("/^(BR|BL|TR|TL)$/", ObjectSerializer::toString($chatbot_position)))) {
+            throw new \InvalidArgumentException("invalid value for \$chatbot_position when calling ChatbotCreateRequest., must conform to the pattern /^(BR|BL|TR|TL)$/.");
         }
 
         $this->container['chatbot_position'] = $chatbot_position;
@@ -1550,6 +1661,386 @@ class ChatbotCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         }
 
         $this->container['chatbot_style'] = $chatbot_style;
+
+        return $this;
+    }
+
+    /**
+     * Gets search_button_text
+     *
+     * @return string|null
+     */
+    public function getSearchButtonText()
+    {
+        return $this->container['search_button_text'];
+    }
+
+    /**
+     * Sets search_button_text
+     *
+     * @param string|null $search_button_text search_button_text
+     *
+     * @return self
+     */
+    public function setSearchButtonText($search_button_text)
+    {
+        if (is_null($search_button_text)) {
+            array_push($this->openAPINullablesSetToNull, 'search_button_text');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('search_button_text', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($search_button_text) && (mb_strlen($search_button_text) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $search_button_text when calling ChatbotCreateRequest., must be smaller than or equal to 255.');
+        }
+
+        $this->container['search_button_text'] = $search_button_text;
+
+        return $this;
+    }
+
+    /**
+     * Gets search_input_placeholder
+     *
+     * @return string|null
+     */
+    public function getSearchInputPlaceholder()
+    {
+        return $this->container['search_input_placeholder'];
+    }
+
+    /**
+     * Sets search_input_placeholder
+     *
+     * @param string|null $search_input_placeholder search_input_placeholder
+     *
+     * @return self
+     */
+    public function setSearchInputPlaceholder($search_input_placeholder)
+    {
+        if (is_null($search_input_placeholder)) {
+            array_push($this->openAPINullablesSetToNull, 'search_input_placeholder');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('search_input_placeholder', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($search_input_placeholder) && (mb_strlen($search_input_placeholder) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $search_input_placeholder when calling ChatbotCreateRequest., must be smaller than or equal to 255.');
+        }
+
+        $this->container['search_input_placeholder'] = $search_input_placeholder;
+
+        return $this;
+    }
+
+    /**
+     * Gets search_button_inside_input
+     *
+     * @return bool|null
+     */
+    public function getSearchButtonInsideInput()
+    {
+        return $this->container['search_button_inside_input'];
+    }
+
+    /**
+     * Sets search_button_inside_input
+     *
+     * @param bool|null $search_button_inside_input search_button_inside_input
+     *
+     * @return self
+     */
+    public function setSearchButtonInsideInput($search_button_inside_input)
+    {
+        if (is_null($search_button_inside_input)) {
+            array_push($this->openAPINullablesSetToNull, 'search_button_inside_input');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('search_button_inside_input', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['search_button_inside_input'] = $search_button_inside_input;
+
+        return $this;
+    }
+
+    /**
+     * Gets search_input_border_color
+     *
+     * @return string|null
+     */
+    public function getSearchInputBorderColor()
+    {
+        return $this->container['search_input_border_color'];
+    }
+
+    /**
+     * Sets search_input_border_color
+     *
+     * @param string|null $search_input_border_color search_input_border_color
+     *
+     * @return self
+     */
+    public function setSearchInputBorderColor($search_input_border_color)
+    {
+        if (is_null($search_input_border_color)) {
+            array_push($this->openAPINullablesSetToNull, 'search_input_border_color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('search_input_border_color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($search_input_border_color) && (mb_strlen($search_input_border_color) > 7)) {
+            throw new \InvalidArgumentException('invalid length for $search_input_border_color when calling ChatbotCreateRequest., must be smaller than or equal to 7.');
+        }
+
+        $this->container['search_input_border_color'] = $search_input_border_color;
+
+        return $this;
+    }
+
+    /**
+     * Gets search_input_background_color
+     *
+     * @return string|null
+     */
+    public function getSearchInputBackgroundColor()
+    {
+        return $this->container['search_input_background_color'];
+    }
+
+    /**
+     * Sets search_input_background_color
+     *
+     * @param string|null $search_input_background_color search_input_background_color
+     *
+     * @return self
+     */
+    public function setSearchInputBackgroundColor($search_input_background_color)
+    {
+        if (is_null($search_input_background_color)) {
+            array_push($this->openAPINullablesSetToNull, 'search_input_background_color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('search_input_background_color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($search_input_background_color) && (mb_strlen($search_input_background_color) > 7)) {
+            throw new \InvalidArgumentException('invalid length for $search_input_background_color when calling ChatbotCreateRequest., must be smaller than or equal to 7.');
+        }
+
+        $this->container['search_input_background_color'] = $search_input_background_color;
+
+        return $this;
+    }
+
+    /**
+     * Gets search_input_text_color
+     *
+     * @return string|null
+     */
+    public function getSearchInputTextColor()
+    {
+        return $this->container['search_input_text_color'];
+    }
+
+    /**
+     * Sets search_input_text_color
+     *
+     * @param string|null $search_input_text_color search_input_text_color
+     *
+     * @return self
+     */
+    public function setSearchInputTextColor($search_input_text_color)
+    {
+        if (is_null($search_input_text_color)) {
+            array_push($this->openAPINullablesSetToNull, 'search_input_text_color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('search_input_text_color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($search_input_text_color) && (mb_strlen($search_input_text_color) > 7)) {
+            throw new \InvalidArgumentException('invalid length for $search_input_text_color when calling ChatbotCreateRequest., must be smaller than or equal to 7.');
+        }
+
+        $this->container['search_input_text_color'] = $search_input_text_color;
+
+        return $this;
+    }
+
+    /**
+     * Gets search_input_border_radius
+     *
+     * @return int|null
+     */
+    public function getSearchInputBorderRadius()
+    {
+        return $this->container['search_input_border_radius'];
+    }
+
+    /**
+     * Sets search_input_border_radius
+     *
+     * @param int|null $search_input_border_radius search_input_border_radius
+     *
+     * @return self
+     */
+    public function setSearchInputBorderRadius($search_input_border_radius)
+    {
+        if (is_null($search_input_border_radius)) {
+            array_push($this->openAPINullablesSetToNull, 'search_input_border_radius');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('search_input_border_radius', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($search_input_border_radius) && ($search_input_border_radius > 50)) {
+            throw new \InvalidArgumentException('invalid value for $search_input_border_radius when calling ChatbotCreateRequest., must be smaller than or equal to 50.');
+        }
+        if (!is_null($search_input_border_radius) && ($search_input_border_radius < 0)) {
+            throw new \InvalidArgumentException('invalid value for $search_input_border_radius when calling ChatbotCreateRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['search_input_border_radius'] = $search_input_border_radius;
+
+        return $this;
+    }
+
+    /**
+     * Gets search_button_background_color
+     *
+     * @return string|null
+     */
+    public function getSearchButtonBackgroundColor()
+    {
+        return $this->container['search_button_background_color'];
+    }
+
+    /**
+     * Sets search_button_background_color
+     *
+     * @param string|null $search_button_background_color search_button_background_color
+     *
+     * @return self
+     */
+    public function setSearchButtonBackgroundColor($search_button_background_color)
+    {
+        if (is_null($search_button_background_color)) {
+            array_push($this->openAPINullablesSetToNull, 'search_button_background_color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('search_button_background_color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($search_button_background_color) && (mb_strlen($search_button_background_color) > 7)) {
+            throw new \InvalidArgumentException('invalid length for $search_button_background_color when calling ChatbotCreateRequest., must be smaller than or equal to 7.');
+        }
+
+        $this->container['search_button_background_color'] = $search_button_background_color;
+
+        return $this;
+    }
+
+    /**
+     * Gets search_button_text_color
+     *
+     * @return string|null
+     */
+    public function getSearchButtonTextColor()
+    {
+        return $this->container['search_button_text_color'];
+    }
+
+    /**
+     * Sets search_button_text_color
+     *
+     * @param string|null $search_button_text_color search_button_text_color
+     *
+     * @return self
+     */
+    public function setSearchButtonTextColor($search_button_text_color)
+    {
+        if (is_null($search_button_text_color)) {
+            array_push($this->openAPINullablesSetToNull, 'search_button_text_color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('search_button_text_color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($search_button_text_color) && (mb_strlen($search_button_text_color) > 7)) {
+            throw new \InvalidArgumentException('invalid length for $search_button_text_color when calling ChatbotCreateRequest., must be smaller than or equal to 7.');
+        }
+
+        $this->container['search_button_text_color'] = $search_button_text_color;
+
+        return $this;
+    }
+
+    /**
+     * Gets search_sample_queries
+     *
+     * @return string[]|null
+     */
+    public function getSearchSampleQueries()
+    {
+        return $this->container['search_sample_queries'];
+    }
+
+    /**
+     * Sets search_sample_queries
+     *
+     * @param string[]|null $search_sample_queries search_sample_queries
+     *
+     * @return self
+     */
+    public function setSearchSampleQueries($search_sample_queries)
+    {
+        if (is_null($search_sample_queries)) {
+            array_push($this->openAPINullablesSetToNull, 'search_sample_queries');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('search_sample_queries', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($search_sample_queries) && (count($search_sample_queries) > 4)) {
+            throw new \InvalidArgumentException('invalid value for $search_sample_queries when calling ChatbotCreateRequest., number of items must be less than or equal to 4.');
+        }
+        $this->container['search_sample_queries'] = $search_sample_queries;
 
         return $this;
     }

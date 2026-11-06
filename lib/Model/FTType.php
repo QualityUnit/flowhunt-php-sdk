@@ -33,6 +33,7 @@ use \FlowHunt\ObjectSerializer;
  * FTType Class Doc Comment
  *
  * @category Class
+ * @description Upload kind on &#x60;&#x60;POST /photo_ai/files/{ft_type}/upload&#x60;&#x60;.  Kept after the fine-tuning removal (issue #8489) because the generation UI uploads its reference images (&#x60;&#x60;I&#x60;&#x60;) and videos (&#x60;&#x60;V&#x60;&#x60;) through that route.
  * @package  FlowHunt
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

@@ -80,6 +80,15 @@ class MeApi
         'getUserOnboarding' => [
             'application/json',
         ],
+        'recordAffiliateReferral' => [
+            'application/json',
+        ],
+        'saveAistudioOnboardingSetup' => [
+            'application/json',
+        ],
+        'saveAmicitedOnboardingIntegrations' => [
+            'application/json',
+        ],
     ];
 
     /**
@@ -669,6 +678,820 @@ class MeApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation recordAffiliateReferral
+     *
+     * Record Affiliate Referral
+     *
+     * @param  \FlowHunt\Model\AffiliateReferralRequest $affiliate_referral_request affiliate_referral_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['recordAffiliateReferral'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return void
+     */
+    public function recordAffiliateReferral($affiliate_referral_request, string $contentType = self::contentTypes['recordAffiliateReferral'][0])
+    {
+        $this->recordAffiliateReferralWithHttpInfo($affiliate_referral_request, $contentType);
+    }
+
+    /**
+     * Operation recordAffiliateReferralWithHttpInfo
+     *
+     * Record Affiliate Referral
+     *
+     * @param  \FlowHunt\Model\AffiliateReferralRequest $affiliate_referral_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['recordAffiliateReferral'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function recordAffiliateReferralWithHttpInfo($affiliate_referral_request, string $contentType = self::contentTypes['recordAffiliateReferral'][0])
+    {
+        $request = $this->recordAffiliateReferralRequest($affiliate_referral_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            return [null, $statusCode, $response->getHeaders()];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation recordAffiliateReferralAsync
+     *
+     * Record Affiliate Referral
+     *
+     * @param  \FlowHunt\Model\AffiliateReferralRequest $affiliate_referral_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['recordAffiliateReferral'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function recordAffiliateReferralAsync($affiliate_referral_request, string $contentType = self::contentTypes['recordAffiliateReferral'][0])
+    {
+        return $this->recordAffiliateReferralAsyncWithHttpInfo($affiliate_referral_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation recordAffiliateReferralAsyncWithHttpInfo
+     *
+     * Record Affiliate Referral
+     *
+     * @param  \FlowHunt\Model\AffiliateReferralRequest $affiliate_referral_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['recordAffiliateReferral'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function recordAffiliateReferralAsyncWithHttpInfo($affiliate_referral_request, string $contentType = self::contentTypes['recordAffiliateReferral'][0])
+    {
+        $returnType = '';
+        $request = $this->recordAffiliateReferralRequest($affiliate_referral_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'recordAffiliateReferral'
+     *
+     * @param  \FlowHunt\Model\AffiliateReferralRequest $affiliate_referral_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['recordAffiliateReferral'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function recordAffiliateReferralRequest($affiliate_referral_request, string $contentType = self::contentTypes['recordAffiliateReferral'][0])
+    {
+
+        // verify the required parameter 'affiliate_referral_request' is set
+        if ($affiliate_referral_request === null || (is_array($affiliate_referral_request) && count($affiliate_referral_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $affiliate_referral_request when calling recordAffiliateReferral'
+            );
+        }
+
+
+        $resourcePath = '/v2/users/me/signup-source';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($affiliate_referral_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($affiliate_referral_request));
+            } else {
+                $httpBody = $affiliate_referral_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation saveAistudioOnboardingSetup
+     *
+     * Save Aistudio Onboarding Setup
+     *
+     * @param  \FlowHunt\Model\AIStudioOnboardingSetupRequest $ai_studio_onboarding_setup_request ai_studio_onboarding_setup_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveAistudioOnboardingSetup'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\OnboardingStateResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function saveAistudioOnboardingSetup($ai_studio_onboarding_setup_request, string $contentType = self::contentTypes['saveAistudioOnboardingSetup'][0])
+    {
+        list($response) = $this->saveAistudioOnboardingSetupWithHttpInfo($ai_studio_onboarding_setup_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation saveAistudioOnboardingSetupWithHttpInfo
+     *
+     * Save Aistudio Onboarding Setup
+     *
+     * @param  \FlowHunt\Model\AIStudioOnboardingSetupRequest $ai_studio_onboarding_setup_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveAistudioOnboardingSetup'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\OnboardingStateResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function saveAistudioOnboardingSetupWithHttpInfo($ai_studio_onboarding_setup_request, string $contentType = self::contentTypes['saveAistudioOnboardingSetup'][0])
+    {
+        $request = $this->saveAistudioOnboardingSetupRequest($ai_studio_onboarding_setup_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\OnboardingStateResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\OnboardingStateResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\OnboardingStateResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation saveAistudioOnboardingSetupAsync
+     *
+     * Save Aistudio Onboarding Setup
+     *
+     * @param  \FlowHunt\Model\AIStudioOnboardingSetupRequest $ai_studio_onboarding_setup_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveAistudioOnboardingSetup'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function saveAistudioOnboardingSetupAsync($ai_studio_onboarding_setup_request, string $contentType = self::contentTypes['saveAistudioOnboardingSetup'][0])
+    {
+        return $this->saveAistudioOnboardingSetupAsyncWithHttpInfo($ai_studio_onboarding_setup_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation saveAistudioOnboardingSetupAsyncWithHttpInfo
+     *
+     * Save Aistudio Onboarding Setup
+     *
+     * @param  \FlowHunt\Model\AIStudioOnboardingSetupRequest $ai_studio_onboarding_setup_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveAistudioOnboardingSetup'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function saveAistudioOnboardingSetupAsyncWithHttpInfo($ai_studio_onboarding_setup_request, string $contentType = self::contentTypes['saveAistudioOnboardingSetup'][0])
+    {
+        $returnType = '\FlowHunt\Model\OnboardingStateResponse';
+        $request = $this->saveAistudioOnboardingSetupRequest($ai_studio_onboarding_setup_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'saveAistudioOnboardingSetup'
+     *
+     * @param  \FlowHunt\Model\AIStudioOnboardingSetupRequest $ai_studio_onboarding_setup_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveAistudioOnboardingSetup'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function saveAistudioOnboardingSetupRequest($ai_studio_onboarding_setup_request, string $contentType = self::contentTypes['saveAistudioOnboardingSetup'][0])
+    {
+
+        // verify the required parameter 'ai_studio_onboarding_setup_request' is set
+        if ($ai_studio_onboarding_setup_request === null || (is_array($ai_studio_onboarding_setup_request) && count($ai_studio_onboarding_setup_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $ai_studio_onboarding_setup_request when calling saveAistudioOnboardingSetup'
+            );
+        }
+
+
+        $resourcePath = '/v2/users/me/onboarding/aistudio-setup';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($ai_studio_onboarding_setup_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($ai_studio_onboarding_setup_request));
+            } else {
+                $httpBody = $ai_studio_onboarding_setup_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PATCH',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation saveAmicitedOnboardingIntegrations
+     *
+     * Save Amicited Onboarding Integrations
+     *
+     * @param  \FlowHunt\Model\AmICitedOnboardingIntegrationsRequest $am_i_cited_onboarding_integrations_request am_i_cited_onboarding_integrations_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveAmicitedOnboardingIntegrations'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\OnboardingStateResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function saveAmicitedOnboardingIntegrations($am_i_cited_onboarding_integrations_request, string $contentType = self::contentTypes['saveAmicitedOnboardingIntegrations'][0])
+    {
+        list($response) = $this->saveAmicitedOnboardingIntegrationsWithHttpInfo($am_i_cited_onboarding_integrations_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation saveAmicitedOnboardingIntegrationsWithHttpInfo
+     *
+     * Save Amicited Onboarding Integrations
+     *
+     * @param  \FlowHunt\Model\AmICitedOnboardingIntegrationsRequest $am_i_cited_onboarding_integrations_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveAmicitedOnboardingIntegrations'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\OnboardingStateResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function saveAmicitedOnboardingIntegrationsWithHttpInfo($am_i_cited_onboarding_integrations_request, string $contentType = self::contentTypes['saveAmicitedOnboardingIntegrations'][0])
+    {
+        $request = $this->saveAmicitedOnboardingIntegrationsRequest($am_i_cited_onboarding_integrations_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\OnboardingStateResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\OnboardingStateResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\OnboardingStateResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation saveAmicitedOnboardingIntegrationsAsync
+     *
+     * Save Amicited Onboarding Integrations
+     *
+     * @param  \FlowHunt\Model\AmICitedOnboardingIntegrationsRequest $am_i_cited_onboarding_integrations_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveAmicitedOnboardingIntegrations'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function saveAmicitedOnboardingIntegrationsAsync($am_i_cited_onboarding_integrations_request, string $contentType = self::contentTypes['saveAmicitedOnboardingIntegrations'][0])
+    {
+        return $this->saveAmicitedOnboardingIntegrationsAsyncWithHttpInfo($am_i_cited_onboarding_integrations_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation saveAmicitedOnboardingIntegrationsAsyncWithHttpInfo
+     *
+     * Save Amicited Onboarding Integrations
+     *
+     * @param  \FlowHunt\Model\AmICitedOnboardingIntegrationsRequest $am_i_cited_onboarding_integrations_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveAmicitedOnboardingIntegrations'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function saveAmicitedOnboardingIntegrationsAsyncWithHttpInfo($am_i_cited_onboarding_integrations_request, string $contentType = self::contentTypes['saveAmicitedOnboardingIntegrations'][0])
+    {
+        $returnType = '\FlowHunt\Model\OnboardingStateResponse';
+        $request = $this->saveAmicitedOnboardingIntegrationsRequest($am_i_cited_onboarding_integrations_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'saveAmicitedOnboardingIntegrations'
+     *
+     * @param  \FlowHunt\Model\AmICitedOnboardingIntegrationsRequest $am_i_cited_onboarding_integrations_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveAmicitedOnboardingIntegrations'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function saveAmicitedOnboardingIntegrationsRequest($am_i_cited_onboarding_integrations_request, string $contentType = self::contentTypes['saveAmicitedOnboardingIntegrations'][0])
+    {
+
+        // verify the required parameter 'am_i_cited_onboarding_integrations_request' is set
+        if ($am_i_cited_onboarding_integrations_request === null || (is_array($am_i_cited_onboarding_integrations_request) && count($am_i_cited_onboarding_integrations_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $am_i_cited_onboarding_integrations_request when calling saveAmicitedOnboardingIntegrations'
+            );
+        }
+
+
+        $resourcePath = '/v2/users/me/onboarding/amicited-integrations';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($am_i_cited_onboarding_integrations_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($am_i_cited_onboarding_integrations_request));
+            } else {
+                $httpBody = $am_i_cited_onboarding_integrations_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PATCH',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

@@ -71,6 +71,7 @@ class AgentTeamProjectCreate implements ModelInterface, ArrayAccess, \JsonSerial
         'sandbox_enabled' => 'bool',
         'sandbox_clone_url' => 'string',
         'sandbox_clone_ref' => 'string',
+        'runner_priority' => '\FlowHunt\Model\RunnerPriorityEntry[]',
         'template_id' => 'string'
     ];
 
@@ -96,6 +97,7 @@ class AgentTeamProjectCreate implements ModelInterface, ArrayAccess, \JsonSerial
         'sandbox_enabled' => null,
         'sandbox_clone_url' => null,
         'sandbox_clone_ref' => null,
+        'runner_priority' => null,
         'template_id' => null
     ];
 
@@ -119,6 +121,7 @@ class AgentTeamProjectCreate implements ModelInterface, ArrayAccess, \JsonSerial
         'sandbox_enabled' => true,
         'sandbox_clone_url' => true,
         'sandbox_clone_ref' => true,
+        'runner_priority' => true,
         'template_id' => true
     ];
 
@@ -222,6 +225,7 @@ class AgentTeamProjectCreate implements ModelInterface, ArrayAccess, \JsonSerial
         'sandbox_enabled' => 'sandbox_enabled',
         'sandbox_clone_url' => 'sandbox_clone_url',
         'sandbox_clone_ref' => 'sandbox_clone_ref',
+        'runner_priority' => 'runner_priority',
         'template_id' => 'template_id'
     ];
 
@@ -245,6 +249,7 @@ class AgentTeamProjectCreate implements ModelInterface, ArrayAccess, \JsonSerial
         'sandbox_enabled' => 'setSandboxEnabled',
         'sandbox_clone_url' => 'setSandboxCloneUrl',
         'sandbox_clone_ref' => 'setSandboxCloneRef',
+        'runner_priority' => 'setRunnerPriority',
         'template_id' => 'setTemplateId'
     ];
 
@@ -268,6 +273,7 @@ class AgentTeamProjectCreate implements ModelInterface, ArrayAccess, \JsonSerial
         'sandbox_enabled' => 'getSandboxEnabled',
         'sandbox_clone_url' => 'getSandboxCloneUrl',
         'sandbox_clone_ref' => 'getSandboxCloneRef',
+        'runner_priority' => 'getRunnerPriority',
         'template_id' => 'getTemplateId'
     ];
 
@@ -342,6 +348,7 @@ class AgentTeamProjectCreate implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('sandbox_enabled', $data ?? [], null);
         $this->setIfExists('sandbox_clone_url', $data ?? [], null);
         $this->setIfExists('sandbox_clone_ref', $data ?? [], null);
+        $this->setIfExists('runner_priority', $data ?? [], null);
         $this->setIfExists('template_id', $data ?? [], null);
     }
 
@@ -872,6 +879,40 @@ class AgentTeamProjectCreate implements ModelInterface, ArrayAccess, \JsonSerial
         }
 
         $this->container['sandbox_clone_ref'] = $sandbox_clone_ref;
+
+        return $this;
+    }
+
+    /**
+     * Gets runner_priority
+     *
+     * @return \FlowHunt\Model\RunnerPriorityEntry[]|null
+     */
+    public function getRunnerPriority()
+    {
+        return $this->container['runner_priority'];
+    }
+
+    /**
+     * Sets runner_priority
+     *
+     * @param \FlowHunt\Model\RunnerPriorityEntry[]|null $runner_priority runner_priority
+     *
+     * @return self
+     */
+    public function setRunnerPriority($runner_priority)
+    {
+        if (is_null($runner_priority)) {
+            array_push($this->openAPINullablesSetToNull, 'runner_priority');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('runner_priority', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['runner_priority'] = $runner_priority;
 
         return $this;
     }

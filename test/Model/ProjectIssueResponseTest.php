@@ -231,4 +231,22 @@ class ProjectIssueResponseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "runner_id"
+     */
+    public function testPropertyRunnerId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "preferred_harness"
+     */
+    public function testPropertyPreferredHarness()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

@@ -58,7 +58,8 @@ class FlowCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonSer
       */
     protected static $openAPITypes = [
         'cat_name' => 'string',
-        'limit' => 'int'
+        'limit' => 'int',
+        'offset' => 'int'
     ];
 
     /**
@@ -70,7 +71,8 @@ class FlowCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonSer
       */
     protected static $openAPIFormats = [
         'cat_name' => null,
-        'limit' => null
+        'limit' => null,
+        'offset' => null
     ];
 
     /**
@@ -80,7 +82,8 @@ class FlowCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonSer
       */
     protected static array $openAPINullables = [
         'cat_name' => true,
-        'limit' => true
+        'limit' => true,
+        'offset' => true
     ];
 
     /**
@@ -170,7 +173,8 @@ class FlowCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $attributeMap = [
         'cat_name' => 'cat_name',
-        'limit' => 'limit'
+        'limit' => 'limit',
+        'offset' => 'offset'
     ];
 
     /**
@@ -180,7 +184,8 @@ class FlowCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $setters = [
         'cat_name' => 'setCatName',
-        'limit' => 'setLimit'
+        'limit' => 'setLimit',
+        'offset' => 'setOffset'
     ];
 
     /**
@@ -190,7 +195,8 @@ class FlowCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $getters = [
         'cat_name' => 'getCatName',
-        'limit' => 'getLimit'
+        'limit' => 'getLimit',
+        'offset' => 'getOffset'
     ];
 
     /**
@@ -252,6 +258,7 @@ class FlowCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonSer
     {
         $this->setIfExists('cat_name', $data ?? [], null);
         $this->setIfExists('limit', $data ?? [], null);
+        $this->setIfExists('offset', $data ?? [], null);
     }
 
     /**
@@ -280,6 +287,10 @@ class FlowCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonSer
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['offset']) && ($this->container['offset'] < 0)) {
+            $invalidProperties[] = "invalid value for 'offset', must be bigger than or equal to 0.";
+        }
 
         return $invalidProperties;
     }
@@ -360,6 +371,45 @@ class FlowCategorySearchRequest implements ModelInterface, ArrayAccess, \JsonSer
             }
         }
         $this->container['limit'] = $limit;
+
+        return $this;
+    }
+
+    /**
+     * Gets offset
+     *
+     * @return int|null
+     */
+    public function getOffset()
+    {
+        return $this->container['offset'];
+    }
+
+    /**
+     * Sets offset
+     *
+     * @param int|null $offset offset
+     *
+     * @return self
+     */
+    public function setOffset($offset)
+    {
+        if (is_null($offset)) {
+            array_push($this->openAPINullablesSetToNull, 'offset');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('offset', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($offset) && ($offset < 0)) {
+            throw new \InvalidArgumentException('invalid value for $offset when calling FlowCategorySearchRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['offset'] = $offset;
 
         return $this;
     }

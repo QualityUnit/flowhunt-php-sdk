@@ -62,8 +62,8 @@ class ScheduleResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'string',
         'frequency' => '\FlowHunt\Model\ScheduleFrequency',
         'schedule_type' => '\FlowHunt\Model\ScheduleType',
-        'start_time' => '\DateTime',
-        'end_time' => '\DateTime',
+        'start_time' => 'string',
+        'end_time' => 'string',
         'status' => '\FlowHunt\Model\ScheduleStatus',
         'status_message' => 'string',
         'cnt_scheduled' => 'int',
@@ -92,8 +92,8 @@ class ScheduleResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => null,
         'frequency' => null,
         'schedule_type' => null,
-        'start_time' => 'date-time',
-        'end_time' => 'date-time',
+        'start_time' => null,
+        'end_time' => null,
         'status' => null,
         'status_message' => null,
         'cnt_scheduled' => null,
@@ -596,7 +596,7 @@ class ScheduleResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets start_time
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getStartTime()
     {
@@ -606,7 +606,7 @@ class ScheduleResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets start_time
      *
-     * @param \DateTime|null $start_time start_time
+     * @param string|null $start_time start_time
      *
      * @return self
      */
@@ -630,7 +630,7 @@ class ScheduleResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets end_time
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getEndTime()
     {
@@ -640,7 +640,7 @@ class ScheduleResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets end_time
      *
-     * @param \DateTime|null $end_time end_time
+     * @param string|null $end_time end_time
      *
      * @return self
      */

@@ -64,8 +64,8 @@ class FaqResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'answer' => 'string',
         'parent_faq_id' => 'string',
         'status' => '\FlowHunt\Model\FaqStatus',
-        'updated_at' => '\DateTime',
-        'indexed_at' => '\DateTime'
+        'updated_at' => 'string',
+        'indexed_at' => 'string'
     ];
 
     /**
@@ -83,8 +83,8 @@ class FaqResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'answer' => null,
         'parent_faq_id' => null,
         'status' => null,
-        'updated_at' => 'date-time',
-        'indexed_at' => 'date-time'
+        'updated_at' => null,
+        'indexed_at' => null
     ];
 
     /**
@@ -569,7 +569,7 @@ class FaqResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -579,7 +579,7 @@ class FaqResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at FAQ updated at
+     * @param string $updated_at FAQ updated at
      *
      * @return self
      */
@@ -596,7 +596,7 @@ class FaqResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets indexed_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getIndexedAt()
     {
@@ -606,7 +606,7 @@ class FaqResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets indexed_at
      *
-     * @param \DateTime|null $indexed_at indexed_at
+     * @param string|null $indexed_at indexed_at
      *
      * @return self
      */

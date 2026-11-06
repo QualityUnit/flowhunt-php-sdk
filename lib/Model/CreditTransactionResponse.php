@@ -60,11 +60,12 @@ class CreditTransactionResponse implements ModelInterface, ArrayAccess, \JsonSer
         'transaction_id' => 'string',
         'workspace_id' => 'string',
         'user_id' => 'string',
-        'created_at' => '\DateTime',
+        'created_at' => 'string',
         'transaction_type' => '\FlowHunt\Model\TransactionType',
         'context_id' => 'string',
         'context_desc' => 'string',
-        'amount' => 'int'
+        'amount' => 'int',
+        'flow_id' => 'string'
     ];
 
     /**
@@ -78,11 +79,12 @@ class CreditTransactionResponse implements ModelInterface, ArrayAccess, \JsonSer
         'transaction_id' => null,
         'workspace_id' => null,
         'user_id' => null,
-        'created_at' => 'date-time',
+        'created_at' => null,
         'transaction_type' => null,
         'context_id' => null,
         'context_desc' => null,
-        'amount' => null
+        'amount' => null,
+        'flow_id' => null
     ];
 
     /**
@@ -98,7 +100,8 @@ class CreditTransactionResponse implements ModelInterface, ArrayAccess, \JsonSer
         'transaction_type' => false,
         'context_id' => false,
         'context_desc' => false,
-        'amount' => false
+        'amount' => false,
+        'flow_id' => true
     ];
 
     /**
@@ -194,7 +197,8 @@ class CreditTransactionResponse implements ModelInterface, ArrayAccess, \JsonSer
         'transaction_type' => 'transaction_type',
         'context_id' => 'context_id',
         'context_desc' => 'context_desc',
-        'amount' => 'amount'
+        'amount' => 'amount',
+        'flow_id' => 'flow_id'
     ];
 
     /**
@@ -210,7 +214,8 @@ class CreditTransactionResponse implements ModelInterface, ArrayAccess, \JsonSer
         'transaction_type' => 'setTransactionType',
         'context_id' => 'setContextId',
         'context_desc' => 'setContextDesc',
-        'amount' => 'setAmount'
+        'amount' => 'setAmount',
+        'flow_id' => 'setFlowId'
     ];
 
     /**
@@ -226,7 +231,8 @@ class CreditTransactionResponse implements ModelInterface, ArrayAccess, \JsonSer
         'transaction_type' => 'getTransactionType',
         'context_id' => 'getContextId',
         'context_desc' => 'getContextDesc',
-        'amount' => 'getAmount'
+        'amount' => 'getAmount',
+        'flow_id' => 'getFlowId'
     ];
 
     /**
@@ -294,6 +300,7 @@ class CreditTransactionResponse implements ModelInterface, ArrayAccess, \JsonSer
         $this->setIfExists('context_id', $data ?? [], null);
         $this->setIfExists('context_desc', $data ?? [], null);
         $this->setIfExists('amount', $data ?? [], null);
+        $this->setIfExists('flow_id', $data ?? [], null);
     }
 
     /**
@@ -443,7 +450,7 @@ class CreditTransactionResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -453,7 +460,7 @@ class CreditTransactionResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at Transaction creation date
+     * @param string $created_at Transaction creation date
      *
      * @return self
      */
@@ -571,6 +578,40 @@ class CreditTransactionResponse implements ModelInterface, ArrayAccess, \JsonSer
             throw new \InvalidArgumentException('non-nullable amount cannot be null');
         }
         $this->container['amount'] = $amount;
+
+        return $this;
+    }
+
+    /**
+     * Gets flow_id
+     *
+     * @return string|null
+     */
+    public function getFlowId()
+    {
+        return $this->container['flow_id'];
+    }
+
+    /**
+     * Sets flow_id
+     *
+     * @param string|null $flow_id flow_id
+     *
+     * @return self
+     */
+    public function setFlowId($flow_id)
+    {
+        if (is_null($flow_id)) {
+            array_push($this->openAPINullablesSetToNull, 'flow_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('flow_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['flow_id'] = $flow_id;
 
         return $this;
     }

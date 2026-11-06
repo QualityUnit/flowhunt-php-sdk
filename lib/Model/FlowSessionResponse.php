@@ -58,7 +58,7 @@ class FlowSessionResponse implements ModelInterface, ArrayAccess, \JsonSerializa
       */
     protected static $openAPITypes = [
         'session_id' => 'string',
-        'created_at' => '\DateTime'
+        'created_at' => 'string'
     ];
 
     /**
@@ -70,7 +70,7 @@ class FlowSessionResponse implements ModelInterface, ArrayAccess, \JsonSerializa
       */
     protected static $openAPIFormats = [
         'session_id' => null,
-        'created_at' => 'date-time'
+        'created_at' => null
     ];
 
     /**
@@ -332,7 +332,7 @@ class FlowSessionResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -342,7 +342,7 @@ class FlowSessionResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at Session created at
+     * @param string $created_at Session created at
      *
      * @return self
      */

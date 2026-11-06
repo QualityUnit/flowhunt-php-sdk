@@ -11,5 +11,7 @@ Name | Type | Description | Notes
 **frequency** | **string** |  | [optional]
 **next_run** | **\DateTime** |  | [optional]
 **tag_ids** | **string[]** |  | [optional]
+**runner_id** | **string** |  | [optional]
+**preferred_harness** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

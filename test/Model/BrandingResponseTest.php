@@ -143,6 +143,15 @@ class BrandingResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "show_amicited"
+     */
+    public function testPropertyShowAmicited()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "custom_my_agents_label"
      */
     public function testPropertyCustomMyAgentsLabel()

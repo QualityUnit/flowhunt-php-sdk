@@ -21,5 +21,7 @@ Name | Type | Description | Notes
 **created_by** | **string** | Created by user ID |
 **run_user_comment_id** | **string** |  | [optional]
 **session_id** | **string** |  | [optional]
+**runner_id** | **string** |  | [optional]
+**preferred_harness** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

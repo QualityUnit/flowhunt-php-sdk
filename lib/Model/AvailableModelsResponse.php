@@ -59,7 +59,10 @@ class AvailableModelsResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPITypes = [
         'grouped_options' => 'array<string,string[]>',
         'custom_model_labels' => 'array<string,string>',
-        'custom_model_families' => 'array<string,\FlowHunt\Model\CustomModelFamily>'
+        'custom_model_families' => 'array<string,\FlowHunt\Model\CustomModelFamily>',
+        'workspace_default_model' => 'string',
+        'workspace_model_primary' => 'array<string,string>',
+        'flowhunt_auto_models' => 'array<string,string[]>'
     ];
 
     /**
@@ -72,7 +75,10 @@ class AvailableModelsResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPIFormats = [
         'grouped_options' => null,
         'custom_model_labels' => null,
-        'custom_model_families' => null
+        'custom_model_families' => null,
+        'workspace_default_model' => null,
+        'workspace_model_primary' => null,
+        'flowhunt_auto_models' => null
     ];
 
     /**
@@ -83,7 +89,10 @@ class AvailableModelsResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static array $openAPINullables = [
         'grouped_options' => false,
         'custom_model_labels' => false,
-        'custom_model_families' => false
+        'custom_model_families' => false,
+        'workspace_default_model' => true,
+        'workspace_model_primary' => false,
+        'flowhunt_auto_models' => false
     ];
 
     /**
@@ -174,7 +183,10 @@ class AvailableModelsResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $attributeMap = [
         'grouped_options' => 'grouped_options',
         'custom_model_labels' => 'custom_model_labels',
-        'custom_model_families' => 'custom_model_families'
+        'custom_model_families' => 'custom_model_families',
+        'workspace_default_model' => 'workspace_default_model',
+        'workspace_model_primary' => 'workspace_model_primary',
+        'flowhunt_auto_models' => 'flowhunt_auto_models'
     ];
 
     /**
@@ -185,7 +197,10 @@ class AvailableModelsResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $setters = [
         'grouped_options' => 'setGroupedOptions',
         'custom_model_labels' => 'setCustomModelLabels',
-        'custom_model_families' => 'setCustomModelFamilies'
+        'custom_model_families' => 'setCustomModelFamilies',
+        'workspace_default_model' => 'setWorkspaceDefaultModel',
+        'workspace_model_primary' => 'setWorkspaceModelPrimary',
+        'flowhunt_auto_models' => 'setFlowhuntAutoModels'
     ];
 
     /**
@@ -196,7 +211,10 @@ class AvailableModelsResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $getters = [
         'grouped_options' => 'getGroupedOptions',
         'custom_model_labels' => 'getCustomModelLabels',
-        'custom_model_families' => 'getCustomModelFamilies'
+        'custom_model_families' => 'getCustomModelFamilies',
+        'workspace_default_model' => 'getWorkspaceDefaultModel',
+        'workspace_model_primary' => 'getWorkspaceModelPrimary',
+        'flowhunt_auto_models' => 'getFlowhuntAutoModels'
     ];
 
     /**
@@ -259,6 +277,9 @@ class AvailableModelsResponse implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('grouped_options', $data ?? [], null);
         $this->setIfExists('custom_model_labels', $data ?? [], null);
         $this->setIfExists('custom_model_families', $data ?? [], null);
+        $this->setIfExists('workspace_default_model', $data ?? [], null);
+        $this->setIfExists('workspace_model_primary', $data ?? [], null);
+        $this->setIfExists('flowhunt_auto_models', $data ?? [], null);
     }
 
     /**
@@ -389,6 +410,94 @@ class AvailableModelsResponse implements ModelInterface, ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable custom_model_families cannot be null');
         }
         $this->container['custom_model_families'] = $custom_model_families;
+
+        return $this;
+    }
+
+    /**
+     * Gets workspace_default_model
+     *
+     * @return string|null
+     */
+    public function getWorkspaceDefaultModel()
+    {
+        return $this->container['workspace_default_model'];
+    }
+
+    /**
+     * Sets workspace_default_model
+     *
+     * @param string|null $workspace_default_model workspace_default_model
+     *
+     * @return self
+     */
+    public function setWorkspaceDefaultModel($workspace_default_model)
+    {
+        if (is_null($workspace_default_model)) {
+            array_push($this->openAPINullablesSetToNull, 'workspace_default_model');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('workspace_default_model', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['workspace_default_model'] = $workspace_default_model;
+
+        return $this;
+    }
+
+    /**
+     * Gets workspace_model_primary
+     *
+     * @return array<string,string>|null
+     */
+    public function getWorkspaceModelPrimary()
+    {
+        return $this->container['workspace_model_primary'];
+    }
+
+    /**
+     * Sets workspace_model_primary
+     *
+     * @param array<string,string>|null $workspace_model_primary workspace_model_primary
+     *
+     * @return self
+     */
+    public function setWorkspaceModelPrimary($workspace_model_primary)
+    {
+        if (is_null($workspace_model_primary)) {
+            throw new \InvalidArgumentException('non-nullable workspace_model_primary cannot be null');
+        }
+        $this->container['workspace_model_primary'] = $workspace_model_primary;
+
+        return $this;
+    }
+
+    /**
+     * Gets flowhunt_auto_models
+     *
+     * @return array<string,string[]>|null
+     */
+    public function getFlowhuntAutoModels()
+    {
+        return $this->container['flowhunt_auto_models'];
+    }
+
+    /**
+     * Sets flowhunt_auto_models
+     *
+     * @param array<string,string[]>|null $flowhunt_auto_models flowhunt_auto_models
+     *
+     * @return self
+     */
+    public function setFlowhuntAutoModels($flowhunt_auto_models)
+    {
+        if (is_null($flowhunt_auto_models)) {
+            throw new \InvalidArgumentException('non-nullable flowhunt_auto_models cannot be null');
+        }
+        $this->container['flowhunt_auto_models'] = $flowhunt_auto_models;
 
         return $this;
     }

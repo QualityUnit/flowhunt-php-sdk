@@ -98,15 +98,6 @@ class ImageInferenceRequestTest extends TestCase
     }
 
     /**
-     * Test attribute "image_fts"
-     */
-    public function testPropertyImageFts()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "number_of_outputs"
      */
     public function testPropertyNumberOfOutputs()

@@ -18,10 +18,12 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**executeFiltered_0()**](FlowBatchApi.md#executeFiltered_0) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/execute-filtered | Execute Filtered |
 | [**executeRow()**](FlowBatchApi.md#executeRow) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/rows/{row_id}/execute | Execute Row |
 | [**executeRow_0()**](FlowBatchApi.md#executeRow_0) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/rows/{row_id}/execute | Execute Row |
-| [**exportCsv()**](FlowBatchApi.md#exportCsv) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id}/export-csv | Export Csv |
-| [**exportCsv_0()**](FlowBatchApi.md#exportCsv_0) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id}/export-csv | Export Csv |
+| [**exportXlsx()**](FlowBatchApi.md#exportXlsx) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id}/export-xlsx | Export Xlsx |
+| [**exportXlsx_0()**](FlowBatchApi.md#exportXlsx_0) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id}/export-xlsx | Export Xlsx |
 | [**getBatchRun()**](FlowBatchApi.md#getBatchRun) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id} | Get Batch Run |
 | [**getBatchRun_0()**](FlowBatchApi.md#getBatchRun_0) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id} | Get Batch Run |
+| [**getExportCsvStatus()**](FlowBatchApi.md#getExportCsvStatus) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id}/export-csv/{task_id} | Get Export Csv Status |
+| [**getExportCsvStatus_0()**](FlowBatchApi.md#getExportCsvStatus_0) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id}/export-csv/{task_id} | Get Export Csv Status |
 | [**getExportZipStatus()**](FlowBatchApi.md#getExportZipStatus) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id}/export-zip/{task_id} | Get Export Zip Status |
 | [**getExportZipStatus_0()**](FlowBatchApi.md#getExportZipStatus_0) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id}/export-zip/{task_id} | Get Export Zip Status |
 | [**importCsv()**](FlowBatchApi.md#importCsv) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/import-csv | Import Csv |
@@ -30,6 +32,8 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**listBatchRuns_0()**](FlowBatchApi.md#listBatchRuns_0) | **GET** /v2/flows/{flow_id}/batch | List Batch Runs |
 | [**searchBatchRun()**](FlowBatchApi.md#searchBatchRun) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/search | Search Batch Run |
 | [**searchBatchRun_0()**](FlowBatchApi.md#searchBatchRun_0) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/search | Search Batch Run |
+| [**startExportCsv()**](FlowBatchApi.md#startExportCsv) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/export-csv | Start Export Csv |
+| [**startExportCsv_0()**](FlowBatchApi.md#startExportCsv_0) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/export-csv | Start Export Csv |
 | [**startExportZip()**](FlowBatchApi.md#startExportZip) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/export-zip | Start Export Zip |
 | [**startExportZip_0()**](FlowBatchApi.md#startExportZip_0) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/export-zip | Start Export Zip |
 | [**stopAllRows()**](FlowBatchApi.md#stopAllRows) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/stop-all | Stop All Rows |
@@ -605,12 +609,12 @@ try {
 ## `executeBatch()`
 
 ```php
-executeBatch($flow_id, $batch_run_id, $workspace_id, $rerun_all): \FlowHunt\Model\FlowBatchRunResponse
+executeBatch($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request): \FlowHunt\Model\FlowBatchRunResponse
 ```
 
 Execute Batch
 
-Execute pending rows (or all non-running rows when rerun_all=true) in the batch run.
+Execute rows in the batch run.  Body fields all default, so ``{}`` runs only pending rows: - default — run only **pending** rows. - ``rerun_all=true`` — re-run all non-running rows (pending/completed/failed). - ``rerun_statuses`` — re-run only rows in those statuses (e.g.   ``{\"rerun_statuses\": [\"failed\"]}``); takes precedence over ``rerun_all``.
 
 ### Example
 
@@ -637,10 +641,10 @@ $apiInstance = new FlowHunt\Api\FlowBatchApi(
 $flow_id = 'flow_id_example'; // string
 $batch_run_id = 'batch_run_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
-$rerun_all = false; // bool
+$flow_batch_execute_request = new \FlowHunt\Model\FlowBatchExecuteRequest(); // \FlowHunt\Model\FlowBatchExecuteRequest
 
 try {
-    $result = $apiInstance->executeBatch($flow_id, $batch_run_id, $workspace_id, $rerun_all);
+    $result = $apiInstance->executeBatch($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FlowBatchApi->executeBatch: ', $e->getMessage(), PHP_EOL;
@@ -654,7 +658,7 @@ try {
 | **flow_id** | **string**|  | |
 | **batch_run_id** | **string**|  | |
 | **workspace_id** | **string**|  | |
-| **rerun_all** | **bool**|  | [optional] [default to false] |
+| **flow_batch_execute_request** | [**\FlowHunt\Model\FlowBatchExecuteRequest**](../Model/FlowBatchExecuteRequest.md)|  | |
 
 ### Return type
 
@@ -666,7 +670,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -676,12 +680,12 @@ try {
 ## `executeBatch_0()`
 
 ```php
-executeBatch_0($flow_id, $batch_run_id, $workspace_id, $rerun_all): \FlowHunt\Model\FlowBatchRunResponse
+executeBatch_0($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request): \FlowHunt\Model\FlowBatchRunResponse
 ```
 
 Execute Batch
 
-Execute pending rows (or all non-running rows when rerun_all=true) in the batch run.
+Execute rows in the batch run.  Body fields all default, so ``{}`` runs only pending rows: - default — run only **pending** rows. - ``rerun_all=true`` — re-run all non-running rows (pending/completed/failed). - ``rerun_statuses`` — re-run only rows in those statuses (e.g.   ``{\"rerun_statuses\": [\"failed\"]}``); takes precedence over ``rerun_all``.
 
 ### Example
 
@@ -708,10 +712,10 @@ $apiInstance = new FlowHunt\Api\FlowBatchApi(
 $flow_id = 'flow_id_example'; // string
 $batch_run_id = 'batch_run_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
-$rerun_all = false; // bool
+$flow_batch_execute_request = new \FlowHunt\Model\FlowBatchExecuteRequest(); // \FlowHunt\Model\FlowBatchExecuteRequest
 
 try {
-    $result = $apiInstance->executeBatch_0($flow_id, $batch_run_id, $workspace_id, $rerun_all);
+    $result = $apiInstance->executeBatch_0($flow_id, $batch_run_id, $workspace_id, $flow_batch_execute_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FlowBatchApi->executeBatch_0: ', $e->getMessage(), PHP_EOL;
@@ -725,7 +729,7 @@ try {
 | **flow_id** | **string**|  | |
 | **batch_run_id** | **string**|  | |
 | **workspace_id** | **string**|  | |
-| **rerun_all** | **bool**|  | [optional] [default to false] |
+| **flow_batch_execute_request** | [**\FlowHunt\Model\FlowBatchExecuteRequest**](../Model/FlowBatchExecuteRequest.md)|  | |
 
 ### Return type
 
@@ -737,7 +741,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1028,15 +1032,15 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `exportCsv()`
+## `exportXlsx()`
 
 ```php
-exportCsv($flow_id, $batch_run_id, $workspace_id): mixed
+exportXlsx($flow_id, $batch_run_id, $workspace_id, $exclude_columns): mixed
 ```
 
-Export Csv
+Export Xlsx
 
-Export batch results as CSV.
+Export batch results as an XLSX spreadsheet.
 
 ### Example
 
@@ -1063,12 +1067,13 @@ $apiInstance = new FlowHunt\Api\FlowBatchApi(
 $flow_id = 'flow_id_example'; // string
 $batch_run_id = 'batch_run_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
+$exclude_columns = array('exclude_columns_example'); // string[] | Fieldnames to omit; omit the param to export all columns
 
 try {
-    $result = $apiInstance->exportCsv($flow_id, $batch_run_id, $workspace_id);
+    $result = $apiInstance->exportXlsx($flow_id, $batch_run_id, $workspace_id, $exclude_columns);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling FlowBatchApi->exportCsv: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling FlowBatchApi->exportXlsx: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1079,6 +1084,7 @@ try {
 | **flow_id** | **string**|  | |
 | **batch_run_id** | **string**|  | |
 | **workspace_id** | **string**|  | |
+| **exclude_columns** | [**string[]**](../Model/string.md)| Fieldnames to omit; omit the param to export all columns | [optional] |
 
 ### Return type
 
@@ -1097,15 +1103,15 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `exportCsv_0()`
+## `exportXlsx_0()`
 
 ```php
-exportCsv_0($flow_id, $batch_run_id, $workspace_id): mixed
+exportXlsx_0($flow_id, $batch_run_id, $workspace_id, $exclude_columns): mixed
 ```
 
-Export Csv
+Export Xlsx
 
-Export batch results as CSV.
+Export batch results as an XLSX spreadsheet.
 
 ### Example
 
@@ -1132,12 +1138,13 @@ $apiInstance = new FlowHunt\Api\FlowBatchApi(
 $flow_id = 'flow_id_example'; // string
 $batch_run_id = 'batch_run_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
+$exclude_columns = array('exclude_columns_example'); // string[] | Fieldnames to omit; omit the param to export all columns
 
 try {
-    $result = $apiInstance->exportCsv_0($flow_id, $batch_run_id, $workspace_id);
+    $result = $apiInstance->exportXlsx_0($flow_id, $batch_run_id, $workspace_id, $exclude_columns);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling FlowBatchApi->exportCsv_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling FlowBatchApi->exportXlsx_0: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1148,6 +1155,7 @@ try {
 | **flow_id** | **string**|  | |
 | **batch_run_id** | **string**|  | |
 | **workspace_id** | **string**|  | |
+| **exclude_columns** | [**string[]**](../Model/string.md)| Fieldnames to omit; omit the param to export all columns | [optional] |
 
 ### Return type
 
@@ -1302,6 +1310,148 @@ try {
 ### Return type
 
 [**\FlowHunt\Model\FlowBatchRunDetailResponse**](../Model/FlowBatchRunDetailResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getExportCsvStatus()`
+
+```php
+getExportCsvStatus($flow_id, $batch_run_id, $task_id, $workspace_id): \FlowHunt\Model\TaskResponse
+```
+
+Get Export Csv Status
+
+Poll the status of a batch CSV export task. Returns a presigned URL on success.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\FlowBatchApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$flow_id = 'flow_id_example'; // string
+$batch_run_id = 'batch_run_id_example'; // string
+$task_id = 'task_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string
+
+try {
+    $result = $apiInstance->getExportCsvStatus($flow_id, $batch_run_id, $task_id, $workspace_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FlowBatchApi->getExportCsvStatus: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **flow_id** | **string**|  | |
+| **batch_run_id** | **string**|  | |
+| **task_id** | **string**|  | |
+| **workspace_id** | **string**|  | |
+
+### Return type
+
+[**\FlowHunt\Model\TaskResponse**](../Model/TaskResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getExportCsvStatus_0()`
+
+```php
+getExportCsvStatus_0($flow_id, $batch_run_id, $task_id, $workspace_id): \FlowHunt\Model\TaskResponse
+```
+
+Get Export Csv Status
+
+Poll the status of a batch CSV export task. Returns a presigned URL on success.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\FlowBatchApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$flow_id = 'flow_id_example'; // string
+$batch_run_id = 'batch_run_id_example'; // string
+$task_id = 'task_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string
+
+try {
+    $result = $apiInstance->getExportCsvStatus_0($flow_id, $batch_run_id, $task_id, $workspace_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FlowBatchApi->getExportCsvStatus_0: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **flow_id** | **string**|  | |
+| **batch_run_id** | **string**|  | |
+| **task_id** | **string**|  | |
+| **workspace_id** | **string**|  | |
+
+### Return type
+
+[**\FlowHunt\Model\TaskResponse**](../Model/TaskResponse.md)
 
 ### Authorization
 
@@ -1884,10 +2034,152 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `startExportCsv()`
+
+```php
+startExportCsv($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request): \FlowHunt\Model\TaskResponse
+```
+
+Start Export Csv
+
+Start an async batch CSV export. Returns a task ID for polling.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\FlowBatchApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$flow_id = 'flow_id_example'; // string
+$batch_run_id = 'batch_run_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string
+$flow_batch_csv_export_request = new \FlowHunt\Model\FlowBatchCsvExportRequest(); // \FlowHunt\Model\FlowBatchCsvExportRequest
+
+try {
+    $result = $apiInstance->startExportCsv($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FlowBatchApi->startExportCsv: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **flow_id** | **string**|  | |
+| **batch_run_id** | **string**|  | |
+| **workspace_id** | **string**|  | |
+| **flow_batch_csv_export_request** | [**\FlowHunt\Model\FlowBatchCsvExportRequest**](../Model/FlowBatchCsvExportRequest.md)|  | [optional] |
+
+### Return type
+
+[**\FlowHunt\Model\TaskResponse**](../Model/TaskResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `startExportCsv_0()`
+
+```php
+startExportCsv_0($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request): \FlowHunt\Model\TaskResponse
+```
+
+Start Export Csv
+
+Start an async batch CSV export. Returns a task ID for polling.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\FlowBatchApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$flow_id = 'flow_id_example'; // string
+$batch_run_id = 'batch_run_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string
+$flow_batch_csv_export_request = new \FlowHunt\Model\FlowBatchCsvExportRequest(); // \FlowHunt\Model\FlowBatchCsvExportRequest
+
+try {
+    $result = $apiInstance->startExportCsv_0($flow_id, $batch_run_id, $workspace_id, $flow_batch_csv_export_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FlowBatchApi->startExportCsv_0: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **flow_id** | **string**|  | |
+| **batch_run_id** | **string**|  | |
+| **workspace_id** | **string**|  | |
+| **flow_batch_csv_export_request** | [**\FlowHunt\Model\FlowBatchCsvExportRequest**](../Model/FlowBatchCsvExportRequest.md)|  | [optional] |
+
+### Return type
+
+[**\FlowHunt\Model\TaskResponse**](../Model/TaskResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `startExportZip()`
 
 ```php
-startExportZip($flow_id, $batch_run_id, $workspace_id): \FlowHunt\Model\TaskResponse
+startExportZip($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request): \FlowHunt\Model\TaskResponse
 ```
 
 Start Export Zip
@@ -1919,9 +2211,10 @@ $apiInstance = new FlowHunt\Api\FlowBatchApi(
 $flow_id = 'flow_id_example'; // string
 $batch_run_id = 'batch_run_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
+$flow_batch_export_request = new \FlowHunt\Model\FlowBatchExportRequest(); // \FlowHunt\Model\FlowBatchExportRequest
 
 try {
-    $result = $apiInstance->startExportZip($flow_id, $batch_run_id, $workspace_id);
+    $result = $apiInstance->startExportZip($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FlowBatchApi->startExportZip: ', $e->getMessage(), PHP_EOL;
@@ -1935,6 +2228,7 @@ try {
 | **flow_id** | **string**|  | |
 | **batch_run_id** | **string**|  | |
 | **workspace_id** | **string**|  | |
+| **flow_batch_export_request** | [**\FlowHunt\Model\FlowBatchExportRequest**](../Model/FlowBatchExportRequest.md)|  | [optional] |
 
 ### Return type
 
@@ -1946,7 +2240,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1956,7 +2250,7 @@ try {
 ## `startExportZip_0()`
 
 ```php
-startExportZip_0($flow_id, $batch_run_id, $workspace_id): \FlowHunt\Model\TaskResponse
+startExportZip_0($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request): \FlowHunt\Model\TaskResponse
 ```
 
 Start Export Zip
@@ -1988,9 +2282,10 @@ $apiInstance = new FlowHunt\Api\FlowBatchApi(
 $flow_id = 'flow_id_example'; // string
 $batch_run_id = 'batch_run_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
+$flow_batch_export_request = new \FlowHunt\Model\FlowBatchExportRequest(); // \FlowHunt\Model\FlowBatchExportRequest
 
 try {
-    $result = $apiInstance->startExportZip_0($flow_id, $batch_run_id, $workspace_id);
+    $result = $apiInstance->startExportZip_0($flow_id, $batch_run_id, $workspace_id, $flow_batch_export_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FlowBatchApi->startExportZip_0: ', $e->getMessage(), PHP_EOL;
@@ -2004,6 +2299,7 @@ try {
 | **flow_id** | **string**|  | |
 | **batch_run_id** | **string**|  | |
 | **workspace_id** | **string**|  | |
+| **flow_batch_export_request** | [**\FlowHunt\Model\FlowBatchExportRequest**](../Model/FlowBatchExportRequest.md)|  | [optional] |
 
 ### Return type
 
@@ -2015,7 +2311,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2025,7 +2321,7 @@ try {
 ## `stopAllRows()`
 
 ```php
-stopAllRows($flow_id, $batch_run_id, $workspace_id): \FlowHunt\Model\Completed
+stopAllRows($flow_id, $batch_run_id, $workspace_id): \FlowHunt\Model\FlowBatchStopAllResponse
 ```
 
 Stop All Rows
@@ -2076,7 +2372,7 @@ try {
 
 ### Return type
 
-[**\FlowHunt\Model\Completed**](../Model/Completed.md)
+[**\FlowHunt\Model\FlowBatchStopAllResponse**](../Model/FlowBatchStopAllResponse.md)
 
 ### Authorization
 
@@ -2094,7 +2390,7 @@ try {
 ## `stopAllRows_0()`
 
 ```php
-stopAllRows_0($flow_id, $batch_run_id, $workspace_id): \FlowHunt\Model\Completed
+stopAllRows_0($flow_id, $batch_run_id, $workspace_id): \FlowHunt\Model\FlowBatchStopAllResponse
 ```
 
 Stop All Rows
@@ -2145,7 +2441,7 @@ try {
 
 ### Return type
 
-[**\FlowHunt\Model\Completed**](../Model/Completed.md)
+[**\FlowHunt\Model\FlowBatchStopAllResponse**](../Model/FlowBatchStopAllResponse.md)
 
 ### Authorization
 
