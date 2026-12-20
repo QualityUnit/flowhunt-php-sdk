@@ -143,6 +143,15 @@ class AmICitedArticleGenerateRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "post_type_id"
+     */
+    public function testPropertyPostTypeId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "content_score_id"
      */
     public function testPropertyContentScoreId()

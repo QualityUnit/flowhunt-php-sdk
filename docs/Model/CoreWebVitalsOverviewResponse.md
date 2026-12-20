@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **availability** | [**\FlowHunt\Model\MetricAvailability**](MetricAvailability.md) |  |
 **passes** | **bool** |  | [optional]
-**fetched_at** | **\DateTime** |  | [optional]
+**fetched_at** | **string** |  | [optional]
 **lcp_p75_ms** | **int** |  | [optional]
 **inp_p75_ms** | **int** |  | [optional]
 **cls_p75** | **float** |  | [optional]

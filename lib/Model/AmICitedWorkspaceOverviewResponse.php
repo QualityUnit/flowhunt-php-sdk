@@ -59,7 +59,7 @@ class AmICitedWorkspaceOverviewResponse implements ModelInterface, ArrayAccess, 
       */
     protected static $openAPITypes = [
         'items' => '\FlowHunt\Model\WorkspaceOverviewItemResponse[]',
-        'generated_at' => '\DateTime',
+        'generated_at' => 'string',
         'total_domains' => 'int',
         'attention_domain_count' => 'int',
         'attention_complete' => 'bool',
@@ -77,7 +77,7 @@ class AmICitedWorkspaceOverviewResponse implements ModelInterface, ArrayAccess, 
       */
     protected static $openAPIFormats = [
         'items' => null,
-        'generated_at' => 'date-time',
+        'generated_at' => null,
         'total_domains' => null,
         'attention_domain_count' => null,
         'attention_complete' => null,
@@ -393,7 +393,7 @@ class AmICitedWorkspaceOverviewResponse implements ModelInterface, ArrayAccess, 
     /**
      * Gets generated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getGeneratedAt()
     {
@@ -403,7 +403,7 @@ class AmICitedWorkspaceOverviewResponse implements ModelInterface, ArrayAccess, 
     /**
      * Sets generated_at
      *
-     * @param \DateTime $generated_at generated_at
+     * @param string $generated_at generated_at
      *
      * @return self
      */

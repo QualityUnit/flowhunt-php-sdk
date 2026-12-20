@@ -170,6 +170,15 @@ class AmICitedRankedKeywordResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "search_intent"
+     */
+    public function testPropertySearchIntent()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "monthly_searches"
      */
     public function testPropertyMonthlySearches()

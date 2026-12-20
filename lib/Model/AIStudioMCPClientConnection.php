@@ -63,9 +63,11 @@ class AIStudioMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
         'client_name' => 'string',
         'dynamically_registered' => 'bool',
         'scope' => 'string',
-        'connected_at' => '\DateTime',
-        'last_refreshed_at' => '\DateTime',
-        'expires_at' => '\DateTime'
+        'connected_at' => 'string',
+        'last_refreshed_at' => 'string',
+        'expires_at' => 'string',
+        'shared_with_other_workspaces' => 'bool',
+        'revoke_ends_connection' => 'bool'
     ];
 
     /**
@@ -81,9 +83,11 @@ class AIStudioMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
         'client_name' => null,
         'dynamically_registered' => null,
         'scope' => null,
-        'connected_at' => 'date-time',
-        'last_refreshed_at' => 'date-time',
-        'expires_at' => 'date-time'
+        'connected_at' => null,
+        'last_refreshed_at' => null,
+        'expires_at' => null,
+        'shared_with_other_workspaces' => null,
+        'revoke_ends_connection' => null
     ];
 
     /**
@@ -99,7 +103,9 @@ class AIStudioMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
         'scope' => true,
         'connected_at' => false,
         'last_refreshed_at' => true,
-        'expires_at' => true
+        'expires_at' => true,
+        'shared_with_other_workspaces' => false,
+        'revoke_ends_connection' => false
     ];
 
     /**
@@ -195,7 +201,9 @@ class AIStudioMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
         'scope' => 'scope',
         'connected_at' => 'connected_at',
         'last_refreshed_at' => 'last_refreshed_at',
-        'expires_at' => 'expires_at'
+        'expires_at' => 'expires_at',
+        'shared_with_other_workspaces' => 'shared_with_other_workspaces',
+        'revoke_ends_connection' => 'revoke_ends_connection'
     ];
 
     /**
@@ -211,7 +219,9 @@ class AIStudioMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
         'scope' => 'setScope',
         'connected_at' => 'setConnectedAt',
         'last_refreshed_at' => 'setLastRefreshedAt',
-        'expires_at' => 'setExpiresAt'
+        'expires_at' => 'setExpiresAt',
+        'shared_with_other_workspaces' => 'setSharedWithOtherWorkspaces',
+        'revoke_ends_connection' => 'setRevokeEndsConnection'
     ];
 
     /**
@@ -227,7 +237,9 @@ class AIStudioMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
         'scope' => 'getScope',
         'connected_at' => 'getConnectedAt',
         'last_refreshed_at' => 'getLastRefreshedAt',
-        'expires_at' => 'getExpiresAt'
+        'expires_at' => 'getExpiresAt',
+        'shared_with_other_workspaces' => 'getSharedWithOtherWorkspaces',
+        'revoke_ends_connection' => 'getRevokeEndsConnection'
     ];
 
     /**
@@ -295,6 +307,8 @@ class AIStudioMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
         $this->setIfExists('connected_at', $data ?? [], null);
         $this->setIfExists('last_refreshed_at', $data ?? [], null);
         $this->setIfExists('expires_at', $data ?? [], null);
+        $this->setIfExists('shared_with_other_workspaces', $data ?? [], null);
+        $this->setIfExists('revoke_ends_connection', $data ?? [], null);
     }
 
     /**
@@ -347,6 +361,12 @@ class AIStudioMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
         }
         if ($this->container['expires_at'] === null) {
             $invalidProperties[] = "'expires_at' can't be null";
+        }
+        if ($this->container['shared_with_other_workspaces'] === null) {
+            $invalidProperties[] = "'shared_with_other_workspaces' can't be null";
+        }
+        if ($this->container['revoke_ends_connection'] === null) {
+            $invalidProperties[] = "'revoke_ends_connection' can't be null";
         }
         return $invalidProperties;
     }
@@ -515,7 +535,7 @@ class AIStudioMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets connected_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getConnectedAt()
     {
@@ -525,7 +545,7 @@ class AIStudioMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets connected_at
      *
-     * @param \DateTime $connected_at connected_at
+     * @param string $connected_at connected_at
      *
      * @return self
      */
@@ -542,7 +562,7 @@ class AIStudioMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets last_refreshed_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getLastRefreshedAt()
     {
@@ -552,7 +572,7 @@ class AIStudioMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets last_refreshed_at
      *
-     * @param \DateTime $last_refreshed_at last_refreshed_at
+     * @param string $last_refreshed_at last_refreshed_at
      *
      * @return self
      */
@@ -576,7 +596,7 @@ class AIStudioMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets expires_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getExpiresAt()
     {
@@ -586,7 +606,7 @@ class AIStudioMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets expires_at
      *
-     * @param \DateTime $expires_at expires_at
+     * @param string $expires_at expires_at
      *
      * @return self
      */
@@ -603,6 +623,60 @@ class AIStudioMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
             }
         }
         $this->container['expires_at'] = $expires_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets shared_with_other_workspaces
+     *
+     * @return bool
+     */
+    public function getSharedWithOtherWorkspaces()
+    {
+        return $this->container['shared_with_other_workspaces'];
+    }
+
+    /**
+     * Sets shared_with_other_workspaces
+     *
+     * @param bool $shared_with_other_workspaces shared_with_other_workspaces
+     *
+     * @return self
+     */
+    public function setSharedWithOtherWorkspaces($shared_with_other_workspaces)
+    {
+        if (is_null($shared_with_other_workspaces)) {
+            throw new \InvalidArgumentException('non-nullable shared_with_other_workspaces cannot be null');
+        }
+        $this->container['shared_with_other_workspaces'] = $shared_with_other_workspaces;
+
+        return $this;
+    }
+
+    /**
+     * Gets revoke_ends_connection
+     *
+     * @return bool
+     */
+    public function getRevokeEndsConnection()
+    {
+        return $this->container['revoke_ends_connection'];
+    }
+
+    /**
+     * Sets revoke_ends_connection
+     *
+     * @param bool $revoke_ends_connection revoke_ends_connection
+     *
+     * @return self
+     */
+    public function setRevokeEndsConnection($revoke_ends_connection)
+    {
+        if (is_null($revoke_ends_connection)) {
+            throw new \InvalidArgumentException('non-nullable revoke_ends_connection cannot be null');
+        }
+        $this->container['revoke_ends_connection'] = $revoke_ends_connection;
 
         return $this;
     }

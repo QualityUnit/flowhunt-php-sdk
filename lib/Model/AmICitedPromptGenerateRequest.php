@@ -61,6 +61,7 @@ class AmICitedPromptGenerateRequest implements ModelInterface, ArrayAccess, \Jso
         'url' => 'string',
         'brand_name' => 'string',
         'max_suggestions' => 'int',
+        'include_preview' => 'bool',
         'country' => 'string'
     ];
 
@@ -75,6 +76,7 @@ class AmICitedPromptGenerateRequest implements ModelInterface, ArrayAccess, \Jso
         'url' => null,
         'brand_name' => null,
         'max_suggestions' => null,
+        'include_preview' => null,
         'country' => null
     ];
 
@@ -87,6 +89,7 @@ class AmICitedPromptGenerateRequest implements ModelInterface, ArrayAccess, \Jso
         'url' => false,
         'brand_name' => true,
         'max_suggestions' => false,
+        'include_preview' => false,
         'country' => true
     ];
 
@@ -179,6 +182,7 @@ class AmICitedPromptGenerateRequest implements ModelInterface, ArrayAccess, \Jso
         'url' => 'url',
         'brand_name' => 'brand_name',
         'max_suggestions' => 'max_suggestions',
+        'include_preview' => 'include_preview',
         'country' => 'country'
     ];
 
@@ -191,6 +195,7 @@ class AmICitedPromptGenerateRequest implements ModelInterface, ArrayAccess, \Jso
         'url' => 'setUrl',
         'brand_name' => 'setBrandName',
         'max_suggestions' => 'setMaxSuggestions',
+        'include_preview' => 'setIncludePreview',
         'country' => 'setCountry'
     ];
 
@@ -203,6 +208,7 @@ class AmICitedPromptGenerateRequest implements ModelInterface, ArrayAccess, \Jso
         'url' => 'getUrl',
         'brand_name' => 'getBrandName',
         'max_suggestions' => 'getMaxSuggestions',
+        'include_preview' => 'getIncludePreview',
         'country' => 'getCountry'
     ];
 
@@ -266,6 +272,7 @@ class AmICitedPromptGenerateRequest implements ModelInterface, ArrayAccess, \Jso
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('brand_name', $data ?? [], null);
         $this->setIfExists('max_suggestions', $data ?? [], 5);
+        $this->setIfExists('include_preview', $data ?? [], true);
         $this->setIfExists('country', $data ?? [], null);
     }
 
@@ -311,8 +318,8 @@ class AmICitedPromptGenerateRequest implements ModelInterface, ArrayAccess, \Jso
             $invalidProperties[] = "invalid value for 'brand_name', the character length must be smaller than or equal to 255.";
         }
 
-        if (!is_null($this->container['max_suggestions']) && ($this->container['max_suggestions'] > 10)) {
-            $invalidProperties[] = "invalid value for 'max_suggestions', must be smaller than or equal to 10.";
+        if (!is_null($this->container['max_suggestions']) && ($this->container['max_suggestions'] > 20)) {
+            $invalidProperties[] = "invalid value for 'max_suggestions', must be smaller than or equal to 20.";
         }
 
         if (!is_null($this->container['max_suggestions']) && ($this->container['max_suggestions'] < 1)) {
@@ -429,14 +436,41 @@ class AmICitedPromptGenerateRequest implements ModelInterface, ArrayAccess, \Jso
             throw new \InvalidArgumentException('non-nullable max_suggestions cannot be null');
         }
 
-        if (($max_suggestions > 10)) {
-            throw new \InvalidArgumentException('invalid value for $max_suggestions when calling AmICitedPromptGenerateRequest., must be smaller than or equal to 10.');
+        if (($max_suggestions > 20)) {
+            throw new \InvalidArgumentException('invalid value for $max_suggestions when calling AmICitedPromptGenerateRequest., must be smaller than or equal to 20.');
         }
         if (($max_suggestions < 1)) {
             throw new \InvalidArgumentException('invalid value for $max_suggestions when calling AmICitedPromptGenerateRequest., must be bigger than or equal to 1.');
         }
 
         $this->container['max_suggestions'] = $max_suggestions;
+
+        return $this;
+    }
+
+    /**
+     * Gets include_preview
+     *
+     * @return bool|null
+     */
+    public function getIncludePreview()
+    {
+        return $this->container['include_preview'];
+    }
+
+    /**
+     * Sets include_preview
+     *
+     * @param bool|null $include_preview Generate a sample answer
+     *
+     * @return self
+     */
+    public function setIncludePreview($include_preview)
+    {
+        if (is_null($include_preview)) {
+            throw new \InvalidArgumentException('non-nullable include_preview cannot be null');
+        }
+        $this->container['include_preview'] = $include_preview;
 
         return $this;
     }

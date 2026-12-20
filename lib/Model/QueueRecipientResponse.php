@@ -63,7 +63,7 @@ class QueueRecipientResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'name' => 'string',
         'pending_count' => 'int',
         'frequency' => 'string',
-        'next_send_at' => '\DateTime'
+        'next_send_at' => 'string'
     ];
 
     /**
@@ -79,7 +79,7 @@ class QueueRecipientResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'name' => null,
         'pending_count' => null,
         'frequency' => null,
-        'next_send_at' => 'date-time'
+        'next_send_at' => null
     ];
 
     /**
@@ -487,7 +487,7 @@ class QueueRecipientResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets next_send_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getNextSendAt()
     {
@@ -497,7 +497,7 @@ class QueueRecipientResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets next_send_at
      *
-     * @param \DateTime|null $next_send_at next_send_at
+     * @param string|null $next_send_at next_send_at
      *
      * @return self
      */

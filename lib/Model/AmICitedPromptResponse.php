@@ -65,19 +65,20 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'content' => 'string',
         'country' => 'string',
         'status' => '\FlowHunt\Model\AmICitedPromptStatus',
-        'status_timestamp' => '\DateTime',
+        'status_timestamp' => 'string',
         'schedule' => '\FlowHunt\Model\AmICitedPromptSchedule',
         'semantic_map_enabled' => 'bool',
         'providers' => 'string[]',
+        'collector' => 'string',
         'search_volume' => 'int',
         'freshness_sensitivity' => 'int',
         'freshness_sensitivity_evidence' => '\FlowHunt\Model\FreshnessSensitivityEvidenceResponse',
         'web_vitals_sensitivity' => '\FlowHunt\Model\WebVitalsSensitivityResponse',
         'cpc' => 'float',
         'competition' => 'float',
-        'volume_fetched_at' => '\DateTime',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'volume_fetched_at' => 'string',
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -95,19 +96,20 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'content' => null,
         'country' => null,
         'status' => null,
-        'status_timestamp' => 'date-time',
+        'status_timestamp' => null,
         'schedule' => null,
         'semantic_map_enabled' => null,
         'providers' => null,
+        'collector' => null,
         'search_volume' => null,
         'freshness_sensitivity' => null,
         'freshness_sensitivity_evidence' => null,
         'web_vitals_sensitivity' => null,
         'cpc' => null,
         'competition' => null,
-        'volume_fetched_at' => 'date-time',
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'volume_fetched_at' => null,
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -127,6 +129,7 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'schedule' => false,
         'semantic_map_enabled' => false,
         'providers' => true,
+        'collector' => true,
         'search_volume' => true,
         'freshness_sensitivity' => true,
         'freshness_sensitivity_evidence' => true,
@@ -235,6 +238,7 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'schedule' => 'schedule',
         'semantic_map_enabled' => 'semantic_map_enabled',
         'providers' => 'providers',
+        'collector' => 'collector',
         'search_volume' => 'search_volume',
         'freshness_sensitivity' => 'freshness_sensitivity',
         'freshness_sensitivity_evidence' => 'freshness_sensitivity_evidence',
@@ -263,6 +267,7 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'schedule' => 'setSchedule',
         'semantic_map_enabled' => 'setSemanticMapEnabled',
         'providers' => 'setProviders',
+        'collector' => 'setCollector',
         'search_volume' => 'setSearchVolume',
         'freshness_sensitivity' => 'setFreshnessSensitivity',
         'freshness_sensitivity_evidence' => 'setFreshnessSensitivityEvidence',
@@ -291,6 +296,7 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'schedule' => 'getSchedule',
         'semantic_map_enabled' => 'getSemanticMapEnabled',
         'providers' => 'getProviders',
+        'collector' => 'getCollector',
         'search_volume' => 'getSearchVolume',
         'freshness_sensitivity' => 'getFreshnessSensitivity',
         'freshness_sensitivity_evidence' => 'getFreshnessSensitivityEvidence',
@@ -343,6 +349,19 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
         return self::$openAPIModelName;
     }
 
+    public const COLLECTOR_DESKTOP = 'desktop';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getCollectorAllowableValues()
+    {
+        return [
+            self::COLLECTOR_DESKTOP,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -370,6 +389,7 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('schedule', $data ?? [], null);
         $this->setIfExists('semantic_map_enabled', $data ?? [], false);
         $this->setIfExists('providers', $data ?? [], null);
+        $this->setIfExists('collector', $data ?? [], null);
         $this->setIfExists('search_volume', $data ?? [], null);
         $this->setIfExists('freshness_sensitivity', $data ?? [], null);
         $this->setIfExists('freshness_sensitivity_evidence', $data ?? [], null);
@@ -429,6 +449,15 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
         if ($this->container['schedule'] === null) {
             $invalidProperties[] = "'schedule' can't be null";
         }
+        $allowedValues = $this->getCollectorAllowableValues();
+        if (!is_null($this->container['collector']) && !in_array($this->container['collector'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'collector', must be one of '%s'",
+                $this->container['collector'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['created_at'] === null) {
             $invalidProperties[] = "'created_at' can't be null";
         }
@@ -656,7 +685,7 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets status_timestamp
      *
-     * @return \DateTime
+     * @return string
      */
     public function getStatusTimestamp()
     {
@@ -666,7 +695,7 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets status_timestamp
      *
-     * @param \DateTime $status_timestamp status_timestamp
+     * @param string $status_timestamp status_timestamp
      *
      * @return self
      */
@@ -764,6 +793,50 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
             }
         }
         $this->container['providers'] = $providers;
+
+        return $this;
+    }
+
+    /**
+     * Gets collector
+     *
+     * @return string|null
+     */
+    public function getCollector()
+    {
+        return $this->container['collector'];
+    }
+
+    /**
+     * Sets collector
+     *
+     * @param string|null $collector collector
+     *
+     * @return self
+     */
+    public function setCollector($collector)
+    {
+        if (is_null($collector)) {
+            array_push($this->openAPINullablesSetToNull, 'collector');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('collector', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getCollectorAllowableValues();
+        if (!is_null($collector) && !in_array($collector, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'collector', must be one of '%s'",
+                    $collector,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['collector'] = $collector;
 
         return $this;
     }
@@ -975,7 +1048,7 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets volume_fetched_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getVolumeFetchedAt()
     {
@@ -985,7 +1058,7 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets volume_fetched_at
      *
-     * @param \DateTime|null $volume_fetched_at volume_fetched_at
+     * @param string|null $volume_fetched_at volume_fetched_at
      *
      * @return self
      */
@@ -1009,7 +1082,7 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -1019,7 +1092,7 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -1036,7 +1109,7 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -1046,7 +1119,7 @@ class AmICitedPromptResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

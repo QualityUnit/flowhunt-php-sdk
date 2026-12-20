@@ -65,7 +65,7 @@ class AmICitedSourceDetailResponseRow implements ModelInterface, ArrayAccess, \J
         'url' => 'string',
         'path' => 'string',
         'title' => 'string',
-        'created_at' => '\DateTime'
+        'created_at' => 'string'
     ];
 
     /**
@@ -83,7 +83,7 @@ class AmICitedSourceDetailResponseRow implements ModelInterface, ArrayAccess, \J
         'url' => null,
         'path' => null,
         'title' => null,
-        'created_at' => 'date-time'
+        'created_at' => null
     ];
 
     /**
@@ -572,7 +572,7 @@ class AmICitedSourceDetailResponseRow implements ModelInterface, ArrayAccess, \J
     /**
      * Gets created_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getCreatedAt()
     {
@@ -582,7 +582,7 @@ class AmICitedSourceDetailResponseRow implements ModelInterface, ArrayAccess, \J
     /**
      * Sets created_at
      *
-     * @param \DateTime|null $created_at created_at
+     * @param string|null $created_at created_at
      *
      * @return self
      */

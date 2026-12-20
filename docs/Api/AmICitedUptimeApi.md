@@ -12,6 +12,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**deleteHeartbeatMonitor()**](AmICitedUptimeApi.md#deleteHeartbeatMonitor) | **DELETE** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id} | Delete Heartbeat Monitor |
 | [**deleteMaintenanceWindow()**](AmICitedUptimeApi.md#deleteMaintenanceWindow) | **DELETE** /v2/amicited/uptime/maintenance-windows/{window_id} | Delete Maintenance Window |
 | [**deleteUptimeMonitor()**](AmICitedUptimeApi.md#deleteUptimeMonitor) | **DELETE** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id} | Delete Uptime Monitor |
+| [**enableHeartbeatBadge()**](AmICitedUptimeApi.md#enableHeartbeatBadge) | **POST** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/badge | Enable Heartbeat Badge |
 | [**enableUptimeBadge()**](AmICitedUptimeApi.md#enableUptimeBadge) | **POST** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/badge | Enable Uptime Badge |
 | [**getDomainUptimeIncidents()**](AmICitedUptimeApi.md#getDomainUptimeIncidents) | **GET** /v2/amicited/domains/{domain_id}/uptime/incidents | Get Domain Uptime Incidents |
 | [**getHeartbeatDaily()**](AmICitedUptimeApi.md#getHeartbeatDaily) | **GET** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/daily | Get Heartbeat Daily |
@@ -30,6 +31,9 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**getUptimeSummary()**](AmICitedUptimeApi.md#getUptimeSummary) | **GET** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/summary | Get Uptime Summary |
 | [**getUptimeTechnicalHealth()**](AmICitedUptimeApi.md#getUptimeTechnicalHealth) | **GET** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/health | Get Uptime Technical Health |
 | [**getUptimeTimeseries()**](AmICitedUptimeApi.md#getUptimeTimeseries) | **GET** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/timeseries | Get Uptime Timeseries |
+| [**heartbeatBadgeChart24h()**](AmICitedUptimeApi.md#heartbeatBadgeChart24h) | **GET** /v2/amicited/heartbeat/badge/{badge_token}/chart-24h.svg | Heartbeat Badge Chart 24H |
+| [**heartbeatBadgeChart90d()**](AmICitedUptimeApi.md#heartbeatBadgeChart90d) | **GET** /v2/amicited/heartbeat/badge/{badge_token}/chart-90d.svg | Heartbeat Badge Chart 90D |
+| [**heartbeatBadgeWidget()**](AmICitedUptimeApi.md#heartbeatBadgeWidget) | **GET** /v2/amicited/heartbeat/badge/{badge_token}/widget.svg | Heartbeat Badge Widget |
 | [**heartbeatChart24h()**](AmICitedUptimeApi.md#heartbeatChart24h) | **GET** /v2/amicited/heartbeat/{ping_token}/chart-24h.svg | Heartbeat Chart 24H |
 | [**heartbeatChart90d()**](AmICitedUptimeApi.md#heartbeatChart90d) | **GET** /v2/amicited/heartbeat/{ping_token}/chart-90d.svg | Heartbeat Chart 90D |
 | [**heartbeatPixel()**](AmICitedUptimeApi.md#heartbeatPixel) | **GET** /v2/amicited/heartbeat/{ping_token}/pixel.gif | Heartbeat Pixel |
@@ -42,6 +46,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**pingHeartbeatPost()**](AmICitedUptimeApi.md#pingHeartbeatPost) | **POST** /v2/amicited/heartbeat/{ping_token} | Ping Heartbeat Post |
 | [**resetHeartbeatToken()**](AmICitedUptimeApi.md#resetHeartbeatToken) | **POST** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/reset-token | Reset Heartbeat Token |
 | [**resumeUptimeMonitor()**](AmICitedUptimeApi.md#resumeUptimeMonitor) | **POST** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/resume | Resume Uptime Monitor |
+| [**revokeHeartbeatBadge()**](AmICitedUptimeApi.md#revokeHeartbeatBadge) | **DELETE** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/badge | Revoke Heartbeat Badge |
 | [**revokeUptimeBadge()**](AmICitedUptimeApi.md#revokeUptimeBadge) | **DELETE** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/badge | Revoke Uptime Badge |
 | [**setHeartbeatIncidentComment()**](AmICitedUptimeApi.md#setHeartbeatIncidentComment) | **PATCH** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/incidents/{incident_id} | Set Heartbeat Incident Comment |
 | [**setUptimeIncidentComment()**](AmICitedUptimeApi.md#setUptimeIncidentComment) | **PATCH** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/incidents/{incident_id} | Set Uptime Incident Comment |
@@ -590,6 +595,75 @@ try {
 ### Return type
 
 [**\FlowHunt\Model\Completed**](../Model/Completed.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `enableHeartbeatBadge()`
+
+```php
+enableHeartbeatBadge($domain_id, $heartbeat_id, $workspace_id): \FlowHunt\Model\UptimeHeartbeatSchema
+```
+
+Enable Heartbeat Badge
+
+Enable the read-only public badge token for a heartbeat monitor.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\AmICitedUptimeApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$domain_id = 'domain_id_example'; // string
+$heartbeat_id = 'heartbeat_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string | Workspace scope
+
+try {
+    $result = $apiInstance->enableHeartbeatBadge($domain_id, $heartbeat_id, $workspace_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedUptimeApi->enableHeartbeatBadge: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **domain_id** | **string**|  | |
+| **heartbeat_id** | **string**|  | |
+| **workspace_id** | **string**| Workspace scope | |
+
+### Return type
+
+[**\FlowHunt\Model\UptimeHeartbeatSchema**](../Model/UptimeHeartbeatSchema.md)
 
 ### Authorization
 
@@ -1510,7 +1584,7 @@ $monitor_id = 'monitor_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string | Workspace scope
 $limit = 20; // int
 $offset = 0; // int
-$status = 'status_example'; // string | up / degraded / down
+$status = 'status_example'; // string | up / degraded / down / blocked
 $min_response_bytes = 56; // int
 $since = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | ISO lower bound
 $until = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | ISO upper bound
@@ -1532,7 +1606,7 @@ try {
 | **workspace_id** | **string**| Workspace scope | |
 | **limit** | **int**|  | [optional] [default to 20] |
 | **offset** | **int**|  | [optional] [default to 0] |
-| **status** | **string**| up / degraded / down | [optional] |
+| **status** | **string**| up / degraded / down / blocked | [optional] |
 | **min_response_bytes** | **int**|  | [optional] |
 | **since** | **\DateTime**| ISO lower bound | [optional] |
 | **until** | **\DateTime**| ISO upper bound | [optional] |
@@ -1822,6 +1896,171 @@ try {
 ### Authorization
 
 [APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `heartbeatBadgeChart24h()`
+
+```php
+heartbeatBadgeChart24h($badge_token)
+```
+
+Heartbeat Badge Chart 24H
+
+Return a cacheable 24h availability bar SVG resolved by the badge token.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new FlowHunt\Api\AmICitedUptimeApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$badge_token = 'badge_token_example'; // string
+
+try {
+    $apiInstance->heartbeatBadgeChart24h($badge_token);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedUptimeApi->heartbeatBadgeChart24h: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **badge_token** | **string**|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `heartbeatBadgeChart90d()`
+
+```php
+heartbeatBadgeChart90d($badge_token)
+```
+
+Heartbeat Badge Chart 90D
+
+Return a cacheable 90-day availability bar SVG resolved by the badge token.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new FlowHunt\Api\AmICitedUptimeApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$badge_token = 'badge_token_example'; // string
+
+try {
+    $apiInstance->heartbeatBadgeChart90d($badge_token);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedUptimeApi->heartbeatBadgeChart90d: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **badge_token** | **string**|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `heartbeatBadgeWidget()`
+
+```php
+heartbeatBadgeWidget($badge_token)
+```
+
+Heartbeat Badge Widget
+
+Return a cacheable public SVG status badge resolved by the read-only badge token.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new FlowHunt\Api\AmICitedUptimeApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$badge_token = 'badge_token_example'; // string
+
+try {
+    $apiInstance->heartbeatBadgeWidget($badge_token);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedUptimeApi->heartbeatBadgeWidget: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **badge_token** | **string**|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+No authorization required
 
 ### HTTP request headers
 
@@ -2556,6 +2795,75 @@ try {
 ### Return type
 
 [**\FlowHunt\Model\UptimeMonitorSchema**](../Model/UptimeMonitorSchema.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `revokeHeartbeatBadge()`
+
+```php
+revokeHeartbeatBadge($domain_id, $heartbeat_id, $workspace_id): \FlowHunt\Model\UptimeHeartbeatSchema
+```
+
+Revoke Heartbeat Badge
+
+Revoke the public badge token of a heartbeat monitor.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\AmICitedUptimeApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$domain_id = 'domain_id_example'; // string
+$heartbeat_id = 'heartbeat_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string | Workspace scope
+
+try {
+    $result = $apiInstance->revokeHeartbeatBadge($domain_id, $heartbeat_id, $workspace_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedUptimeApi->revokeHeartbeatBadge: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **domain_id** | **string**|  | |
+| **heartbeat_id** | **string**|  | |
+| **workspace_id** | **string**| Workspace scope | |
+
+### Return type
+
+[**\FlowHunt\Model\UptimeHeartbeatSchema**](../Model/UptimeHeartbeatSchema.md)
 
 ### Authorization
 

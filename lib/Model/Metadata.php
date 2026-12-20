@@ -121,6 +121,7 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'file_name' => 'string',
         'file_type' => 'string',
         'document_type' => 'string',
+        'private' => 'bool',
         'slug' => 'string',
         'integration_url' => 'string',
         'document_id' => 'string',
@@ -203,6 +204,7 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'file_name' => null,
         'file_type' => null,
         'document_type' => null,
+        'private' => null,
         'slug' => null,
         'integration_url' => null,
         'document_id' => null,
@@ -283,6 +285,7 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'file_name' => false,
         'file_type' => false,
         'document_type' => false,
+        'private' => false,
         'slug' => false,
         'integration_url' => false,
         'document_id' => false,
@@ -443,6 +446,7 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'file_name' => 'file_name',
         'file_type' => 'file_type',
         'document_type' => 'document_type',
+        'private' => 'private',
         'slug' => 'slug',
         'integration_url' => 'integration_url',
         'document_id' => 'document_id',
@@ -523,6 +527,7 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'file_name' => 'setFileName',
         'file_type' => 'setFileType',
         'document_type' => 'setDocumentType',
+        'private' => 'setPrivate',
         'slug' => 'setSlug',
         'integration_url' => 'setIntegrationUrl',
         'document_id' => 'setDocumentId',
@@ -603,6 +608,7 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         'file_name' => 'getFileName',
         'file_type' => 'getFileType',
         'document_type' => 'getDocumentType',
+        'private' => 'getPrivate',
         'slug' => 'getSlug',
         'integration_url' => 'getIntegrationUrl',
         'document_id' => 'getDocumentId',
@@ -734,6 +740,7 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('file_name', $data ?? [], null);
         $this->setIfExists('file_type', $data ?? [], null);
         $this->setIfExists('document_type', $data ?? [], null);
+        $this->setIfExists('private', $data ?? [], false);
         $this->setIfExists('slug', $data ?? [], null);
         $this->setIfExists('integration_url', $data ?? [], null);
         $this->setIfExists('document_id', $data ?? [], null);
@@ -2625,6 +2632,33 @@ class Metadata implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable document_type cannot be null');
         }
         $this->container['document_type'] = $document_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets private
+     *
+     * @return bool|null
+     */
+    public function getPrivate()
+    {
+        return $this->container['private'];
+    }
+
+    /**
+     * Sets private
+     *
+     * @param bool|null $private Stored in the private bucket
+     *
+     * @return self
+     */
+    public function setPrivate($private)
+    {
+        if (is_null($private)) {
+            throw new \InvalidArgumentException('non-nullable private cannot be null');
+        }
+        $this->container['private'] = $private;
 
         return $this;
     }

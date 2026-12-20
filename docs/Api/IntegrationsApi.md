@@ -4,6 +4,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**completeIntegrationCallback()**](IntegrationsApi.md#completeIntegrationCallback) | **POST** /v2/integrations/{slug}/complete | Complete Integration Callback |
 | [**contentUpdated()**](IntegrationsApi.md#contentUpdated) | **POST** /v2/integrations/shopify/webhooks/content | Content Updated |
 | [**createIntegration()**](IntegrationsApi.md#createIntegration) | **POST** /v2/integrations/{slug}/integrate | Create Integration |
 | [**customerDataRequest()**](IntegrationsApi.md#customerDataRequest) | **POST** /v2/integrations/shopify/webhooks/customers/data_request | Customer Data Request |
@@ -45,6 +46,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**getWordpressPostCategories()**](IntegrationsApi.md#getWordpressPostCategories) | **GET** /v2/integrations/wordpress/{integration_id}/categories | Get Wordpress Post Categories |
 | [**getWordpressPostTags()**](IntegrationsApi.md#getWordpressPostTags) | **GET** /v2/integrations/wordpress/{integration_id}/tags | Get Wordpress Post Tags |
 | [**getWordpressSites()**](IntegrationsApi.md#getWordpressSites) | **GET** /v2/integrations/wordpress/sites | Get Wordpress Sites |
+| [**integrationAuthorize()**](IntegrationsApi.md#integrationAuthorize) | **GET** /v2/integrations/{slug}/authorize | Integration Authorize |
 | [**integrationCallback()**](IntegrationsApi.md#integrationCallback) | **GET** /v2/integrations/{slug}/callback | Integration Callback |
 | [**listJiraWebhooks()**](IntegrationsApi.md#listJiraWebhooks) | **GET** /v2/integrations/atlassian/jira/webhooks | List Jira Webhooks |
 | [**listProductFruitsKbCategories()**](IntegrationsApi.md#listProductFruitsKbCategories) | **GET** /v2/integrations/product-fruits/kb/categories | List Product Fruits Kb Categories |
@@ -61,6 +63,66 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**updateAdminConsent()**](IntegrationsApi.md#updateAdminConsent) | **POST** /v2/integrations/microsoft_entra_id/admin_consent | Update Admin Consent |
 | [**updateAllowedDirectories()**](IntegrationsApi.md#updateAllowedDirectories) | **PUT** /v2/integrations/google/allowed_directories | Update Allowed Directories |
 
+
+## `completeIntegrationCallback()`
+
+```php
+completeIntegrationCallback($slug, $integration_callback_complete_request): \FlowHunt\Model\IntegrationFlowResponse
+```
+
+Complete Integration Callback
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\IntegrationsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$slug = new \FlowHunt\Model\\FlowHunt\Model\IntegrationSlug(); // \FlowHunt\Model\IntegrationSlug
+$integration_callback_complete_request = new \FlowHunt\Model\IntegrationCallbackCompleteRequest(); // \FlowHunt\Model\IntegrationCallbackCompleteRequest
+
+try {
+    $result = $apiInstance->completeIntegrationCallback($slug, $integration_callback_complete_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling IntegrationsApi->completeIntegrationCallback: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **slug** | [**\FlowHunt\Model\IntegrationSlug**](../Model/.md)|  | |
+| **integration_callback_complete_request** | [**\FlowHunt\Model\IntegrationCallbackCompleteRequest**](../Model/IntegrationCallbackCompleteRequest.md)|  | |
+
+### Return type
+
+[**\FlowHunt\Model\IntegrationFlowResponse**](../Model/IntegrationFlowResponse.md)
+
+### Authorization
+
+[HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `contentUpdated()`
 
@@ -305,7 +367,7 @@ No authorization required
 ## `deleteIntegration()`
 
 ```php
-deleteIntegration($slug, $integration_id, $workspace_id): \FlowHunt\Model\Completed
+deleteIntegration($slug, $integration_id, $workspace_id, $disconnect_amicited): \FlowHunt\Model\Completed
 ```
 
 Delete Integration
@@ -330,9 +392,10 @@ $apiInstance = new FlowHunt\Api\IntegrationsApi(
 $slug = new \FlowHunt\Model\\FlowHunt\Model\IntegrationSlug(); // \FlowHunt\Model\IntegrationSlug
 $integration_id = 'integration_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
+$disconnect_amicited = false; // bool
 
 try {
-    $result = $apiInstance->deleteIntegration($slug, $integration_id, $workspace_id);
+    $result = $apiInstance->deleteIntegration($slug, $integration_id, $workspace_id, $disconnect_amicited);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling IntegrationsApi->deleteIntegration: ', $e->getMessage(), PHP_EOL;
@@ -346,6 +409,7 @@ try {
 | **slug** | [**\FlowHunt\Model\IntegrationSlug**](../Model/.md)|  | |
 | **integration_id** | **string**|  | |
 | **workspace_id** | **string**|  | |
+| **disconnect_amicited** | **bool**|  | [optional] [default to false] |
 
 ### Return type
 
@@ -2510,6 +2574,62 @@ try {
 ### Authorization
 
 [APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `integrationAuthorize()`
+
+```php
+integrationAuthorize($slug, $state): mixed
+```
+
+Integration Authorize
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new FlowHunt\Api\IntegrationsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$slug = new \FlowHunt\Model\\FlowHunt\Model\IntegrationSlug(); // \FlowHunt\Model\IntegrationSlug
+$state = 'state_example'; // string
+
+try {
+    $result = $apiInstance->integrationAuthorize($slug, $state);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling IntegrationsApi->integrationAuthorize: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **slug** | [**\FlowHunt\Model\IntegrationSlug**](../Model/.md)|  | |
+| **state** | **string**|  | |
+
+### Return type
+
+**mixed**
+
+### Authorization
+
+No authorization required
 
 ### HTTP request headers
 

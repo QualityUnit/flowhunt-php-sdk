@@ -285,10 +285,6 @@ class AnnotationSparklineDailyPointResponse implements ModelInterface, ArrayAcce
         if ($this->container['date'] === null) {
             $invalidProperties[] = "'date' can't be null";
         }
-        if (!is_null($this->container['value']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['value'])) {
-            $invalidProperties[] = "invalid value for 'value', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
         return $invalidProperties;
     }
 
@@ -360,11 +356,6 @@ class AnnotationSparklineDailyPointResponse implements ModelInterface, ArrayAcce
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($value) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($value)))) {
-            throw new \InvalidArgumentException("invalid value for \$value when calling AnnotationSparklineDailyPointResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['value'] = $value;
 
         return $this;

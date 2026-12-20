@@ -68,6 +68,7 @@ class AmICitedRankedKeywordResponse implements ModelInterface, ArrayAccess, \Jso
         'rank_group' => 'int',
         'etv' => 'float',
         'ranked_url' => 'string',
+        'search_intent' => 'string',
         'monthly_searches' => '\FlowHunt\Model\AmICitedRankedKeywordMonthlySearchResponse[]'
     ];
 
@@ -89,6 +90,7 @@ class AmICitedRankedKeywordResponse implements ModelInterface, ArrayAccess, \Jso
         'rank_group' => null,
         'etv' => null,
         'ranked_url' => null,
+        'search_intent' => null,
         'monthly_searches' => null
     ];
 
@@ -108,6 +110,7 @@ class AmICitedRankedKeywordResponse implements ModelInterface, ArrayAccess, \Jso
         'rank_group' => true,
         'etv' => true,
         'ranked_url' => true,
+        'search_intent' => true,
         'monthly_searches' => false
     ];
 
@@ -207,6 +210,7 @@ class AmICitedRankedKeywordResponse implements ModelInterface, ArrayAccess, \Jso
         'rank_group' => 'rank_group',
         'etv' => 'etv',
         'ranked_url' => 'ranked_url',
+        'search_intent' => 'search_intent',
         'monthly_searches' => 'monthly_searches'
     ];
 
@@ -226,6 +230,7 @@ class AmICitedRankedKeywordResponse implements ModelInterface, ArrayAccess, \Jso
         'rank_group' => 'setRankGroup',
         'etv' => 'setEtv',
         'ranked_url' => 'setRankedUrl',
+        'search_intent' => 'setSearchIntent',
         'monthly_searches' => 'setMonthlySearches'
     ];
 
@@ -245,6 +250,7 @@ class AmICitedRankedKeywordResponse implements ModelInterface, ArrayAccess, \Jso
         'rank_group' => 'getRankGroup',
         'etv' => 'getEtv',
         'ranked_url' => 'getRankedUrl',
+        'search_intent' => 'getSearchIntent',
         'monthly_searches' => 'getMonthlySearches'
     ];
 
@@ -315,6 +321,7 @@ class AmICitedRankedKeywordResponse implements ModelInterface, ArrayAccess, \Jso
         $this->setIfExists('rank_group', $data ?? [], null);
         $this->setIfExists('etv', $data ?? [], null);
         $this->setIfExists('ranked_url', $data ?? [], null);
+        $this->setIfExists('search_intent', $data ?? [], null);
         $this->setIfExists('monthly_searches', $data ?? [], null);
     }
 
@@ -692,6 +699,40 @@ class AmICitedRankedKeywordResponse implements ModelInterface, ArrayAccess, \Jso
             }
         }
         $this->container['ranked_url'] = $ranked_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets search_intent
+     *
+     * @return string|null
+     */
+    public function getSearchIntent()
+    {
+        return $this->container['search_intent'];
+    }
+
+    /**
+     * Sets search_intent
+     *
+     * @param string|null $search_intent search_intent
+     *
+     * @return self
+     */
+    public function setSearchIntent($search_intent)
+    {
+        if (is_null($search_intent)) {
+            array_push($this->openAPINullablesSetToNull, 'search_intent');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('search_intent', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['search_intent'] = $search_intent;
 
         return $this;
     }

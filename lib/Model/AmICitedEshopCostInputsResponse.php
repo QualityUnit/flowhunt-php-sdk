@@ -345,17 +345,9 @@ class AmICitedEshopCostInputsResponse implements ModelInterface, ArrayAccess, \J
         if ($this->container['payment_fee_pct'] === null) {
             $invalidProperties[] = "'payment_fee_pct' can't be null";
         }
-        if (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['payment_fee_pct'])) {
-            $invalidProperties[] = "invalid value for 'payment_fee_pct', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
         if ($this->container['missing_cost_margin_pct'] === null) {
             $invalidProperties[] = "'missing_cost_margin_pct' can't be null";
         }
-        if (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['missing_cost_margin_pct'])) {
-            $invalidProperties[] = "invalid value for 'missing_cost_margin_pct', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
         return $invalidProperties;
     }
 
@@ -562,11 +554,6 @@ class AmICitedEshopCostInputsResponse implements ModelInterface, ArrayAccess, \J
         if (is_null($payment_fee_pct)) {
             throw new \InvalidArgumentException('non-nullable payment_fee_pct cannot be null');
         }
-
-        if ((!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($payment_fee_pct)))) {
-            throw new \InvalidArgumentException("invalid value for \$payment_fee_pct when calling AmICitedEshopCostInputsResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['payment_fee_pct'] = $payment_fee_pct;
 
         return $this;
@@ -601,11 +588,6 @@ class AmICitedEshopCostInputsResponse implements ModelInterface, ArrayAccess, \J
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($missing_cost_margin_pct) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($missing_cost_margin_pct)))) {
-            throw new \InvalidArgumentException("invalid value for \$missing_cost_margin_pct when calling AmICitedEshopCostInputsResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['missing_cost_margin_pct'] = $missing_cost_margin_pct;
 
         return $this;

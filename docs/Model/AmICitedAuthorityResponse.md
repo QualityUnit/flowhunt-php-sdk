@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **date_range** | [**\FlowHunt\Model\AmICitedAuthorityDateRangeResponse**](AmICitedAuthorityDateRangeResponse.md) |  |
 **comparison_date_range** | [**\FlowHunt\Model\AmICitedAuthorityDateRangeResponse**](AmICitedAuthorityDateRangeResponse.md) |  | [optional]
 **state** | [**\FlowHunt\Model\AuthorityState**](AuthorityState.md) |  |
-**last_refreshed_at** | **\DateTime** |  | [optional]
+**last_refreshed_at** | **string** |  | [optional]
 **items** | [**\FlowHunt\Model\AmICitedAuthorityRowResponse[]**](AmICitedAuthorityRowResponse.md) |  | [optional]
 **total** | **int** |  |
 **history** | [**\FlowHunt\Model\AmICitedAuthorityHistoryPointResponse[]**](AmICitedAuthorityHistoryPointResponse.md) |  | [optional]

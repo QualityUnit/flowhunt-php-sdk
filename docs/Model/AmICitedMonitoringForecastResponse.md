@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **scope** | **string** |  |
-**period_start** | **\DateTime** |  |
-**period_end** | **\DateTime** |  |
+**period_start** | **string** |  |
+**period_end** | **string** |  |
 **billing_mode** | **string** |  |
 **allowance** | [**\FlowHunt\Model\AmICitedMonitoringAllowanceResponse**](AmICitedMonitoringAllowanceResponse.md) |  |
 **summary** | [**\FlowHunt\Model\AmICitedMonitoringSummaryResponse**](AmICitedMonitoringSummaryResponse.md) |  |

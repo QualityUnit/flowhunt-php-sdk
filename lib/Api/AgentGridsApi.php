@@ -2439,7 +2439,7 @@ class AgentGridsApi
      *
      * @param  string $agent_grid_id agent_grid_id (required)
      * @param  string $workspace_id workspace_id (required)
-     * @param  string $file CSV file to import (required)
+     * @param  \SplFileObject $file CSV file to import (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importAgentGridCsv'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -2459,7 +2459,7 @@ class AgentGridsApi
      *
      * @param  string $agent_grid_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $file CSV file to import (required)
+     * @param  \SplFileObject $file CSV file to import (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importAgentGridCsv'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -2560,7 +2560,7 @@ class AgentGridsApi
      *
      * @param  string $agent_grid_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $file CSV file to import (required)
+     * @param  \SplFileObject $file CSV file to import (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importAgentGridCsv'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2583,7 +2583,7 @@ class AgentGridsApi
      *
      * @param  string $agent_grid_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $file CSV file to import (required)
+     * @param  \SplFileObject $file CSV file to import (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importAgentGridCsv'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2635,7 +2635,7 @@ class AgentGridsApi
      *
      * @param  string $agent_grid_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $file CSV file to import (required)
+     * @param  \SplFileObject $file CSV file to import (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importAgentGridCsv'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

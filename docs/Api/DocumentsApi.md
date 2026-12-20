@@ -838,7 +838,7 @@ $apiInstance = new FlowHunt\Api\DocumentsApi(
     $config
 );
 $workspace_id = 'workspace_id_example'; // string
-$file = 'file_example'; // string
+$file = '/path/to/file.txt'; // \SplFileObject
 $cat_id = 'cat_id_example'; // string
 
 try {
@@ -854,7 +854,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **workspace_id** | **string**|  | |
-| **file** | **string**|  | |
+| **file** | **\SplFileObject****\SplFileObject**|  | |
 | **cat_id** | **string**|  | [optional] |
 
 ### Return type
@@ -1369,7 +1369,7 @@ $apiInstance = new FlowHunt\Api\DocumentsApi(
 );
 $cat_id = 'cat_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
-$file = 'file_example'; // string
+$file = '/path/to/file.txt'; // \SplFileObject
 
 try {
     $result = $apiInstance->uploadMemoryDocument($cat_id, $workspace_id, $file);
@@ -1385,7 +1385,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **cat_id** | **string**|  | |
 | **workspace_id** | **string**|  | |
-| **file** | **string**|  | |
+| **file** | **\SplFileObject****\SplFileObject**|  | |
 
 ### Return type
 

@@ -35,7 +35,7 @@ use \FlowHunt\ObjectSerializer;
  * WorkspaceModelBulkDeleteRequest Class Doc Comment
  *
  * @category Class
- * @description Batch delete payload: up to 30 workspace model IDs.
+ * @description Batch delete payload: workspace model IDs, capped at MAX_BULK_ITEMS.
  * @package  FlowHunt
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -278,8 +278,8 @@ class WorkspaceModelBulkDeleteRequest implements ModelInterface, ArrayAccess, \J
         if ($this->container['items'] === null) {
             $invalidProperties[] = "'items' can't be null";
         }
-        if ((count($this->container['items']) > 30)) {
-            $invalidProperties[] = "invalid value for 'items', number of items must be less than or equal to 30.";
+        if ((count($this->container['items']) > 50)) {
+            $invalidProperties[] = "invalid value for 'items', number of items must be less than or equal to 50.";
         }
 
         if ((count($this->container['items']) < 1)) {
@@ -324,8 +324,8 @@ class WorkspaceModelBulkDeleteRequest implements ModelInterface, ArrayAccess, \J
             throw new \InvalidArgumentException('non-nullable items cannot be null');
         }
 
-        if ((count($items) > 30)) {
-            throw new \InvalidArgumentException('invalid value for $items when calling WorkspaceModelBulkDeleteRequest., number of items must be less than or equal to 30.');
+        if ((count($items) > 50)) {
+            throw new \InvalidArgumentException('invalid value for $items when calling WorkspaceModelBulkDeleteRequest., number of items must be less than or equal to 50.');
         }
         if ((count($items) < 1)) {
             throw new \InvalidArgumentException('invalid length for $items when calling WorkspaceModelBulkDeleteRequest., number of items must be greater than or equal to 1.');

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **is_connected** | **bool** |  |
 **platform** | **string** |  |
 **sync_state** | **string** |  |
-**last_success_at** | **\DateTime** |  |
+**last_success_at** | **string** |  |
 **last_error** | **string** |  |
 **covered_from** | **\DateTime** |  |
 **covered_to** | **\DateTime** |  |

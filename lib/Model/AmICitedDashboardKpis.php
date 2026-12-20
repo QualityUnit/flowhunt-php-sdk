@@ -63,7 +63,8 @@ class AmICitedDashboardKpis implements ModelInterface, ArrayAccess, \JsonSeriali
         'avg_position' => '\FlowHunt\Model\AmICitedKpiMetric',
         'citations' => '\FlowHunt\Model\AmICitedKpiMetric',
         'tracked_prompts' => '\FlowHunt\Model\AmICitedKpiMetric',
-        'missing_prompts' => '\FlowHunt\Model\AmICitedKpiMetric'
+        'missing_prompts' => '\FlowHunt\Model\AmICitedKpiMetric',
+        'brand_mentions' => '\FlowHunt\Model\AmICitedKpiMetric'
     ];
 
     /**
@@ -79,7 +80,8 @@ class AmICitedDashboardKpis implements ModelInterface, ArrayAccess, \JsonSeriali
         'avg_position' => null,
         'citations' => null,
         'tracked_prompts' => null,
-        'missing_prompts' => null
+        'missing_prompts' => null,
+        'brand_mentions' => null
     ];
 
     /**
@@ -93,7 +95,8 @@ class AmICitedDashboardKpis implements ModelInterface, ArrayAccess, \JsonSeriali
         'avg_position' => false,
         'citations' => false,
         'tracked_prompts' => false,
-        'missing_prompts' => false
+        'missing_prompts' => false,
+        'brand_mentions' => true
     ];
 
     /**
@@ -187,7 +190,8 @@ class AmICitedDashboardKpis implements ModelInterface, ArrayAccess, \JsonSeriali
         'avg_position' => 'avg_position',
         'citations' => 'citations',
         'tracked_prompts' => 'tracked_prompts',
-        'missing_prompts' => 'missing_prompts'
+        'missing_prompts' => 'missing_prompts',
+        'brand_mentions' => 'brand_mentions'
     ];
 
     /**
@@ -201,7 +205,8 @@ class AmICitedDashboardKpis implements ModelInterface, ArrayAccess, \JsonSeriali
         'avg_position' => 'setAvgPosition',
         'citations' => 'setCitations',
         'tracked_prompts' => 'setTrackedPrompts',
-        'missing_prompts' => 'setMissingPrompts'
+        'missing_prompts' => 'setMissingPrompts',
+        'brand_mentions' => 'setBrandMentions'
     ];
 
     /**
@@ -215,7 +220,8 @@ class AmICitedDashboardKpis implements ModelInterface, ArrayAccess, \JsonSeriali
         'avg_position' => 'getAvgPosition',
         'citations' => 'getCitations',
         'tracked_prompts' => 'getTrackedPrompts',
-        'missing_prompts' => 'getMissingPrompts'
+        'missing_prompts' => 'getMissingPrompts',
+        'brand_mentions' => 'getBrandMentions'
     ];
 
     /**
@@ -281,6 +287,7 @@ class AmICitedDashboardKpis implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('citations', $data ?? [], null);
         $this->setIfExists('tracked_prompts', $data ?? [], null);
         $this->setIfExists('missing_prompts', $data ?? [], null);
+        $this->setIfExists('brand_mentions', $data ?? [], null);
     }
 
     /**
@@ -501,6 +508,40 @@ class AmICitedDashboardKpis implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable missing_prompts cannot be null');
         }
         $this->container['missing_prompts'] = $missing_prompts;
+
+        return $this;
+    }
+
+    /**
+     * Gets brand_mentions
+     *
+     * @return \FlowHunt\Model\AmICitedKpiMetric|null
+     */
+    public function getBrandMentions()
+    {
+        return $this->container['brand_mentions'];
+    }
+
+    /**
+     * Sets brand_mentions
+     *
+     * @param \FlowHunt\Model\AmICitedKpiMetric|null $brand_mentions brand_mentions
+     *
+     * @return self
+     */
+    public function setBrandMentions($brand_mentions)
+    {
+        if (is_null($brand_mentions)) {
+            array_push($this->openAPINullablesSetToNull, 'brand_mentions');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('brand_mentions', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['brand_mentions'] = $brand_mentions;
 
         return $this;
     }

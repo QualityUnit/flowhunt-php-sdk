@@ -142,4 +142,28 @@ class FlowWebhooksApiTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test case for listWebhookTriggerUrls
+     *
+     * List Webhook Trigger Urls.
+     *
+     */
+    public function testListWebhookTriggerUrls()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for rotateWebhookTriggerUrl
+     *
+     * Rotate Webhook Trigger Url.
+     *
+     */
+    public function testRotateWebhookTriggerUrl()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

@@ -77,6 +77,12 @@ class AmICitedPlatform
 
     public const WIX = 'wix';
 
+    public const UPGATES = 'upgates';
+
+    public const CLARITY = 'clarity';
+
+    public const INSTAGRAM = 'instagram';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -100,7 +106,10 @@ class AmICitedPlatform
             self::SHOPTET,
             self::WORDPRESS,
             self::GITHUB,
-            self::WIX
+            self::WIX,
+            self::UPGATES,
+            self::CLARITY,
+            self::INSTAGRAM
         ];
     }
 }

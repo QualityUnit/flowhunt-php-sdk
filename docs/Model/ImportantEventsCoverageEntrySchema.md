@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **country_code** | **string** |  |
 **year** | **int** |  |
 **status** | [**\FlowHunt\Model\ImportantEventsCoverageStatus**](ImportantEventsCoverageStatus.md) |  |
-**fetched_at** | **\DateTime** |  |
+**fetched_at** | **string** |  |
 **stale_age_seconds** | **int** |  |
 **error_code** | **string** |  |
 

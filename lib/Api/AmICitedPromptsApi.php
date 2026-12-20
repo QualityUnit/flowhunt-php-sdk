@@ -122,6 +122,9 @@ class AmICitedPromptsApi
         'listAmicitedPromptArticles' => [
             'application/json',
         ],
+        'listAmicitedPromptFanoutSuggestions' => [
+            'application/json',
+        ],
         'listAmicitedPrompts' => [
             'application/json',
         ],
@@ -144,6 +147,9 @@ class AmICitedPromptsApi
             'application/json',
         ],
         'setAmicitedPromptCoverageOwner' => [
+            'application/json',
+        ],
+        'setAmicitedPromptsCountryBulk' => [
             'application/json',
         ],
         'setAmicitedPromptsProvidersBulk' => [
@@ -2405,8 +2411,8 @@ class AmICitedPromptsApi
             );
         }
 
-        if ($days !== null && $days > 180) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedPromptsApi.exportAmicitedPrompt, must be smaller than or equal to 180.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedPromptsApi.exportAmicitedPrompt, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedPromptsApi.exportAmicitedPrompt, must be bigger than or equal to 1.');
@@ -3782,8 +3788,8 @@ class AmICitedPromptsApi
             );
         }
 
-        if ($days !== null && $days > 365) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedPromptsApi.getAmicitedPromptCoverage, must be smaller than or equal to 365.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedPromptsApi.getAmicitedPromptCoverage, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedPromptsApi.getAmicitedPromptCoverage, must be bigger than or equal to 1.');
@@ -4259,7 +4265,7 @@ class AmICitedPromptsApi
      * @param  string $workspace_id workspace_id (required)
      * @param  int|null $days Window length in days; ignored when start_date and end_date are given (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAmicitedPromptFanoutHistory'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -4282,7 +4288,7 @@ class AmICitedPromptsApi
      * @param  string $workspace_id (required)
      * @param  int|null $days Window length in days; ignored when start_date and end_date are given (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAmicitedPromptFanoutHistory'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -4386,7 +4392,7 @@ class AmICitedPromptsApi
      * @param  string $workspace_id (required)
      * @param  int|null $days Window length in days; ignored when start_date and end_date are given (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAmicitedPromptFanoutHistory'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -4412,7 +4418,7 @@ class AmICitedPromptsApi
      * @param  string $workspace_id (required)
      * @param  int|null $days Window length in days; ignored when start_date and end_date are given (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAmicitedPromptFanoutHistory'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -4467,7 +4473,7 @@ class AmICitedPromptsApi
      * @param  string $workspace_id (required)
      * @param  int|null $days Window length in days; ignored when start_date and end_date are given (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAmicitedPromptFanoutHistory'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -4497,8 +4503,8 @@ class AmICitedPromptsApi
             );
         }
 
-        if ($days !== null && $days > 365) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedPromptsApi.getAmicitedPromptFanoutHistory, must be smaller than or equal to 365.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedPromptsApi.getAmicitedPromptFanoutHistory, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedPromptsApi.getAmicitedPromptFanoutHistory, must be bigger than or equal to 1.');
@@ -5677,6 +5683,318 @@ class AmICitedPromptsApi
     }
 
     /**
+     * Operation listAmicitedPromptFanoutSuggestions
+     *
+     * List Amicited Prompt Fanout Suggestions
+     *
+     * @param  string $domain_id domain_id (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAmicitedPromptFanoutSuggestions'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\AmICitedPromptFanOutSuggestionsResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function listAmicitedPromptFanoutSuggestions($domain_id, $workspace_id, string $contentType = self::contentTypes['listAmicitedPromptFanoutSuggestions'][0])
+    {
+        list($response) = $this->listAmicitedPromptFanoutSuggestionsWithHttpInfo($domain_id, $workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listAmicitedPromptFanoutSuggestionsWithHttpInfo
+     *
+     * List Amicited Prompt Fanout Suggestions
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAmicitedPromptFanoutSuggestions'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\AmICitedPromptFanOutSuggestionsResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listAmicitedPromptFanoutSuggestionsWithHttpInfo($domain_id, $workspace_id, string $contentType = self::contentTypes['listAmicitedPromptFanoutSuggestions'][0])
+    {
+        $request = $this->listAmicitedPromptFanoutSuggestionsRequest($domain_id, $workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\AmICitedPromptFanOutSuggestionsResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\AmICitedPromptFanOutSuggestionsResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\AmICitedPromptFanOutSuggestionsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listAmicitedPromptFanoutSuggestionsAsync
+     *
+     * List Amicited Prompt Fanout Suggestions
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAmicitedPromptFanoutSuggestions'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listAmicitedPromptFanoutSuggestionsAsync($domain_id, $workspace_id, string $contentType = self::contentTypes['listAmicitedPromptFanoutSuggestions'][0])
+    {
+        return $this->listAmicitedPromptFanoutSuggestionsAsyncWithHttpInfo($domain_id, $workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listAmicitedPromptFanoutSuggestionsAsyncWithHttpInfo
+     *
+     * List Amicited Prompt Fanout Suggestions
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAmicitedPromptFanoutSuggestions'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listAmicitedPromptFanoutSuggestionsAsyncWithHttpInfo($domain_id, $workspace_id, string $contentType = self::contentTypes['listAmicitedPromptFanoutSuggestions'][0])
+    {
+        $returnType = '\FlowHunt\Model\AmICitedPromptFanOutSuggestionsResponse';
+        $request = $this->listAmicitedPromptFanoutSuggestionsRequest($domain_id, $workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listAmicitedPromptFanoutSuggestions'
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAmicitedPromptFanoutSuggestions'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listAmicitedPromptFanoutSuggestionsRequest($domain_id, $workspace_id, string $contentType = self::contentTypes['listAmicitedPromptFanoutSuggestions'][0])
+    {
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling listAmicitedPromptFanoutSuggestions'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling listAmicitedPromptFanoutSuggestions'
+            );
+        }
+
+
+        $resourcePath = '/v2/amicited/domains/{domain_id}/prompts/fan-out-suggestions';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($domain_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'domain_id' . '}',
+                ObjectSerializer::toPathValue($domain_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation listAmicitedPrompts
      *
      * List Amicited Prompts
@@ -5685,6 +6003,7 @@ class AmICitedPromptsApi
      * @param  string $domain_id AmICited domain ID (required)
      * @param  string|null $tag_id Optional tag filter (optional)
      * @param  string|null $search Case-insensitive substring match on prompt text (optional)
+     * @param  string|null $collector Only prompts AmICited Desktop checks (&#39;desktop&#39;) or the cloud checks (&#39;cloud&#39;). Omit for both. On prompts-metrics it narrows the rows, not the header stats. (optional)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAmicitedPrompts'] to see the possible values for this operation
@@ -5693,9 +6012,9 @@ class AmICitedPromptsApi
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\AmICitedPromptListResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function listAmicitedPrompts($workspace_id, $domain_id, $tag_id = null, $search = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listAmicitedPrompts'][0])
+    public function listAmicitedPrompts($workspace_id, $domain_id, $tag_id = null, $search = null, $collector = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listAmicitedPrompts'][0])
     {
-        list($response) = $this->listAmicitedPromptsWithHttpInfo($workspace_id, $domain_id, $tag_id, $search, $limit, $offset, $contentType);
+        list($response) = $this->listAmicitedPromptsWithHttpInfo($workspace_id, $domain_id, $tag_id, $search, $collector, $limit, $offset, $contentType);
         return $response;
     }
 
@@ -5708,6 +6027,7 @@ class AmICitedPromptsApi
      * @param  string $domain_id AmICited domain ID (required)
      * @param  string|null $tag_id Optional tag filter (optional)
      * @param  string|null $search Case-insensitive substring match on prompt text (optional)
+     * @param  string|null $collector Only prompts AmICited Desktop checks (&#39;desktop&#39;) or the cloud checks (&#39;cloud&#39;). Omit for both. On prompts-metrics it narrows the rows, not the header stats. (optional)
      * @param  int|null $limit (optional, default to 50)
      * @param  int|null $offset (optional, default to 0)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAmicitedPrompts'] to see the possible values for this operation
@@ -5716,9 +6036,9 @@ class AmICitedPromptsApi
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\AmICitedPromptListResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listAmicitedPromptsWithHttpInfo($workspace_id, $domain_id, $tag_id = null, $search = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listAmicitedPrompts'][0])
+    public function listAmicitedPromptsWithHttpInfo($workspace_id, $domain_id, $tag_id = null, $search = null, $collector = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listAmicitedPrompts'][0])
     {
-        $request = $this->listAmicitedPromptsRequest($workspace_id, $domain_id, $tag_id, $search, $limit, $offset, $contentType);
+        $request = $this->listAmicitedPromptsRequest($workspace_id, $domain_id, $tag_id, $search, $collector, $limit, $offset, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5812,6 +6132,7 @@ class AmICitedPromptsApi
      * @param  string $domain_id AmICited domain ID (required)
      * @param  string|null $tag_id Optional tag filter (optional)
      * @param  string|null $search Case-insensitive substring match on prompt text (optional)
+     * @param  string|null $collector Only prompts AmICited Desktop checks (&#39;desktop&#39;) or the cloud checks (&#39;cloud&#39;). Omit for both. On prompts-metrics it narrows the rows, not the header stats. (optional)
      * @param  int|null $limit (optional, default to 50)
      * @param  int|null $offset (optional, default to 0)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAmicitedPrompts'] to see the possible values for this operation
@@ -5819,9 +6140,9 @@ class AmICitedPromptsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listAmicitedPromptsAsync($workspace_id, $domain_id, $tag_id = null, $search = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listAmicitedPrompts'][0])
+    public function listAmicitedPromptsAsync($workspace_id, $domain_id, $tag_id = null, $search = null, $collector = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listAmicitedPrompts'][0])
     {
-        return $this->listAmicitedPromptsAsyncWithHttpInfo($workspace_id, $domain_id, $tag_id, $search, $limit, $offset, $contentType)
+        return $this->listAmicitedPromptsAsyncWithHttpInfo($workspace_id, $domain_id, $tag_id, $search, $collector, $limit, $offset, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5838,6 +6159,7 @@ class AmICitedPromptsApi
      * @param  string $domain_id AmICited domain ID (required)
      * @param  string|null $tag_id Optional tag filter (optional)
      * @param  string|null $search Case-insensitive substring match on prompt text (optional)
+     * @param  string|null $collector Only prompts AmICited Desktop checks (&#39;desktop&#39;) or the cloud checks (&#39;cloud&#39;). Omit for both. On prompts-metrics it narrows the rows, not the header stats. (optional)
      * @param  int|null $limit (optional, default to 50)
      * @param  int|null $offset (optional, default to 0)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAmicitedPrompts'] to see the possible values for this operation
@@ -5845,10 +6167,10 @@ class AmICitedPromptsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listAmicitedPromptsAsyncWithHttpInfo($workspace_id, $domain_id, $tag_id = null, $search = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listAmicitedPrompts'][0])
+    public function listAmicitedPromptsAsyncWithHttpInfo($workspace_id, $domain_id, $tag_id = null, $search = null, $collector = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listAmicitedPrompts'][0])
     {
         $returnType = '\FlowHunt\Model\AmICitedPromptListResponse';
-        $request = $this->listAmicitedPromptsRequest($workspace_id, $domain_id, $tag_id, $search, $limit, $offset, $contentType);
+        $request = $this->listAmicitedPromptsRequest($workspace_id, $domain_id, $tag_id, $search, $collector, $limit, $offset, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5893,6 +6215,7 @@ class AmICitedPromptsApi
      * @param  string $domain_id AmICited domain ID (required)
      * @param  string|null $tag_id Optional tag filter (optional)
      * @param  string|null $search Case-insensitive substring match on prompt text (optional)
+     * @param  string|null $collector Only prompts AmICited Desktop checks (&#39;desktop&#39;) or the cloud checks (&#39;cloud&#39;). Omit for both. On prompts-metrics it narrows the rows, not the header stats. (optional)
      * @param  int|null $limit (optional, default to 50)
      * @param  int|null $offset (optional, default to 0)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAmicitedPrompts'] to see the possible values for this operation
@@ -5900,7 +6223,7 @@ class AmICitedPromptsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listAmicitedPromptsRequest($workspace_id, $domain_id, $tag_id = null, $search = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listAmicitedPrompts'][0])
+    public function listAmicitedPromptsRequest($workspace_id, $domain_id, $tag_id = null, $search = null, $collector = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listAmicitedPrompts'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
@@ -5922,6 +6245,7 @@ class AmICitedPromptsApi
             throw new \InvalidArgumentException('invalid length for "$search" when calling AmICitedPromptsApi.listAmicitedPrompts, must be smaller than or equal to 200.');
         }
         
+
         if ($limit !== null && $limit > 100) {
             throw new \InvalidArgumentException('invalid value for "$limit" when calling AmICitedPromptsApi.listAmicitedPrompts, must be smaller than or equal to 100.');
         }
@@ -5972,6 +6296,15 @@ class AmICitedPromptsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $search,
             'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $collector,
+            'collector', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -8289,6 +8622,317 @@ class AmICitedPromptsApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation setAmicitedPromptsCountryBulk
+     *
+     * Set Amicited Prompts Country Bulk
+     *
+     * @param  string $workspace_id workspace_id (required)
+     * @param  \FlowHunt\Model\AmICitedPromptBulkCountryRequest $am_i_cited_prompt_bulk_country_request am_i_cited_prompt_bulk_country_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setAmicitedPromptsCountryBulk'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\AmICitedPromptBulkCountryResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function setAmicitedPromptsCountryBulk($workspace_id, $am_i_cited_prompt_bulk_country_request, string $contentType = self::contentTypes['setAmicitedPromptsCountryBulk'][0])
+    {
+        list($response) = $this->setAmicitedPromptsCountryBulkWithHttpInfo($workspace_id, $am_i_cited_prompt_bulk_country_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation setAmicitedPromptsCountryBulkWithHttpInfo
+     *
+     * Set Amicited Prompts Country Bulk
+     *
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AmICitedPromptBulkCountryRequest $am_i_cited_prompt_bulk_country_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setAmicitedPromptsCountryBulk'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\AmICitedPromptBulkCountryResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function setAmicitedPromptsCountryBulkWithHttpInfo($workspace_id, $am_i_cited_prompt_bulk_country_request, string $contentType = self::contentTypes['setAmicitedPromptsCountryBulk'][0])
+    {
+        $request = $this->setAmicitedPromptsCountryBulkRequest($workspace_id, $am_i_cited_prompt_bulk_country_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\AmICitedPromptBulkCountryResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\AmICitedPromptBulkCountryResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\AmICitedPromptBulkCountryResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation setAmicitedPromptsCountryBulkAsync
+     *
+     * Set Amicited Prompts Country Bulk
+     *
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AmICitedPromptBulkCountryRequest $am_i_cited_prompt_bulk_country_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setAmicitedPromptsCountryBulk'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function setAmicitedPromptsCountryBulkAsync($workspace_id, $am_i_cited_prompt_bulk_country_request, string $contentType = self::contentTypes['setAmicitedPromptsCountryBulk'][0])
+    {
+        return $this->setAmicitedPromptsCountryBulkAsyncWithHttpInfo($workspace_id, $am_i_cited_prompt_bulk_country_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation setAmicitedPromptsCountryBulkAsyncWithHttpInfo
+     *
+     * Set Amicited Prompts Country Bulk
+     *
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AmICitedPromptBulkCountryRequest $am_i_cited_prompt_bulk_country_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setAmicitedPromptsCountryBulk'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function setAmicitedPromptsCountryBulkAsyncWithHttpInfo($workspace_id, $am_i_cited_prompt_bulk_country_request, string $contentType = self::contentTypes['setAmicitedPromptsCountryBulk'][0])
+    {
+        $returnType = '\FlowHunt\Model\AmICitedPromptBulkCountryResponse';
+        $request = $this->setAmicitedPromptsCountryBulkRequest($workspace_id, $am_i_cited_prompt_bulk_country_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'setAmicitedPromptsCountryBulk'
+     *
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\AmICitedPromptBulkCountryRequest $am_i_cited_prompt_bulk_country_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setAmicitedPromptsCountryBulk'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function setAmicitedPromptsCountryBulkRequest($workspace_id, $am_i_cited_prompt_bulk_country_request, string $contentType = self::contentTypes['setAmicitedPromptsCountryBulk'][0])
+    {
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling setAmicitedPromptsCountryBulk'
+            );
+        }
+
+        // verify the required parameter 'am_i_cited_prompt_bulk_country_request' is set
+        if ($am_i_cited_prompt_bulk_country_request === null || (is_array($am_i_cited_prompt_bulk_country_request) && count($am_i_cited_prompt_bulk_country_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $am_i_cited_prompt_bulk_country_request when calling setAmicitedPromptsCountryBulk'
+            );
+        }
+
+
+        $resourcePath = '/v2/amicited/prompts/bulk-country';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($am_i_cited_prompt_bulk_country_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($am_i_cited_prompt_bulk_country_request));
+            } else {
+                $httpBody = $am_i_cited_prompt_bulk_country_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

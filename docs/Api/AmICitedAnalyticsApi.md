@@ -21,6 +21,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**getSetupStatus()**](AmICitedAnalyticsApi.md#getSetupStatus) | **GET** /v2/amicited/analytics/setup-status | Get Setup Status |
 | [**getShoppingMetrics()**](AmICitedAnalyticsApi.md#getShoppingMetrics) | **GET** /v2/amicited/analytics/shopping | Get Shopping Metrics |
 | [**getSourceDetail()**](AmICitedAnalyticsApi.md#getSourceDetail) | **GET** /v2/amicited/analytics/source-detail | Get Source Detail |
+| [**getSourceGroups()**](AmICitedAnalyticsApi.md#getSourceGroups) | **GET** /v2/amicited/analytics/sources-metrics/groups | Get Source Groups |
 | [**getSourceUrls()**](AmICitedAnalyticsApi.md#getSourceUrls) | **GET** /v2/amicited/analytics/sources-metrics/urls | Get Source Urls |
 | [**getSourcesMetrics()**](AmICitedAnalyticsApi.md#getSourcesMetrics) | **GET** /v2/amicited/analytics/sources-metrics | Get Sources Metrics |
 | [**listPromptCitationReports()**](AmICitedAnalyticsApi.md#listPromptCitationReports) | **GET** /v2/amicited/analytics/prompt-citation-analysis/reports | List Prompt Citation Reports |
@@ -131,9 +132,9 @@ $days = 30; // int | Window size ending today (UTC).
 $start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day of a custom range (UTC). With end_date, overrides days.
 $end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of a custom range, inclusive (UTC).
 $top_n = 5; // int | How many of the top-cited source domains to include alongside the brand's own domain.
-$provider = 'provider_example'; // string | Restrict the series to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.
+$provider = 'provider_example'; // string | Any of 1–32 comma-separated provider slugs.
 $country = 'country_example'; // string | Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
-$tag_id = 'tag_id_example'; // string | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+$tag_id = 'tag_id_example'; // string | Any of 1–100 comma-separated tag UUIDs.
 
 try {
     $result = $apiInstance->getCitationsTimeseries($workspace_id, $domain_id, $days, $start_date, $end_date, $top_n, $provider, $country, $tag_id);
@@ -153,9 +154,9 @@ try {
 | **start_date** | **\DateTime**| First day of a custom range (UTC). With end_date, overrides days. | [optional] |
 | **end_date** | **\DateTime**| Last day of a custom range, inclusive (UTC). | [optional] |
 | **top_n** | **int**| How many of the top-cited source domains to include alongside the brand&#39;s own domain. | [optional] [default to 5] |
-| **provider** | **string**| Restrict the series to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. | [optional] |
+| **provider** | **string**| Any of 1–32 comma-separated provider slugs. | [optional] |
 | **country** | **string**| Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. | [optional] |
-| **tag_id** | **string**| Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | [optional] |
+| **tag_id** | **string**| Any of 1–100 comma-separated tag UUIDs. | [optional] |
 
 ### Return type
 
@@ -212,9 +213,9 @@ $days = 30; // int | Window size ending today (UTC).
 $start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day of a custom range (UTC). With end_date, overrides days.
 $end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of a custom range, inclusive (UTC).
 $recent_limit = 8; // int
-$provider = 'provider_example'; // string | Restrict the whole dashboard to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.
+$provider = 'provider_example'; // string | Any of 1–32 comma-separated provider slugs.
 $country = 'country_example'; // string | Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
-$tag_id = 'tag_id_example'; // string | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+$tag_id = 'tag_id_example'; // string | Any of 1–100 comma-separated tag UUIDs.
 
 try {
     $result = $apiInstance->getDashboardMetrics($workspace_id, $domain_id, $days, $start_date, $end_date, $recent_limit, $provider, $country, $tag_id);
@@ -234,9 +235,9 @@ try {
 | **start_date** | **\DateTime**| First day of a custom range (UTC). With end_date, overrides days. | [optional] |
 | **end_date** | **\DateTime**| Last day of a custom range, inclusive (UTC). | [optional] |
 | **recent_limit** | **int**|  | [optional] [default to 8] |
-| **provider** | **string**| Restrict the whole dashboard to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. | [optional] |
+| **provider** | **string**| Any of 1–32 comma-separated provider slugs. | [optional] |
 | **country** | **string**| Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. | [optional] |
-| **tag_id** | **string**| Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | [optional] |
+| **tag_id** | **string**| Any of 1–100 comma-separated tag UUIDs. | [optional] |
 
 ### Return type
 
@@ -866,9 +867,9 @@ $apiInstance = new FlowHunt\Api\AmICitedAnalyticsApi(
 $workspace_id = 'workspace_id_example'; // string | Workspace scope
 $domain_id = 'domain_id_example'; // string | AmICited domain
 $prompt_id = 'prompt_id_example'; // string | Prompt to map
-$days = 30; // int | Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given
+$days = 30; // int | Window size ending today (UTC).
 $start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day (UTC) of a custom range; needs end_date
-$end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day (UTC) of a custom range of at most 365 days; overrides days
+$end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day (UTC) of a custom range of at most 3660 days; overrides days
 
 try {
     $result = $apiInstance->getPromptSemanticMap($workspace_id, $domain_id, $prompt_id, $days, $start_date, $end_date);
@@ -885,9 +886,9 @@ try {
 | **workspace_id** | **string**| Workspace scope | |
 | **domain_id** | **string**| AmICited domain | |
 | **prompt_id** | **string**| Prompt to map | |
-| **days** | **int**| Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given | [optional] [default to 30] |
+| **days** | **int**| Window size ending today (UTC). | [optional] [default to 30] |
 | **start_date** | **\DateTime**| First day (UTC) of a custom range; needs end_date | [optional] |
-| **end_date** | **\DateTime**| Last day (UTC) of a custom range of at most 365 days; overrides days | [optional] |
+| **end_date** | **\DateTime**| Last day (UTC) of a custom range of at most 3660 days; overrides days | [optional] |
 
 ### Return type
 
@@ -978,7 +979,7 @@ try {
 ## `getPromptsMetrics()`
 
 ```php
-getPromptsMetrics($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $search, $limit, $offset, $status, $schedule, $article, $intent, $prompt_id): \FlowHunt\Model\AmICitedPromptsMetricsResponse
+getPromptsMetrics($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $search, $limit, $offset, $status, $schedule, $collector, $article, $intent, $prompt_id): \FlowHunt\Model\AmICitedPromptsMetricsResponse
 ```
 
 Get Prompts Metrics
@@ -1012,20 +1013,21 @@ $domain_id = 'domain_id_example'; // string | AmICited domain to summarise
 $days = 30; // int | Window size ending today (UTC).
 $start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day of a custom range (UTC). With end_date, overrides days.
 $end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of a custom range, inclusive (UTC).
-$provider = 'provider_example'; // string | Restrict every figure to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.
+$provider = 'provider_example'; // string | Any of 1–32 comma-separated provider slugs.
 $country = 'country_example'; // string | Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
-$tag_id = 'tag_id_example'; // string | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+$tag_id = 'tag_id_example'; // string | Any of 1–100 comma-separated tag UUIDs.
 $search = 'search_example'; // string | Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters.
 $limit = 500; // int | How many prompt rows to return. Defaults to the whole set.
 $offset = 0; // int | Row offset the page starts at.
 $status = 'status_example'; // string | Restrict the returned rows to one citation outcome ('cited', 'missing') or scrape-lifecycle state ('processing', 'failed'). Omit for all. Does not affect the header stats.
 $schedule = new \FlowHunt\Model\\FlowHunt\Model\AmICitedPromptSchedule(); // \FlowHunt\Model\AmICitedPromptSchedule | Restrict the returned rows to one scan cadence (e.g. 'daily'). Omit for all cadences.
+$collector = 'collector_example'; // string | Only prompts AmICited Desktop checks ('desktop') or the cloud checks ('cloud'). Omit for both. On prompts-metrics it narrows the rows, not the header stats.
 $article = 'article_example'; // string | Restrict the returned rows to the prompts that have already produced an article ('with') or have not produced one yet ('without'). Omit for both. Does not affect the header stats.
 $intent = 'intent_example'; // string | Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats.
 $prompt_id = array('prompt_id_example'); // string[] | Restrict the returned rows to these prompts (repeat the parameter for several). Omit for every prompt. Does not affect the header stats.
 
 try {
-    $result = $apiInstance->getPromptsMetrics($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $search, $limit, $offset, $status, $schedule, $article, $intent, $prompt_id);
+    $result = $apiInstance->getPromptsMetrics($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $search, $limit, $offset, $status, $schedule, $collector, $article, $intent, $prompt_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AmICitedAnalyticsApi->getPromptsMetrics: ', $e->getMessage(), PHP_EOL;
@@ -1041,14 +1043,15 @@ try {
 | **days** | **int**| Window size ending today (UTC). | [optional] [default to 30] |
 | **start_date** | **\DateTime**| First day of a custom range (UTC). With end_date, overrides days. | [optional] |
 | **end_date** | **\DateTime**| Last day of a custom range, inclusive (UTC). | [optional] |
-| **provider** | **string**| Restrict every figure to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. | [optional] |
+| **provider** | **string**| Any of 1–32 comma-separated provider slugs. | [optional] |
 | **country** | **string**| Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. | [optional] |
-| **tag_id** | **string**| Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | [optional] |
+| **tag_id** | **string**| Any of 1–100 comma-separated tag UUIDs. | [optional] |
 | **search** | **string**| Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters. | [optional] |
 | **limit** | **int**| How many prompt rows to return. Defaults to the whole set. | [optional] [default to 500] |
 | **offset** | **int**| Row offset the page starts at. | [optional] [default to 0] |
 | **status** | **string**| Restrict the returned rows to one citation outcome (&#39;cited&#39;, &#39;missing&#39;) or scrape-lifecycle state (&#39;processing&#39;, &#39;failed&#39;). Omit for all. Does not affect the header stats. | [optional] |
 | **schedule** | [**\FlowHunt\Model\AmICitedPromptSchedule**](../Model/.md)| Restrict the returned rows to one scan cadence (e.g. &#39;daily&#39;). Omit for all cadences. | [optional] |
+| **collector** | **string**| Only prompts AmICited Desktop checks (&#39;desktop&#39;) or the cloud checks (&#39;cloud&#39;). Omit for both. On prompts-metrics it narrows the rows, not the header stats. | [optional] |
 | **article** | **string**| Restrict the returned rows to the prompts that have already produced an article (&#39;with&#39;) or have not produced one yet (&#39;without&#39;). Omit for both. Does not affect the header stats. | [optional] |
 | **intent** | **string**| Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats. | [optional] |
 | **prompt_id** | [**string[]**](../Model/string.md)| Restrict the returned rows to these prompts (repeat the parameter for several). Omit for every prompt. Does not affect the header stats. | [optional] |
@@ -1073,7 +1076,7 @@ try {
 ## `getSetupStatus()`
 
 ```php
-getSetupStatus($workspace_id): \FlowHunt\Model\AmICitedSetupStatusResponse
+getSetupStatus($workspace_id, $domain_id): \FlowHunt\Model\AmICitedSetupStatusResponse
 ```
 
 Get Setup Status
@@ -1103,9 +1106,10 @@ $apiInstance = new FlowHunt\Api\AmICitedAnalyticsApi(
     $config
 );
 $workspace_id = 'workspace_id_example'; // string | Workspace scope
+$domain_id = 'domain_id_example'; // string | Domain to report on; omit before a domain exists
 
 try {
-    $result = $apiInstance->getSetupStatus($workspace_id);
+    $result = $apiInstance->getSetupStatus($workspace_id, $domain_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AmICitedAnalyticsApi->getSetupStatus: ', $e->getMessage(), PHP_EOL;
@@ -1117,6 +1121,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **workspace_id** | **string**| Workspace scope | |
+| **domain_id** | **string**| Domain to report on; omit before a domain exists | [optional] |
 
 ### Return type
 
@@ -1172,9 +1177,9 @@ $domain_id = 'domain_id_example'; // string | AmICited domain to report on
 $days = 30; // int | Window size ending today (UTC).
 $start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day of a custom range (UTC). With end_date, overrides days.
 $end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of a custom range, inclusive (UTC).
-$provider = 'provider_example'; // string | Restrict every figure to the product cards one provider showed: 'chatgpt' or 'GoogleSearch'. Omit for all providers.
+$provider = 'provider_example'; // string | Any of 1–32 comma-separated provider slugs.
 $country = 'country_example'; // string | Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
-$tag_id = 'tag_id_example'; // string | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+$tag_id = 'tag_id_example'; // string | Any of 1–100 comma-separated tag UUIDs.
 $placement = new \FlowHunt\Model\\FlowHunt\Model\ShoppingPlacement(); // \FlowHunt\Model\ShoppingPlacement | 'free' for ChatGPT's product cards and Google's free listings, 'ads' for Google Shopping ads. Omit for both.
 
 try {
@@ -1194,9 +1199,9 @@ try {
 | **days** | **int**| Window size ending today (UTC). | [optional] [default to 30] |
 | **start_date** | **\DateTime**| First day of a custom range (UTC). With end_date, overrides days. | [optional] |
 | **end_date** | **\DateTime**| Last day of a custom range, inclusive (UTC). | [optional] |
-| **provider** | **string**| Restrict every figure to the product cards one provider showed: &#39;chatgpt&#39; or &#39;GoogleSearch&#39;. Omit for all providers. | [optional] |
+| **provider** | **string**| Any of 1–32 comma-separated provider slugs. | [optional] |
 | **country** | **string**| Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. | [optional] |
-| **tag_id** | **string**| Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | [optional] |
+| **tag_id** | **string**| Any of 1–100 comma-separated tag UUIDs. | [optional] |
 | **placement** | [**\FlowHunt\Model\ShoppingPlacement**](../Model/.md)| &#39;free&#39; for ChatGPT&#39;s product cards and Google&#39;s free listings, &#39;ads&#39; for Google Shopping ads. Omit for both. | [optional] |
 
 ### Return type
@@ -1219,12 +1224,12 @@ try {
 ## `getSourceDetail()`
 
 ```php
-getSourceDetail($workspace_id, $domain_id, $host, $days, $start_date, $end_date, $provider, $country): \FlowHunt\Model\AmICitedSourceDetailResponse
+getSourceDetail($workspace_id, $domain_id, $host, $days, $start_date, $end_date, $provider, $country, $tag_id): \FlowHunt\Model\AmICitedSourceDetailResponse
 ```
 
 Get Source Detail
 
-Drill-down for one cited host (the Sources drawer): its top cited pages and the individual AI responses that cited it, each resolved back to the prompt it answered. Optionally scoped to a single provider.
+Drill-down for one cited host (the Sources drawer): its top cited pages and the individual AI responses that cited it, each resolved back to the prompt it answered.
 
 ### Example
 
@@ -1254,11 +1259,12 @@ $host = 'host_example'; // string | Cited host
 $days = 30; // int | Window size ending today (UTC).
 $start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day of a custom range (UTC). With end_date, overrides days.
 $end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of a custom range, inclusive (UTC).
-$provider = 'provider_example'; // string | Restrict the pages/responses to a single AI provider. Omit for all.
+$provider = 'provider_example'; // string | Any of 1–32 comma-separated provider slugs.
 $country = 'country_example'; // string | Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
+$tag_id = 'tag_id_example'; // string | Any of 1–100 comma-separated tag UUIDs.
 
 try {
-    $result = $apiInstance->getSourceDetail($workspace_id, $domain_id, $host, $days, $start_date, $end_date, $provider, $country);
+    $result = $apiInstance->getSourceDetail($workspace_id, $domain_id, $host, $days, $start_date, $end_date, $provider, $country, $tag_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AmICitedAnalyticsApi->getSourceDetail: ', $e->getMessage(), PHP_EOL;
@@ -1275,12 +1281,100 @@ try {
 | **days** | **int**| Window size ending today (UTC). | [optional] [default to 30] |
 | **start_date** | **\DateTime**| First day of a custom range (UTC). With end_date, overrides days. | [optional] |
 | **end_date** | **\DateTime**| Last day of a custom range, inclusive (UTC). | [optional] |
-| **provider** | **string**| Restrict the pages/responses to a single AI provider. Omit for all. | [optional] |
+| **provider** | **string**| Any of 1–32 comma-separated provider slugs. | [optional] |
 | **country** | **string**| Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. | [optional] |
+| **tag_id** | **string**| Any of 1–100 comma-separated tag UUIDs. | [optional] |
 
 ### Return type
 
 [**\FlowHunt\Model\AmICitedSourceDetailResponse**](../Model/AmICitedSourceDetailResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getSourceGroups()`
+
+```php
+getSourceGroups($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $segment, $url_query, $group_by, $limit, $offset): \FlowHunt\Model\AmICitedSourceGroupsResponse
+```
+
+Get Source Groups
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\AmICitedAnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$workspace_id = 'workspace_id_example'; // string | Workspace scope
+$domain_id = 'domain_id_example'; // string | AmICited domain to summarise
+$days = 30; // int | Window size ending today (UTC).
+$start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day of a custom range (UTC). With end_date, overrides days.
+$end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of a custom range, inclusive (UTC).
+$provider = 'provider_example'; // string | Any of 1–32 comma-separated provider slugs.
+$country = 'country_example'; // string | Restrict the rows to a single tracking country.
+$tag_id = 'tag_id_example'; // string | Any of 1–100 comma-separated tag UUIDs.
+$segment = new \FlowHunt\Model\\FlowHunt\Model\CitationSegment(); // \FlowHunt\Model\CitationSegment | Narrow to one slice of the cited sources.
+$url_query = 'url_query_example'; // string | Keep only cited URLs containing this text (case-insensitive).
+$group_by = 'domain'; // string
+$limit = 25; // int | How many groups to return.
+$offset = 0; // int | Row offset the page starts at.
+
+try {
+    $result = $apiInstance->getSourceGroups($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $segment, $url_query, $group_by, $limit, $offset);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedAnalyticsApi->getSourceGroups: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **workspace_id** | **string**| Workspace scope | |
+| **domain_id** | **string**| AmICited domain to summarise | |
+| **days** | **int**| Window size ending today (UTC). | [optional] [default to 30] |
+| **start_date** | **\DateTime**| First day of a custom range (UTC). With end_date, overrides days. | [optional] |
+| **end_date** | **\DateTime**| Last day of a custom range, inclusive (UTC). | [optional] |
+| **provider** | **string**| Any of 1–32 comma-separated provider slugs. | [optional] |
+| **country** | **string**| Restrict the rows to a single tracking country. | [optional] |
+| **tag_id** | **string**| Any of 1–100 comma-separated tag UUIDs. | [optional] |
+| **segment** | [**\FlowHunt\Model\CitationSegment**](../Model/.md)| Narrow to one slice of the cited sources. | [optional] |
+| **url_query** | **string**| Keep only cited URLs containing this text (case-insensitive). | [optional] |
+| **group_by** | **string**|  | [optional] [default to &#39;domain&#39;] |
+| **limit** | **int**| How many groups to return. | [optional] [default to 25] |
+| **offset** | **int**| Row offset the page starts at. | [optional] [default to 0] |
+
+### Return type
+
+[**\FlowHunt\Model\AmICitedSourceGroupsResponse**](../Model/AmICitedSourceGroupsResponse.md)
 
 ### Authorization
 
@@ -1332,9 +1426,9 @@ $domain_id = 'domain_id_example'; // string | AmICited domain to summarise
 $days = 30; // int | Window size ending today (UTC).
 $start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day of a custom range (UTC). With end_date, overrides days.
 $end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of a custom range, inclusive (UTC).
-$provider = 'provider_example'; // string | Restrict the rows to a single AI provider.
+$provider = 'provider_example'; // string | Any of 1–32 comma-separated provider slugs.
 $country = 'country_example'; // string | Restrict the rows to a single tracking country.
-$tag_id = 'tag_id_example'; // string | Restrict the rows to prompts assigned to this tag.
+$tag_id = 'tag_id_example'; // string | Any of 1–100 comma-separated tag UUIDs.
 $segment = new \FlowHunt\Model\\FlowHunt\Model\CitationSegment(); // \FlowHunt\Model\CitationSegment | Narrow to one slice of the cited sources.
 $url_query = 'url_query_example'; // string | Keep only cited URLs containing this text (case-insensitive).
 $page_type = 'page_type_example'; // string | Keep only pages with this page type.
@@ -1360,9 +1454,9 @@ try {
 | **days** | **int**| Window size ending today (UTC). | [optional] [default to 30] |
 | **start_date** | **\DateTime**| First day of a custom range (UTC). With end_date, overrides days. | [optional] |
 | **end_date** | **\DateTime**| Last day of a custom range, inclusive (UTC). | [optional] |
-| **provider** | **string**| Restrict the rows to a single AI provider. | [optional] |
+| **provider** | **string**| Any of 1–32 comma-separated provider slugs. | [optional] |
 | **country** | **string**| Restrict the rows to a single tracking country. | [optional] |
-| **tag_id** | **string**| Restrict the rows to prompts assigned to this tag. | [optional] |
+| **tag_id** | **string**| Any of 1–100 comma-separated tag UUIDs. | [optional] |
 | **segment** | [**\FlowHunt\Model\CitationSegment**](../Model/.md)| Narrow to one slice of the cited sources. | [optional] |
 | **url_query** | **string**| Keep only cited URLs containing this text (case-insensitive). | [optional] |
 | **page_type** | **string**| Keep only pages with this page type. | [optional] |
@@ -1425,9 +1519,9 @@ $domain_id = 'domain_id_example'; // string | AmICited domain to summarise
 $days = 30; // int | Window size ending today (UTC).
 $start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day of a custom range (UTC). With end_date, overrides days.
 $end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of a custom range, inclusive (UTC).
-$provider = 'provider_example'; // string | Restrict every figure to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.
+$provider = 'provider_example'; // string | Any of 1–32 comma-separated provider slugs.
 $country = 'country_example'; // string | Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
-$tag_id = 'tag_id_example'; // string | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+$tag_id = 'tag_id_example'; // string | Any of 1–100 comma-separated tag UUIDs.
 $segment = new \FlowHunt\Model\\FlowHunt\Model\CitationSegment(); // \FlowHunt\Model\CitationSegment | Narrow every figure to one slice of the cited sources: 'offsite' (every host but the tracked domain), a platform ('youtube', 'linkedin', 'reddit', 'facebook', 'medium', 'wikipedia', 'x'), or a source type ('ugc' for every platform, 'edu', 'org', 'other'). Omit for all sources.
 $url_query = 'url_query_example'; // string | Narrow every figure to cited URLs containing this text (case-insensitive).
 
@@ -1448,9 +1542,9 @@ try {
 | **days** | **int**| Window size ending today (UTC). | [optional] [default to 30] |
 | **start_date** | **\DateTime**| First day of a custom range (UTC). With end_date, overrides days. | [optional] |
 | **end_date** | **\DateTime**| Last day of a custom range, inclusive (UTC). | [optional] |
-| **provider** | **string**| Restrict every figure to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. | [optional] |
+| **provider** | **string**| Any of 1–32 comma-separated provider slugs. | [optional] |
 | **country** | **string**| Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. | [optional] |
-| **tag_id** | **string**| Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | [optional] |
+| **tag_id** | **string**| Any of 1–100 comma-separated tag UUIDs. | [optional] |
 | **segment** | [**\FlowHunt\Model\CitationSegment**](../Model/.md)| Narrow every figure to one slice of the cited sources: &#39;offsite&#39; (every host but the tracked domain), a platform (&#39;youtube&#39;, &#39;linkedin&#39;, &#39;reddit&#39;, &#39;facebook&#39;, &#39;medium&#39;, &#39;wikipedia&#39;, &#39;x&#39;), or a source type (&#39;ugc&#39; for every platform, &#39;edu&#39;, &#39;org&#39;, &#39;other&#39;). Omit for all sources. | [optional] |
 | **url_query** | **string**| Narrow every figure to cited URLs containing this text (case-insensitive). | [optional] |
 

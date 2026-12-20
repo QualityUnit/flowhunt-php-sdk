@@ -60,6 +60,7 @@ class AmICitedImportQuoteRequest implements ModelInterface, ArrayAccess, \JsonSe
     protected static $openAPITypes = [
         'integration_id' => 'string',
         'external_account_id' => 'string',
+        'external_account_ids' => 'string[]',
         'external_property' => 'string',
         'lookback_days' => 'int'
     ];
@@ -74,6 +75,7 @@ class AmICitedImportQuoteRequest implements ModelInterface, ArrayAccess, \JsonSe
     protected static $openAPIFormats = [
         'integration_id' => 'uuid',
         'external_account_id' => null,
+        'external_account_ids' => null,
         'external_property' => null,
         'lookback_days' => null
     ];
@@ -86,6 +88,7 @@ class AmICitedImportQuoteRequest implements ModelInterface, ArrayAccess, \JsonSe
     protected static array $openAPINullables = [
         'integration_id' => false,
         'external_account_id' => true,
+        'external_account_ids' => true,
         'external_property' => true,
         'lookback_days' => true
     ];
@@ -178,6 +181,7 @@ class AmICitedImportQuoteRequest implements ModelInterface, ArrayAccess, \JsonSe
     protected static $attributeMap = [
         'integration_id' => 'integration_id',
         'external_account_id' => 'external_account_id',
+        'external_account_ids' => 'external_account_ids',
         'external_property' => 'external_property',
         'lookback_days' => 'lookback_days'
     ];
@@ -190,6 +194,7 @@ class AmICitedImportQuoteRequest implements ModelInterface, ArrayAccess, \JsonSe
     protected static $setters = [
         'integration_id' => 'setIntegrationId',
         'external_account_id' => 'setExternalAccountId',
+        'external_account_ids' => 'setExternalAccountIds',
         'external_property' => 'setExternalProperty',
         'lookback_days' => 'setLookbackDays'
     ];
@@ -202,6 +207,7 @@ class AmICitedImportQuoteRequest implements ModelInterface, ArrayAccess, \JsonSe
     protected static $getters = [
         'integration_id' => 'getIntegrationId',
         'external_account_id' => 'getExternalAccountId',
+        'external_account_ids' => 'getExternalAccountIds',
         'external_property' => 'getExternalProperty',
         'lookback_days' => 'getLookbackDays'
     ];
@@ -265,6 +271,7 @@ class AmICitedImportQuoteRequest implements ModelInterface, ArrayAccess, \JsonSe
     {
         $this->setIfExists('integration_id', $data ?? [], null);
         $this->setIfExists('external_account_id', $data ?? [], null);
+        $this->setIfExists('external_account_ids', $data ?? [], null);
         $this->setIfExists('external_property', $data ?? [], null);
         $this->setIfExists('lookback_days', $data ?? [], null);
     }
@@ -301,6 +308,10 @@ class AmICitedImportQuoteRequest implements ModelInterface, ArrayAccess, \JsonSe
         }
         if (!is_null($this->container['external_account_id']) && (mb_strlen($this->container['external_account_id']) > 255)) {
             $invalidProperties[] = "invalid value for 'external_account_id', the character length must be smaller than or equal to 255.";
+        }
+
+        if (!is_null($this->container['external_account_ids']) && (count($this->container['external_account_ids']) > 25)) {
+            $invalidProperties[] = "invalid value for 'external_account_ids', number of items must be less than or equal to 25.";
         }
 
         if (!is_null($this->container['external_property']) && (mb_strlen($this->container['external_property']) > 2048)) {
@@ -391,6 +402,44 @@ class AmICitedImportQuoteRequest implements ModelInterface, ArrayAccess, \JsonSe
         }
 
         $this->container['external_account_id'] = $external_account_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets external_account_ids
+     *
+     * @return string[]|null
+     */
+    public function getExternalAccountIds()
+    {
+        return $this->container['external_account_ids'];
+    }
+
+    /**
+     * Sets external_account_ids
+     *
+     * @param string[]|null $external_account_ids external_account_ids
+     *
+     * @return self
+     */
+    public function setExternalAccountIds($external_account_ids)
+    {
+        if (is_null($external_account_ids)) {
+            array_push($this->openAPINullablesSetToNull, 'external_account_ids');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('external_account_ids', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($external_account_ids) && (count($external_account_ids) > 25)) {
+            throw new \InvalidArgumentException('invalid value for $external_account_ids when calling AmICitedImportQuoteRequest., number of items must be less than or equal to 25.');
+        }
+        $this->container['external_account_ids'] = $external_account_ids;
 
         return $this;
     }

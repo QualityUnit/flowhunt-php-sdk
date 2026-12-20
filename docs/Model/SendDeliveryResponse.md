@@ -10,6 +10,6 @@ Name | Type | Description | Notes
 **status** | **string** |  |
 **skip_reason** | **string** |  | [optional]
 **error** | **string** |  | [optional]
-**sent_at** | **\DateTime** |  | [optional]
+**sent_at** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

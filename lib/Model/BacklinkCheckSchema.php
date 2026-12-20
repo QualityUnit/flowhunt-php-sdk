@@ -58,7 +58,7 @@ class BacklinkCheckSchema implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var string[]
       */
     protected static $openAPITypes = [
-        'checked_at' => '\DateTime',
+        'checked_at' => 'string',
         'status' => 'string',
         'fetch_method' => 'string',
         'transition' => 'string',
@@ -81,7 +81,7 @@ class BacklinkCheckSchema implements ModelInterface, ArrayAccess, \JsonSerializa
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'checked_at' => 'date-time',
+        'checked_at' => null,
         'status' => null,
         'fetch_method' => null,
         'transition' => null,
@@ -386,7 +386,7 @@ class BacklinkCheckSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets checked_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCheckedAt()
     {
@@ -396,7 +396,7 @@ class BacklinkCheckSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets checked_at
      *
-     * @param \DateTime $checked_at checked_at
+     * @param string $checked_at checked_at
      *
      * @return self
      */

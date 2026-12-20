@@ -60,8 +60,8 @@ class AmICitedFanOutHistoryQueryItem implements ModelInterface, ArrayAccess, \Js
     protected static $openAPITypes = [
         'query_text' => 'string',
         'providers' => 'string[]',
-        'first_seen' => '\DateTime',
-        'last_seen' => '\DateTime',
+        'first_seen' => 'string',
+        'last_seen' => 'string',
         'observations' => 'int',
         'days_seen' => 'int',
         'presence' => 'bool[]',
@@ -78,8 +78,8 @@ class AmICitedFanOutHistoryQueryItem implements ModelInterface, ArrayAccess, \Js
     protected static $openAPIFormats = [
         'query_text' => null,
         'providers' => null,
-        'first_seen' => 'date-time',
-        'last_seen' => 'date-time',
+        'first_seen' => null,
+        'last_seen' => null,
         'observations' => null,
         'days_seen' => null,
         'presence' => null,
@@ -414,7 +414,7 @@ class AmICitedFanOutHistoryQueryItem implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets first_seen
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getFirstSeen()
     {
@@ -424,7 +424,7 @@ class AmICitedFanOutHistoryQueryItem implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets first_seen
      *
-     * @param \DateTime|null $first_seen first_seen
+     * @param string|null $first_seen first_seen
      *
      * @return self
      */
@@ -448,7 +448,7 @@ class AmICitedFanOutHistoryQueryItem implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets last_seen
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastSeen()
     {
@@ -458,7 +458,7 @@ class AmICitedFanOutHistoryQueryItem implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets last_seen
      *
-     * @param \DateTime|null $last_seen last_seen
+     * @param string|null $last_seen last_seen
      *
      * @return self
      */

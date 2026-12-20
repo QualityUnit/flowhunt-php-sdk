@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **label** | **string** |  |
+**domain** | **string** |  | [optional]
 **is_you** | **bool** |  |
 **data** | **float[]** |  |
 

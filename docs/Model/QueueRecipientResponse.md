@@ -9,6 +9,6 @@ Name | Type | Description | Notes
 **name** | **string** |  | [optional]
 **pending_count** | **int** |  | [optional] [default to 0]
 **frequency** | **string** |  | [optional]
-**next_send_at** | **\DateTime** |  | [optional]
+**next_send_at** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

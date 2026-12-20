@@ -66,7 +66,7 @@ class AmICitedInboxEntryResponse implements ModelInterface, ArrayAccess, \JsonSe
         'title' => 'string',
         'body' => 'string',
         'deep_link' => 'string',
-        'created_at' => '\DateTime'
+        'created_at' => 'string'
     ];
 
     /**
@@ -85,7 +85,7 @@ class AmICitedInboxEntryResponse implements ModelInterface, ArrayAccess, \JsonSe
         'title' => null,
         'body' => null,
         'deep_link' => null,
-        'created_at' => 'date-time'
+        'created_at' => null
     ];
 
     /**
@@ -596,7 +596,7 @@ class AmICitedInboxEntryResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -606,7 +606,7 @@ class AmICitedInboxEntryResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */

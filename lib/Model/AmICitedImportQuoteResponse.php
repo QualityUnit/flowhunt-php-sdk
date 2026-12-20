@@ -71,7 +71,7 @@ class AmICitedImportQuoteResponse implements ModelInterface, ArrayAccess, \JsonS
         'credit_billing_basis' => 'string',
         'max_rows_per_run' => 'int',
         'estimated_runs' => 'int',
-        'expires_at' => '\DateTime'
+        'expires_at' => 'string'
     ];
 
     /**
@@ -95,7 +95,7 @@ class AmICitedImportQuoteResponse implements ModelInterface, ArrayAccess, \JsonS
         'credit_billing_basis' => null,
         'max_rows_per_run' => null,
         'estimated_runs' => null,
-        'expires_at' => 'date-time'
+        'expires_at' => null
     ];
 
     /**
@@ -833,7 +833,7 @@ class AmICitedImportQuoteResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets expires_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getExpiresAt()
     {
@@ -843,7 +843,7 @@ class AmICitedImportQuoteResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets expires_at
      *
-     * @param \DateTime $expires_at expires_at
+     * @param string $expires_at expires_at
      *
      * @return self
      */

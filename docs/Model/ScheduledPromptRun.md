@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **scheduled_prompt_name** | **string** |  |
 **domain_id** | **string** |  |
 **trigger** | [**\FlowHunt\Model\RunTrigger**](RunTrigger.md) |  |
-**scheduled_for** | **\DateTime** |  |
+**scheduled_for** | **string** |  |
 **status** | [**\FlowHunt\Model\RunStatus**](RunStatus.md) |  |
 **outcome** | [**\FlowHunt\Model\RunOutcome**](RunOutcome.md) |  |
 **prompt_version** | **int** |  |
@@ -23,8 +23,8 @@ Name | Type | Description | Notes
 **summary** | **string** |  |
 **error** | **string** |  |
 **triggered_by_user_id** | **string** |  |
-**started_at** | **\DateTime** |  |
-**finished_at** | **\DateTime** |  |
-**created_at** | **\DateTime** |  |
+**started_at** | **string** |  |
+**finished_at** | **string** |  |
+**created_at** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

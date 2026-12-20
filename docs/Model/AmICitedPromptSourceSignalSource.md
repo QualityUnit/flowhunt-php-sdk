@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **providers** | **string[]** |  |
 **citations** | **int** |  |
 **avg_position** | **float** |  | [optional]
-**measured_at** | **\DateTime** |  | [optional]
+**measured_at** | **string** |  | [optional]
 **analysis_language** | **string** |  | [optional]
 **analysis_method** | **string** |  | [optional]
 **text_analysis_eligible_word_count** | **int** |  | [optional]

@@ -12,9 +12,9 @@ Name | Type | Description | Notes
 **send_hour_utc** | **int** |  |
 **recipient_user_ids** | **string[]** |  |
 **enabled** | **bool** |  |
-**last_sent_at** | **\DateTime** |  | [optional]
+**last_sent_at** | **string** |  | [optional]
 **created_by** | **string** |  | [optional]
-**created_at** | **\DateTime** |  |
-**updated_at** | **\DateTime** |  |
+**created_at** | **string** |  |
+**updated_at** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

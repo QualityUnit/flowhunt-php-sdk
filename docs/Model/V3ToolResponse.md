@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **tool_description** | **string** | Tool description for AI agents |
 **display_name** | **string** | Display name for UI |
 **category** | **string** | Tool category (e.g., &#39;data_processing&#39;, &#39;airtable&#39;) |
+**subcategory** | **string** |  | [optional]
 **icon** | **string** | Icon identifier |
 **beta** | **bool** | Whether this tool is in beta | [optional] [default to false]
 **available_plans** | **string[]** | List of subscription plans this tool is available on | [optional]

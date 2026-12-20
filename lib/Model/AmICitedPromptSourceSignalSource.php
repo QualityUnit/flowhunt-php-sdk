@@ -66,7 +66,7 @@ class AmICitedPromptSourceSignalSource implements ModelInterface, ArrayAccess, \
         'providers' => 'string[]',
         'citations' => 'int',
         'avg_position' => 'float',
-        'measured_at' => '\DateTime',
+        'measured_at' => 'string',
         'analysis_language' => 'string',
         'analysis_method' => 'string',
         'text_analysis_eligible_word_count' => 'int',
@@ -89,7 +89,7 @@ class AmICitedPromptSourceSignalSource implements ModelInterface, ArrayAccess, \
         'providers' => null,
         'citations' => null,
         'avg_position' => null,
-        'measured_at' => 'date-time',
+        'measured_at' => null,
         'analysis_language' => null,
         'analysis_method' => null,
         'text_analysis_eligible_word_count' => null,
@@ -619,7 +619,7 @@ class AmICitedPromptSourceSignalSource implements ModelInterface, ArrayAccess, \
     /**
      * Gets measured_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getMeasuredAt()
     {
@@ -629,7 +629,7 @@ class AmICitedPromptSourceSignalSource implements ModelInterface, ArrayAccess, \
     /**
      * Sets measured_at
      *
-     * @param \DateTime|null $measured_at measured_at
+     * @param string|null $measured_at measured_at
      *
      * @return self
      */

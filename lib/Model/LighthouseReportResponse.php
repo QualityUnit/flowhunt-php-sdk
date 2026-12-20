@@ -64,9 +64,9 @@ class LighthouseReportResponse implements ModelInterface, ArrayAccess, \JsonSeri
         'run_id' => 'string',
         'strategy' => 'string',
         'status' => 'string',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime',
-        'expires_at' => '\DateTime',
+        'created_at' => 'string',
+        'updated_at' => 'string',
+        'expires_at' => 'string',
         'urls_available' => 'int',
         'directories_available' => 'int',
         'directories_sampled' => 'int',
@@ -74,7 +74,7 @@ class LighthouseReportResponse implements ModelInterface, ArrayAccess, \JsonSeri
         'urls_completed' => 'int',
         'urls_failed' => 'int',
         'error' => 'string',
-        'archived_at' => '\DateTime',
+        'archived_at' => 'string',
         'archive_error' => 'string',
         'pages' => '\FlowHunt\Model\LighthousePageReport[]'
     ];
@@ -93,9 +93,9 @@ class LighthouseReportResponse implements ModelInterface, ArrayAccess, \JsonSeri
         'run_id' => 'uuid',
         'strategy' => null,
         'status' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time',
-        'expires_at' => 'date-time',
+        'created_at' => null,
+        'updated_at' => null,
+        'expires_at' => null,
         'urls_available' => null,
         'directories_available' => null,
         'directories_sampled' => null,
@@ -103,7 +103,7 @@ class LighthouseReportResponse implements ModelInterface, ArrayAccess, \JsonSeri
         'urls_completed' => null,
         'urls_failed' => null,
         'error' => null,
-        'archived_at' => 'date-time',
+        'archived_at' => null,
         'archive_error' => null,
         'pages' => null
     ];
@@ -739,7 +739,7 @@ class LighthouseReportResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -749,7 +749,7 @@ class LighthouseReportResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -766,7 +766,7 @@ class LighthouseReportResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -776,7 +776,7 @@ class LighthouseReportResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */
@@ -793,7 +793,7 @@ class LighthouseReportResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets expires_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getExpiresAt()
     {
@@ -803,7 +803,7 @@ class LighthouseReportResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets expires_at
      *
-     * @param \DateTime $expires_at expires_at
+     * @param string $expires_at expires_at
      *
      * @return self
      */
@@ -1016,7 +1016,7 @@ class LighthouseReportResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets archived_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getArchivedAt()
     {
@@ -1026,7 +1026,7 @@ class LighthouseReportResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets archived_at
      *
-     * @param \DateTime|null $archived_at archived_at
+     * @param string|null $archived_at archived_at
      *
      * @return self
      */

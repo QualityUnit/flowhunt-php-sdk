@@ -64,7 +64,7 @@ class WorkspaceQueueSummaryResponse implements ModelInterface, ArrayAccess, \Jso
         'owner_name' => 'string',
         'pending_count' => 'int',
         'unsubscribed' => 'bool',
-        'earliest_next_send_at' => '\DateTime',
+        'earliest_next_send_at' => 'string',
         'queued_items' => '\FlowHunt\Model\QueuedItemResponse[]'
     ];
 
@@ -82,7 +82,7 @@ class WorkspaceQueueSummaryResponse implements ModelInterface, ArrayAccess, \Jso
         'owner_name' => null,
         'pending_count' => null,
         'unsubscribed' => null,
-        'earliest_next_send_at' => 'date-time',
+        'earliest_next_send_at' => null,
         'queued_items' => null
     ];
 
@@ -524,7 +524,7 @@ class WorkspaceQueueSummaryResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets earliest_next_send_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getEarliestNextSendAt()
     {
@@ -534,7 +534,7 @@ class WorkspaceQueueSummaryResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets earliest_next_send_at
      *
-     * @param \DateTime|null $earliest_next_send_at earliest_next_send_at
+     * @param string|null $earliest_next_send_at earliest_next_send_at
      *
      * @return self
      */

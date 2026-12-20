@@ -125,6 +125,15 @@ class V3ToolResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "subcategory"
+     */
+    public function testPropertySubcategory()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "icon"
      */
     public function testPropertyIcon()

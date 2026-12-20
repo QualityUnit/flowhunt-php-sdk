@@ -18,9 +18,9 @@ Name | Type | Description | Notes
 **history_start** | **\DateTime** |  |
 **history_end** | **\DateTime** |  |
 **channel_count** | **int** |  | [optional] [default to 0]
-**created_at** | **\DateTime** |  |
-**last_trained_at** | **\DateTime** |  | [optional]
-**updated_at** | **\DateTime** |  |
+**created_at** | **string** |  |
+**last_trained_at** | **string** |  | [optional]
+**updated_at** | **string** |  |
 **channel_mapping** | [**\FlowHunt\Model\MmmChannelMapping[]**](MmmChannelMapping.md) |  |
 **readiness** | [**\FlowHunt\Model\MmmReadinessResponse**](MmmReadinessResponse.md) |  |
 **current_version** | [**\FlowHunt\Model\MmmModelVersionResponse**](MmmModelVersionResponse.md) |  |

@@ -62,6 +62,7 @@ class AmICitedSentimentBrand implements ModelInterface, ArrayAccess, \JsonSerial
         'normalized' => 'string',
         'domain' => 'string',
         'is_you' => 'bool',
+        'is_competitor' => 'bool',
         'mentions' => 'int',
         'share' => 'float',
         'scored' => 'int',
@@ -86,6 +87,7 @@ class AmICitedSentimentBrand implements ModelInterface, ArrayAccess, \JsonSerial
         'normalized' => null,
         'domain' => null,
         'is_you' => null,
+        'is_competitor' => null,
         'mentions' => null,
         'share' => null,
         'scored' => null,
@@ -108,6 +110,7 @@ class AmICitedSentimentBrand implements ModelInterface, ArrayAccess, \JsonSerial
         'normalized' => false,
         'domain' => true,
         'is_you' => false,
+        'is_competitor' => false,
         'mentions' => false,
         'share' => false,
         'scored' => false,
@@ -210,6 +213,7 @@ class AmICitedSentimentBrand implements ModelInterface, ArrayAccess, \JsonSerial
         'normalized' => 'normalized',
         'domain' => 'domain',
         'is_you' => 'is_you',
+        'is_competitor' => 'is_competitor',
         'mentions' => 'mentions',
         'share' => 'share',
         'scored' => 'scored',
@@ -232,6 +236,7 @@ class AmICitedSentimentBrand implements ModelInterface, ArrayAccess, \JsonSerial
         'normalized' => 'setNormalized',
         'domain' => 'setDomain',
         'is_you' => 'setIsYou',
+        'is_competitor' => 'setIsCompetitor',
         'mentions' => 'setMentions',
         'share' => 'setShare',
         'scored' => 'setScored',
@@ -254,6 +259,7 @@ class AmICitedSentimentBrand implements ModelInterface, ArrayAccess, \JsonSerial
         'normalized' => 'getNormalized',
         'domain' => 'getDomain',
         'is_you' => 'getIsYou',
+        'is_competitor' => 'getIsCompetitor',
         'mentions' => 'getMentions',
         'share' => 'getShare',
         'scored' => 'getScored',
@@ -327,6 +333,7 @@ class AmICitedSentimentBrand implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('normalized', $data ?? [], null);
         $this->setIfExists('domain', $data ?? [], null);
         $this->setIfExists('is_you', $data ?? [], null);
+        $this->setIfExists('is_competitor', $data ?? [], false);
         $this->setIfExists('mentions', $data ?? [], null);
         $this->setIfExists('share', $data ?? [], null);
         $this->setIfExists('scored', $data ?? [], null);
@@ -519,6 +526,33 @@ class AmICitedSentimentBrand implements ModelInterface, ArrayAccess, \JsonSerial
             throw new \InvalidArgumentException('non-nullable is_you cannot be null');
         }
         $this->container['is_you'] = $is_you;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_competitor
+     *
+     * @return bool|null
+     */
+    public function getIsCompetitor()
+    {
+        return $this->container['is_competitor'];
+    }
+
+    /**
+     * Sets is_competitor
+     *
+     * @param bool|null $is_competitor is_competitor
+     *
+     * @return self
+     */
+    public function setIsCompetitor($is_competitor)
+    {
+        if (is_null($is_competitor)) {
+            throw new \InvalidArgumentException('non-nullable is_competitor cannot be null');
+        }
+        $this->container['is_competitor'] = $is_competitor;
 
         return $this;
     }

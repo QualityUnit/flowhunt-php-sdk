@@ -140,6 +140,9 @@ class AmICitedLinkBuildingApi
         'previewUrl' => [
             'application/json',
         ],
+        'refreshPageSuggestions' => [
+            'application/json',
+        ],
         'removeAll' => [
             'application/json',
         ],
@@ -1530,7 +1533,7 @@ class AmICitedLinkBuildingApi
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\LinkSuggestionSchema|\FlowHunt\Model\HTTPValidationError
+     * @return \FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema|\FlowHunt\Model\HTTPValidationError
      */
     public function disableSuggestion($domain_id, $suggestion_id, $workspace_id, string $contentType = self::contentTypes['disableSuggestion'][0])
     {
@@ -1550,7 +1553,7 @@ class AmICitedLinkBuildingApi
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\LinkSuggestionSchema|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
     public function disableSuggestionWithHttpInfo($domain_id, $suggestion_id, $workspace_id, string $contentType = self::contentTypes['disableSuggestion'][0])
     {
@@ -1582,7 +1585,7 @@ class AmICitedLinkBuildingApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\LinkSuggestionSchema',
+                        '\FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema',
                         $request,
                         $response,
                     );
@@ -1610,7 +1613,7 @@ class AmICitedLinkBuildingApi
             }
 
             return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\LinkSuggestionSchema',
+                '\FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema',
                 $request,
                 $response,
             );
@@ -1619,7 +1622,7 @@ class AmICitedLinkBuildingApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\FlowHunt\Model\LinkSuggestionSchema',
+                        '\FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1677,7 +1680,7 @@ class AmICitedLinkBuildingApi
      */
     public function disableSuggestionAsyncWithHttpInfo($domain_id, $suggestion_id, $workspace_id, string $contentType = self::contentTypes['disableSuggestion'][0])
     {
-        $returnType = '\FlowHunt\Model\LinkSuggestionSchema';
+        $returnType = '\FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema';
         $request = $this->disableSuggestionRequest($domain_id, $suggestion_id, $workspace_id, $contentType);
 
         return $this->client
@@ -1862,7 +1865,7 @@ class AmICitedLinkBuildingApi
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\LinkSuggestionSchema|\FlowHunt\Model\HTTPValidationError
+     * @return \FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema|\FlowHunt\Model\HTTPValidationError
      */
     public function enableSuggestion($domain_id, $suggestion_id, $workspace_id, string $contentType = self::contentTypes['enableSuggestion'][0])
     {
@@ -1882,7 +1885,7 @@ class AmICitedLinkBuildingApi
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\LinkSuggestionSchema|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
     public function enableSuggestionWithHttpInfo($domain_id, $suggestion_id, $workspace_id, string $contentType = self::contentTypes['enableSuggestion'][0])
     {
@@ -1914,7 +1917,7 @@ class AmICitedLinkBuildingApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\LinkSuggestionSchema',
+                        '\FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema',
                         $request,
                         $response,
                     );
@@ -1942,7 +1945,7 @@ class AmICitedLinkBuildingApi
             }
 
             return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\LinkSuggestionSchema',
+                '\FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema',
                 $request,
                 $response,
             );
@@ -1951,7 +1954,7 @@ class AmICitedLinkBuildingApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\FlowHunt\Model\LinkSuggestionSchema',
+                        '\FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2009,7 +2012,7 @@ class AmICitedLinkBuildingApi
      */
     public function enableSuggestionAsyncWithHttpInfo($domain_id, $suggestion_id, $workspace_id, string $contentType = self::contentTypes['enableSuggestion'][0])
     {
-        $returnType = '\FlowHunt\Model\LinkSuggestionSchema';
+        $returnType = '\FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema';
         $request = $this->enableSuggestionRequest($domain_id, $suggestion_id, $workspace_id, $contentType);
 
         return $this->client
@@ -2191,6 +2194,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id workspace_id (required)
      * @param  string[]|null $filter filter (optional)
      * @param  string|null $rule_id rule_id (optional)
+     * @param  \FlowHunt\Model\LinkPlacementSort|null $sort sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $page page (optional, default to 1)
      * @param  int|null $page_size page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportPlacements'] to see the possible values for this operation
@@ -2199,9 +2204,9 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\LinkPlacementListResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function exportPlacements($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportPlacements'][0])
+    public function exportPlacements($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportPlacements'][0])
     {
-        list($response) = $this->exportPlacementsWithHttpInfo($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size, $contentType);
+        list($response) = $this->exportPlacementsWithHttpInfo($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size, $contentType);
         return $response;
     }
 
@@ -2214,6 +2219,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id (required)
      * @param  string[]|null $filter (optional)
      * @param  string|null $rule_id (optional)
+     * @param  \FlowHunt\Model\LinkPlacementSort|null $sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order (optional)
      * @param  int|null $page (optional, default to 1)
      * @param  int|null $page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportPlacements'] to see the possible values for this operation
@@ -2222,9 +2229,9 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\LinkPlacementListResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function exportPlacementsWithHttpInfo($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportPlacements'][0])
+    public function exportPlacementsWithHttpInfo($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportPlacements'][0])
     {
-        $request = $this->exportPlacementsRequest($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size, $contentType);
+        $request = $this->exportPlacementsRequest($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2318,6 +2325,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id (required)
      * @param  string[]|null $filter (optional)
      * @param  string|null $rule_id (optional)
+     * @param  \FlowHunt\Model\LinkPlacementSort|null $sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order (optional)
      * @param  int|null $page (optional, default to 1)
      * @param  int|null $page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportPlacements'] to see the possible values for this operation
@@ -2325,9 +2334,9 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function exportPlacementsAsync($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportPlacements'][0])
+    public function exportPlacementsAsync($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportPlacements'][0])
     {
-        return $this->exportPlacementsAsyncWithHttpInfo($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size, $contentType)
+        return $this->exportPlacementsAsyncWithHttpInfo($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2344,6 +2353,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id (required)
      * @param  string[]|null $filter (optional)
      * @param  string|null $rule_id (optional)
+     * @param  \FlowHunt\Model\LinkPlacementSort|null $sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order (optional)
      * @param  int|null $page (optional, default to 1)
      * @param  int|null $page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportPlacements'] to see the possible values for this operation
@@ -2351,10 +2362,10 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function exportPlacementsAsyncWithHttpInfo($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportPlacements'][0])
+    public function exportPlacementsAsyncWithHttpInfo($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportPlacements'][0])
     {
         $returnType = '\FlowHunt\Model\LinkPlacementListResponse';
-        $request = $this->exportPlacementsRequest($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size, $contentType);
+        $request = $this->exportPlacementsRequest($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2399,6 +2410,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id (required)
      * @param  string[]|null $filter (optional)
      * @param  string|null $rule_id (optional)
+     * @param  \FlowHunt\Model\LinkPlacementSort|null $sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order (optional)
      * @param  int|null $page (optional, default to 1)
      * @param  int|null $page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportPlacements'] to see the possible values for this operation
@@ -2406,7 +2419,7 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function exportPlacementsRequest($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportPlacements'][0])
+    public function exportPlacementsRequest($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportPlacements'][0])
     {
 
         // verify the required parameter 'domain_id' is set
@@ -2427,6 +2440,8 @@ class AmICitedLinkBuildingApi
             throw new \InvalidArgumentException('invalid value for "$filter" when calling AmICitedLinkBuildingApi.exportPlacements, number of items must be less than or equal to 500.');
         }
         
+
+
 
         if ($page !== null && $page < 1) {
             throw new \InvalidArgumentException('invalid value for "$page" when calling AmICitedLinkBuildingApi.exportPlacements, must be bigger than or equal to 1.');
@@ -2470,6 +2485,24 @@ class AmICitedLinkBuildingApi
             $rule_id,
             'rule_id', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort,
+            'sort', // param base name
+            'LinkPlacementSort', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort_order,
+            'sort_order', // param base name
+            'LinkRuleSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -3403,6 +3436,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id workspace_id (required)
      * @param  string[]|null $filter filter (optional)
      * @param  string|null $rule_id rule_id (optional)
+     * @param  \FlowHunt\Model\LinkSuggestionSort|null $sort sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $page page (optional, default to 1)
      * @param  int|null $page_size page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportSuggestions'] to see the possible values for this operation
@@ -3411,9 +3446,9 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\LinkSuggestionListResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function exportSuggestions($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportSuggestions'][0])
+    public function exportSuggestions($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportSuggestions'][0])
     {
-        list($response) = $this->exportSuggestionsWithHttpInfo($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size, $contentType);
+        list($response) = $this->exportSuggestionsWithHttpInfo($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size, $contentType);
         return $response;
     }
 
@@ -3426,6 +3461,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id (required)
      * @param  string[]|null $filter (optional)
      * @param  string|null $rule_id (optional)
+     * @param  \FlowHunt\Model\LinkSuggestionSort|null $sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order (optional)
      * @param  int|null $page (optional, default to 1)
      * @param  int|null $page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportSuggestions'] to see the possible values for this operation
@@ -3434,9 +3471,9 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\LinkSuggestionListResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function exportSuggestionsWithHttpInfo($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportSuggestions'][0])
+    public function exportSuggestionsWithHttpInfo($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportSuggestions'][0])
     {
-        $request = $this->exportSuggestionsRequest($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size, $contentType);
+        $request = $this->exportSuggestionsRequest($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3530,6 +3567,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id (required)
      * @param  string[]|null $filter (optional)
      * @param  string|null $rule_id (optional)
+     * @param  \FlowHunt\Model\LinkSuggestionSort|null $sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order (optional)
      * @param  int|null $page (optional, default to 1)
      * @param  int|null $page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportSuggestions'] to see the possible values for this operation
@@ -3537,9 +3576,9 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function exportSuggestionsAsync($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportSuggestions'][0])
+    public function exportSuggestionsAsync($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportSuggestions'][0])
     {
-        return $this->exportSuggestionsAsyncWithHttpInfo($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size, $contentType)
+        return $this->exportSuggestionsAsyncWithHttpInfo($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3556,6 +3595,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id (required)
      * @param  string[]|null $filter (optional)
      * @param  string|null $rule_id (optional)
+     * @param  \FlowHunt\Model\LinkSuggestionSort|null $sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order (optional)
      * @param  int|null $page (optional, default to 1)
      * @param  int|null $page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportSuggestions'] to see the possible values for this operation
@@ -3563,10 +3604,10 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function exportSuggestionsAsyncWithHttpInfo($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportSuggestions'][0])
+    public function exportSuggestionsAsyncWithHttpInfo($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportSuggestions'][0])
     {
         $returnType = '\FlowHunt\Model\LinkSuggestionListResponse';
-        $request = $this->exportSuggestionsRequest($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size, $contentType);
+        $request = $this->exportSuggestionsRequest($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3611,6 +3652,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id (required)
      * @param  string[]|null $filter (optional)
      * @param  string|null $rule_id (optional)
+     * @param  \FlowHunt\Model\LinkSuggestionSort|null $sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order (optional)
      * @param  int|null $page (optional, default to 1)
      * @param  int|null $page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['exportSuggestions'] to see the possible values for this operation
@@ -3618,7 +3661,7 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function exportSuggestionsRequest($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportSuggestions'][0])
+    public function exportSuggestionsRequest($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['exportSuggestions'][0])
     {
 
         // verify the required parameter 'domain_id' is set
@@ -3639,6 +3682,8 @@ class AmICitedLinkBuildingApi
             throw new \InvalidArgumentException('invalid value for "$filter" when calling AmICitedLinkBuildingApi.exportSuggestions, number of items must be less than or equal to 500.');
         }
         
+
+
 
         if ($page !== null && $page < 1) {
             throw new \InvalidArgumentException('invalid value for "$page" when calling AmICitedLinkBuildingApi.exportSuggestions, must be bigger than or equal to 1.');
@@ -3682,6 +3727,24 @@ class AmICitedLinkBuildingApi
             $rule_id,
             'rule_id', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort,
+            'sort', // param base name
+            'LinkSuggestionSort', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort_order,
+            'sort_order', // param base name
+            'LinkRuleSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -5053,7 +5116,7 @@ class AmICitedLinkBuildingApi
      *
      * @param  string $domain_id domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
-     * @param  string $file file (required)
+     * @param  \SplFileObject $file file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importRulesCsv'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -5073,7 +5136,7 @@ class AmICitedLinkBuildingApi
      *
      * @param  string $domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importRulesCsv'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -5174,7 +5237,7 @@ class AmICitedLinkBuildingApi
      *
      * @param  string $domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importRulesCsv'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -5197,7 +5260,7 @@ class AmICitedLinkBuildingApi
      *
      * @param  string $domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importRulesCsv'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -5249,7 +5312,7 @@ class AmICitedLinkBuildingApi
      *
      * @param  string $domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importRulesCsv'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -5701,6 +5764,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id workspace_id (required)
      * @param  string[]|null $filter filter (optional)
      * @param  string|null $rule_id rule_id (optional)
+     * @param  \FlowHunt\Model\LinkPlacementSort|null $sort sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $page page (optional, default to 1)
      * @param  int|null $page_size page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPlacements'] to see the possible values for this operation
@@ -5709,9 +5774,9 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\LinkPlacementListResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function listPlacements($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listPlacements'][0])
+    public function listPlacements($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listPlacements'][0])
     {
-        list($response) = $this->listPlacementsWithHttpInfo($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size, $contentType);
+        list($response) = $this->listPlacementsWithHttpInfo($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size, $contentType);
         return $response;
     }
 
@@ -5724,6 +5789,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id (required)
      * @param  string[]|null $filter (optional)
      * @param  string|null $rule_id (optional)
+     * @param  \FlowHunt\Model\LinkPlacementSort|null $sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order (optional)
      * @param  int|null $page (optional, default to 1)
      * @param  int|null $page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPlacements'] to see the possible values for this operation
@@ -5732,9 +5799,9 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\LinkPlacementListResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listPlacementsWithHttpInfo($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listPlacements'][0])
+    public function listPlacementsWithHttpInfo($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listPlacements'][0])
     {
-        $request = $this->listPlacementsRequest($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size, $contentType);
+        $request = $this->listPlacementsRequest($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5828,6 +5895,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id (required)
      * @param  string[]|null $filter (optional)
      * @param  string|null $rule_id (optional)
+     * @param  \FlowHunt\Model\LinkPlacementSort|null $sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order (optional)
      * @param  int|null $page (optional, default to 1)
      * @param  int|null $page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPlacements'] to see the possible values for this operation
@@ -5835,9 +5904,9 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listPlacementsAsync($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listPlacements'][0])
+    public function listPlacementsAsync($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listPlacements'][0])
     {
-        return $this->listPlacementsAsyncWithHttpInfo($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size, $contentType)
+        return $this->listPlacementsAsyncWithHttpInfo($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5854,6 +5923,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id (required)
      * @param  string[]|null $filter (optional)
      * @param  string|null $rule_id (optional)
+     * @param  \FlowHunt\Model\LinkPlacementSort|null $sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order (optional)
      * @param  int|null $page (optional, default to 1)
      * @param  int|null $page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPlacements'] to see the possible values for this operation
@@ -5861,10 +5932,10 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listPlacementsAsyncWithHttpInfo($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listPlacements'][0])
+    public function listPlacementsAsyncWithHttpInfo($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listPlacements'][0])
     {
         $returnType = '\FlowHunt\Model\LinkPlacementListResponse';
-        $request = $this->listPlacementsRequest($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size, $contentType);
+        $request = $this->listPlacementsRequest($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5909,6 +5980,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id (required)
      * @param  string[]|null $filter (optional)
      * @param  string|null $rule_id (optional)
+     * @param  \FlowHunt\Model\LinkPlacementSort|null $sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order (optional)
      * @param  int|null $page (optional, default to 1)
      * @param  int|null $page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPlacements'] to see the possible values for this operation
@@ -5916,7 +5989,7 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listPlacementsRequest($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listPlacements'][0])
+    public function listPlacementsRequest($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listPlacements'][0])
     {
 
         // verify the required parameter 'domain_id' is set
@@ -5937,6 +6010,8 @@ class AmICitedLinkBuildingApi
             throw new \InvalidArgumentException('invalid value for "$filter" when calling AmICitedLinkBuildingApi.listPlacements, number of items must be less than or equal to 500.');
         }
         
+
+
 
         if ($page !== null && $page < 1) {
             throw new \InvalidArgumentException('invalid value for "$page" when calling AmICitedLinkBuildingApi.listPlacements, must be bigger than or equal to 1.');
@@ -5980,6 +6055,24 @@ class AmICitedLinkBuildingApi
             $rule_id,
             'rule_id', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort,
+            'sort', // param base name
+            'LinkPlacementSort', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort_order,
+            'sort_order', // param base name
+            'LinkRuleSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -6913,6 +7006,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id workspace_id (required)
      * @param  string[]|null $filter filter (optional)
      * @param  string|null $rule_id rule_id (optional)
+     * @param  \FlowHunt\Model\LinkSuggestionSort|null $sort sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $page page (optional, default to 1)
      * @param  int|null $page_size page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSuggestions'] to see the possible values for this operation
@@ -6921,9 +7016,9 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\LinkSuggestionListResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function listSuggestions($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listSuggestions'][0])
+    public function listSuggestions($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listSuggestions'][0])
     {
-        list($response) = $this->listSuggestionsWithHttpInfo($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size, $contentType);
+        list($response) = $this->listSuggestionsWithHttpInfo($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size, $contentType);
         return $response;
     }
 
@@ -6936,6 +7031,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id (required)
      * @param  string[]|null $filter (optional)
      * @param  string|null $rule_id (optional)
+     * @param  \FlowHunt\Model\LinkSuggestionSort|null $sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order (optional)
      * @param  int|null $page (optional, default to 1)
      * @param  int|null $page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSuggestions'] to see the possible values for this operation
@@ -6944,9 +7041,9 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\LinkSuggestionListResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listSuggestionsWithHttpInfo($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listSuggestions'][0])
+    public function listSuggestionsWithHttpInfo($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listSuggestions'][0])
     {
-        $request = $this->listSuggestionsRequest($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size, $contentType);
+        $request = $this->listSuggestionsRequest($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7040,6 +7137,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id (required)
      * @param  string[]|null $filter (optional)
      * @param  string|null $rule_id (optional)
+     * @param  \FlowHunt\Model\LinkSuggestionSort|null $sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order (optional)
      * @param  int|null $page (optional, default to 1)
      * @param  int|null $page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSuggestions'] to see the possible values for this operation
@@ -7047,9 +7146,9 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSuggestionsAsync($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listSuggestions'][0])
+    public function listSuggestionsAsync($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listSuggestions'][0])
     {
-        return $this->listSuggestionsAsyncWithHttpInfo($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size, $contentType)
+        return $this->listSuggestionsAsyncWithHttpInfo($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7066,6 +7165,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id (required)
      * @param  string[]|null $filter (optional)
      * @param  string|null $rule_id (optional)
+     * @param  \FlowHunt\Model\LinkSuggestionSort|null $sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order (optional)
      * @param  int|null $page (optional, default to 1)
      * @param  int|null $page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSuggestions'] to see the possible values for this operation
@@ -7073,10 +7174,10 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSuggestionsAsyncWithHttpInfo($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listSuggestions'][0])
+    public function listSuggestionsAsyncWithHttpInfo($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listSuggestions'][0])
     {
         $returnType = '\FlowHunt\Model\LinkSuggestionListResponse';
-        $request = $this->listSuggestionsRequest($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size, $contentType);
+        $request = $this->listSuggestionsRequest($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7121,6 +7222,8 @@ class AmICitedLinkBuildingApi
      * @param  string $workspace_id (required)
      * @param  string[]|null $filter (optional)
      * @param  string|null $rule_id (optional)
+     * @param  \FlowHunt\Model\LinkSuggestionSort|null $sort (optional)
+     * @param  \FlowHunt\Model\LinkRuleSortOrder|null $sort_order (optional)
      * @param  int|null $page (optional, default to 1)
      * @param  int|null $page_size (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSuggestions'] to see the possible values for this operation
@@ -7128,7 +7231,7 @@ class AmICitedLinkBuildingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listSuggestionsRequest($domain_id, $workspace_id, $filter = null, $rule_id = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listSuggestions'][0])
+    public function listSuggestionsRequest($domain_id, $workspace_id, $filter = null, $rule_id = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listSuggestions'][0])
     {
 
         // verify the required parameter 'domain_id' is set
@@ -7149,6 +7252,8 @@ class AmICitedLinkBuildingApi
             throw new \InvalidArgumentException('invalid value for "$filter" when calling AmICitedLinkBuildingApi.listSuggestions, number of items must be less than or equal to 500.');
         }
         
+
+
 
         if ($page !== null && $page < 1) {
             throw new \InvalidArgumentException('invalid value for "$page" when calling AmICitedLinkBuildingApi.listSuggestions, must be bigger than or equal to 1.');
@@ -7192,6 +7297,24 @@ class AmICitedLinkBuildingApi
             $rule_id,
             'rule_id', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort,
+            'sort', // param base name
+            'LinkSuggestionSort', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort_order,
+            'sort_order', // param base name
+            'LinkRuleSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -7947,6 +8070,337 @@ class AmICitedLinkBuildingApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation refreshPageSuggestions
+     *
+     * Refresh Page Suggestions
+     *
+     * @param  string $domain_id domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\LinkPageRefreshRequest $link_page_refresh_request link_page_refresh_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refreshPageSuggestions'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\LinkPageRefreshResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function refreshPageSuggestions($domain_id, $workspace_id, $link_page_refresh_request, string $contentType = self::contentTypes['refreshPageSuggestions'][0])
+    {
+        list($response) = $this->refreshPageSuggestionsWithHttpInfo($domain_id, $workspace_id, $link_page_refresh_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation refreshPageSuggestionsWithHttpInfo
+     *
+     * Refresh Page Suggestions
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\LinkPageRefreshRequest $link_page_refresh_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refreshPageSuggestions'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\LinkPageRefreshResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function refreshPageSuggestionsWithHttpInfo($domain_id, $workspace_id, $link_page_refresh_request, string $contentType = self::contentTypes['refreshPageSuggestions'][0])
+    {
+        $request = $this->refreshPageSuggestionsRequest($domain_id, $workspace_id, $link_page_refresh_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\LinkPageRefreshResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\LinkPageRefreshResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\LinkPageRefreshResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation refreshPageSuggestionsAsync
+     *
+     * Refresh Page Suggestions
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\LinkPageRefreshRequest $link_page_refresh_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refreshPageSuggestions'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function refreshPageSuggestionsAsync($domain_id, $workspace_id, $link_page_refresh_request, string $contentType = self::contentTypes['refreshPageSuggestions'][0])
+    {
+        return $this->refreshPageSuggestionsAsyncWithHttpInfo($domain_id, $workspace_id, $link_page_refresh_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation refreshPageSuggestionsAsyncWithHttpInfo
+     *
+     * Refresh Page Suggestions
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\LinkPageRefreshRequest $link_page_refresh_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refreshPageSuggestions'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function refreshPageSuggestionsAsyncWithHttpInfo($domain_id, $workspace_id, $link_page_refresh_request, string $contentType = self::contentTypes['refreshPageSuggestions'][0])
+    {
+        $returnType = '\FlowHunt\Model\LinkPageRefreshResponse';
+        $request = $this->refreshPageSuggestionsRequest($domain_id, $workspace_id, $link_page_refresh_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'refreshPageSuggestions'
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\LinkPageRefreshRequest $link_page_refresh_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refreshPageSuggestions'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function refreshPageSuggestionsRequest($domain_id, $workspace_id, $link_page_refresh_request, string $contentType = self::contentTypes['refreshPageSuggestions'][0])
+    {
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling refreshPageSuggestions'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling refreshPageSuggestions'
+            );
+        }
+
+        // verify the required parameter 'link_page_refresh_request' is set
+        if ($link_page_refresh_request === null || (is_array($link_page_refresh_request) && count($link_page_refresh_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $link_page_refresh_request when calling refreshPageSuggestions'
+            );
+        }
+
+
+        $resourcePath = '/v2/amicited/domains/{domain_id}/link-building/suggestions/pages/refresh';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($domain_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'domain_id' . '}',
+                ObjectSerializer::toPathValue($domain_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($link_page_refresh_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($link_page_refresh_request));
+            } else {
+                $httpBody = $link_page_refresh_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

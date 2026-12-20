@@ -59,7 +59,7 @@ class MmmReadinessResponse implements ModelInterface, ArrayAccess, \JsonSerializ
       */
     protected static $openAPITypes = [
         'status' => 'string',
-        'checked_at' => '\DateTime',
+        'checked_at' => 'string',
         'dataset_fingerprint' => 'string',
         'weeks' => 'int',
         'issues' => '\FlowHunt\Model\MmmReadinessIssueResponse[]'
@@ -74,7 +74,7 @@ class MmmReadinessResponse implements ModelInterface, ArrayAccess, \JsonSerializ
       */
     protected static $openAPIFormats = [
         'status' => null,
-        'checked_at' => 'date-time',
+        'checked_at' => null,
         'dataset_fingerprint' => null,
         'weeks' => null,
         'issues' => null
@@ -363,7 +363,7 @@ class MmmReadinessResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets checked_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCheckedAt()
     {
@@ -373,7 +373,7 @@ class MmmReadinessResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets checked_at
      *
-     * @param \DateTime $checked_at checked_at
+     * @param string $checked_at checked_at
      *
      * @return self
      */

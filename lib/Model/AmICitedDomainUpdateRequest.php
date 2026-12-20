@@ -60,7 +60,6 @@ class AmICitedDomainUpdateRequest implements ModelInterface, ArrayAccess, \JsonS
     protected static $openAPITypes = [
         'homepage_url' => 'string',
         'brand_name' => 'string',
-        'is_active' => 'bool',
         'sitemap_annotations_enabled' => 'bool',
         'tags' => 'string[]',
         'alert_settings' => '\FlowHunt\Model\AmICitedAlertSettings',
@@ -80,7 +79,6 @@ class AmICitedDomainUpdateRequest implements ModelInterface, ArrayAccess, \JsonS
     protected static $openAPIFormats = [
         'homepage_url' => null,
         'brand_name' => null,
-        'is_active' => null,
         'sitemap_annotations_enabled' => null,
         'tags' => null,
         'alert_settings' => null,
@@ -98,7 +96,6 @@ class AmICitedDomainUpdateRequest implements ModelInterface, ArrayAccess, \JsonS
     protected static array $openAPINullables = [
         'homepage_url' => true,
         'brand_name' => true,
-        'is_active' => true,
         'sitemap_annotations_enabled' => true,
         'tags' => true,
         'alert_settings' => true,
@@ -196,7 +193,6 @@ class AmICitedDomainUpdateRequest implements ModelInterface, ArrayAccess, \JsonS
     protected static $attributeMap = [
         'homepage_url' => 'homepage_url',
         'brand_name' => 'brand_name',
-        'is_active' => 'is_active',
         'sitemap_annotations_enabled' => 'sitemap_annotations_enabled',
         'tags' => 'tags',
         'alert_settings' => 'alert_settings',
@@ -214,7 +210,6 @@ class AmICitedDomainUpdateRequest implements ModelInterface, ArrayAccess, \JsonS
     protected static $setters = [
         'homepage_url' => 'setHomepageUrl',
         'brand_name' => 'setBrandName',
-        'is_active' => 'setIsActive',
         'sitemap_annotations_enabled' => 'setSitemapAnnotationsEnabled',
         'tags' => 'setTags',
         'alert_settings' => 'setAlertSettings',
@@ -232,7 +227,6 @@ class AmICitedDomainUpdateRequest implements ModelInterface, ArrayAccess, \JsonS
     protected static $getters = [
         'homepage_url' => 'getHomepageUrl',
         'brand_name' => 'getBrandName',
-        'is_active' => 'getIsActive',
         'sitemap_annotations_enabled' => 'getSitemapAnnotationsEnabled',
         'tags' => 'getTags',
         'alert_settings' => 'getAlertSettings',
@@ -301,7 +295,6 @@ class AmICitedDomainUpdateRequest implements ModelInterface, ArrayAccess, \JsonS
     {
         $this->setIfExists('homepage_url', $data ?? [], null);
         $this->setIfExists('brand_name', $data ?? [], null);
-        $this->setIfExists('is_active', $data ?? [], null);
         $this->setIfExists('sitemap_annotations_enabled', $data ?? [], null);
         $this->setIfExists('tags', $data ?? [], null);
         $this->setIfExists('alert_settings', $data ?? [], null);
@@ -452,40 +445,6 @@ class AmICitedDomainUpdateRequest implements ModelInterface, ArrayAccess, \JsonS
         }
 
         $this->container['brand_name'] = $brand_name;
-
-        return $this;
-    }
-
-    /**
-     * Gets is_active
-     *
-     * @return bool|null
-     */
-    public function getIsActive()
-    {
-        return $this->container['is_active'];
-    }
-
-    /**
-     * Sets is_active
-     *
-     * @param bool|null $is_active is_active
-     *
-     * @return self
-     */
-    public function setIsActive($is_active)
-    {
-        if (is_null($is_active)) {
-            array_push($this->openAPINullablesSetToNull, 'is_active');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('is_active', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['is_active'] = $is_active;
 
         return $this;
     }

@@ -264,6 +264,18 @@ class AmICitedPromptsApiTest extends TestCase
     }
 
     /**
+     * Test case for listAmicitedPromptFanoutSuggestions
+     *
+     * List Amicited Prompt Fanout Suggestions.
+     *
+     */
+    public function testListAmicitedPromptFanoutSuggestions()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for listAmicitedPrompts
      *
      * List Amicited Prompts.
@@ -354,6 +366,18 @@ class AmICitedPromptsApiTest extends TestCase
      *
      */
     public function testSetAmicitedPromptCoverageOwner()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for setAmicitedPromptsCountryBulk
+     *
+     * Set Amicited Prompts Country Bulk.
+     *
+     */
+    public function testSetAmicitedPromptsCountryBulk()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

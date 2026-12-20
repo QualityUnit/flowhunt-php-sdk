@@ -284,12 +284,12 @@ try {
 ## `getPromptPerformanceImpact()`
 
 ```php
-getPromptPerformanceImpact($prompt_id, $workspace_id, $domain_id): \FlowHunt\Model\CruxPerformanceImpactResponse
+getPromptPerformanceImpact($prompt_id, $workspace_id, $domain_id, $days, $start_date, $end_date): \FlowHunt\Model\CruxPerformanceImpactResponse
 ```
 
 Get Prompt Performance Impact
 
-Heatmap rows for a prompt's cited URLs with stored CrUX data.
+Heatmap rows for a prompt's cited URLs with stored CrUX data, over the prompt detail's window when one is given.
 
 ### Example
 
@@ -316,9 +316,12 @@ $apiInstance = new FlowHunt\Api\AmICitedCrUXApi(
 $prompt_id = 'prompt_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string | Workspace scope
 $domain_id = 'domain_id_example'; // string | AmICited domain the prompt belongs to
+$days = 56; // int | Window size ending today (UTC); omitted, the latest citations.
+$start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day of a custom range (UTC). With end_date, overrides days.
+$end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of a custom range, inclusive (UTC).
 
 try {
-    $result = $apiInstance->getPromptPerformanceImpact($prompt_id, $workspace_id, $domain_id);
+    $result = $apiInstance->getPromptPerformanceImpact($prompt_id, $workspace_id, $domain_id, $days, $start_date, $end_date);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AmICitedCrUXApi->getPromptPerformanceImpact: ', $e->getMessage(), PHP_EOL;
@@ -332,6 +335,9 @@ try {
 | **prompt_id** | **string**|  | |
 | **workspace_id** | **string**| Workspace scope | |
 | **domain_id** | **string**| AmICited domain the prompt belongs to | |
+| **days** | **int**| Window size ending today (UTC); omitted, the latest citations. | [optional] |
+| **start_date** | **\DateTime**| First day of a custom range (UTC). With end_date, overrides days. | [optional] |
+| **end_date** | **\DateTime**| Last day of a custom range, inclusive (UTC). | [optional] |
 
 ### Return type
 

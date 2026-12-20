@@ -57,6 +57,8 @@ class MartTable
 
     public const MART_PAID_PAGE_DAILY = 'mart_paid_page_daily';
 
+    public const MART_PAID_GEO_DAILY = 'mart_paid_geo_daily';
+
     public const MART_DEMAND_DAILY = 'mart_demand_daily';
 
     public const MART_ORGANIC_KEYWORD_PRESENCE = 'mart_organic_keyword_presence';
@@ -109,6 +111,8 @@ class MartTable
 
     public const MART_ESHOP_COHORT_MONTHLY = 'mart_eshop_cohort_monthly';
 
+    public const MART_GSC_HOURLY = 'mart_gsc_hourly';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -123,6 +127,7 @@ class MartTable
             self::MART_PAID_KEYWORD_DAILY,
             self::MART_PAID_SEARCH_TERM_DAILY,
             self::MART_PAID_PAGE_DAILY,
+            self::MART_PAID_GEO_DAILY,
             self::MART_DEMAND_DAILY,
             self::MART_ORGANIC_KEYWORD_PRESENCE,
             self::MART_ORGANIC_PAGE_PRESENCE,
@@ -148,7 +153,8 @@ class MartTable
             self::MART_CONVERSIONS_GEO_DAILY,
             self::MART_LANDING_PAGES_DAILY,
             self::MART_ESHOP_AD_CAMPAIGN_DAILY,
-            self::MART_ESHOP_COHORT_MONTHLY
+            self::MART_ESHOP_COHORT_MONTHLY,
+            self::MART_GSC_HOURLY
         ];
     }
 }

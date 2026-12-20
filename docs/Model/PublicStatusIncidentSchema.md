@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**started_at** | **\DateTime** |  |
-**resolved_at** | **\DateTime** |  | [optional]
+**started_at** | **string** |  |
+**resolved_at** | **string** |  | [optional]
 **duration_seconds** | **int** |  |
 **affected_monitor_label** | **string** |  |
 

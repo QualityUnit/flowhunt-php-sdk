@@ -33,7 +33,7 @@ use \FlowHunt\ObjectSerializer;
  * BacklinkSort Class Doc Comment
  *
  * @category Class
- * @description Allowlisted orderings for the backlink audit table.  The two organic orderings are answered from the warehouse rather than the backlink row, so they cost a grouped page read the default ordering does not. See &#x60;&#x60;AmICitedBacklinkApplicationService.list_for_domain&#x60;&#x60;.
+ * @description Allowlisted orderings for the backlink audit table.  The two organic orderings are answered from the warehouse rather than the backlink row, so they cost a grouped page read the default ordering does not, and the last status change is answered from the check history. See &#x60;&#x60;AmICitedBacklinkApplicationService.list_for_domain&#x60;&#x60;.
  * @package  FlowHunt
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -44,6 +44,10 @@ class BacklinkSort
      * Possible values of this enum
      */
     public const CREATED = 'created';
+
+    public const LAST_CHECKED = 'last_checked';
+
+    public const LAST_CHANGE = 'last_change';
 
     public const CLICKS = 'clicks';
 
@@ -57,6 +61,8 @@ class BacklinkSort
     {
         return [
             self::CREATED,
+            self::LAST_CHECKED,
+            self::LAST_CHANGE,
             self::CLICKS,
             self::IMPRESSIONS
         ];

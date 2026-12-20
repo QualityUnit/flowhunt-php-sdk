@@ -188,6 +188,15 @@ class V3ToolParameterResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "available_plans"
+     */
+    public function testPropertyAvailablePlans()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "loading_options_api"
      */
     public function testPropertyLoadingOptionsApi()

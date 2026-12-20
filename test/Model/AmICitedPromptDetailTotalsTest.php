@@ -152,6 +152,15 @@ class AmICitedPromptDetailTotalsTest extends TestCase
     }
 
     /**
+     * Test attribute "ad_runs"
+     */
+    public function testPropertyAdRuns()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "ad_response_share"
      */
     public function testPropertyAdResponseShare()

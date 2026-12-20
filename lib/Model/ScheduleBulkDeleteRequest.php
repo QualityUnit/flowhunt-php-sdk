@@ -277,8 +277,8 @@ class ScheduleBulkDeleteRequest implements ModelInterface, ArrayAccess, \JsonSer
         if ($this->container['items'] === null) {
             $invalidProperties[] = "'items' can't be null";
         }
-        if ((count($this->container['items']) > 30)) {
-            $invalidProperties[] = "invalid value for 'items', number of items must be less than or equal to 30.";
+        if ((count($this->container['items']) > 50)) {
+            $invalidProperties[] = "invalid value for 'items', number of items must be less than or equal to 50.";
         }
 
         return $invalidProperties;
@@ -319,8 +319,8 @@ class ScheduleBulkDeleteRequest implements ModelInterface, ArrayAccess, \JsonSer
             throw new \InvalidArgumentException('non-nullable items cannot be null');
         }
 
-        if ((count($items) > 30)) {
-            throw new \InvalidArgumentException('invalid value for $items when calling ScheduleBulkDeleteRequest., number of items must be less than or equal to 30.');
+        if ((count($items) > 50)) {
+            throw new \InvalidArgumentException('invalid value for $items when calling ScheduleBulkDeleteRequest., number of items must be less than or equal to 50.');
         }
         $this->container['items'] = $items;
 

@@ -114,4 +114,13 @@ class AmICitedDomainCreateRequestTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "visibility_only"
+     */
+    public function testPropertyVisibilityOnly()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

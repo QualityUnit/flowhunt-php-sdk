@@ -64,7 +64,7 @@ class SendDeliveryResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'status' => 'string',
         'skip_reason' => 'string',
         'error' => 'string',
-        'sent_at' => '\DateTime'
+        'sent_at' => 'string'
     ];
 
     /**
@@ -81,7 +81,7 @@ class SendDeliveryResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'status' => null,
         'skip_reason' => null,
         'error' => null,
-        'sent_at' => 'date-time'
+        'sent_at' => null
     ];
 
     /**
@@ -527,7 +527,7 @@ class SendDeliveryResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets sent_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getSentAt()
     {
@@ -537,7 +537,7 @@ class SendDeliveryResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets sent_at
      *
-     * @param \DateTime|null $sent_at sent_at
+     * @param string|null $sent_at sent_at
      *
      * @return self
      */

@@ -61,8 +61,8 @@ class StatusPageSubscriberSchema implements ModelInterface, ArrayAccess, \JsonSe
         'subscriber_id' => 'string',
         'status_page_id' => 'string',
         'email' => 'string',
-        'confirmed_at' => '\DateTime',
-        'created_at' => '\DateTime'
+        'confirmed_at' => 'string',
+        'created_at' => 'string'
     ];
 
     /**
@@ -76,8 +76,8 @@ class StatusPageSubscriberSchema implements ModelInterface, ArrayAccess, \JsonSe
         'subscriber_id' => 'uuid',
         'status_page_id' => 'uuid',
         'email' => 'email',
-        'confirmed_at' => 'date-time',
-        'created_at' => 'date-time'
+        'confirmed_at' => null,
+        'created_at' => null
     ];
 
     /**
@@ -414,7 +414,7 @@ class StatusPageSubscriberSchema implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets confirmed_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getConfirmedAt()
     {
@@ -424,7 +424,7 @@ class StatusPageSubscriberSchema implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets confirmed_at
      *
-     * @param \DateTime|null $confirmed_at confirmed_at
+     * @param string|null $confirmed_at confirmed_at
      *
      * @return self
      */
@@ -448,7 +448,7 @@ class StatusPageSubscriberSchema implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -458,7 +458,7 @@ class StatusPageSubscriberSchema implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */

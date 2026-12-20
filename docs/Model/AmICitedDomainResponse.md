@@ -14,16 +14,15 @@ Name | Type | Description | Notes
 **alert_settings** | [**\FlowHunt\Model\AmICitedAlertSettings**](AmICitedAlertSettings.md) |  | [optional]
 **cms_source** | **string** |  | [optional]
 **cms_mcp_connector_ids** | **string[]** |  | [optional]
-**is_active** | **bool** |  |
 **sitemap_annotations_enabled** | **bool** |  |
 **page_query_mode** | [**\FlowHunt\Model\PageQueryMode**](PageQueryMode.md) |  |
 **page_query_parameters** | **string[]** |  |
 **trailing_slash_style** | [**\FlowHunt\Model\TrailingSlashStyle**](TrailingSlashStyle.md) |  |
 **trailing_slash_resolved** | [**\FlowHunt\Model\TrailingSlashStyle**](TrailingSlashStyle.md) |  | [optional]
-**credit_blocked_at** | **\DateTime** |  | [optional]
+**credit_blocked_at** | **string** |  | [optional]
 **crawl_header_names** | **string[]** |  | [optional]
 **crawl_headers** | **string** |  | [optional]
-**created_at** | **\DateTime** |  |
-**updated_at** | **\DateTime** |  |
+**created_at** | **string** |  |
+**updated_at** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

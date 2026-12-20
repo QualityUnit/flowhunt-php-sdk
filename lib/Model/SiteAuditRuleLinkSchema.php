@@ -62,6 +62,9 @@ class SiteAuditRuleLinkSchema implements ModelInterface, ArrayAccess, \JsonSeria
         'links' => 'int',
         'source_pages' => 'int',
         'link_rule_id' => 'string',
+        'matched_rule_id' => 'string',
+        'rule_match' => 'bool',
+        'anchor_variants_complete' => 'bool',
         'keyword' => 'string',
         'anchor_text' => 'string',
         'link_title' => 'string',
@@ -82,6 +85,9 @@ class SiteAuditRuleLinkSchema implements ModelInterface, ArrayAccess, \JsonSeria
         'links' => null,
         'source_pages' => null,
         'link_rule_id' => null,
+        'matched_rule_id' => null,
+        'rule_match' => null,
+        'anchor_variants_complete' => null,
         'keyword' => null,
         'anchor_text' => null,
         'link_title' => null,
@@ -100,6 +106,9 @@ class SiteAuditRuleLinkSchema implements ModelInterface, ArrayAccess, \JsonSeria
         'links' => false,
         'source_pages' => false,
         'link_rule_id' => true,
+        'matched_rule_id' => true,
+        'rule_match' => false,
+        'anchor_variants_complete' => true,
         'keyword' => true,
         'anchor_text' => true,
         'link_title' => true,
@@ -198,6 +207,9 @@ class SiteAuditRuleLinkSchema implements ModelInterface, ArrayAccess, \JsonSeria
         'links' => 'links',
         'source_pages' => 'source_pages',
         'link_rule_id' => 'link_rule_id',
+        'matched_rule_id' => 'matched_rule_id',
+        'rule_match' => 'rule_match',
+        'anchor_variants_complete' => 'anchor_variants_complete',
         'keyword' => 'keyword',
         'anchor_text' => 'anchor_text',
         'link_title' => 'link_title',
@@ -216,6 +228,9 @@ class SiteAuditRuleLinkSchema implements ModelInterface, ArrayAccess, \JsonSeria
         'links' => 'setLinks',
         'source_pages' => 'setSourcePages',
         'link_rule_id' => 'setLinkRuleId',
+        'matched_rule_id' => 'setMatchedRuleId',
+        'rule_match' => 'setRuleMatch',
+        'anchor_variants_complete' => 'setAnchorVariantsComplete',
         'keyword' => 'setKeyword',
         'anchor_text' => 'setAnchorText',
         'link_title' => 'setLinkTitle',
@@ -234,6 +249,9 @@ class SiteAuditRuleLinkSchema implements ModelInterface, ArrayAccess, \JsonSeria
         'links' => 'getLinks',
         'source_pages' => 'getSourcePages',
         'link_rule_id' => 'getLinkRuleId',
+        'matched_rule_id' => 'getMatchedRuleId',
+        'rule_match' => 'getRuleMatch',
+        'anchor_variants_complete' => 'getAnchorVariantsComplete',
         'keyword' => 'getKeyword',
         'anchor_text' => 'getAnchorText',
         'link_title' => 'getLinkTitle',
@@ -303,6 +321,9 @@ class SiteAuditRuleLinkSchema implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('links', $data ?? [], null);
         $this->setIfExists('source_pages', $data ?? [], null);
         $this->setIfExists('link_rule_id', $data ?? [], null);
+        $this->setIfExists('matched_rule_id', $data ?? [], null);
+        $this->setIfExists('rule_match', $data ?? [], false);
+        $this->setIfExists('anchor_variants_complete', $data ?? [], null);
         $this->setIfExists('keyword', $data ?? [], null);
         $this->setIfExists('anchor_text', $data ?? [], null);
         $this->setIfExists('link_title', $data ?? [], null);
@@ -476,6 +497,101 @@ class SiteAuditRuleLinkSchema implements ModelInterface, ArrayAccess, \JsonSeria
             }
         }
         $this->container['link_rule_id'] = $link_rule_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets matched_rule_id
+     *
+     * @return string|null
+     */
+    public function getMatchedRuleId()
+    {
+        return $this->container['matched_rule_id'];
+    }
+
+    /**
+     * Sets matched_rule_id
+     *
+     * @param string|null $matched_rule_id matched_rule_id
+     *
+     * @return self
+     */
+    public function setMatchedRuleId($matched_rule_id)
+    {
+        if (is_null($matched_rule_id)) {
+            array_push($this->openAPINullablesSetToNull, 'matched_rule_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('matched_rule_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['matched_rule_id'] = $matched_rule_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets rule_match
+     *
+     * @return bool|null
+     */
+    public function getRuleMatch()
+    {
+        return $this->container['rule_match'];
+    }
+
+    /**
+     * Sets rule_match
+     *
+     * @param bool|null $rule_match rule_match
+     *
+     * @return self
+     */
+    public function setRuleMatch($rule_match)
+    {
+        if (is_null($rule_match)) {
+            throw new \InvalidArgumentException('non-nullable rule_match cannot be null');
+        }
+        $this->container['rule_match'] = $rule_match;
+
+        return $this;
+    }
+
+    /**
+     * Gets anchor_variants_complete
+     *
+     * @return bool|null
+     */
+    public function getAnchorVariantsComplete()
+    {
+        return $this->container['anchor_variants_complete'];
+    }
+
+    /**
+     * Sets anchor_variants_complete
+     *
+     * @param bool|null $anchor_variants_complete anchor_variants_complete
+     *
+     * @return self
+     */
+    public function setAnchorVariantsComplete($anchor_variants_complete)
+    {
+        if (is_null($anchor_variants_complete)) {
+            array_push($this->openAPINullablesSetToNull, 'anchor_variants_complete');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('anchor_variants_complete', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['anchor_variants_complete'] = $anchor_variants_complete;
 
         return $this;
     }

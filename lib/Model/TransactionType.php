@@ -242,6 +242,12 @@ class TransactionType
 
     public const AMC_RKW = 'AMC_RKW';
 
+    public const AMC_KWR = 'AMC_KWR';
+
+    public const AMC_KWS = 'AMC_KWS';
+
+    public const AMC_LMK = 'AMC_LMK';
+
     public const AMC_LR = 'AMC_LR';
 
     public const AMC_A11_Y = 'AMC_A11Y';
@@ -379,6 +385,9 @@ class TransactionType
             self::AMC_SML,
             self::AMC_KWV,
             self::AMC_RKW,
+            self::AMC_KWR,
+            self::AMC_KWS,
+            self::AMC_LMK,
             self::AMC_LR,
             self::AMC_A11_Y,
             self::AMC_SMR,

@@ -197,6 +197,15 @@ class FlowBatchRunDetailResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "running_rows"
+     */
+    public function testPropertyRunningRows()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "rows"
      */
     public function testPropertyRows()

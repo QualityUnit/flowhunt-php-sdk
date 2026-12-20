@@ -798,7 +798,7 @@ $apiInstance = new FlowHunt\Api\ProjectIssuesApi(
 $project_id = 'project_id_example'; // string
 $issue_id = 'issue_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
-$file = 'file_example'; // string | The file to attach
+$file = '/path/to/file.txt'; // \SplFileObject | The file to attach
 $caption = 'caption_example'; // string
 
 try {
@@ -816,7 +816,7 @@ try {
 | **project_id** | **string**|  | |
 | **issue_id** | **string**|  | |
 | **workspace_id** | **string**|  | |
-| **file** | **string**| The file to attach | |
+| **file** | **\SplFileObject****\SplFileObject**| The file to attach | |
 | **caption** | **string**|  | [optional] |
 
 ### Return type

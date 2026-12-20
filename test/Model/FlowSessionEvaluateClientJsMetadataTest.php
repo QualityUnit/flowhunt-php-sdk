@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * FlowSessionEvaluateClientJsMetadataTest Class Doc Comment
  *
  * @category    Class
- * @description Metadata for evaluate-client-js hook events.  The widget receives this metadata, runs the script in a sandboxed iframe, and posts the result back via &#x60;&#x60;POST /flows/sessions/{id}/resume-hook&#x60;&#x60;.
+ * @description Metadata for evaluate-client-js hook events.  The widget receives this metadata, runs the script in a sandboxed iframe, and posts the result back via &#x60;&#x60;POST /v3/flows/sessions/resume-hook&#x60;&#x60;.
  * @package     FlowHunt
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

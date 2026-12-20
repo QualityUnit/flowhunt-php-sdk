@@ -564,7 +564,7 @@ class AmICitedGooglePPCApi
      * @param  int|null $min_spend_micros min_spend_micros (optional, default to 0)
      * @param  string|null $search search (optional)
      * @param  \FlowHunt\Model\PaidBreakdownSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcCountries'] to see the possible values for this operation
@@ -597,7 +597,7 @@ class AmICitedGooglePPCApi
      * @param  int|null $min_spend_micros (optional, default to 0)
      * @param  string|null $search (optional)
      * @param  \FlowHunt\Model\PaidBreakdownSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcCountries'] to see the possible values for this operation
@@ -711,7 +711,7 @@ class AmICitedGooglePPCApi
      * @param  int|null $min_spend_micros (optional, default to 0)
      * @param  string|null $search (optional)
      * @param  \FlowHunt\Model\PaidBreakdownSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcCountries'] to see the possible values for this operation
@@ -747,7 +747,7 @@ class AmICitedGooglePPCApi
      * @param  int|null $min_spend_micros (optional, default to 0)
      * @param  string|null $search (optional)
      * @param  \FlowHunt\Model\PaidBreakdownSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcCountries'] to see the possible values for this operation
@@ -812,7 +812,7 @@ class AmICitedGooglePPCApi
      * @param  int|null $min_spend_micros (optional, default to 0)
      * @param  string|null $search (optional)
      * @param  \FlowHunt\Model\PaidBreakdownSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcCountries'] to see the possible values for this operation
@@ -1019,7 +1019,7 @@ class AmICitedGooglePPCApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -1126,7 +1126,7 @@ class AmICitedGooglePPCApi
      * @param  int|null $min_spend_micros min_spend_micros (optional, default to 0)
      * @param  string|null $search search (optional)
      * @param  \FlowHunt\Model\PaidBreakdownSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcDevices'] to see the possible values for this operation
@@ -1159,7 +1159,7 @@ class AmICitedGooglePPCApi
      * @param  int|null $min_spend_micros (optional, default to 0)
      * @param  string|null $search (optional)
      * @param  \FlowHunt\Model\PaidBreakdownSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcDevices'] to see the possible values for this operation
@@ -1273,7 +1273,7 @@ class AmICitedGooglePPCApi
      * @param  int|null $min_spend_micros (optional, default to 0)
      * @param  string|null $search (optional)
      * @param  \FlowHunt\Model\PaidBreakdownSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcDevices'] to see the possible values for this operation
@@ -1309,7 +1309,7 @@ class AmICitedGooglePPCApi
      * @param  int|null $min_spend_micros (optional, default to 0)
      * @param  string|null $search (optional)
      * @param  \FlowHunt\Model\PaidBreakdownSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcDevices'] to see the possible values for this operation
@@ -1374,7 +1374,7 @@ class AmICitedGooglePPCApi
      * @param  int|null $min_spend_micros (optional, default to 0)
      * @param  string|null $search (optional)
      * @param  \FlowHunt\Model\PaidBreakdownSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcDevices'] to see the possible values for this operation
@@ -1581,7 +1581,7 @@ class AmICitedGooglePPCApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -2127,7 +2127,7 @@ class AmICitedGooglePPCApi
      * @param  int|null $min_spend_micros min_spend_micros (optional, default to 0)
      * @param  string|null $search search (optional)
      * @param  \FlowHunt\Model\PaidKeywordSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcKeywords'] to see the possible values for this operation
@@ -2160,7 +2160,7 @@ class AmICitedGooglePPCApi
      * @param  int|null $min_spend_micros (optional, default to 0)
      * @param  string|null $search (optional)
      * @param  \FlowHunt\Model\PaidKeywordSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcKeywords'] to see the possible values for this operation
@@ -2274,7 +2274,7 @@ class AmICitedGooglePPCApi
      * @param  int|null $min_spend_micros (optional, default to 0)
      * @param  string|null $search (optional)
      * @param  \FlowHunt\Model\PaidKeywordSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcKeywords'] to see the possible values for this operation
@@ -2310,7 +2310,7 @@ class AmICitedGooglePPCApi
      * @param  int|null $min_spend_micros (optional, default to 0)
      * @param  string|null $search (optional)
      * @param  \FlowHunt\Model\PaidKeywordSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcKeywords'] to see the possible values for this operation
@@ -2375,7 +2375,7 @@ class AmICitedGooglePPCApi
      * @param  int|null $min_spend_micros (optional, default to 0)
      * @param  string|null $search (optional)
      * @param  \FlowHunt\Model\PaidKeywordSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcKeywords'] to see the possible values for this operation
@@ -2582,7 +2582,7 @@ class AmICitedGooglePPCApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -3088,7 +3088,7 @@ class AmICitedGooglePPCApi
      * @param  \DateTime|null $comparison_end_date comparison_end_date (optional)
      * @param  string|null $search search (optional)
      * @param  \FlowHunt\Model\PaidSearchTermSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcSearchTerms'] to see the possible values for this operation
@@ -3117,7 +3117,7 @@ class AmICitedGooglePPCApi
      * @param  \DateTime|null $comparison_end_date (optional)
      * @param  string|null $search (optional)
      * @param  \FlowHunt\Model\PaidSearchTermSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcSearchTerms'] to see the possible values for this operation
@@ -3227,7 +3227,7 @@ class AmICitedGooglePPCApi
      * @param  \DateTime|null $comparison_end_date (optional)
      * @param  string|null $search (optional)
      * @param  \FlowHunt\Model\PaidSearchTermSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcSearchTerms'] to see the possible values for this operation
@@ -3259,7 +3259,7 @@ class AmICitedGooglePPCApi
      * @param  \DateTime|null $comparison_end_date (optional)
      * @param  string|null $search (optional)
      * @param  \FlowHunt\Model\PaidSearchTermSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcSearchTerms'] to see the possible values for this operation
@@ -3320,7 +3320,7 @@ class AmICitedGooglePPCApi
      * @param  \DateTime|null $comparison_end_date (optional)
      * @param  string|null $search (optional)
      * @param  \FlowHunt\Model\PaidSearchTermSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGooglePpcSearchTerms'] to see the possible values for this operation
@@ -3475,7 +3475,7 @@ class AmICitedGooglePPCApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required

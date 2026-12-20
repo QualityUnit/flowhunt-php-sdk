@@ -116,6 +116,15 @@ class UptimeTimeseriesPointSchemaTest extends TestCase
     }
 
     /**
+     * Test attribute "blocked_checks"
+     */
+    public function testPropertyBlockedChecks()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "avg_response_time_ms"
      */
     public function testPropertyAvgResponseTimeMs()

@@ -62,7 +62,7 @@ class AmICitedInverseGapRowResponse implements ModelInterface, ArrayAccess, \Jso
         'citations' => 'int',
         'prompts' => 'int',
         'providers' => 'string[]',
-        'last_cited_at' => '\DateTime',
+        'last_cited_at' => 'string',
         'position' => 'float',
         'clicks' => 'int',
         'impressions' => 'int',
@@ -84,7 +84,7 @@ class AmICitedInverseGapRowResponse implements ModelInterface, ArrayAccess, \Jso
         'citations' => null,
         'prompts' => null,
         'providers' => null,
-        'last_cited_at' => 'date-time',
+        'last_cited_at' => null,
         'position' => null,
         'clicks' => null,
         'impressions' => null,
@@ -493,7 +493,7 @@ class AmICitedInverseGapRowResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets last_cited_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastCitedAt()
     {
@@ -503,7 +503,7 @@ class AmICitedInverseGapRowResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets last_cited_at
      *
-     * @param \DateTime|null $last_cited_at last_cited_at
+     * @param string|null $last_cited_at last_cited_at
      *
      * @return self
      */

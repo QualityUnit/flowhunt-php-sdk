@@ -12936,7 +12936,7 @@ class AmICitedChatGPTAdsApi
      * Upload Chatgpt Ads Creative
      *
      * @param  string $workspace_id Workspace scope (required)
-     * @param  string $file Creative image: PNG, JPEG or WEBP (required)
+     * @param  \SplFileObject $file Creative image: PNG, JPEG or WEBP (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadChatgptAdsCreative'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -12955,7 +12955,7 @@ class AmICitedChatGPTAdsApi
      * Upload Chatgpt Ads Creative
      *
      * @param  string $workspace_id Workspace scope (required)
-     * @param  string $file Creative image: PNG, JPEG or WEBP (required)
+     * @param  \SplFileObject $file Creative image: PNG, JPEG or WEBP (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadChatgptAdsCreative'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -13055,7 +13055,7 @@ class AmICitedChatGPTAdsApi
      * Upload Chatgpt Ads Creative
      *
      * @param  string $workspace_id Workspace scope (required)
-     * @param  string $file Creative image: PNG, JPEG or WEBP (required)
+     * @param  \SplFileObject $file Creative image: PNG, JPEG or WEBP (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadChatgptAdsCreative'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -13077,7 +13077,7 @@ class AmICitedChatGPTAdsApi
      * Upload Chatgpt Ads Creative
      *
      * @param  string $workspace_id Workspace scope (required)
-     * @param  string $file Creative image: PNG, JPEG or WEBP (required)
+     * @param  \SplFileObject $file Creative image: PNG, JPEG or WEBP (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadChatgptAdsCreative'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -13128,7 +13128,7 @@ class AmICitedChatGPTAdsApi
      * Create request for operation 'uploadChatgptAdsCreative'
      *
      * @param  string $workspace_id Workspace scope (required)
-     * @param  string $file Creative image: PNG, JPEG or WEBP (required)
+     * @param  \SplFileObject $file Creative image: PNG, JPEG or WEBP (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadChatgptAdsCreative'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -13250,7 +13250,7 @@ class AmICitedChatGPTAdsApi
      * Upload Chatgpt Ads Custom Audience File
      *
      * @param  string $workspace_id Workspace scope (required)
-     * @param  string $file Audience identifier file (required)
+     * @param  \SplFileObject $file Audience identifier file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadChatgptAdsCustomAudienceFile'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -13269,7 +13269,7 @@ class AmICitedChatGPTAdsApi
      * Upload Chatgpt Ads Custom Audience File
      *
      * @param  string $workspace_id Workspace scope (required)
-     * @param  string $file Audience identifier file (required)
+     * @param  \SplFileObject $file Audience identifier file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadChatgptAdsCustomAudienceFile'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -13369,7 +13369,7 @@ class AmICitedChatGPTAdsApi
      * Upload Chatgpt Ads Custom Audience File
      *
      * @param  string $workspace_id Workspace scope (required)
-     * @param  string $file Audience identifier file (required)
+     * @param  \SplFileObject $file Audience identifier file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadChatgptAdsCustomAudienceFile'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -13391,7 +13391,7 @@ class AmICitedChatGPTAdsApi
      * Upload Chatgpt Ads Custom Audience File
      *
      * @param  string $workspace_id Workspace scope (required)
-     * @param  string $file Audience identifier file (required)
+     * @param  \SplFileObject $file Audience identifier file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadChatgptAdsCustomAudienceFile'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -13442,7 +13442,7 @@ class AmICitedChatGPTAdsApi
      * Create request for operation 'uploadChatgptAdsCustomAudienceFile'
      *
      * @param  string $workspace_id Workspace scope (required)
-     * @param  string $file Audience identifier file (required)
+     * @param  \SplFileObject $file Audience identifier file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadChatgptAdsCustomAudienceFile'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

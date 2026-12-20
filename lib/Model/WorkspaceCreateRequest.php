@@ -57,7 +57,8 @@ class WorkspaceCreateRequest implements ModelInterface, ArrayAccess, \JsonSerial
       * @var string[]
       */
     protected static $openAPITypes = [
-        'name' => 'string'
+        'name' => 'string',
+        'owner_workspace_id' => 'string'
     ];
 
     /**
@@ -68,7 +69,8 @@ class WorkspaceCreateRequest implements ModelInterface, ArrayAccess, \JsonSerial
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'name' => null
+        'name' => null,
+        'owner_workspace_id' => 'uuid'
     ];
 
     /**
@@ -77,7 +79,8 @@ class WorkspaceCreateRequest implements ModelInterface, ArrayAccess, \JsonSerial
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'name' => false
+        'name' => false,
+        'owner_workspace_id' => true
     ];
 
     /**
@@ -166,7 +169,8 @@ class WorkspaceCreateRequest implements ModelInterface, ArrayAccess, \JsonSerial
      * @var string[]
      */
     protected static $attributeMap = [
-        'name' => 'name'
+        'name' => 'name',
+        'owner_workspace_id' => 'owner_workspace_id'
     ];
 
     /**
@@ -175,7 +179,8 @@ class WorkspaceCreateRequest implements ModelInterface, ArrayAccess, \JsonSerial
      * @var string[]
      */
     protected static $setters = [
-        'name' => 'setName'
+        'name' => 'setName',
+        'owner_workspace_id' => 'setOwnerWorkspaceId'
     ];
 
     /**
@@ -184,7 +189,8 @@ class WorkspaceCreateRequest implements ModelInterface, ArrayAccess, \JsonSerial
      * @var string[]
      */
     protected static $getters = [
-        'name' => 'getName'
+        'name' => 'getName',
+        'owner_workspace_id' => 'getOwnerWorkspaceId'
     ];
 
     /**
@@ -245,6 +251,7 @@ class WorkspaceCreateRequest implements ModelInterface, ArrayAccess, \JsonSerial
     public function __construct(?array $data = null)
     {
         $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('owner_workspace_id', $data ?? [], null);
     }
 
     /**
@@ -315,6 +322,40 @@ class WorkspaceCreateRequest implements ModelInterface, ArrayAccess, \JsonSerial
             throw new \InvalidArgumentException('non-nullable name cannot be null');
         }
         $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets owner_workspace_id
+     *
+     * @return string|null
+     */
+    public function getOwnerWorkspaceId()
+    {
+        return $this->container['owner_workspace_id'];
+    }
+
+    /**
+     * Sets owner_workspace_id
+     *
+     * @param string|null $owner_workspace_id owner_workspace_id
+     *
+     * @return self
+     */
+    public function setOwnerWorkspaceId($owner_workspace_id)
+    {
+        if (is_null($owner_workspace_id)) {
+            array_push($this->openAPINullablesSetToNull, 'owner_workspace_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('owner_workspace_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['owner_workspace_id'] = $owner_workspace_id;
 
         return $this;
     }

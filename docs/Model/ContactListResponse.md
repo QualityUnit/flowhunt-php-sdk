@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **list_id** | **string** |  |
 **name** | **string** |  |
-**created_at** | **\DateTime** |  |
+**created_at** | **string** |  |
 **member_count** | **int** |  |
 **unsubscribed_count** | **int** |  |
 

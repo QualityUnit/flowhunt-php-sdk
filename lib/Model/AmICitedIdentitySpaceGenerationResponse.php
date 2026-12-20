@@ -60,7 +60,7 @@ class AmICitedIdentitySpaceGenerationResponse implements ModelInterface, ArrayAc
     protected static $openAPITypes = [
         'generation_id' => 'string',
         'fingerprint' => 'string',
-        'published_at' => '\DateTime'
+        'published_at' => 'string'
     ];
 
     /**
@@ -73,7 +73,7 @@ class AmICitedIdentitySpaceGenerationResponse implements ModelInterface, ArrayAc
     protected static $openAPIFormats = [
         'generation_id' => 'uuid',
         'fingerprint' => null,
-        'published_at' => 'date-time'
+        'published_at' => null
     ];
 
     /**
@@ -370,7 +370,7 @@ class AmICitedIdentitySpaceGenerationResponse implements ModelInterface, ArrayAc
     /**
      * Gets published_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getPublishedAt()
     {
@@ -380,7 +380,7 @@ class AmICitedIdentitySpaceGenerationResponse implements ModelInterface, ArrayAc
     /**
      * Sets published_at
      *
-     * @param \DateTime $published_at published_at
+     * @param string $published_at published_at
      *
      * @return self
      */

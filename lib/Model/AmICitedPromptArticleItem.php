@@ -64,7 +64,7 @@ class AmICitedPromptArticleItem implements ModelInterface, ArrayAccess, \JsonSer
         'meta_description' => 'string',
         'status' => 'string',
         'tag_id' => 'string',
-        'created_at' => '\DateTime'
+        'created_at' => 'string'
     ];
 
     /**
@@ -81,7 +81,7 @@ class AmICitedPromptArticleItem implements ModelInterface, ArrayAccess, \JsonSer
         'meta_description' => null,
         'status' => null,
         'tag_id' => 'uuid',
-        'created_at' => 'date-time'
+        'created_at' => null
     ];
 
     /**
@@ -526,7 +526,7 @@ class AmICitedPromptArticleItem implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -536,7 +536,7 @@ class AmICitedPromptArticleItem implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */

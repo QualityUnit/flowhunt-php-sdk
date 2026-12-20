@@ -18,8 +18,8 @@ Name | Type | Description | Notes
 **history_start** | **\DateTime** |  | [optional]
 **history_end** | **\DateTime** |  | [optional]
 **channel_count** | **int** |  | [optional] [default to 0]
-**created_at** | **\DateTime** |  |
-**last_trained_at** | **\DateTime** |  | [optional]
-**updated_at** | **\DateTime** |  |
+**created_at** | **string** |  |
+**last_trained_at** | **string** |  | [optional]
+**updated_at** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

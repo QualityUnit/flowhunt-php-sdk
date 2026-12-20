@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 **description** | **string** |  | [optional]
 **schema_fields** | [**\FlowHunt\Model\AgentGridFieldResponse[]**](AgentGridFieldResponse.md) | List of fields defining the table schema |
 **semantic_search_enabled** | **bool** | Whether semantic search is enabled |
-**created_at** | **\DateTime** | Creation timestamp |
-**updated_at** | **\DateTime** | Last update timestamp |
+**created_at** | **string** | Creation timestamp |
+**updated_at** | **string** | Last update timestamp |
 **row_count** | **int** |  | [optional]
 **free_row_allowance** | **int** |  | [optional]
 **projected_monthly_overage_credits** | **int** |  | [optional]

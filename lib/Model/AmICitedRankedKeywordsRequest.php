@@ -60,7 +60,8 @@ class AmICitedRankedKeywordsRequest implements ModelInterface, ArrayAccess, \Jso
     protected static $openAPITypes = [
         'url' => 'string',
         'country' => 'string',
-        'limit' => 'int'
+        'limit' => 'int',
+        'transactional_domain' => 'bool'
     ];
 
     /**
@@ -73,7 +74,8 @@ class AmICitedRankedKeywordsRequest implements ModelInterface, ArrayAccess, \Jso
     protected static $openAPIFormats = [
         'url' => null,
         'country' => null,
-        'limit' => null
+        'limit' => null,
+        'transactional_domain' => null
     ];
 
     /**
@@ -84,7 +86,8 @@ class AmICitedRankedKeywordsRequest implements ModelInterface, ArrayAccess, \Jso
     protected static array $openAPINullables = [
         'url' => false,
         'country' => false,
-        'limit' => false
+        'limit' => false,
+        'transactional_domain' => false
     ];
 
     /**
@@ -175,7 +178,8 @@ class AmICitedRankedKeywordsRequest implements ModelInterface, ArrayAccess, \Jso
     protected static $attributeMap = [
         'url' => 'url',
         'country' => 'country',
-        'limit' => 'limit'
+        'limit' => 'limit',
+        'transactional_domain' => 'transactional_domain'
     ];
 
     /**
@@ -186,7 +190,8 @@ class AmICitedRankedKeywordsRequest implements ModelInterface, ArrayAccess, \Jso
     protected static $setters = [
         'url' => 'setUrl',
         'country' => 'setCountry',
-        'limit' => 'setLimit'
+        'limit' => 'setLimit',
+        'transactional_domain' => 'setTransactionalDomain'
     ];
 
     /**
@@ -197,7 +202,8 @@ class AmICitedRankedKeywordsRequest implements ModelInterface, ArrayAccess, \Jso
     protected static $getters = [
         'url' => 'getUrl',
         'country' => 'getCountry',
-        'limit' => 'getLimit'
+        'limit' => 'getLimit',
+        'transactional_domain' => 'getTransactionalDomain'
     ];
 
     /**
@@ -260,6 +266,7 @@ class AmICitedRankedKeywordsRequest implements ModelInterface, ArrayAccess, \Jso
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('country', $data ?? [], 'US');
         $this->setIfExists('limit', $data ?? [], 100);
+        $this->setIfExists('transactional_domain', $data ?? [], false);
     }
 
     /**
@@ -415,6 +422,33 @@ class AmICitedRankedKeywordsRequest implements ModelInterface, ArrayAccess, \Jso
         }
 
         $this->container['limit'] = $limit;
+
+        return $this;
+    }
+
+    /**
+     * Gets transactional_domain
+     *
+     * @return bool|null
+     */
+    public function getTransactionalDomain()
+    {
+        return $this->container['transactional_domain'];
+    }
+
+    /**
+     * Sets transactional_domain
+     *
+     * @param bool|null $transactional_domain Find transactional organic keywords across the domain
+     *
+     * @return self
+     */
+    public function setTransactionalDomain($transactional_domain)
+    {
+        if (is_null($transactional_domain)) {
+            throw new \InvalidArgumentException('non-nullable transactional_domain cannot be null');
+        }
+        $this->container['transactional_domain'] = $transactional_domain;
 
         return $this;
     }

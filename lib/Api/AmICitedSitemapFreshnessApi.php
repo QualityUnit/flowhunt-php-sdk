@@ -906,9 +906,9 @@ class AmICitedSitemapFreshnessApi
      *
      * @param  string $domain_id domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
-     * @param  int|null $days Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given (optional, default to 30)
+     * @param  int|null $days Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFreshnessHosts'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -928,9 +928,9 @@ class AmICitedSitemapFreshnessApi
      *
      * @param  string $domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
-     * @param  int|null $days Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given (optional, default to 30)
+     * @param  int|null $days Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFreshnessHosts'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1031,9 +1031,9 @@ class AmICitedSitemapFreshnessApi
      *
      * @param  string $domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
-     * @param  int|null $days Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given (optional, default to 30)
+     * @param  int|null $days Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFreshnessHosts'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1056,9 +1056,9 @@ class AmICitedSitemapFreshnessApi
      *
      * @param  string $domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
-     * @param  int|null $days Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given (optional, default to 30)
+     * @param  int|null $days Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFreshnessHosts'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1110,9 +1110,9 @@ class AmICitedSitemapFreshnessApi
      *
      * @param  string $domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
-     * @param  int|null $days Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given (optional, default to 30)
+     * @param  int|null $days Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFreshnessHosts'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1887,9 +1887,9 @@ class AmICitedSitemapFreshnessApi
      *
      * @param  string $domain_id domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
-     * @param  int|null $days Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given (optional, default to 30)
+     * @param  int|null $days Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFreshnessTimeline'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1909,9 +1909,9 @@ class AmICitedSitemapFreshnessApi
      *
      * @param  string $domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
-     * @param  int|null $days Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given (optional, default to 30)
+     * @param  int|null $days Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFreshnessTimeline'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -2012,9 +2012,9 @@ class AmICitedSitemapFreshnessApi
      *
      * @param  string $domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
-     * @param  int|null $days Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given (optional, default to 30)
+     * @param  int|null $days Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFreshnessTimeline'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2037,9 +2037,9 @@ class AmICitedSitemapFreshnessApi
      *
      * @param  string $domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
-     * @param  int|null $days Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given (optional, default to 30)
+     * @param  int|null $days Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFreshnessTimeline'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2091,9 +2091,9 @@ class AmICitedSitemapFreshnessApi
      *
      * @param  string $domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
-     * @param  int|null $days Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given (optional, default to 30)
+     * @param  int|null $days Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFreshnessTimeline'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

@@ -338,31 +338,15 @@ class AnnotationProgressProjectionResponse implements ModelInterface, ArrayAcces
         if ($this->container['projected_delta_percent'] === null) {
             $invalidProperties[] = "'projected_delta_percent' can't be null";
         }
-        if (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['projected_delta_percent'])) {
-            $invalidProperties[] = "invalid value for 'projected_delta_percent', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
         if ($this->container['confidence_low'] === null) {
             $invalidProperties[] = "'confidence_low' can't be null";
         }
-        if (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['confidence_low'])) {
-            $invalidProperties[] = "invalid value for 'confidence_low', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
         if ($this->container['confidence_high'] === null) {
             $invalidProperties[] = "'confidence_high' can't be null";
         }
-        if (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['confidence_high'])) {
-            $invalidProperties[] = "invalid value for 'confidence_high', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
         if ($this->container['probability_meets_target'] === null) {
             $invalidProperties[] = "'probability_meets_target' can't be null";
         }
-        if (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['probability_meets_target'])) {
-            $invalidProperties[] = "invalid value for 'probability_meets_target', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
         if ($this->container['sample_days'] === null) {
             $invalidProperties[] = "'sample_days' can't be null";
         }
@@ -440,11 +424,6 @@ class AnnotationProgressProjectionResponse implements ModelInterface, ArrayAcces
         if (is_null($projected_delta_percent)) {
             throw new \InvalidArgumentException('non-nullable projected_delta_percent cannot be null');
         }
-
-        if ((!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($projected_delta_percent)))) {
-            throw new \InvalidArgumentException("invalid value for \$projected_delta_percent when calling AnnotationProgressProjectionResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['projected_delta_percent'] = $projected_delta_percent;
 
         return $this;
@@ -472,11 +451,6 @@ class AnnotationProgressProjectionResponse implements ModelInterface, ArrayAcces
         if (is_null($confidence_low)) {
             throw new \InvalidArgumentException('non-nullable confidence_low cannot be null');
         }
-
-        if ((!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($confidence_low)))) {
-            throw new \InvalidArgumentException("invalid value for \$confidence_low when calling AnnotationProgressProjectionResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['confidence_low'] = $confidence_low;
 
         return $this;
@@ -504,11 +478,6 @@ class AnnotationProgressProjectionResponse implements ModelInterface, ArrayAcces
         if (is_null($confidence_high)) {
             throw new \InvalidArgumentException('non-nullable confidence_high cannot be null');
         }
-
-        if ((!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($confidence_high)))) {
-            throw new \InvalidArgumentException("invalid value for \$confidence_high when calling AnnotationProgressProjectionResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['confidence_high'] = $confidence_high;
 
         return $this;
@@ -536,11 +505,6 @@ class AnnotationProgressProjectionResponse implements ModelInterface, ArrayAcces
         if (is_null($probability_meets_target)) {
             throw new \InvalidArgumentException('non-nullable probability_meets_target cannot be null');
         }
-
-        if ((!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($probability_meets_target)))) {
-            throw new \InvalidArgumentException("invalid value for \$probability_meets_target when calling AnnotationProgressProjectionResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['probability_meets_target'] = $probability_meets_target;
 
         return $this;

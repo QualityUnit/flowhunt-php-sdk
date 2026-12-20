@@ -336,6 +336,18 @@ class AmICitedLinkBuildingApiTest extends TestCase
     }
 
     /**
+     * Test case for refreshPageSuggestions
+     *
+     * Refresh Page Suggestions.
+     *
+     */
+    public function testRefreshPageSuggestions()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for removeAll
      *
      * Remove All.

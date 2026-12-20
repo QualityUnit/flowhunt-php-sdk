@@ -74,7 +74,8 @@ class AmICitedTrafficSeriesResponse implements ModelInterface, ArrayAccess, \Jso
         'paid_click_pages' => '\FlowHunt\Model\AmICitedTrafficSeriesPoint[]',
         'paid_keywords' => '\FlowHunt\Model\AmICitedTrafficSeriesPoint[]',
         'paid_clicks' => '\FlowHunt\Model\AmICitedTrafficSeriesPoint[]',
-        'sources' => '\FlowHunt\Model\AppPresentationSchemasResponsesAmicitedTrafficSeriesAmICitedTrafficSourceSeries[]'
+        'sources' => '\FlowHunt\Model\AppPresentationSchemasResponsesAmicitedTrafficSeriesAmICitedTrafficSourceSeries[]',
+        'scopes' => '\FlowHunt\Model\AmICitedTrafficScopeSeries[]'
     ];
 
     /**
@@ -101,7 +102,8 @@ class AmICitedTrafficSeriesResponse implements ModelInterface, ArrayAccess, \Jso
         'paid_click_pages' => null,
         'paid_keywords' => null,
         'paid_clicks' => null,
-        'sources' => null
+        'sources' => null,
+        'scopes' => null
     ];
 
     /**
@@ -126,7 +128,8 @@ class AmICitedTrafficSeriesResponse implements ModelInterface, ArrayAccess, \Jso
         'paid_click_pages' => false,
         'paid_keywords' => false,
         'paid_clicks' => false,
-        'sources' => false
+        'sources' => false,
+        'scopes' => false
     ];
 
     /**
@@ -231,7 +234,8 @@ class AmICitedTrafficSeriesResponse implements ModelInterface, ArrayAccess, \Jso
         'paid_click_pages' => 'paid_click_pages',
         'paid_keywords' => 'paid_keywords',
         'paid_clicks' => 'paid_clicks',
-        'sources' => 'sources'
+        'sources' => 'sources',
+        'scopes' => 'scopes'
     ];
 
     /**
@@ -256,7 +260,8 @@ class AmICitedTrafficSeriesResponse implements ModelInterface, ArrayAccess, \Jso
         'paid_click_pages' => 'setPaidClickPages',
         'paid_keywords' => 'setPaidKeywords',
         'paid_clicks' => 'setPaidClicks',
-        'sources' => 'setSources'
+        'sources' => 'setSources',
+        'scopes' => 'setScopes'
     ];
 
     /**
@@ -281,7 +286,8 @@ class AmICitedTrafficSeriesResponse implements ModelInterface, ArrayAccess, \Jso
         'paid_click_pages' => 'getPaidClickPages',
         'paid_keywords' => 'getPaidKeywords',
         'paid_clicks' => 'getPaidClicks',
-        'sources' => 'getSources'
+        'sources' => 'getSources',
+        'scopes' => 'getScopes'
     ];
 
     /**
@@ -358,6 +364,7 @@ class AmICitedTrafficSeriesResponse implements ModelInterface, ArrayAccess, \Jso
         $this->setIfExists('paid_keywords', $data ?? [], null);
         $this->setIfExists('paid_clicks', $data ?? [], null);
         $this->setIfExists('sources', $data ?? [], null);
+        $this->setIfExists('scopes', $data ?? [], null);
     }
 
     /**
@@ -908,6 +915,33 @@ class AmICitedTrafficSeriesResponse implements ModelInterface, ArrayAccess, \Jso
             throw new \InvalidArgumentException('non-nullable sources cannot be null');
         }
         $this->container['sources'] = $sources;
+
+        return $this;
+    }
+
+    /**
+     * Gets scopes
+     *
+     * @return \FlowHunt\Model\AmICitedTrafficScopeSeries[]|null
+     */
+    public function getScopes()
+    {
+        return $this->container['scopes'];
+    }
+
+    /**
+     * Sets scopes
+     *
+     * @param \FlowHunt\Model\AmICitedTrafficScopeSeries[]|null $scopes One entry per URL in `scope_values`, in the order asked; the figures above are empty on such a read.
+     *
+     * @return self
+     */
+    public function setScopes($scopes)
+    {
+        if (is_null($scopes)) {
+            throw new \InvalidArgumentException('non-nullable scopes cannot be null');
+        }
+        $this->container['scopes'] = $scopes;
 
         return $this;
     }

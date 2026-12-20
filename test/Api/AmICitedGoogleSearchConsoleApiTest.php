@@ -84,6 +84,18 @@ class AmICitedGoogleSearchConsoleApiTest extends TestCase
     }
 
     /**
+     * Test case for getGscAdvancedReport
+     *
+     * Get Gsc Advanced Report.
+     *
+     */
+    public function testGetGscAdvancedReport()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getGscCountries
      *
      * Get Gsc Countries.
@@ -126,6 +138,18 @@ class AmICitedGoogleSearchConsoleApiTest extends TestCase
      *
      */
     public function testGetGscDirectories()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getGscHourlyInsight
+     *
+     * Get Gsc Hourly Insight.
+     *
+     */
+    public function testGetGscHourlyInsight()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

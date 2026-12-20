@@ -21,5 +21,6 @@ Name | Type | Description | Notes
 **paid_keywords** | [**\FlowHunt\Model\AmICitedTrafficSeriesPoint[]**](AmICitedTrafficSeriesPoint.md) |  |
 **paid_clicks** | [**\FlowHunt\Model\AmICitedTrafficSeriesPoint[]**](AmICitedTrafficSeriesPoint.md) |  |
 **sources** | [**\FlowHunt\Model\AppPresentationSchemasResponsesAmicitedTrafficSeriesAmICitedTrafficSourceSeries[]**](AppPresentationSchemasResponsesAmicitedTrafficSeriesAmICitedTrafficSourceSeries.md) | What each connected source reported, figure by figure, so the report directory can give every one of a source&#39;s cards the figure its own report is about. A keyword the site both ranks for and bids on counts once per source, which is what the question means. |
+**scopes** | [**\FlowHunt\Model\AmICitedTrafficScopeSeries[]**](AmICitedTrafficScopeSeries.md) | One entry per URL in &#x60;scope_values&#x60;, in the order asked; the figures above are empty on such a read. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

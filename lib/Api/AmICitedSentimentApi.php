@@ -141,9 +141,9 @@ class AmICitedSentimentApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to one AI engine (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all engines. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSentiment'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -166,9 +166,9 @@ class AmICitedSentimentApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to one AI engine (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all engines. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSentiment'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -272,9 +272,9 @@ class AmICitedSentimentApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to one AI engine (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all engines. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSentiment'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -300,9 +300,9 @@ class AmICitedSentimentApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to one AI engine (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all engines. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSentiment'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -357,9 +357,9 @@ class AmICitedSentimentApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to one AI engine (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all engines. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSentiment'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -382,8 +382,8 @@ class AmICitedSentimentApi
             );
         }
 
-        if ($days !== null && $days > 180) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedSentimentApi.getSentiment, must be smaller than or equal to 180.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedSentimentApi.getSentiment, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedSentimentApi.getSentiment, must be bigger than or equal to 1.');
@@ -391,9 +391,15 @@ class AmICitedSentimentApi
         
 
 
+        if ($provider !== null && strlen($provider) > 2500) {
+            throw new \InvalidArgumentException('invalid length for "$provider" when calling AmICitedSentimentApi.getSentiment, must be smaller than or equal to 2500.');
+        }
+        
 
-
-
+        if ($tag_id !== null && strlen($tag_id) > 5000) {
+            throw new \InvalidArgumentException('invalid length for "$tag_id" when calling AmICitedSentimentApi.getSentiment, must be smaller than or equal to 5000.');
+        }
+        
 
         $resourcePath = '/v2/amicited/analytics/sentiment';
         $formParams = [];
@@ -791,8 +797,8 @@ class AmICitedSentimentApi
             throw new \InvalidArgumentException('invalid length for "$response_id" when calling AmICitedSentimentApi.getSentimentAnswer, must be smaller than or equal to 100.');
         }
         
-        if ($days !== null && $days > 180) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedSentimentApi.getSentimentAnswer, must be smaller than or equal to 180.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedSentimentApi.getSentimentAnswer, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedSentimentApi.getSentimentAnswer, must be bigger than or equal to 1.');
@@ -938,9 +944,9 @@ class AmICitedSentimentApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to one AI engine (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all engines. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string|null $brand One brand&#39;s normalized key, as the report&#39;s brand rows carry it. Omit for every brand. (optional)
      * @param  int|null $limit Rows per page. (optional, default to 25)
      * @param  int|null $offset Rows to skip. (optional, default to 0)
@@ -966,9 +972,9 @@ class AmICitedSentimentApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to one AI engine (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all engines. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string|null $brand One brand&#39;s normalized key, as the report&#39;s brand rows carry it. Omit for every brand. (optional)
      * @param  int|null $limit Rows per page. (optional, default to 25)
      * @param  int|null $offset Rows to skip. (optional, default to 0)
@@ -1075,9 +1081,9 @@ class AmICitedSentimentApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to one AI engine (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all engines. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string|null $brand One brand&#39;s normalized key, as the report&#39;s brand rows carry it. Omit for every brand. (optional)
      * @param  int|null $limit Rows per page. (optional, default to 25)
      * @param  int|null $offset Rows to skip. (optional, default to 0)
@@ -1106,9 +1112,9 @@ class AmICitedSentimentApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to one AI engine (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all engines. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string|null $brand One brand&#39;s normalized key, as the report&#39;s brand rows carry it. Omit for every brand. (optional)
      * @param  int|null $limit Rows per page. (optional, default to 25)
      * @param  int|null $offset Rows to skip. (optional, default to 0)
@@ -1166,9 +1172,9 @@ class AmICitedSentimentApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to one AI engine (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all engines. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string|null $brand One brand&#39;s normalized key, as the report&#39;s brand rows carry it. Omit for every brand. (optional)
      * @param  int|null $limit Rows per page. (optional, default to 25)
      * @param  int|null $offset Rows to skip. (optional, default to 0)
@@ -1194,8 +1200,8 @@ class AmICitedSentimentApi
             );
         }
 
-        if ($days !== null && $days > 180) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedSentimentApi.getSentimentMentions, must be smaller than or equal to 180.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedSentimentApi.getSentimentMentions, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedSentimentApi.getSentimentMentions, must be bigger than or equal to 1.');
@@ -1203,9 +1209,15 @@ class AmICitedSentimentApi
         
 
 
+        if ($provider !== null && strlen($provider) > 2500) {
+            throw new \InvalidArgumentException('invalid length for "$provider" when calling AmICitedSentimentApi.getSentimentMentions, must be smaller than or equal to 2500.');
+        }
+        
 
-
-
+        if ($tag_id !== null && strlen($tag_id) > 5000) {
+            throw new \InvalidArgumentException('invalid length for "$tag_id" when calling AmICitedSentimentApi.getSentimentMentions, must be smaller than or equal to 5000.');
+        }
+        
         if ($brand !== null && strlen($brand) > 200) {
             throw new \InvalidArgumentException('invalid length for "$brand" when calling AmICitedSentimentApi.getSentimentMentions, must be smaller than or equal to 200.');
         }

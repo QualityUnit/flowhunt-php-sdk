@@ -150,4 +150,22 @@ class AIStudioMCPClientConnectionTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "shared_with_other_workspaces"
+     */
+    public function testPropertySharedWithOtherWorkspaces()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "revoke_ends_connection"
+     */
+    public function testPropertyRevokeEndsConnection()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

@@ -142,7 +142,7 @@ try {
 ## `getPublicBranding()`
 
 ```php
-getPublicBranding($domain): \FlowHunt\Model\BrandingResponse
+getPublicBranding($domain): \FlowHunt\Model\PublicBrandingResponse
 ```
 
 Get Public Branding
@@ -180,7 +180,7 @@ try {
 
 ### Return type
 
-[**\FlowHunt\Model\BrandingResponse**](../Model/BrandingResponse.md)
+[**\FlowHunt\Model\PublicBrandingResponse**](../Model/PublicBrandingResponse.md)
 
 ### Authorization
 

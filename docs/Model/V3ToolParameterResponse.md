@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **input_type** | **string** |  | [optional]
 **advanced** | **bool** |  | [optional]
 **user_specified_param** | **bool** | If True, parameter must be set by user, not AI agent | [optional] [default to false]
+**available_plans** | **string[]** |  | [optional]
 **loading_options_api** | **string** |  | [optional]
 **grouped_options** | **array<string,string[]>** |  | [optional]
 **exclusive_group** | **string** |  | [optional]

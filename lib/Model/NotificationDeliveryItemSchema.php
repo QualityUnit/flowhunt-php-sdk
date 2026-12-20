@@ -66,7 +66,7 @@ class NotificationDeliveryItemSchema implements ModelInterface, ArrayAccess, \Js
         'event_types' => 'string[]',
         'title' => 'string',
         'items' => 'string[]',
-        'sent_at' => '\DateTime'
+        'sent_at' => 'string'
     ];
 
     /**
@@ -85,7 +85,7 @@ class NotificationDeliveryItemSchema implements ModelInterface, ArrayAccess, \Js
         'event_types' => null,
         'title' => null,
         'items' => null,
-        'sent_at' => 'date-time'
+        'sent_at' => null
     ];
 
     /**
@@ -604,7 +604,7 @@ class NotificationDeliveryItemSchema implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets sent_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getSentAt()
     {
@@ -614,7 +614,7 @@ class NotificationDeliveryItemSchema implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets sent_at
      *
-     * @param \DateTime $sent_at sent_at
+     * @param string $sent_at sent_at
      *
      * @return self
      */

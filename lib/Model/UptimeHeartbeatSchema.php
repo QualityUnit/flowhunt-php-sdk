@@ -62,16 +62,17 @@ class UptimeHeartbeatSchema implements ModelInterface, ArrayAccess, \JsonSeriali
         'domain_id' => 'string',
         'name' => 'string',
         'ping_url' => 'string',
+        'badge_url' => 'string',
         'expected_interval_seconds' => 'int',
         'grace_seconds' => 'int',
         'enabled' => 'bool',
         'alert_user_ids' => 'string[]',
         'current_status' => 'string',
         'current_incident_id' => 'string',
-        'last_ping_at' => '\DateTime',
-        'next_due_at' => '\DateTime',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'last_ping_at' => 'string',
+        'next_due_at' => 'string',
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -86,16 +87,17 @@ class UptimeHeartbeatSchema implements ModelInterface, ArrayAccess, \JsonSeriali
         'domain_id' => 'uuid',
         'name' => null,
         'ping_url' => null,
+        'badge_url' => null,
         'expected_interval_seconds' => null,
         'grace_seconds' => null,
         'enabled' => null,
         'alert_user_ids' => 'uuid',
         'current_status' => null,
         'current_incident_id' => 'uuid',
-        'last_ping_at' => 'date-time',
-        'next_due_at' => 'date-time',
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'last_ping_at' => null,
+        'next_due_at' => null,
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -108,6 +110,7 @@ class UptimeHeartbeatSchema implements ModelInterface, ArrayAccess, \JsonSeriali
         'domain_id' => false,
         'name' => false,
         'ping_url' => false,
+        'badge_url' => true,
         'expected_interval_seconds' => false,
         'grace_seconds' => false,
         'enabled' => false,
@@ -210,6 +213,7 @@ class UptimeHeartbeatSchema implements ModelInterface, ArrayAccess, \JsonSeriali
         'domain_id' => 'domain_id',
         'name' => 'name',
         'ping_url' => 'ping_url',
+        'badge_url' => 'badge_url',
         'expected_interval_seconds' => 'expected_interval_seconds',
         'grace_seconds' => 'grace_seconds',
         'enabled' => 'enabled',
@@ -232,6 +236,7 @@ class UptimeHeartbeatSchema implements ModelInterface, ArrayAccess, \JsonSeriali
         'domain_id' => 'setDomainId',
         'name' => 'setName',
         'ping_url' => 'setPingUrl',
+        'badge_url' => 'setBadgeUrl',
         'expected_interval_seconds' => 'setExpectedIntervalSeconds',
         'grace_seconds' => 'setGraceSeconds',
         'enabled' => 'setEnabled',
@@ -254,6 +259,7 @@ class UptimeHeartbeatSchema implements ModelInterface, ArrayAccess, \JsonSeriali
         'domain_id' => 'getDomainId',
         'name' => 'getName',
         'ping_url' => 'getPingUrl',
+        'badge_url' => 'getBadgeUrl',
         'expected_interval_seconds' => 'getExpectedIntervalSeconds',
         'grace_seconds' => 'getGraceSeconds',
         'enabled' => 'getEnabled',
@@ -327,6 +333,7 @@ class UptimeHeartbeatSchema implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('domain_id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('ping_url', $data ?? [], null);
+        $this->setIfExists('badge_url', $data ?? [], null);
         $this->setIfExists('expected_interval_seconds', $data ?? [], null);
         $this->setIfExists('grace_seconds', $data ?? [], null);
         $this->setIfExists('enabled', $data ?? [], null);
@@ -520,6 +527,40 @@ class UptimeHeartbeatSchema implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
+     * Gets badge_url
+     *
+     * @return string|null
+     */
+    public function getBadgeUrl()
+    {
+        return $this->container['badge_url'];
+    }
+
+    /**
+     * Sets badge_url
+     *
+     * @param string|null $badge_url badge_url
+     *
+     * @return self
+     */
+    public function setBadgeUrl($badge_url)
+    {
+        if (is_null($badge_url)) {
+            array_push($this->openAPINullablesSetToNull, 'badge_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('badge_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['badge_url'] = $badge_url;
+
+        return $this;
+    }
+
+    /**
      * Gets expected_interval_seconds
      *
      * @return int
@@ -691,7 +732,7 @@ class UptimeHeartbeatSchema implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets last_ping_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastPingAt()
     {
@@ -701,7 +742,7 @@ class UptimeHeartbeatSchema implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets last_ping_at
      *
-     * @param \DateTime|null $last_ping_at last_ping_at
+     * @param string|null $last_ping_at last_ping_at
      *
      * @return self
      */
@@ -725,7 +766,7 @@ class UptimeHeartbeatSchema implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets next_due_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getNextDueAt()
     {
@@ -735,7 +776,7 @@ class UptimeHeartbeatSchema implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets next_due_at
      *
-     * @param \DateTime|null $next_due_at next_due_at
+     * @param string|null $next_due_at next_due_at
      *
      * @return self
      */
@@ -759,7 +800,7 @@ class UptimeHeartbeatSchema implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -769,7 +810,7 @@ class UptimeHeartbeatSchema implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -786,7 +827,7 @@ class UptimeHeartbeatSchema implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -796,7 +837,7 @@ class UptimeHeartbeatSchema implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

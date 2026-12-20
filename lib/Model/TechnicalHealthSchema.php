@@ -59,16 +59,16 @@ class TechnicalHealthSchema implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static $openAPITypes = [
         'host' => 'string',
-        'checked_at' => '\DateTime',
+        'checked_at' => 'string',
         'ssl_ok' => 'bool',
-        'ssl_expires_at' => '\DateTime',
+        'ssl_expires_at' => 'string',
         'ssl_days_remaining' => 'int',
         'ssl_issuer' => 'string',
         'ssl_error' => 'string',
         'dns_ok' => 'bool',
         'dns_addresses' => 'string[]',
         'dns_error' => 'string',
-        'domain_expires_at' => '\DateTime',
+        'domain_expires_at' => 'string',
         'domain_days_remaining' => 'int',
         'domain_registrar' => 'string',
         'domain_error' => 'string',
@@ -85,16 +85,16 @@ class TechnicalHealthSchema implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static $openAPIFormats = [
         'host' => null,
-        'checked_at' => 'date-time',
+        'checked_at' => null,
         'ssl_ok' => null,
-        'ssl_expires_at' => 'date-time',
+        'ssl_expires_at' => null,
         'ssl_days_remaining' => null,
         'ssl_issuer' => null,
         'ssl_error' => null,
         'dns_ok' => null,
         'dns_addresses' => null,
         'dns_error' => null,
-        'domain_expires_at' => 'date-time',
+        'domain_expires_at' => null,
         'domain_days_remaining' => null,
         'domain_registrar' => null,
         'domain_error' => null,
@@ -431,7 +431,7 @@ class TechnicalHealthSchema implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets checked_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCheckedAt()
     {
@@ -441,7 +441,7 @@ class TechnicalHealthSchema implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets checked_at
      *
-     * @param \DateTime $checked_at checked_at
+     * @param string $checked_at checked_at
      *
      * @return self
      */
@@ -492,7 +492,7 @@ class TechnicalHealthSchema implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets ssl_expires_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getSslExpiresAt()
     {
@@ -502,7 +502,7 @@ class TechnicalHealthSchema implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets ssl_expires_at
      *
-     * @param \DateTime|null $ssl_expires_at ssl_expires_at
+     * @param string|null $ssl_expires_at ssl_expires_at
      *
      * @return self
      */
@@ -730,7 +730,7 @@ class TechnicalHealthSchema implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets domain_expires_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getDomainExpiresAt()
     {
@@ -740,7 +740,7 @@ class TechnicalHealthSchema implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets domain_expires_at
      *
-     * @param \DateTime|null $domain_expires_at domain_expires_at
+     * @param string|null $domain_expires_at domain_expires_at
      *
      * @return self
      */

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **prompt_id** | **string** |  |
 **prompt** | **string** |  | [optional]
 **provider** | **string** |  |
-**observed_at** | **\DateTime** |  |
+**observed_at** | **string** |  |
 **response** | **string** |  |
 **brands** | [**\FlowHunt\Model\AmICitedSentimentAnswerBrand[]**](AmICitedSentimentAnswerBrand.md) |  |
 

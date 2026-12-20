@@ -64,11 +64,15 @@ class AmICitedAvailablePlatformResourceResponse implements ModelInterface, Array
         'external_account_id' => 'string',
         'external_property' => 'string',
         'status' => 'string',
+        'group' => 'string',
         'spend_micros_30d' => 'int',
         'currency_code' => 'string',
         'export_available' => 'bool',
         'export_error' => 'string',
-        'hosting_available' => 'bool'
+        'hosting_available' => 'bool',
+        'hosting_service_account' => 'string',
+        'ga4_account_id' => 'string',
+        'connected_domains' => 'string[]'
     ];
 
     /**
@@ -85,11 +89,15 @@ class AmICitedAvailablePlatformResourceResponse implements ModelInterface, Array
         'external_account_id' => null,
         'external_property' => null,
         'status' => null,
+        'group' => null,
         'spend_micros_30d' => null,
         'currency_code' => null,
         'export_available' => null,
         'export_error' => null,
-        'hosting_available' => null
+        'hosting_available' => null,
+        'hosting_service_account' => null,
+        'ga4_account_id' => null,
+        'connected_domains' => null
     ];
 
     /**
@@ -104,11 +112,15 @@ class AmICitedAvailablePlatformResourceResponse implements ModelInterface, Array
         'external_account_id' => true,
         'external_property' => true,
         'status' => true,
+        'group' => true,
         'spend_micros_30d' => true,
         'currency_code' => true,
         'export_available' => true,
         'export_error' => true,
-        'hosting_available' => true
+        'hosting_available' => true,
+        'hosting_service_account' => true,
+        'ga4_account_id' => true,
+        'connected_domains' => false
     ];
 
     /**
@@ -203,11 +215,15 @@ class AmICitedAvailablePlatformResourceResponse implements ModelInterface, Array
         'external_account_id' => 'external_account_id',
         'external_property' => 'external_property',
         'status' => 'status',
+        'group' => 'group',
         'spend_micros_30d' => 'spend_micros_30d',
         'currency_code' => 'currency_code',
         'export_available' => 'export_available',
         'export_error' => 'export_error',
-        'hosting_available' => 'hosting_available'
+        'hosting_available' => 'hosting_available',
+        'hosting_service_account' => 'hosting_service_account',
+        'ga4_account_id' => 'ga4_account_id',
+        'connected_domains' => 'connected_domains'
     ];
 
     /**
@@ -222,11 +238,15 @@ class AmICitedAvailablePlatformResourceResponse implements ModelInterface, Array
         'external_account_id' => 'setExternalAccountId',
         'external_property' => 'setExternalProperty',
         'status' => 'setStatus',
+        'group' => 'setGroup',
         'spend_micros_30d' => 'setSpendMicros30d',
         'currency_code' => 'setCurrencyCode',
         'export_available' => 'setExportAvailable',
         'export_error' => 'setExportError',
-        'hosting_available' => 'setHostingAvailable'
+        'hosting_available' => 'setHostingAvailable',
+        'hosting_service_account' => 'setHostingServiceAccount',
+        'ga4_account_id' => 'setGa4AccountId',
+        'connected_domains' => 'setConnectedDomains'
     ];
 
     /**
@@ -241,11 +261,15 @@ class AmICitedAvailablePlatformResourceResponse implements ModelInterface, Array
         'external_account_id' => 'getExternalAccountId',
         'external_property' => 'getExternalProperty',
         'status' => 'getStatus',
+        'group' => 'getGroup',
         'spend_micros_30d' => 'getSpendMicros30d',
         'currency_code' => 'getCurrencyCode',
         'export_available' => 'getExportAvailable',
         'export_error' => 'getExportError',
-        'hosting_available' => 'getHostingAvailable'
+        'hosting_available' => 'getHostingAvailable',
+        'hosting_service_account' => 'getHostingServiceAccount',
+        'ga4_account_id' => 'getGa4AccountId',
+        'connected_domains' => 'getConnectedDomains'
     ];
 
     /**
@@ -311,11 +335,15 @@ class AmICitedAvailablePlatformResourceResponse implements ModelInterface, Array
         $this->setIfExists('external_account_id', $data ?? [], null);
         $this->setIfExists('external_property', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('group', $data ?? [], null);
         $this->setIfExists('spend_micros_30d', $data ?? [], null);
         $this->setIfExists('currency_code', $data ?? [], null);
         $this->setIfExists('export_available', $data ?? [], null);
         $this->setIfExists('export_error', $data ?? [], null);
         $this->setIfExists('hosting_available', $data ?? [], null);
+        $this->setIfExists('hosting_service_account', $data ?? [], null);
+        $this->setIfExists('ga4_account_id', $data ?? [], null);
+        $this->setIfExists('connected_domains', $data ?? [], null);
     }
 
     /**
@@ -553,6 +581,40 @@ class AmICitedAvailablePlatformResourceResponse implements ModelInterface, Array
     }
 
     /**
+     * Gets group
+     *
+     * @return string|null
+     */
+    public function getGroup()
+    {
+        return $this->container['group'];
+    }
+
+    /**
+     * Sets group
+     *
+     * @param string|null $group group
+     *
+     * @return self
+     */
+    public function setGroup($group)
+    {
+        if (is_null($group)) {
+            array_push($this->openAPINullablesSetToNull, 'group');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('group', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['group'] = $group;
+
+        return $this;
+    }
+
+    /**
      * Gets spend_micros_30d
      *
      * @return int|null
@@ -718,6 +780,101 @@ class AmICitedAvailablePlatformResourceResponse implements ModelInterface, Array
             }
         }
         $this->container['hosting_available'] = $hosting_available;
+
+        return $this;
+    }
+
+    /**
+     * Gets hosting_service_account
+     *
+     * @return string|null
+     */
+    public function getHostingServiceAccount()
+    {
+        return $this->container['hosting_service_account'];
+    }
+
+    /**
+     * Sets hosting_service_account
+     *
+     * @param string|null $hosting_service_account hosting_service_account
+     *
+     * @return self
+     */
+    public function setHostingServiceAccount($hosting_service_account)
+    {
+        if (is_null($hosting_service_account)) {
+            array_push($this->openAPINullablesSetToNull, 'hosting_service_account');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('hosting_service_account', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['hosting_service_account'] = $hosting_service_account;
+
+        return $this;
+    }
+
+    /**
+     * Gets ga4_account_id
+     *
+     * @return string|null
+     */
+    public function getGa4AccountId()
+    {
+        return $this->container['ga4_account_id'];
+    }
+
+    /**
+     * Sets ga4_account_id
+     *
+     * @param string|null $ga4_account_id ga4_account_id
+     *
+     * @return self
+     */
+    public function setGa4AccountId($ga4_account_id)
+    {
+        if (is_null($ga4_account_id)) {
+            array_push($this->openAPINullablesSetToNull, 'ga4_account_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ga4_account_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['ga4_account_id'] = $ga4_account_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets connected_domains
+     *
+     * @return string[]|null
+     */
+    public function getConnectedDomains()
+    {
+        return $this->container['connected_domains'];
+    }
+
+    /**
+     * Sets connected_domains
+     *
+     * @param string[]|null $connected_domains connected_domains
+     *
+     * @return self
+     */
+    public function setConnectedDomains($connected_domains)
+    {
+        if (is_null($connected_domains)) {
+            throw new \InvalidArgumentException('non-nullable connected_domains cannot be null');
+        }
+        $this->container['connected_domains'] = $connected_domains;
 
         return $this;
     }

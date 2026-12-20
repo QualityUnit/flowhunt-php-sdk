@@ -53,6 +53,8 @@ class AppDomainAmicitedAnnotationMetricsRegistryMetricChannel
 
     public const TECHNICAL = 'technical';
 
+    public const BEHAVIOUR = 'behaviour';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -64,7 +66,8 @@ class AppDomainAmicitedAnnotationMetricsRegistryMetricChannel
             self::PAID,
             self::AI_VISIBILITY,
             self::ECOMMERCE,
-            self::TECHNICAL
+            self::TECHNICAL,
+            self::BEHAVIOUR
         ];
     }
 }

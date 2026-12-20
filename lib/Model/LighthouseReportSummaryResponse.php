@@ -64,14 +64,14 @@ class LighthouseReportSummaryResponse implements ModelInterface, ArrayAccess, \J
         'status' => 'string',
         'source' => 'string',
         'run_id' => 'string',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime',
+        'created_at' => 'string',
+        'updated_at' => 'string',
         'urls_planned' => 'int',
         'urls_completed' => 'int',
         'urls_failed' => 'int',
         'urls' => 'string[]',
         'measurement' => '\FlowHunt\Model\LighthousePageMeasurement',
-        'archived_at' => '\DateTime'
+        'archived_at' => 'string'
     ];
 
     /**
@@ -88,14 +88,14 @@ class LighthouseReportSummaryResponse implements ModelInterface, ArrayAccess, \J
         'status' => null,
         'source' => null,
         'run_id' => 'uuid',
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time',
+        'created_at' => null,
+        'updated_at' => null,
         'urls_planned' => null,
         'urls_completed' => null,
         'urls_failed' => null,
         'urls' => null,
         'measurement' => null,
-        'archived_at' => 'date-time'
+        'archived_at' => null
     ];
 
     /**
@@ -695,7 +695,7 @@ class LighthouseReportSummaryResponse implements ModelInterface, ArrayAccess, \J
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -705,7 +705,7 @@ class LighthouseReportSummaryResponse implements ModelInterface, ArrayAccess, \J
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -722,7 +722,7 @@ class LighthouseReportSummaryResponse implements ModelInterface, ArrayAccess, \J
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -732,7 +732,7 @@ class LighthouseReportSummaryResponse implements ModelInterface, ArrayAccess, \J
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */
@@ -891,7 +891,7 @@ class LighthouseReportSummaryResponse implements ModelInterface, ArrayAccess, \J
     /**
      * Gets archived_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getArchivedAt()
     {
@@ -901,7 +901,7 @@ class LighthouseReportSummaryResponse implements ModelInterface, ArrayAccess, \J
     /**
      * Sets archived_at
      *
-     * @param \DateTime $archived_at archived_at
+     * @param string $archived_at archived_at
      *
      * @return self
      */

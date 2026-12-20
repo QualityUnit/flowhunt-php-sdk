@@ -58,7 +58,7 @@ class TlsCertificateSchema implements ModelInterface, ArrayAccess, \JsonSerializ
       * @var string[]
       */
     protected static $openAPITypes = [
-        'expires_at' => '\DateTime',
+        'expires_at' => 'string',
         'days_remaining' => 'int',
         'issuer' => 'string',
         'error' => 'string'
@@ -72,7 +72,7 @@ class TlsCertificateSchema implements ModelInterface, ArrayAccess, \JsonSerializ
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'expires_at' => 'date-time',
+        'expires_at' => null,
         'days_remaining' => null,
         'issuer' => null,
         'error' => null
@@ -314,7 +314,7 @@ class TlsCertificateSchema implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets expires_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getExpiresAt()
     {
@@ -324,7 +324,7 @@ class TlsCertificateSchema implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets expires_at
      *
-     * @param \DateTime|null $expires_at expires_at
+     * @param string|null $expires_at expires_at
      *
      * @return self
      */

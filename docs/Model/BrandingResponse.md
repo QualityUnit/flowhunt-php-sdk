@@ -8,7 +8,6 @@ Name | Type | Description | Notes
 **brand_avatar_url** | **string** |  | [optional]
 **dashboard_primary_color** | **string** |  | [optional]
 **dashboard_secondary_color** | **string** |  | [optional]
-**show_ads_ai** | **bool** |  | [optional] [default to true]
 **show_photomatic_ai** | **bool** |  | [optional] [default to true]
 **show_ai_factory** | **bool** |  | [optional] [default to true]
 **show_amicited** | **bool** |  | [optional] [default to true]

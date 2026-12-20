@@ -292,14 +292,6 @@ class AnnotationProgressDailyPointResponse implements ModelInterface, ArrayAcces
         if ($this->container['date'] === null) {
             $invalidProperties[] = "'date' can't be null";
         }
-        if (!is_null($this->container['value']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['value'])) {
-            $invalidProperties[] = "invalid value for 'value', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
-        if (!is_null($this->container['reference_value']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['reference_value'])) {
-            $invalidProperties[] = "invalid value for 'reference_value', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
         return $invalidProperties;
     }
 
@@ -371,11 +363,6 @@ class AnnotationProgressDailyPointResponse implements ModelInterface, ArrayAcces
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($value) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($value)))) {
-            throw new \InvalidArgumentException("invalid value for \$value when calling AnnotationProgressDailyPointResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['value'] = $value;
 
         return $this;
@@ -410,11 +397,6 @@ class AnnotationProgressDailyPointResponse implements ModelInterface, ArrayAcces
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($reference_value) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($reference_value)))) {
-            throw new \InvalidArgumentException("invalid value for \$reference_value when calling AnnotationProgressDailyPointResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['reference_value'] = $reference_value;
 
         return $this;

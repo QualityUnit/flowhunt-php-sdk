@@ -143,6 +143,15 @@ class AmICitedPromptDetailInfoTest extends TestCase
     }
 
     /**
+     * Test attribute "collector"
+     */
+    public function testPropertyCollector()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "status"
      */
     public function testPropertyStatus()

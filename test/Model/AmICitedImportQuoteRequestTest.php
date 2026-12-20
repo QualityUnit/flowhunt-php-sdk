@@ -98,6 +98,15 @@ class AmICitedImportQuoteRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "external_account_ids"
+     */
+    public function testPropertyExternalAccountIds()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "external_property"
      */
     public function testPropertyExternalProperty()

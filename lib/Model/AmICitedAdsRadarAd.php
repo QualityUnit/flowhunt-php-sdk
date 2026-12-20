@@ -70,8 +70,8 @@ class AmICitedAdsRadarAd implements ModelInterface, ArrayAccess, \JsonSerializab
         'avg_position' => 'float',
         'providers' => 'array<string,int>',
         'prompts' => '\FlowHunt\Model\AmICitedAdsRadarAdPrompt[]',
-        'first_seen' => '\DateTime',
-        'last_seen' => '\DateTime',
+        'first_seen' => 'string',
+        'last_seen' => 'string',
         'own' => 'bool'
     ];
 
@@ -95,8 +95,8 @@ class AmICitedAdsRadarAd implements ModelInterface, ArrayAccess, \JsonSerializab
         'avg_position' => null,
         'providers' => null,
         'prompts' => null,
-        'first_seen' => 'date-time',
-        'last_seen' => 'date-time',
+        'first_seen' => null,
+        'last_seen' => null,
         'own' => null
     ];
 
@@ -776,7 +776,7 @@ class AmICitedAdsRadarAd implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets first_seen
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getFirstSeen()
     {
@@ -786,7 +786,7 @@ class AmICitedAdsRadarAd implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets first_seen
      *
-     * @param \DateTime|null $first_seen first_seen
+     * @param string|null $first_seen first_seen
      *
      * @return self
      */
@@ -810,7 +810,7 @@ class AmICitedAdsRadarAd implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets last_seen
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastSeen()
     {
@@ -820,7 +820,7 @@ class AmICitedAdsRadarAd implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets last_seen
      *
-     * @param \DateTime|null $last_seen last_seen
+     * @param string|null $last_seen last_seen
      *
      * @return self
      */

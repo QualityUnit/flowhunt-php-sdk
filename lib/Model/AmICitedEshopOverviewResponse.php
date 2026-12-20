@@ -61,7 +61,7 @@ class AmICitedEshopOverviewResponse implements ModelInterface, ArrayAccess, \Jso
         'is_connected' => 'bool',
         'platform' => 'string',
         'sync_state' => 'string',
-        'last_success_at' => '\DateTime',
+        'last_success_at' => 'string',
         'last_error' => 'string',
         'covered_from' => '\DateTime',
         'covered_to' => '\DateTime',
@@ -93,7 +93,7 @@ class AmICitedEshopOverviewResponse implements ModelInterface, ArrayAccess, \Jso
         'is_connected' => null,
         'platform' => null,
         'sync_state' => null,
-        'last_success_at' => 'date-time',
+        'last_success_at' => null,
         'last_error' => null,
         'covered_from' => 'date',
         'covered_to' => 'date',
@@ -601,7 +601,7 @@ class AmICitedEshopOverviewResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets last_success_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getLastSuccessAt()
     {
@@ -611,7 +611,7 @@ class AmICitedEshopOverviewResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets last_success_at
      *
-     * @param \DateTime $last_success_at last_success_at
+     * @param string $last_success_at last_success_at
      *
      * @return self
      */

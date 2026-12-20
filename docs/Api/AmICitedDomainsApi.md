@@ -4,82 +4,13 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**activateAmicitedDomain()**](AmICitedDomainsApi.md#activateAmicitedDomain) | **POST** /v2/amicited/domains/{domain_id}/activate | Activate Amicited Domain |
 | [**createAmicitedDomain()**](AmICitedDomainsApi.md#createAmicitedDomain) | **POST** /v2/amicited/domains | Create Amicited Domain |
 | [**deleteAmicitedDomain()**](AmICitedDomainsApi.md#deleteAmicitedDomain) | **DELETE** /v2/amicited/domains/{domain_id} | Delete Amicited Domain |
-| [**getActiveAmicitedDomain()**](AmICitedDomainsApi.md#getActiveAmicitedDomain) | **GET** /v2/amicited/domains/active | Get Active Amicited Domain |
 | [**getAmicitedDomain()**](AmICitedDomainsApi.md#getAmicitedDomain) | **GET** /v2/amicited/domains/{domain_id} | Get Amicited Domain |
 | [**listAmicitedDomains()**](AmICitedDomainsApi.md#listAmicitedDomains) | **GET** /v2/amicited/domains | List Amicited Domains |
 | [**reactivateAmicitedDomain()**](AmICitedDomainsApi.md#reactivateAmicitedDomain) | **POST** /v2/amicited/domains/{domain_id}/reactivate | Reactivate Amicited Domain |
 | [**updateAmicitedDomain()**](AmICitedDomainsApi.md#updateAmicitedDomain) | **PUT** /v2/amicited/domains/{domain_id} | Update Amicited Domain |
 
-
-## `activateAmicitedDomain()`
-
-```php
-activateAmicitedDomain($domain_id, $workspace_id): \FlowHunt\Model\AmICitedDomainResponse
-```
-
-Activate Amicited Domain
-
-Activate this domain and deactivate every other in the workspace.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure API key authorization: APIKeyHeader
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
-
-// Configure Bearer authorization: HTTPBearer
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new FlowHunt\Api\AmICitedDomainsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$domain_id = 'domain_id_example'; // string
-$workspace_id = 'workspace_id_example'; // string
-
-try {
-    $result = $apiInstance->activateAmicitedDomain($domain_id, $workspace_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling AmICitedDomainsApi->activateAmicitedDomain: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **domain_id** | **string**|  | |
-| **workspace_id** | **string**|  | |
-
-### Return type
-
-[**\FlowHunt\Model\AmICitedDomainResponse**](../Model/AmICitedDomainResponse.md)
-
-### Authorization
-
-[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
 
 ## `createAmicitedDomain()`
 
@@ -201,71 +132,6 @@ try {
 ### Return type
 
 [**\FlowHunt\Model\Completed**](../Model/Completed.md)
-
-### Authorization
-
-[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `getActiveAmicitedDomain()`
-
-```php
-getActiveAmicitedDomain($workspace_id): \FlowHunt\Model\AmICitedDomainResponse
-```
-
-Get Active Amicited Domain
-
-Fetch the currently-active domain in the workspace.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure API key authorization: APIKeyHeader
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
-
-// Configure Bearer authorization: HTTPBearer
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new FlowHunt\Api\AmICitedDomainsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$workspace_id = 'workspace_id_example'; // string
-
-try {
-    $result = $apiInstance->getActiveAmicitedDomain($workspace_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling AmICitedDomainsApi->getActiveAmicitedDomain: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **workspace_id** | **string**|  | |
-
-### Return type
-
-[**\FlowHunt\Model\AmICitedDomainResponse**](../Model/AmICitedDomainResponse.md)
 
 ### Authorization
 

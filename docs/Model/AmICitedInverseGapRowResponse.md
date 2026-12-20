@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **citations** | **int** |  |
 **prompts** | **int** |  |
 **providers** | **string[]** |  | [optional]
-**last_cited_at** | **\DateTime** |  | [optional]
+**last_cited_at** | **string** |  | [optional]
 **position** | **float** |  | [optional]
 **clicks** | **int** |  |
 **impressions** | **int** |  |

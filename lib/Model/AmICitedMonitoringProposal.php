@@ -61,7 +61,8 @@ class AmICitedMonitoringProposal implements ModelInterface, ArrayAccess, \JsonSe
         'kind' => 'string',
         'scope' => 'string',
         'prompt_ids' => 'string[]',
-        'prompts' => '\FlowHunt\Model\AmICitedMonitoringProposalPrompt[]'
+        'prompts' => '\FlowHunt\Model\AmICitedMonitoringProposalPrompt[]',
+        'update_duplicates' => 'bool'
     ];
 
     /**
@@ -75,7 +76,8 @@ class AmICitedMonitoringProposal implements ModelInterface, ArrayAccess, \JsonSe
         'kind' => null,
         'scope' => null,
         'prompt_ids' => 'uuid',
-        'prompts' => null
+        'prompts' => null,
+        'update_duplicates' => null
     ];
 
     /**
@@ -87,7 +89,8 @@ class AmICitedMonitoringProposal implements ModelInterface, ArrayAccess, \JsonSe
         'kind' => false,
         'scope' => true,
         'prompt_ids' => false,
-        'prompts' => false
+        'prompts' => false,
+        'update_duplicates' => false
     ];
 
     /**
@@ -179,7 +182,8 @@ class AmICitedMonitoringProposal implements ModelInterface, ArrayAccess, \JsonSe
         'kind' => 'kind',
         'scope' => 'scope',
         'prompt_ids' => 'prompt_ids',
-        'prompts' => 'prompts'
+        'prompts' => 'prompts',
+        'update_duplicates' => 'update_duplicates'
     ];
 
     /**
@@ -191,7 +195,8 @@ class AmICitedMonitoringProposal implements ModelInterface, ArrayAccess, \JsonSe
         'kind' => 'setKind',
         'scope' => 'setScope',
         'prompt_ids' => 'setPromptIds',
-        'prompts' => 'setPrompts'
+        'prompts' => 'setPrompts',
+        'update_duplicates' => 'setUpdateDuplicates'
     ];
 
     /**
@@ -203,7 +208,8 @@ class AmICitedMonitoringProposal implements ModelInterface, ArrayAccess, \JsonSe
         'kind' => 'getKind',
         'scope' => 'getScope',
         'prompt_ids' => 'getPromptIds',
-        'prompts' => 'getPrompts'
+        'prompts' => 'getPrompts',
+        'update_duplicates' => 'getUpdateDuplicates'
     ];
 
     /**
@@ -301,6 +307,7 @@ class AmICitedMonitoringProposal implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('scope', $data ?? [], null);
         $this->setIfExists('prompt_ids', $data ?? [], null);
         $this->setIfExists('prompts', $data ?? [], null);
+        $this->setIfExists('update_duplicates', $data ?? [], false);
     }
 
     /**
@@ -513,6 +520,33 @@ class AmICitedMonitoringProposal implements ModelInterface, ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('invalid value for $prompts when calling AmICitedMonitoringProposal., number of items must be less than or equal to 1000.');
         }
         $this->container['prompts'] = $prompts;
+
+        return $this;
+    }
+
+    /**
+     * Gets update_duplicates
+     *
+     * @return bool|null
+     */
+    public function getUpdateDuplicates()
+    {
+        return $this->container['update_duplicates'];
+    }
+
+    /**
+     * Sets update_duplicates
+     *
+     * @param bool|null $update_duplicates update_duplicates
+     *
+     * @return self
+     */
+    public function setUpdateDuplicates($update_duplicates)
+    {
+        if (is_null($update_duplicates)) {
+            throw new \InvalidArgumentException('non-nullable update_duplicates cannot be null');
+        }
+        $this->container['update_duplicates'] = $update_duplicates;
 
         return $this;
     }

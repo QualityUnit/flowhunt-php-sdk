@@ -13,6 +13,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**getSiteAuditAnchorAlignment()**](AmICitedSiteAuditApi.md#getSiteAuditAnchorAlignment) | **GET** /v2/amicited/domains/{domain_id}/site-audit/anchor-alignment | Get Site Audit Anchor Alignment |
 | [**getSiteAuditAnchorTexts()**](AmICitedSiteAuditApi.md#getSiteAuditAnchorTexts) | **GET** /v2/amicited/domains/{domain_id}/site-audit/anchor-texts | Get Site Audit Anchor Texts |
 | [**getSiteAuditInternalLinks()**](AmICitedSiteAuditApi.md#getSiteAuditInternalLinks) | **GET** /v2/amicited/domains/{domain_id}/site-audit/internal-links | Get Site Audit Internal Links |
+| [**getSiteAuditLiveResults()**](AmICitedSiteAuditApi.md#getSiteAuditLiveResults) | **GET** /v2/amicited/domains/{domain_id}/site-audit/runs/{run_id}/live | Get Site Audit Live Results |
 | [**getSiteAuditOverview()**](AmICitedSiteAuditApi.md#getSiteAuditOverview) | **GET** /v2/amicited/domains/{domain_id}/site-audit/overview | Get Site Audit Overview |
 | [**getSiteAuditResponseTimes()**](AmICitedSiteAuditApi.md#getSiteAuditResponseTimes) | **GET** /v2/amicited/domains/{domain_id}/site-audit/response-times | Get Site Audit Response Times |
 | [**getSiteAuditRuleLinkDrift()**](AmICitedSiteAuditApi.md#getSiteAuditRuleLinkDrift) | **GET** /v2/amicited/domains/{domain_id}/site-audit/rule-link-drift | Get Site Audit Rule Link Drift |
@@ -30,6 +31,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**listSiteAuditRuns()**](AmICitedSiteAuditApi.md#listSiteAuditRuns) | **GET** /v2/amicited/domains/{domain_id}/site-audit/runs | List Site Audit Runs |
 | [**quoteSiteAudit()**](AmICitedSiteAuditApi.md#quoteSiteAudit) | **POST** /v2/amicited/domains/{domain_id}/site-audit/quotes | Quote Site Audit |
 | [**readSiteAuditSitemapDiscovery()**](AmICitedSiteAuditApi.md#readSiteAuditSitemapDiscovery) | **POST** /v2/amicited/domains/{domain_id}/site-audit/sitemap-discoveries/{discovery_id}/read | Read Site Audit Sitemap Discovery |
+| [**runSiteAuditNow()**](AmICitedSiteAuditApi.md#runSiteAuditNow) | **POST** /v2/amicited/domains/{domain_id}/site-audit/runs/{run_id}/run-now | Run Site Audit Now |
 | [**stopSiteAudit()**](AmICitedSiteAuditApi.md#stopSiteAudit) | **POST** /v2/amicited/domains/{domain_id}/site-audit/runs/{run_id}/stop | Stop Site Audit |
 
 
@@ -668,6 +670,85 @@ try {
 ### Return type
 
 [**\FlowHunt\Model\SiteAuditInternalLinksResponse**](../Model/SiteAuditInternalLinksResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getSiteAuditLiveResults()`
+
+```php
+getSiteAuditLiveResults($domain_id, $run_id, $workspace_id, $limit, $offset, $sort, $descending, $search): \FlowHunt\Model\SiteAuditLiveResponse
+```
+
+Get Site Audit Live Results
+
+Return durable extraction facts while one audit run is live.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\AmICitedSiteAuditApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$domain_id = 'domain_id_example'; // string
+$run_id = 'run_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string | Workspace scope
+$limit = 50; // int
+$offset = 0; // int
+$sort = 'sort_example'; // string
+$descending = True; // bool
+$search = 'search_example'; // string
+
+try {
+    $result = $apiInstance->getSiteAuditLiveResults($domain_id, $run_id, $workspace_id, $limit, $offset, $sort, $descending, $search);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedSiteAuditApi->getSiteAuditLiveResults: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **domain_id** | **string**|  | |
+| **run_id** | **string**|  | |
+| **workspace_id** | **string**| Workspace scope | |
+| **limit** | **int**|  | [optional] [default to 50] |
+| **offset** | **int**|  | [optional] [default to 0] |
+| **sort** | **string**|  | [optional] |
+| **descending** | **bool**|  | [optional] |
+| **search** | **string**|  | [optional] |
+
+### Return type
+
+[**\FlowHunt\Model\SiteAuditLiveResponse**](../Model/SiteAuditLiveResponse.md)
 
 ### Authorization
 
@@ -1328,7 +1409,7 @@ try {
 ## `listSiteAuditIssues()`
 
 ```php
-listSiteAuditIssues($domain_id, $workspace_id, $code, $run_id, $limit, $offset): \FlowHunt\Model\SiteAuditIssuesResponse
+listSiteAuditIssues($domain_id, $workspace_id, $code, $run_id, $limit, $offset, $sort, $descending, $search): \FlowHunt\Model\SiteAuditIssuesResponse
 ```
 
 List Site Audit Issues
@@ -1363,9 +1444,12 @@ $code = 'code_example'; // string | Issue code from the site-audit overview
 $run_id = 'run_id_example'; // string
 $limit = 50; // int
 $offset = 0; // int
+$sort = 'sort_example'; // string
+$descending = True; // bool
+$search = 'search_example'; // string
 
 try {
-    $result = $apiInstance->listSiteAuditIssues($domain_id, $workspace_id, $code, $run_id, $limit, $offset);
+    $result = $apiInstance->listSiteAuditIssues($domain_id, $workspace_id, $code, $run_id, $limit, $offset, $sort, $descending, $search);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AmICitedSiteAuditApi->listSiteAuditIssues: ', $e->getMessage(), PHP_EOL;
@@ -1382,6 +1466,9 @@ try {
 | **run_id** | **string**|  | [optional] |
 | **limit** | **int**|  | [optional] [default to 50] |
 | **offset** | **int**|  | [optional] [default to 0] |
+| **sort** | **string**|  | [optional] |
+| **descending** | **bool**|  | [optional] |
+| **search** | **string**|  | [optional] |
 
 ### Return type
 
@@ -1403,7 +1490,7 @@ try {
 ## `listSiteAuditOutboundDomains()`
 
 ```php
-listSiteAuditOutboundDomains($domain_id, $workspace_id, $limit, $offset): \FlowHunt\Model\SiteAuditOutboundDomainsResponse
+listSiteAuditOutboundDomains($domain_id, $workspace_id, $limit, $offset, $sort, $descending, $search): \FlowHunt\Model\SiteAuditOutboundDomainsResponse
 ```
 
 List Site Audit Outbound Domains
@@ -1436,9 +1523,12 @@ $domain_id = 'domain_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string | Workspace scope
 $limit = 50; // int
 $offset = 0; // int
+$sort = 'sort_example'; // string
+$descending = True; // bool
+$search = 'search_example'; // string
 
 try {
-    $result = $apiInstance->listSiteAuditOutboundDomains($domain_id, $workspace_id, $limit, $offset);
+    $result = $apiInstance->listSiteAuditOutboundDomains($domain_id, $workspace_id, $limit, $offset, $sort, $descending, $search);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AmICitedSiteAuditApi->listSiteAuditOutboundDomains: ', $e->getMessage(), PHP_EOL;
@@ -1453,6 +1543,9 @@ try {
 | **workspace_id** | **string**| Workspace scope | |
 | **limit** | **int**|  | [optional] [default to 50] |
 | **offset** | **int**|  | [optional] [default to 0] |
+| **sort** | **string**|  | [optional] |
+| **descending** | **bool**|  | [optional] |
+| **search** | **string**|  | [optional] |
 
 ### Return type
 
@@ -1923,6 +2016,75 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `runSiteAuditNow()`
+
+```php
+runSiteAuditNow($domain_id, $run_id, $workspace_id): \FlowHunt\Model\SiteAuditRunSchema
+```
+
+Run Site Audit Now
+
+Start a scheduled periodic scan once now; the schedule stays as it is.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\AmICitedSiteAuditApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$domain_id = 'domain_id_example'; // string
+$run_id = 'run_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string | Workspace scope
+
+try {
+    $result = $apiInstance->runSiteAuditNow($domain_id, $run_id, $workspace_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedSiteAuditApi->runSiteAuditNow: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **domain_id** | **string**|  | |
+| **run_id** | **string**|  | |
+| **workspace_id** | **string**| Workspace scope | |
+
+### Return type
+
+[**\FlowHunt\Model\SiteAuditRunSchema**](../Model/SiteAuditRunSchema.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

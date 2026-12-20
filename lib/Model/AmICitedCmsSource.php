@@ -57,6 +57,8 @@ class AmICitedCmsSource
 
     public const WIX = 'wix';
 
+    public const UPGATES = 'upgates';
+
     public const GITHUB = 'github';
 
     public const MCP = 'mcp';
@@ -75,6 +77,7 @@ class AmICitedCmsSource
             self::SHOPTET,
             self::BIZNISWEB,
             self::WIX,
+            self::UPGATES,
             self::GITHUB,
             self::MCP
         ];

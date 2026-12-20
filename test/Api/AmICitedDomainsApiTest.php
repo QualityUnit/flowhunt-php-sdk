@@ -72,18 +72,6 @@ class AmICitedDomainsApiTest extends TestCase
     }
 
     /**
-     * Test case for activateAmicitedDomain
-     *
-     * Activate Amicited Domain.
-     *
-     */
-    public function testActivateAmicitedDomain()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for createAmicitedDomain
      *
      * Create Amicited Domain.
@@ -102,18 +90,6 @@ class AmICitedDomainsApiTest extends TestCase
      *
      */
     public function testDeleteAmicitedDomain()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for getActiveAmicitedDomain
-     *
-     * Get Active Amicited Domain.
-     *
-     */
-    public function testGetActiveAmicitedDomain()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

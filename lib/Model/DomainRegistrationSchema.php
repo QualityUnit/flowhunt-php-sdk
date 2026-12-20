@@ -59,7 +59,7 @@ class DomainRegistrationSchema implements ModelInterface, ArrayAccess, \JsonSeri
       */
     protected static $openAPITypes = [
         'host' => 'string',
-        'expires_at' => '\DateTime',
+        'expires_at' => 'string',
         'days_remaining' => 'int',
         'registrar' => 'string',
         'error' => 'string',
@@ -76,7 +76,7 @@ class DomainRegistrationSchema implements ModelInterface, ArrayAccess, \JsonSeri
       */
     protected static $openAPIFormats = [
         'host' => null,
-        'expires_at' => 'date-time',
+        'expires_at' => null,
         'days_remaining' => null,
         'registrar' => null,
         'error' => null,
@@ -369,7 +369,7 @@ class DomainRegistrationSchema implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets expires_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getExpiresAt()
     {
@@ -379,7 +379,7 @@ class DomainRegistrationSchema implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets expires_at
      *
-     * @param \DateTime|null $expires_at expires_at
+     * @param string|null $expires_at expires_at
      *
      * @return self
      */

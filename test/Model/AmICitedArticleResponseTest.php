@@ -215,6 +215,15 @@ class AmICitedArticleResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "post_type"
+     */
+    public function testPropertyPostType()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "public_share_id"
      */
     public function testPropertyPublicShareId()

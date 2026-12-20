@@ -105,4 +105,22 @@ class SessionImprovementAnnotationTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "applied_version_nr"
+     */
+    public function testPropertyAppliedVersionNr()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "applied_agent_id"
+     */
+    public function testPropertyAppliedAgentId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

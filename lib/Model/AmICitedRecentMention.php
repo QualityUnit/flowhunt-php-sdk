@@ -65,7 +65,7 @@ class AmICitedRecentMention implements ModelInterface, ArrayAccess, \JsonSeriali
         'domain_name' => 'string',
         'title' => 'string',
         'position' => 'int',
-        'created_at' => '\DateTime'
+        'created_at' => 'string'
     ];
 
     /**
@@ -83,7 +83,7 @@ class AmICitedRecentMention implements ModelInterface, ArrayAccess, \JsonSeriali
         'domain_name' => null,
         'title' => null,
         'position' => null,
-        'created_at' => 'date-time'
+        'created_at' => null
     ];
 
     /**
@@ -563,7 +563,7 @@ class AmICitedRecentMention implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -573,7 +573,7 @@ class AmICitedRecentMention implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */

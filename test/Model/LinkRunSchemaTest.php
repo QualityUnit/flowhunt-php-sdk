@@ -161,6 +161,51 @@ class LinkRunSchemaTest extends TestCase
     }
 
     /**
+     * Test attribute "snapshot_id"
+     */
+    public function testPropertySnapshotId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "processed"
+     */
+    public function testPropertyProcessed()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "skipped"
+     */
+    public function testPropertySkipped()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "zero_matches"
+     */
+    public function testPropertyZeroMatches()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "truncated"
+     */
+    public function testPropertyTruncated()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "error"
      */
     public function testPropertyError()

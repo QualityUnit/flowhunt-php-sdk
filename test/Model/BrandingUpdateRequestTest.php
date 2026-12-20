@@ -116,15 +116,6 @@ class BrandingUpdateRequestTest extends TestCase
     }
 
     /**
-     * Test attribute "show_ads_ai"
-     */
-    public function testPropertyShowAdsAi()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "show_photomatic_ai"
      */
     public function testPropertyShowPhotomaticAi()

@@ -116,6 +116,15 @@ class BacklinkSourceMetricsSummarySchemaTest extends TestCase
     }
 
     /**
+     * Test attribute "domain_rank"
+     */
+    public function testPropertyDomainRank()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "spam_score"
      */
     public function testPropertySpamScore()

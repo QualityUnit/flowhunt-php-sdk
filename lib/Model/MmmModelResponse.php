@@ -72,9 +72,9 @@ class MmmModelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'history_start' => '\DateTime',
         'history_end' => '\DateTime',
         'channel_count' => 'int',
-        'created_at' => '\DateTime',
-        'last_trained_at' => '\DateTime',
-        'updated_at' => '\DateTime',
+        'created_at' => 'string',
+        'last_trained_at' => 'string',
+        'updated_at' => 'string',
         'channel_mapping' => '\FlowHunt\Model\MmmChannelMapping[]',
         'readiness' => '\FlowHunt\Model\MmmReadinessResponse',
         'current_version' => '\FlowHunt\Model\MmmModelVersionResponse'
@@ -102,9 +102,9 @@ class MmmModelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'history_start' => 'date',
         'history_end' => 'date',
         'channel_count' => null,
-        'created_at' => 'date-time',
-        'last_trained_at' => 'date-time',
-        'updated_at' => 'date-time',
+        'created_at' => null,
+        'last_trained_at' => null,
+        'updated_at' => null,
         'channel_mapping' => null,
         'readiness' => null,
         'current_version' => null
@@ -878,7 +878,7 @@ class MmmModelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -888,7 +888,7 @@ class MmmModelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -905,7 +905,7 @@ class MmmModelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets last_trained_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastTrainedAt()
     {
@@ -915,7 +915,7 @@ class MmmModelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets last_trained_at
      *
-     * @param \DateTime|null $last_trained_at last_trained_at
+     * @param string|null $last_trained_at last_trained_at
      *
      * @return self
      */
@@ -939,7 +939,7 @@ class MmmModelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -949,7 +949,7 @@ class MmmModelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

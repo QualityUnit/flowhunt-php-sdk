@@ -81,7 +81,7 @@ class FreshnessHostSchema implements ModelInterface, ArrayAccess, \JsonSerializa
         'truncated' => 'bool',
         'sitemaps_failed' => 'int',
         'fetch_error' => 'string',
-        'next_recheck_at' => '\DateTime',
+        'next_recheck_at' => 'string',
         'can_recheck' => 'bool'
     ];
 
@@ -116,7 +116,7 @@ class FreshnessHostSchema implements ModelInterface, ArrayAccess, \JsonSerializa
         'truncated' => null,
         'sitemaps_failed' => null,
         'fetch_error' => null,
-        'next_recheck_at' => 'date-time',
+        'next_recheck_at' => null,
         'can_recheck' => null
     ];
 
@@ -1140,7 +1140,7 @@ class FreshnessHostSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets next_recheck_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getNextRecheckAt()
     {
@@ -1150,7 +1150,7 @@ class FreshnessHostSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets next_recheck_at
      *
-     * @param \DateTime|null $next_recheck_at next_recheck_at
+     * @param string|null $next_recheck_at next_recheck_at
      *
      * @return self
      */

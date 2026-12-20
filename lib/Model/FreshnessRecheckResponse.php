@@ -60,7 +60,7 @@ class FreshnessRecheckResponse implements ModelInterface, ArrayAccess, \JsonSeri
     protected static $openAPITypes = [
         'host' => 'string',
         'scheduled' => 'bool',
-        'requested_at' => '\DateTime'
+        'requested_at' => 'string'
     ];
 
     /**
@@ -73,7 +73,7 @@ class FreshnessRecheckResponse implements ModelInterface, ArrayAccess, \JsonSeri
     protected static $openAPIFormats = [
         'host' => null,
         'scheduled' => null,
-        'requested_at' => 'date-time'
+        'requested_at' => null
     ];
 
     /**
@@ -370,7 +370,7 @@ class FreshnessRecheckResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets requested_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getRequestedAt()
     {
@@ -380,7 +380,7 @@ class FreshnessRecheckResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets requested_at
      *
-     * @param \DateTime $requested_at requested_at
+     * @param string $requested_at requested_at
      *
      * @return self
      */

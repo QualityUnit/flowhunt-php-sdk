@@ -373,10 +373,6 @@ class AnnotationOverlayItemResponse implements ModelInterface, ArrayAccess, \Jso
         if ($this->container['outcome'] === null) {
             $invalidProperties[] = "'outcome' can't be null";
         }
-        if (!is_null($this->container['net_delta_percent']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['net_delta_percent'])) {
-            $invalidProperties[] = "invalid value for 'net_delta_percent', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
         if ($this->container['checkpoint_count'] === null) {
             $invalidProperties[] = "'checkpoint_count' can't be null";
         }
@@ -650,11 +646,6 @@ class AnnotationOverlayItemResponse implements ModelInterface, ArrayAccess, \Jso
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($net_delta_percent) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($net_delta_percent)))) {
-            throw new \InvalidArgumentException("invalid value for \$net_delta_percent when calling AnnotationOverlayItemResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['net_delta_percent'] = $net_delta_percent;
 
         return $this;

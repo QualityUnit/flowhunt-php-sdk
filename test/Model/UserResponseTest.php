@@ -197,6 +197,15 @@ class UserResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "white_label_end_user"
+     */
+    public function testPropertyWhiteLabelEndUser()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "affiliate_referral_eligible"
      */
     public function testPropertyAffiliateReferralEligible()

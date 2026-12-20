@@ -69,8 +69,8 @@ class BrandBookSection implements ModelInterface, ArrayAccess, \JsonSerializable
         'position' => 'int',
         'source' => '\FlowHunt\Model\BrandBookSectionSource',
         'created_by_user_id' => 'string',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -92,8 +92,8 @@ class BrandBookSection implements ModelInterface, ArrayAccess, \JsonSerializable
         'position' => null,
         'source' => null,
         'created_by_user_id' => 'uuid',
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -720,7 +720,7 @@ class BrandBookSection implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -730,7 +730,7 @@ class BrandBookSection implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -747,7 +747,7 @@ class BrandBookSection implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -757,7 +757,7 @@ class BrandBookSection implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

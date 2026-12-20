@@ -533,7 +533,7 @@ $apiInstance = new FlowHunt\Api\AgentGridsApi(
 );
 $agent_grid_id = 'agent_grid_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
-$file = 'file_example'; // string | CSV file to import
+$file = '/path/to/file.txt'; // \SplFileObject | CSV file to import
 
 try {
     $result = $apiInstance->importAgentGridCsv($agent_grid_id, $workspace_id, $file);
@@ -549,7 +549,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **agent_grid_id** | **string**|  | |
 | **workspace_id** | **string**|  | |
-| **file** | **string**| CSV file to import | |
+| **file** | **\SplFileObject****\SplFileObject**| CSV file to import | |
 
 ### Return type
 

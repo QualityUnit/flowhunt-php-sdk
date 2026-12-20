@@ -59,8 +59,8 @@ class LinkedInRestatementDayResponse implements ModelInterface, ArrayAccess, \Js
       */
     protected static $openAPITypes = [
         'date' => '\DateTime',
-        'first_import_at' => '\DateTime',
-        'latest_import_at' => '\DateTime',
+        'first_import_at' => 'string',
+        'latest_import_at' => 'string',
         'imports' => 'int',
         'first_conversions' => 'float',
         'latest_conversions' => 'float',
@@ -80,8 +80,8 @@ class LinkedInRestatementDayResponse implements ModelInterface, ArrayAccess, \Js
       */
     protected static $openAPIFormats = [
         'date' => 'date',
-        'first_import_at' => 'date-time',
-        'latest_import_at' => 'date-time',
+        'first_import_at' => null,
+        'latest_import_at' => null,
         'imports' => null,
         'first_conversions' => null,
         'latest_conversions' => null,
@@ -423,7 +423,7 @@ class LinkedInRestatementDayResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets first_import_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getFirstImportAt()
     {
@@ -433,7 +433,7 @@ class LinkedInRestatementDayResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets first_import_at
      *
-     * @param \DateTime $first_import_at first_import_at
+     * @param string $first_import_at first_import_at
      *
      * @return self
      */
@@ -450,7 +450,7 @@ class LinkedInRestatementDayResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets latest_import_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getLatestImportAt()
     {
@@ -460,7 +460,7 @@ class LinkedInRestatementDayResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets latest_import_at
      *
-     * @param \DateTime $latest_import_at latest_import_at
+     * @param string $latest_import_at latest_import_at
      *
      * @return self
      */

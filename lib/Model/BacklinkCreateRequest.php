@@ -63,7 +63,11 @@ class BacklinkCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'note' => 'string',
         'check_interval_seconds' => 'int',
         'link_created_at' => '\DateTime',
-        'render_with_browser' => 'bool'
+        'render_with_browser' => 'bool',
+        'partner_id' => 'string',
+        'owner_user_id' => 'string',
+        'cost_amount' => 'float',
+        'cost_currency' => 'string'
     ];
 
     /**
@@ -79,7 +83,11 @@ class BacklinkCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'note' => null,
         'check_interval_seconds' => null,
         'link_created_at' => 'date-time',
-        'render_with_browser' => null
+        'render_with_browser' => null,
+        'partner_id' => 'uuid',
+        'owner_user_id' => 'uuid',
+        'cost_amount' => null,
+        'cost_currency' => null
     ];
 
     /**
@@ -93,7 +101,11 @@ class BacklinkCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'note' => true,
         'check_interval_seconds' => true,
         'link_created_at' => true,
-        'render_with_browser' => false
+        'render_with_browser' => false,
+        'partner_id' => true,
+        'owner_user_id' => true,
+        'cost_amount' => true,
+        'cost_currency' => true
     ];
 
     /**
@@ -187,7 +199,11 @@ class BacklinkCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'note' => 'note',
         'check_interval_seconds' => 'check_interval_seconds',
         'link_created_at' => 'link_created_at',
-        'render_with_browser' => 'render_with_browser'
+        'render_with_browser' => 'render_with_browser',
+        'partner_id' => 'partner_id',
+        'owner_user_id' => 'owner_user_id',
+        'cost_amount' => 'cost_amount',
+        'cost_currency' => 'cost_currency'
     ];
 
     /**
@@ -201,7 +217,11 @@ class BacklinkCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'note' => 'setNote',
         'check_interval_seconds' => 'setCheckIntervalSeconds',
         'link_created_at' => 'setLinkCreatedAt',
-        'render_with_browser' => 'setRenderWithBrowser'
+        'render_with_browser' => 'setRenderWithBrowser',
+        'partner_id' => 'setPartnerId',
+        'owner_user_id' => 'setOwnerUserId',
+        'cost_amount' => 'setCostAmount',
+        'cost_currency' => 'setCostCurrency'
     ];
 
     /**
@@ -215,7 +235,11 @@ class BacklinkCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'note' => 'getNote',
         'check_interval_seconds' => 'getCheckIntervalSeconds',
         'link_created_at' => 'getLinkCreatedAt',
-        'render_with_browser' => 'getRenderWithBrowser'
+        'render_with_browser' => 'getRenderWithBrowser',
+        'partner_id' => 'getPartnerId',
+        'owner_user_id' => 'getOwnerUserId',
+        'cost_amount' => 'getCostAmount',
+        'cost_currency' => 'getCostCurrency'
     ];
 
     /**
@@ -281,6 +305,10 @@ class BacklinkCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('check_interval_seconds', $data ?? [], null);
         $this->setIfExists('link_created_at', $data ?? [], null);
         $this->setIfExists('render_with_browser', $data ?? [], false);
+        $this->setIfExists('partner_id', $data ?? [], null);
+        $this->setIfExists('owner_user_id', $data ?? [], null);
+        $this->setIfExists('cost_amount', $data ?? [], null);
+        $this->setIfExists('cost_currency', $data ?? [], null);
     }
 
     /**
@@ -342,6 +370,14 @@ class BacklinkCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
 
         if (!is_null($this->container['check_interval_seconds']) && ($this->container['check_interval_seconds'] < 86400)) {
             $invalidProperties[] = "invalid value for 'check_interval_seconds', must be bigger than or equal to 86400.";
+        }
+
+        if (!is_null($this->container['cost_amount']) && ($this->container['cost_amount'] < 0.0)) {
+            $invalidProperties[] = "invalid value for 'cost_amount', must be bigger than or equal to 0.0.";
+        }
+
+        if (!is_null($this->container['cost_currency']) && !preg_match("/^[A-Za-z]{3}$/", $this->container['cost_currency'])) {
+            $invalidProperties[] = "invalid value for 'cost_currency', must be conform to the pattern /^[A-Za-z]{3}$/.";
         }
 
         return $invalidProperties;
@@ -564,6 +600,152 @@ class BacklinkCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable render_with_browser cannot be null');
         }
         $this->container['render_with_browser'] = $render_with_browser;
+
+        return $this;
+    }
+
+    /**
+     * Gets partner_id
+     *
+     * @return string|null
+     */
+    public function getPartnerId()
+    {
+        return $this->container['partner_id'];
+    }
+
+    /**
+     * Sets partner_id
+     *
+     * @param string|null $partner_id partner_id
+     *
+     * @return self
+     */
+    public function setPartnerId($partner_id)
+    {
+        if (is_null($partner_id)) {
+            array_push($this->openAPINullablesSetToNull, 'partner_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('partner_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['partner_id'] = $partner_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets owner_user_id
+     *
+     * @return string|null
+     */
+    public function getOwnerUserId()
+    {
+        return $this->container['owner_user_id'];
+    }
+
+    /**
+     * Sets owner_user_id
+     *
+     * @param string|null $owner_user_id owner_user_id
+     *
+     * @return self
+     */
+    public function setOwnerUserId($owner_user_id)
+    {
+        if (is_null($owner_user_id)) {
+            array_push($this->openAPINullablesSetToNull, 'owner_user_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('owner_user_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['owner_user_id'] = $owner_user_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets cost_amount
+     *
+     * @return float|null
+     */
+    public function getCostAmount()
+    {
+        return $this->container['cost_amount'];
+    }
+
+    /**
+     * Sets cost_amount
+     *
+     * @param float|null $cost_amount cost_amount
+     *
+     * @return self
+     */
+    public function setCostAmount($cost_amount)
+    {
+        if (is_null($cost_amount)) {
+            array_push($this->openAPINullablesSetToNull, 'cost_amount');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cost_amount', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($cost_amount) && ($cost_amount < 0.0)) {
+            throw new \InvalidArgumentException('invalid value for $cost_amount when calling BacklinkCreateRequest., must be bigger than or equal to 0.0.');
+        }
+
+        $this->container['cost_amount'] = $cost_amount;
+
+        return $this;
+    }
+
+    /**
+     * Gets cost_currency
+     *
+     * @return string|null
+     */
+    public function getCostCurrency()
+    {
+        return $this->container['cost_currency'];
+    }
+
+    /**
+     * Sets cost_currency
+     *
+     * @param string|null $cost_currency cost_currency
+     *
+     * @return self
+     */
+    public function setCostCurrency($cost_currency)
+    {
+        if (is_null($cost_currency)) {
+            array_push($this->openAPINullablesSetToNull, 'cost_currency');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cost_currency', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($cost_currency) && (!preg_match("/^[A-Za-z]{3}$/", ObjectSerializer::toString($cost_currency)))) {
+            throw new \InvalidArgumentException("invalid value for \$cost_currency when calling BacklinkCreateRequest., must conform to the pattern /^[A-Za-z]{3}$/.");
+        }
+
+        $this->container['cost_currency'] = $cost_currency;
 
         return $this;
     }

@@ -33,7 +33,7 @@ use \FlowHunt\ObjectSerializer;
  * CustomCostType Class Doc Comment
  *
  * @category Class
- * @description What kind of cost a custom entry is.  A closed vocabulary rather than free text, because these roll up into the cost-mix report: a category anyone can invent produces a chart with one bar per spelling. &#x60;&#x60;OTHER&#x60;&#x60; is the deliberate escape hatch, and a shop that finds itself using it constantly is telling us a category is missing.
+ * @description What kind of cost a custom entry is.  A closed vocabulary rather than free text, because these roll up into the cost-mix report: a category anyone can invent produces a chart with one bar per spelling. &#x60;&#x60;other&#x60;&#x60; is the deliberate escape hatch, and a shop that finds itself using it constantly is telling us a category is missing.
  * @package  FlowHunt
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

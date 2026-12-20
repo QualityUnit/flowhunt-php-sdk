@@ -63,7 +63,7 @@ class ScheduledPromptRun implements ModelInterface, ArrayAccess, \JsonSerializab
         'scheduled_prompt_name' => 'string',
         'domain_id' => 'string',
         'trigger' => '\FlowHunt\Model\RunTrigger',
-        'scheduled_for' => '\DateTime',
+        'scheduled_for' => 'string',
         'status' => '\FlowHunt\Model\RunStatus',
         'outcome' => '\FlowHunt\Model\RunOutcome',
         'prompt_version' => 'int',
@@ -77,9 +77,9 @@ class ScheduledPromptRun implements ModelInterface, ArrayAccess, \JsonSerializab
         'summary' => 'string',
         'error' => 'string',
         'triggered_by_user_id' => 'string',
-        'started_at' => '\DateTime',
-        'finished_at' => '\DateTime',
-        'created_at' => '\DateTime'
+        'started_at' => 'string',
+        'finished_at' => 'string',
+        'created_at' => 'string'
     ];
 
     /**
@@ -95,7 +95,7 @@ class ScheduledPromptRun implements ModelInterface, ArrayAccess, \JsonSerializab
         'scheduled_prompt_name' => null,
         'domain_id' => 'uuid',
         'trigger' => null,
-        'scheduled_for' => 'date-time',
+        'scheduled_for' => null,
         'status' => null,
         'outcome' => null,
         'prompt_version' => null,
@@ -109,9 +109,9 @@ class ScheduledPromptRun implements ModelInterface, ArrayAccess, \JsonSerializab
         'summary' => null,
         'error' => null,
         'triggered_by_user_id' => 'uuid',
-        'started_at' => 'date-time',
-        'finished_at' => 'date-time',
-        'created_at' => 'date-time'
+        'started_at' => null,
+        'finished_at' => null,
+        'created_at' => null
     ];
 
     /**
@@ -641,7 +641,7 @@ class ScheduledPromptRun implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets scheduled_for
      *
-     * @return \DateTime
+     * @return string
      */
     public function getScheduledFor()
     {
@@ -651,7 +651,7 @@ class ScheduledPromptRun implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets scheduled_for
      *
-     * @param \DateTime $scheduled_for scheduled_for
+     * @param string $scheduled_for scheduled_for
      *
      * @return self
      */
@@ -1068,7 +1068,7 @@ class ScheduledPromptRun implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets started_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getStartedAt()
     {
@@ -1078,7 +1078,7 @@ class ScheduledPromptRun implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets started_at
      *
-     * @param \DateTime $started_at started_at
+     * @param string $started_at started_at
      *
      * @return self
      */
@@ -1102,7 +1102,7 @@ class ScheduledPromptRun implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets finished_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getFinishedAt()
     {
@@ -1112,7 +1112,7 @@ class ScheduledPromptRun implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets finished_at
      *
-     * @param \DateTime $finished_at finished_at
+     * @param string $finished_at finished_at
      *
      * @return self
      */
@@ -1136,7 +1136,7 @@ class ScheduledPromptRun implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -1146,7 +1146,7 @@ class ScheduledPromptRun implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */

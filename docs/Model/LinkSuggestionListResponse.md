@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**suggestions** | [**\FlowHunt\Model\LinkSuggestionSchema[]**](LinkSuggestionSchema.md) |  | [optional]
+**suggestions** | [**\FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema[]**](AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema.md) |  | [optional]
 **total** | **int** |  | [optional] [default to 0]
 **page** | **int** |  | [optional] [default to 1]
 **page_size** | **int** |  | [optional] [default to 50]

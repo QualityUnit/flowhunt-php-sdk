@@ -140,7 +140,7 @@ class AmICitedDirectoriesApi
      * @param  string|null $directory directory (optional, default to '/')
      * @param  int|null $depth depth (optional)
      * @param  \FlowHunt\Model\DirectoryTreeSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDirectoryTree'] to see the possible values for this operation
@@ -170,7 +170,7 @@ class AmICitedDirectoriesApi
      * @param  string|null $directory (optional, default to '/')
      * @param  int|null $depth (optional)
      * @param  \FlowHunt\Model\DirectoryTreeSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDirectoryTree'] to see the possible values for this operation
@@ -281,7 +281,7 @@ class AmICitedDirectoriesApi
      * @param  string|null $directory (optional, default to '/')
      * @param  int|null $depth (optional)
      * @param  \FlowHunt\Model\DirectoryTreeSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDirectoryTree'] to see the possible values for this operation
@@ -314,7 +314,7 @@ class AmICitedDirectoriesApi
      * @param  string|null $directory (optional, default to '/')
      * @param  int|null $depth (optional)
      * @param  \FlowHunt\Model\DirectoryTreeSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDirectoryTree'] to see the possible values for this operation
@@ -376,7 +376,7 @@ class AmICitedDirectoriesApi
      * @param  string|null $directory (optional, default to '/')
      * @param  int|null $depth (optional)
      * @param  \FlowHunt\Model\DirectoryTreeSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDirectoryTree'] to see the possible values for this operation
@@ -550,7 +550,7 @@ class AmICitedDirectoriesApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required

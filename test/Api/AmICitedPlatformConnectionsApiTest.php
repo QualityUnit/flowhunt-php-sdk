@@ -156,12 +156,36 @@ class AmICitedPlatformConnectionsApiTest extends TestCase
     }
 
     /**
+     * Test case for listMetaCampaigns
+     *
+     * List Meta Campaigns.
+     *
+     */
+    public function testListMetaCampaigns()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for listPlatformSyncStatuses
      *
      * List Platform Sync Statuses.
      *
      */
     public function testListPlatformSyncStatuses()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for previewMetaCampaigns
+     *
+     * Preview Meta Campaigns.
+     *
+     */
+    public function testPreviewMetaCampaigns()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -186,6 +210,18 @@ class AmICitedPlatformConnectionsApiTest extends TestCase
      *
      */
     public function testRetryImport()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for setMetaCampaignScope
+     *
+     * Set Meta Campaign Scope.
+     *
+     */
+    public function testSetMetaCampaignScope()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

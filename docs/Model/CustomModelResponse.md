@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **provider** | [**\FlowHunt\Model\CustomModelProvider**](CustomModelProvider.md) |  |
 **model_family** | [**\FlowHunt\Model\CustomModelFamily**](CustomModelFamily.md) |  | [optional]
 **reasoning_effort** | **string** |  | [optional]
-**created_at** | **\DateTime** |  |
-**updated_at** | **\DateTime** |  |
+**created_at** | **string** |  |
+**updated_at** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

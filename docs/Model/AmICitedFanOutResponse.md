@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **prompt_id** | **string** |  |
 **workspace_id** | **string** |  |
 **domain_id** | **string** |  |
-**generated_at** | **\DateTime** |  | [optional]
+**generated_at** | **string** |  | [optional]
 **count** | **int** |  |
 **queries** | [**\FlowHunt\Model\AmICitedFanOutQueryItem[]**](AmICitedFanOutQueryItem.md) |  |
 

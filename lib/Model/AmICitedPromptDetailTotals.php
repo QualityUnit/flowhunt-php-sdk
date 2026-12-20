@@ -64,8 +64,9 @@ class AmICitedPromptDetailTotals implements ModelInterface, ArrayAccess, \JsonSe
         'engines_cited' => 'int',
         'engines_ran' => 'int',
         'engines_missing' => 'int',
-        'last_refreshed' => '\DateTime',
+        'last_refreshed' => 'string',
         'ad_responses' => 'int',
+        'ad_runs' => 'int',
         'ad_response_share' => 'float',
         'ads' => 'int',
         'product_responses' => 'int',
@@ -86,8 +87,9 @@ class AmICitedPromptDetailTotals implements ModelInterface, ArrayAccess, \JsonSe
         'engines_cited' => null,
         'engines_ran' => null,
         'engines_missing' => null,
-        'last_refreshed' => 'date-time',
+        'last_refreshed' => null,
         'ad_responses' => null,
+        'ad_runs' => null,
         'ad_response_share' => null,
         'ads' => null,
         'product_responses' => null,
@@ -108,6 +110,7 @@ class AmICitedPromptDetailTotals implements ModelInterface, ArrayAccess, \JsonSe
         'engines_missing' => false,
         'last_refreshed' => true,
         'ad_responses' => false,
+        'ad_runs' => true,
         'ad_response_share' => false,
         'ads' => false,
         'product_responses' => false,
@@ -208,6 +211,7 @@ class AmICitedPromptDetailTotals implements ModelInterface, ArrayAccess, \JsonSe
         'engines_missing' => 'engines_missing',
         'last_refreshed' => 'last_refreshed',
         'ad_responses' => 'ad_responses',
+        'ad_runs' => 'ad_runs',
         'ad_response_share' => 'ad_response_share',
         'ads' => 'ads',
         'product_responses' => 'product_responses',
@@ -228,6 +232,7 @@ class AmICitedPromptDetailTotals implements ModelInterface, ArrayAccess, \JsonSe
         'engines_missing' => 'setEnginesMissing',
         'last_refreshed' => 'setLastRefreshed',
         'ad_responses' => 'setAdResponses',
+        'ad_runs' => 'setAdRuns',
         'ad_response_share' => 'setAdResponseShare',
         'ads' => 'setAds',
         'product_responses' => 'setProductResponses',
@@ -248,6 +253,7 @@ class AmICitedPromptDetailTotals implements ModelInterface, ArrayAccess, \JsonSe
         'engines_missing' => 'getEnginesMissing',
         'last_refreshed' => 'getLastRefreshed',
         'ad_responses' => 'getAdResponses',
+        'ad_runs' => 'getAdRuns',
         'ad_response_share' => 'getAdResponseShare',
         'ads' => 'getAds',
         'product_responses' => 'getProductResponses',
@@ -319,6 +325,7 @@ class AmICitedPromptDetailTotals implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('engines_missing', $data ?? [], 0);
         $this->setIfExists('last_refreshed', $data ?? [], null);
         $this->setIfExists('ad_responses', $data ?? [], 0);
+        $this->setIfExists('ad_runs', $data ?? [], null);
         $this->setIfExists('ad_response_share', $data ?? [], 0.0);
         $this->setIfExists('ads', $data ?? [], 0);
         $this->setIfExists('product_responses', $data ?? [], 0);
@@ -551,7 +558,7 @@ class AmICitedPromptDetailTotals implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets last_refreshed
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastRefreshed()
     {
@@ -561,7 +568,7 @@ class AmICitedPromptDetailTotals implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets last_refreshed
      *
-     * @param \DateTime|null $last_refreshed last_refreshed
+     * @param string|null $last_refreshed last_refreshed
      *
      * @return self
      */
@@ -605,6 +612,40 @@ class AmICitedPromptDetailTotals implements ModelInterface, ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('non-nullable ad_responses cannot be null');
         }
         $this->container['ad_responses'] = $ad_responses;
+
+        return $this;
+    }
+
+    /**
+     * Gets ad_runs
+     *
+     * @return int|null
+     */
+    public function getAdRuns()
+    {
+        return $this->container['ad_runs'];
+    }
+
+    /**
+     * Sets ad_runs
+     *
+     * @param int|null $ad_runs ad_runs
+     *
+     * @return self
+     */
+    public function setAdRuns($ad_runs)
+    {
+        if (is_null($ad_runs)) {
+            array_push($this->openAPINullablesSetToNull, 'ad_runs');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ad_runs', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['ad_runs'] = $ad_runs;
 
         return $this;
     }

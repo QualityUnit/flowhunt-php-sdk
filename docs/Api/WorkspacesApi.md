@@ -4,11 +4,16 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**acceptInvitation()**](WorkspacesApi.md#acceptInvitation) | **POST** /v2/workspaces/me/invitations/{invitation_id}/accept | Accept Invitation |
 | [**addWorkspaceUser()**](WorkspacesApi.md#addWorkspaceUser) | **POST** /v2/workspaces/{workspace_id}/add-member | Add Workspace User |
+| [**cancelWorkspaceInvitation()**](WorkspacesApi.md#cancelWorkspaceInvitation) | **DELETE** /v2/workspaces/{workspace_id}/invitations/{invitation_id} | Cancel Workspace Invitation |
 | [**createWorkspace()**](WorkspacesApi.md#createWorkspace) | **POST** /v2/workspaces/create | Create Workspace |
+| [**declineInvitation()**](WorkspacesApi.md#declineInvitation) | **POST** /v2/workspaces/me/invitations/{invitation_id}/decline | Decline Invitation |
 | [**deleteWorkspace()**](WorkspacesApi.md#deleteWorkspace) | **DELETE** /v2/workspaces/{workspace_id} | Delete Workspace |
 | [**deleteWorkspaceUser()**](WorkspacesApi.md#deleteWorkspaceUser) | **DELETE** /v2/workspaces/{workspace_id}/{user_id} | Delete Workspace User |
+| [**getMyInvitations()**](WorkspacesApi.md#getMyInvitations) | **GET** /v2/workspaces/me/invitations | Get My Invitations |
 | [**getWorkspace()**](WorkspacesApi.md#getWorkspace) | **POST** /v2/workspaces/{workspace_id} | Get Workspace |
+| [**getWorkspaceInvitations()**](WorkspacesApi.md#getWorkspaceInvitations) | **GET** /v2/workspaces/{workspace_id}/invitations | Get Workspace Invitations |
 | [**searchMyWorkspaces()**](WorkspacesApi.md#searchMyWorkspaces) | **POST** /v2/workspaces/me/my_workspaces | Search My Workspaces |
 | [**searchWorkspaceUsers()**](WorkspacesApi.md#searchWorkspaceUsers) | **POST** /v2/workspaces/{workspace_id}/users | Search Workspace Users |
 | [**transferWorkspaceOwnership()**](WorkspacesApi.md#transferWorkspaceOwnership) | **POST** /v2/workspaces/{workspace_id}/transfer-ownership/{new_owner_user_id} | Transfer Workspace Ownership |
@@ -17,6 +22,69 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**updateWorkspaceCreditLimit()**](WorkspacesApi.md#updateWorkspaceCreditLimit) | **PUT** /v2/workspaces/{workspace_id}/credit-limit | Update Workspace Credit Limit |
 | [**updateWorkspaceUser()**](WorkspacesApi.md#updateWorkspaceUser) | **PUT** /v2/workspaces/{workspace_id}/{user_id} | Update Workspace User |
 
+
+## `acceptInvitation()`
+
+```php
+acceptInvitation($invitation_id): \FlowHunt\Model\WorkspaceInvitationAcceptResponse
+```
+
+Accept Invitation
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\WorkspacesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$invitation_id = 'invitation_id_example'; // string
+
+try {
+    $result = $apiInstance->acceptInvitation($invitation_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WorkspacesApi->acceptInvitation: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **invitation_id** | **string**|  | |
+
+### Return type
+
+[**\FlowHunt\Model\WorkspaceInvitationAcceptResponse**](../Model/WorkspaceInvitationAcceptResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `addWorkspaceUser()`
 
@@ -83,6 +151,71 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `cancelWorkspaceInvitation()`
+
+```php
+cancelWorkspaceInvitation($workspace_id, $invitation_id): \FlowHunt\Model\Completed
+```
+
+Cancel Workspace Invitation
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\WorkspacesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$workspace_id = 'workspace_id_example'; // string
+$invitation_id = 'invitation_id_example'; // string
+
+try {
+    $result = $apiInstance->cancelWorkspaceInvitation($workspace_id, $invitation_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WorkspacesApi->cancelWorkspaceInvitation: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **workspace_id** | **string**|  | |
+| **invitation_id** | **string**|  | |
+
+### Return type
+
+[**\FlowHunt\Model\Completed**](../Model/Completed.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `createWorkspace()`
 
 ```php
@@ -140,6 +273,69 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `declineInvitation()`
+
+```php
+declineInvitation($invitation_id): \FlowHunt\Model\Completed
+```
+
+Decline Invitation
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\WorkspacesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$invitation_id = 'invitation_id_example'; // string
+
+try {
+    $result = $apiInstance->declineInvitation($invitation_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WorkspacesApi->declineInvitation: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **invitation_id** | **string**|  | |
+
+### Return type
+
+[**\FlowHunt\Model\Completed**](../Model/Completed.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -274,6 +470,66 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getMyInvitations()`
+
+```php
+getMyInvitations(): \FlowHunt\Model\WorkspaceInvitationResponse[]
+```
+
+Get My Invitations
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\WorkspacesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getMyInvitations();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WorkspacesApi->getMyInvitations: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\FlowHunt\Model\WorkspaceInvitationResponse[]**](../Model/WorkspaceInvitationResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `getWorkspace()`
 
 ```php
@@ -323,6 +579,69 @@ try {
 ### Return type
 
 [**\FlowHunt\Model\WorkspaceResponse**](../Model/WorkspaceResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getWorkspaceInvitations()`
+
+```php
+getWorkspaceInvitations($workspace_id): \FlowHunt\Model\WorkspaceInvitationResponse[]
+```
+
+Get Workspace Invitations
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\WorkspacesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$workspace_id = 'workspace_id_example'; // string
+
+try {
+    $result = $apiInstance->getWorkspaceInvitations($workspace_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WorkspacesApi->getWorkspaceInvitations: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **workspace_id** | **string**|  | |
+
+### Return type
+
+[**\FlowHunt\Model\WorkspaceInvitationResponse[]**](../Model/WorkspaceInvitationResponse.md)
 
 ### Authorization
 
@@ -473,7 +792,7 @@ transferWorkspaceOwnership($workspace_id, $new_owner_user_id): \FlowHunt\Model\C
 
 Transfer Workspace Ownership
 
-Transfer workspace ownership from current owner to another user. Only workspace owners and sudoers can perform this action. The old owner will become an Administrator.
+Ask a workspace member to take over ownership of the workspace. Only workspace owners and sudoers can perform this action. Nothing changes until the member accepts the request; the old owner then becomes an Administrator.
 
 ### Example
 

@@ -66,6 +66,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'check_interval_seconds' => 'int',
         'source_metrics' => '\FlowHunt\Model\BacklinkSourceMetricsSummarySchema',
         'source_metrics_state' => '\FlowHunt\Model\SourceMetricsState',
+        'source_domain_rank' => 'int',
         'render_with_browser' => 'bool',
         'last_check_method' => 'string',
         'enabled' => 'bool',
@@ -79,14 +80,19 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'destination_final_url' => 'string',
         'relevancy_score' => 'float',
         'last_error' => 'string',
-        'link_created_at' => '\DateTime',
-        'first_seen_at' => '\DateTime',
-        'last_seen_at' => '\DateTime',
-        'lost_at' => '\DateTime',
-        'last_checked_at' => '\DateTime',
-        'next_check_at' => '\DateTime',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'link_created_at' => 'string',
+        'partner_id' => 'string',
+        'owner_user_id' => 'string',
+        'cost_amount' => 'float',
+        'cost_currency' => 'string',
+        'first_seen_at' => 'string',
+        'last_seen_at' => 'string',
+        'lost_at' => 'string',
+        'last_checked_at' => 'string',
+        'last_status_change_at' => 'string',
+        'next_check_at' => 'string',
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -105,6 +111,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'check_interval_seconds' => null,
         'source_metrics' => null,
         'source_metrics_state' => null,
+        'source_domain_rank' => null,
         'render_with_browser' => null,
         'last_check_method' => null,
         'enabled' => null,
@@ -118,14 +125,19 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'destination_final_url' => null,
         'relevancy_score' => null,
         'last_error' => null,
-        'link_created_at' => 'date-time',
-        'first_seen_at' => 'date-time',
-        'last_seen_at' => 'date-time',
-        'lost_at' => 'date-time',
-        'last_checked_at' => 'date-time',
-        'next_check_at' => 'date-time',
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'link_created_at' => null,
+        'partner_id' => 'uuid',
+        'owner_user_id' => 'uuid',
+        'cost_amount' => null,
+        'cost_currency' => null,
+        'first_seen_at' => null,
+        'last_seen_at' => null,
+        'lost_at' => null,
+        'last_checked_at' => null,
+        'last_status_change_at' => null,
+        'next_check_at' => null,
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -142,6 +154,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'check_interval_seconds' => false,
         'source_metrics' => true,
         'source_metrics_state' => false,
+        'source_domain_rank' => true,
         'render_with_browser' => false,
         'last_check_method' => true,
         'enabled' => false,
@@ -156,10 +169,15 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'relevancy_score' => true,
         'last_error' => true,
         'link_created_at' => true,
+        'partner_id' => true,
+        'owner_user_id' => true,
+        'cost_amount' => true,
+        'cost_currency' => true,
         'first_seen_at' => true,
         'last_seen_at' => true,
         'lost_at' => true,
         'last_checked_at' => true,
+        'last_status_change_at' => true,
         'next_check_at' => true,
         'created_at' => false,
         'updated_at' => false
@@ -259,6 +277,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'check_interval_seconds' => 'check_interval_seconds',
         'source_metrics' => 'source_metrics',
         'source_metrics_state' => 'source_metrics_state',
+        'source_domain_rank' => 'source_domain_rank',
         'render_with_browser' => 'render_with_browser',
         'last_check_method' => 'last_check_method',
         'enabled' => 'enabled',
@@ -273,10 +292,15 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'relevancy_score' => 'relevancy_score',
         'last_error' => 'last_error',
         'link_created_at' => 'link_created_at',
+        'partner_id' => 'partner_id',
+        'owner_user_id' => 'owner_user_id',
+        'cost_amount' => 'cost_amount',
+        'cost_currency' => 'cost_currency',
         'first_seen_at' => 'first_seen_at',
         'last_seen_at' => 'last_seen_at',
         'lost_at' => 'lost_at',
         'last_checked_at' => 'last_checked_at',
+        'last_status_change_at' => 'last_status_change_at',
         'next_check_at' => 'next_check_at',
         'created_at' => 'created_at',
         'updated_at' => 'updated_at'
@@ -296,6 +320,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'check_interval_seconds' => 'setCheckIntervalSeconds',
         'source_metrics' => 'setSourceMetrics',
         'source_metrics_state' => 'setSourceMetricsState',
+        'source_domain_rank' => 'setSourceDomainRank',
         'render_with_browser' => 'setRenderWithBrowser',
         'last_check_method' => 'setLastCheckMethod',
         'enabled' => 'setEnabled',
@@ -310,10 +335,15 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'relevancy_score' => 'setRelevancyScore',
         'last_error' => 'setLastError',
         'link_created_at' => 'setLinkCreatedAt',
+        'partner_id' => 'setPartnerId',
+        'owner_user_id' => 'setOwnerUserId',
+        'cost_amount' => 'setCostAmount',
+        'cost_currency' => 'setCostCurrency',
         'first_seen_at' => 'setFirstSeenAt',
         'last_seen_at' => 'setLastSeenAt',
         'lost_at' => 'setLostAt',
         'last_checked_at' => 'setLastCheckedAt',
+        'last_status_change_at' => 'setLastStatusChangeAt',
         'next_check_at' => 'setNextCheckAt',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt'
@@ -333,6 +363,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'check_interval_seconds' => 'getCheckIntervalSeconds',
         'source_metrics' => 'getSourceMetrics',
         'source_metrics_state' => 'getSourceMetricsState',
+        'source_domain_rank' => 'getSourceDomainRank',
         'render_with_browser' => 'getRenderWithBrowser',
         'last_check_method' => 'getLastCheckMethod',
         'enabled' => 'getEnabled',
@@ -347,10 +378,15 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'relevancy_score' => 'getRelevancyScore',
         'last_error' => 'getLastError',
         'link_created_at' => 'getLinkCreatedAt',
+        'partner_id' => 'getPartnerId',
+        'owner_user_id' => 'getOwnerUserId',
+        'cost_amount' => 'getCostAmount',
+        'cost_currency' => 'getCostCurrency',
         'first_seen_at' => 'getFirstSeenAt',
         'last_seen_at' => 'getLastSeenAt',
         'lost_at' => 'getLostAt',
         'last_checked_at' => 'getLastCheckedAt',
+        'last_status_change_at' => 'getLastStatusChangeAt',
         'next_check_at' => 'getNextCheckAt',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt'
@@ -421,6 +457,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('check_interval_seconds', $data ?? [], null);
         $this->setIfExists('source_metrics', $data ?? [], null);
         $this->setIfExists('source_metrics_state', $data ?? [], null);
+        $this->setIfExists('source_domain_rank', $data ?? [], null);
         $this->setIfExists('render_with_browser', $data ?? [], false);
         $this->setIfExists('last_check_method', $data ?? [], null);
         $this->setIfExists('enabled', $data ?? [], null);
@@ -435,10 +472,15 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('relevancy_score', $data ?? [], null);
         $this->setIfExists('last_error', $data ?? [], null);
         $this->setIfExists('link_created_at', $data ?? [], null);
+        $this->setIfExists('partner_id', $data ?? [], null);
+        $this->setIfExists('owner_user_id', $data ?? [], null);
+        $this->setIfExists('cost_amount', $data ?? [], null);
+        $this->setIfExists('cost_currency', $data ?? [], null);
         $this->setIfExists('first_seen_at', $data ?? [], null);
         $this->setIfExists('last_seen_at', $data ?? [], null);
         $this->setIfExists('lost_at', $data ?? [], null);
         $this->setIfExists('last_checked_at', $data ?? [], null);
+        $this->setIfExists('last_status_change_at', $data ?? [], null);
         $this->setIfExists('next_check_at', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
@@ -742,6 +784,40 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable source_metrics_state cannot be null');
         }
         $this->container['source_metrics_state'] = $source_metrics_state;
+
+        return $this;
+    }
+
+    /**
+     * Gets source_domain_rank
+     *
+     * @return int|null
+     */
+    public function getSourceDomainRank()
+    {
+        return $this->container['source_domain_rank'];
+    }
+
+    /**
+     * Sets source_domain_rank
+     *
+     * @param int|null $source_domain_rank source_domain_rank
+     *
+     * @return self
+     */
+    public function setSourceDomainRank($source_domain_rank)
+    {
+        if (is_null($source_domain_rank)) {
+            array_push($this->openAPINullablesSetToNull, 'source_domain_rank');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('source_domain_rank', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['source_domain_rank'] = $source_domain_rank;
 
         return $this;
     }
@@ -1149,7 +1225,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets link_created_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLinkCreatedAt()
     {
@@ -1159,7 +1235,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets link_created_at
      *
-     * @param \DateTime|null $link_created_at link_created_at
+     * @param string|null $link_created_at link_created_at
      *
      * @return self
      */
@@ -1181,9 +1257,145 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets partner_id
+     *
+     * @return string|null
+     */
+    public function getPartnerId()
+    {
+        return $this->container['partner_id'];
+    }
+
+    /**
+     * Sets partner_id
+     *
+     * @param string|null $partner_id partner_id
+     *
+     * @return self
+     */
+    public function setPartnerId($partner_id)
+    {
+        if (is_null($partner_id)) {
+            array_push($this->openAPINullablesSetToNull, 'partner_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('partner_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['partner_id'] = $partner_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets owner_user_id
+     *
+     * @return string|null
+     */
+    public function getOwnerUserId()
+    {
+        return $this->container['owner_user_id'];
+    }
+
+    /**
+     * Sets owner_user_id
+     *
+     * @param string|null $owner_user_id owner_user_id
+     *
+     * @return self
+     */
+    public function setOwnerUserId($owner_user_id)
+    {
+        if (is_null($owner_user_id)) {
+            array_push($this->openAPINullablesSetToNull, 'owner_user_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('owner_user_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['owner_user_id'] = $owner_user_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets cost_amount
+     *
+     * @return float|null
+     */
+    public function getCostAmount()
+    {
+        return $this->container['cost_amount'];
+    }
+
+    /**
+     * Sets cost_amount
+     *
+     * @param float|null $cost_amount cost_amount
+     *
+     * @return self
+     */
+    public function setCostAmount($cost_amount)
+    {
+        if (is_null($cost_amount)) {
+            array_push($this->openAPINullablesSetToNull, 'cost_amount');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cost_amount', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['cost_amount'] = $cost_amount;
+
+        return $this;
+    }
+
+    /**
+     * Gets cost_currency
+     *
+     * @return string|null
+     */
+    public function getCostCurrency()
+    {
+        return $this->container['cost_currency'];
+    }
+
+    /**
+     * Sets cost_currency
+     *
+     * @param string|null $cost_currency cost_currency
+     *
+     * @return self
+     */
+    public function setCostCurrency($cost_currency)
+    {
+        if (is_null($cost_currency)) {
+            array_push($this->openAPINullablesSetToNull, 'cost_currency');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cost_currency', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['cost_currency'] = $cost_currency;
+
+        return $this;
+    }
+
+    /**
      * Gets first_seen_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getFirstSeenAt()
     {
@@ -1193,7 +1405,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets first_seen_at
      *
-     * @param \DateTime|null $first_seen_at first_seen_at
+     * @param string|null $first_seen_at first_seen_at
      *
      * @return self
      */
@@ -1217,7 +1429,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets last_seen_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastSeenAt()
     {
@@ -1227,7 +1439,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets last_seen_at
      *
-     * @param \DateTime|null $last_seen_at last_seen_at
+     * @param string|null $last_seen_at last_seen_at
      *
      * @return self
      */
@@ -1251,7 +1463,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets lost_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLostAt()
     {
@@ -1261,7 +1473,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets lost_at
      *
-     * @param \DateTime|null $lost_at lost_at
+     * @param string|null $lost_at lost_at
      *
      * @return self
      */
@@ -1285,7 +1497,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets last_checked_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastCheckedAt()
     {
@@ -1295,7 +1507,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets last_checked_at
      *
-     * @param \DateTime|null $last_checked_at last_checked_at
+     * @param string|null $last_checked_at last_checked_at
      *
      * @return self
      */
@@ -1317,9 +1529,43 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets last_status_change_at
+     *
+     * @return string|null
+     */
+    public function getLastStatusChangeAt()
+    {
+        return $this->container['last_status_change_at'];
+    }
+
+    /**
+     * Sets last_status_change_at
+     *
+     * @param string|null $last_status_change_at last_status_change_at
+     *
+     * @return self
+     */
+    public function setLastStatusChangeAt($last_status_change_at)
+    {
+        if (is_null($last_status_change_at)) {
+            array_push($this->openAPINullablesSetToNull, 'last_status_change_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('last_status_change_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['last_status_change_at'] = $last_status_change_at;
+
+        return $this;
+    }
+
+    /**
      * Gets next_check_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getNextCheckAt()
     {
@@ -1329,7 +1575,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets next_check_at
      *
-     * @param \DateTime|null $next_check_at next_check_at
+     * @param string|null $next_check_at next_check_at
      *
      * @return self
      */
@@ -1353,7 +1599,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -1363,7 +1609,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -1380,7 +1626,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -1390,7 +1636,7 @@ class BacklinkSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

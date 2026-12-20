@@ -1399,7 +1399,7 @@ class ChatbotsApi
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\ChatbotResponse|\FlowHunt\Model\HTTPValidationError
+     * @return \FlowHunt\Model\ChatbotEmbedResponse|\FlowHunt\Model\HTTPValidationError
      */
     public function getChatbot($chatbot_id, $workspace_id, string $contentType = self::contentTypes['getChatbot'][0])
     {
@@ -1418,7 +1418,7 @@ class ChatbotsApi
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\ChatbotResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \FlowHunt\Model\ChatbotEmbedResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getChatbotWithHttpInfo($chatbot_id, $workspace_id, string $contentType = self::contentTypes['getChatbot'][0])
     {
@@ -1450,7 +1450,7 @@ class ChatbotsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\ChatbotResponse',
+                        '\FlowHunt\Model\ChatbotEmbedResponse',
                         $request,
                         $response,
                     );
@@ -1478,7 +1478,7 @@ class ChatbotsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\ChatbotResponse',
+                '\FlowHunt\Model\ChatbotEmbedResponse',
                 $request,
                 $response,
             );
@@ -1487,7 +1487,7 @@ class ChatbotsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\FlowHunt\Model\ChatbotResponse',
+                        '\FlowHunt\Model\ChatbotEmbedResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1543,7 +1543,7 @@ class ChatbotsApi
      */
     public function getChatbotAsyncWithHttpInfo($chatbot_id, $workspace_id, string $contentType = self::contentTypes['getChatbot'][0])
     {
-        $returnType = '\FlowHunt\Model\ChatbotResponse';
+        $returnType = '\FlowHunt\Model\ChatbotEmbedResponse';
         $request = $this->getChatbotRequest($chatbot_id, $workspace_id, $contentType);
 
         return $this->client

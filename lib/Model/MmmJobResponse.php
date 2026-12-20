@@ -63,9 +63,9 @@ class MmmJobResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'kind' => 'string',
         'status' => 'string',
         'model_version_id' => 'string',
-        'created_at' => '\DateTime',
-        'started_at' => '\DateTime',
-        'finished_at' => '\DateTime',
+        'created_at' => 'string',
+        'started_at' => 'string',
+        'finished_at' => 'string',
         'error_code' => 'string',
         'error_message' => 'string',
         'progress' => '\FlowHunt\Model\MmmJobProgress'
@@ -84,9 +84,9 @@ class MmmJobResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'kind' => null,
         'status' => null,
         'model_version_id' => 'uuid',
-        'created_at' => 'date-time',
-        'started_at' => 'date-time',
-        'finished_at' => 'date-time',
+        'created_at' => null,
+        'started_at' => null,
+        'finished_at' => null,
         'error_code' => null,
         'error_message' => null,
         'progress' => null
@@ -535,7 +535,7 @@ class MmmJobResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -545,7 +545,7 @@ class MmmJobResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -562,7 +562,7 @@ class MmmJobResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets started_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getStartedAt()
     {
@@ -572,7 +572,7 @@ class MmmJobResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets started_at
      *
-     * @param \DateTime $started_at started_at
+     * @param string $started_at started_at
      *
      * @return self
      */
@@ -596,7 +596,7 @@ class MmmJobResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets finished_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getFinishedAt()
     {
@@ -606,7 +606,7 @@ class MmmJobResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets finished_at
      *
-     * @param \DateTime $finished_at finished_at
+     * @param string $finished_at finished_at
      *
      * @return self
      */

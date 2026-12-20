@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * AmICitedMonitoringOverridesTest Class Doc Comment
  *
  * @category    Class
- * @description Prospective monitoring fields; omitted fields retain stored values.
+ * @description Proposed monitoring settings.
  * @package     FlowHunt
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

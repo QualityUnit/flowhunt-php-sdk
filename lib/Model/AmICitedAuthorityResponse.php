@@ -61,7 +61,7 @@ class AmICitedAuthorityResponse implements ModelInterface, ArrayAccess, \JsonSer
         'date_range' => '\FlowHunt\Model\AmICitedAuthorityDateRangeResponse',
         'comparison_date_range' => '\FlowHunt\Model\AmICitedAuthorityDateRangeResponse',
         'state' => '\FlowHunt\Model\AuthorityState',
-        'last_refreshed_at' => '\DateTime',
+        'last_refreshed_at' => 'string',
         'items' => '\FlowHunt\Model\AmICitedAuthorityRowResponse[]',
         'total' => 'int',
         'history' => '\FlowHunt\Model\AmICitedAuthorityHistoryPointResponse[]'
@@ -78,7 +78,7 @@ class AmICitedAuthorityResponse implements ModelInterface, ArrayAccess, \JsonSer
         'date_range' => null,
         'comparison_date_range' => null,
         'state' => null,
-        'last_refreshed_at' => 'date-time',
+        'last_refreshed_at' => null,
         'items' => null,
         'total' => null,
         'history' => null
@@ -432,7 +432,7 @@ class AmICitedAuthorityResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets last_refreshed_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastRefreshedAt()
     {
@@ -442,7 +442,7 @@ class AmICitedAuthorityResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets last_refreshed_at
      *
-     * @param \DateTime|null $last_refreshed_at last_refreshed_at
+     * @param string|null $last_refreshed_at last_refreshed_at
      *
      * @return self
      */

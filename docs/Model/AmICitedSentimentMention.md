@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **sentiment** | **int** |  |
 **band** | **string** |  |
 **excerpt** | **string** |  | [optional]
-**observed_at** | **\DateTime** |  |
+**observed_at** | **string** |  |
 **response_id** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **generation_id** | **string** |  | [optional]
 **fingerprint** | **string** |  | [optional]
-**published_at** | **\DateTime** |  | [optional]
+**published_at** | **string** |  | [optional]
 **event_name_mapping** | [**\FlowHunt\Model\AmICitedGA4CleansingRuleRequestOutput[]**](AmICitedGA4CleansingRuleRequestOutput.md) |  | [optional]
 **conversion_events** | [**\FlowHunt\Model\AmICitedGA4CleansingRuleRequestOutput[]**](AmICitedGA4CleansingRuleRequestOutput.md) |  | [optional]
 **internal_traffic** | [**\FlowHunt\Model\AmICitedGA4CleansingRuleRequestOutput[]**](AmICitedGA4CleansingRuleRequestOutput.md) |  | [optional]

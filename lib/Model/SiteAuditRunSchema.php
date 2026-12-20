@@ -75,15 +75,18 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
         'params' => '\FlowHunt\Model\SiteAuditParamsSchema',
         'scan_date' => '\DateTime',
         'parent_run_id' => 'string',
-        'scheduled_for' => '\DateTime',
-        'quote_expires_at' => '\DateTime',
-        'confirmed_at' => '\DateTime',
-        'started_at' => '\DateTime',
-        'finished_at' => '\DateTime',
-        'last_progress_at' => '\DateTime',
-        'created_at' => '\DateTime',
+        'scheduled_for' => 'string',
+        'quote_expires_at' => 'string',
+        'confirmed_at' => 'string',
+        'started_at' => 'string',
+        'finished_at' => 'string',
+        'last_progress_at' => 'string',
+        'created_at' => 'string',
         'last_error' => 'string',
-        'progress' => 'float'
+        'progress' => 'float',
+        'pages_per_minute' => 'float',
+        'estimated_finish_at' => 'string',
+        'slowed_down' => 'bool'
     ];
 
     /**
@@ -111,15 +114,18 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
         'params' => null,
         'scan_date' => 'date',
         'parent_run_id' => null,
-        'scheduled_for' => 'date-time',
-        'quote_expires_at' => 'date-time',
-        'confirmed_at' => 'date-time',
-        'started_at' => 'date-time',
-        'finished_at' => 'date-time',
-        'last_progress_at' => 'date-time',
-        'created_at' => 'date-time',
+        'scheduled_for' => null,
+        'quote_expires_at' => null,
+        'confirmed_at' => null,
+        'started_at' => null,
+        'finished_at' => null,
+        'last_progress_at' => null,
+        'created_at' => null,
         'last_error' => null,
-        'progress' => null
+        'progress' => null,
+        'pages_per_minute' => null,
+        'estimated_finish_at' => null,
+        'slowed_down' => null
     ];
 
     /**
@@ -153,7 +159,10 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
         'last_progress_at' => true,
         'created_at' => false,
         'last_error' => true,
-        'progress' => false
+        'progress' => false,
+        'pages_per_minute' => true,
+        'estimated_finish_at' => true,
+        'slowed_down' => false
     ];
 
     /**
@@ -267,7 +276,10 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
         'last_progress_at' => 'last_progress_at',
         'created_at' => 'created_at',
         'last_error' => 'last_error',
-        'progress' => 'progress'
+        'progress' => 'progress',
+        'pages_per_minute' => 'pages_per_minute',
+        'estimated_finish_at' => 'estimated_finish_at',
+        'slowed_down' => 'slowed_down'
     ];
 
     /**
@@ -301,7 +313,10 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
         'last_progress_at' => 'setLastProgressAt',
         'created_at' => 'setCreatedAt',
         'last_error' => 'setLastError',
-        'progress' => 'setProgress'
+        'progress' => 'setProgress',
+        'pages_per_minute' => 'setPagesPerMinute',
+        'estimated_finish_at' => 'setEstimatedFinishAt',
+        'slowed_down' => 'setSlowedDown'
     ];
 
     /**
@@ -335,7 +350,10 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
         'last_progress_at' => 'getLastProgressAt',
         'created_at' => 'getCreatedAt',
         'last_error' => 'getLastError',
-        'progress' => 'getProgress'
+        'progress' => 'getProgress',
+        'pages_per_minute' => 'getPagesPerMinute',
+        'estimated_finish_at' => 'getEstimatedFinishAt',
+        'slowed_down' => 'getSlowedDown'
     ];
 
     /**
@@ -421,6 +439,9 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('last_error', $data ?? [], null);
         $this->setIfExists('progress', $data ?? [], null);
+        $this->setIfExists('pages_per_minute', $data ?? [], null);
+        $this->setIfExists('estimated_finish_at', $data ?? [], null);
+        $this->setIfExists('slowed_down', $data ?? [], false);
     }
 
     /**
@@ -1000,7 +1021,7 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets scheduled_for
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getScheduledFor()
     {
@@ -1010,7 +1031,7 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets scheduled_for
      *
-     * @param \DateTime|null $scheduled_for scheduled_for
+     * @param string|null $scheduled_for scheduled_for
      *
      * @return self
      */
@@ -1034,7 +1055,7 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets quote_expires_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getQuoteExpiresAt()
     {
@@ -1044,7 +1065,7 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets quote_expires_at
      *
-     * @param \DateTime|null $quote_expires_at quote_expires_at
+     * @param string|null $quote_expires_at quote_expires_at
      *
      * @return self
      */
@@ -1068,7 +1089,7 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets confirmed_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getConfirmedAt()
     {
@@ -1078,7 +1099,7 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets confirmed_at
      *
-     * @param \DateTime|null $confirmed_at confirmed_at
+     * @param string|null $confirmed_at confirmed_at
      *
      * @return self
      */
@@ -1102,7 +1123,7 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets started_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getStartedAt()
     {
@@ -1112,7 +1133,7 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets started_at
      *
-     * @param \DateTime|null $started_at started_at
+     * @param string|null $started_at started_at
      *
      * @return self
      */
@@ -1136,7 +1157,7 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets finished_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getFinishedAt()
     {
@@ -1146,7 +1167,7 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets finished_at
      *
-     * @param \DateTime|null $finished_at finished_at
+     * @param string|null $finished_at finished_at
      *
      * @return self
      */
@@ -1170,7 +1191,7 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets last_progress_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastProgressAt()
     {
@@ -1180,7 +1201,7 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets last_progress_at
      *
-     * @param \DateTime|null $last_progress_at last_progress_at
+     * @param string|null $last_progress_at last_progress_at
      *
      * @return self
      */
@@ -1204,7 +1225,7 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -1214,7 +1235,7 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -1285,6 +1306,101 @@ class SiteAuditRunSchema implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable progress cannot be null');
         }
         $this->container['progress'] = $progress;
+
+        return $this;
+    }
+
+    /**
+     * Gets pages_per_minute
+     *
+     * @return float|null
+     */
+    public function getPagesPerMinute()
+    {
+        return $this->container['pages_per_minute'];
+    }
+
+    /**
+     * Sets pages_per_minute
+     *
+     * @param float|null $pages_per_minute pages_per_minute
+     *
+     * @return self
+     */
+    public function setPagesPerMinute($pages_per_minute)
+    {
+        if (is_null($pages_per_minute)) {
+            array_push($this->openAPINullablesSetToNull, 'pages_per_minute');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('pages_per_minute', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['pages_per_minute'] = $pages_per_minute;
+
+        return $this;
+    }
+
+    /**
+     * Gets estimated_finish_at
+     *
+     * @return string|null
+     */
+    public function getEstimatedFinishAt()
+    {
+        return $this->container['estimated_finish_at'];
+    }
+
+    /**
+     * Sets estimated_finish_at
+     *
+     * @param string|null $estimated_finish_at estimated_finish_at
+     *
+     * @return self
+     */
+    public function setEstimatedFinishAt($estimated_finish_at)
+    {
+        if (is_null($estimated_finish_at)) {
+            array_push($this->openAPINullablesSetToNull, 'estimated_finish_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('estimated_finish_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['estimated_finish_at'] = $estimated_finish_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets slowed_down
+     *
+     * @return bool|null
+     */
+    public function getSlowedDown()
+    {
+        return $this->container['slowed_down'];
+    }
+
+    /**
+     * Sets slowed_down
+     *
+     * @param bool|null $slowed_down slowed_down
+     *
+     * @return self
+     */
+    public function setSlowedDown($slowed_down)
+    {
+        if (is_null($slowed_down)) {
+            throw new \InvalidArgumentException('non-nullable slowed_down cannot be null');
+        }
+        $this->container['slowed_down'] = $slowed_down;
 
         return $this;
     }

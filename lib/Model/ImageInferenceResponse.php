@@ -59,7 +59,7 @@ class ImageInferenceResponse implements ModelInterface, ArrayAccess, \JsonSerial
     protected static $openAPITypes = [
         'inference_id' => 'string',
         'image_url_outputs' => 'string[]',
-        'date_created' => '\DateTime',
+        'date_created' => 'string',
         'prompt' => 'string',
         'styles' => 'string[]',
         'effects' => 'string[]',
@@ -81,7 +81,7 @@ class ImageInferenceResponse implements ModelInterface, ArrayAccess, \JsonSerial
     protected static $openAPIFormats = [
         'inference_id' => 'uuid',
         'image_url_outputs' => null,
-        'date_created' => 'date-time',
+        'date_created' => null,
         'prompt' => null,
         'styles' => null,
         'effects' => null,
@@ -450,7 +450,7 @@ class ImageInferenceResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets date_created
      *
-     * @return \DateTime
+     * @return string
      */
     public function getDateCreated()
     {
@@ -460,7 +460,7 @@ class ImageInferenceResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets date_created
      *
-     * @param \DateTime $date_created The date the image was created
+     * @param string $date_created The date the image was created
      *
      * @return self
      */

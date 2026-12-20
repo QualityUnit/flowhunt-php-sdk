@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **date** | **\DateTime** |  |
-**first_import_at** | **\DateTime** |  |
-**latest_import_at** | **\DateTime** |  |
+**first_import_at** | **string** |  |
+**latest_import_at** | **string** |  |
 **imports** | **int** |  |
 **first_conversions** | **float** |  |
 **latest_conversions** | **float** |  |

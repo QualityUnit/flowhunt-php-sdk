@@ -66,8 +66,8 @@ class SourceOverviewResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'covered_to' => '\DateTime',
         'pending_from' => '\DateTime',
         'pending_to' => '\DateTime',
-        'last_run_at' => '\DateTime',
-        'last_success_at' => '\DateTime'
+        'last_run_at' => 'string',
+        'last_success_at' => 'string'
     ];
 
     /**
@@ -86,8 +86,8 @@ class SourceOverviewResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'covered_to' => 'date',
         'pending_from' => 'date',
         'pending_to' => 'date',
-        'last_run_at' => 'date-time',
-        'last_success_at' => 'date-time'
+        'last_run_at' => null,
+        'last_success_at' => null
     ];
 
     /**
@@ -620,7 +620,7 @@ class SourceOverviewResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets last_run_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastRunAt()
     {
@@ -630,7 +630,7 @@ class SourceOverviewResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets last_run_at
      *
-     * @param \DateTime|null $last_run_at last_run_at
+     * @param string|null $last_run_at last_run_at
      *
      * @return self
      */
@@ -654,7 +654,7 @@ class SourceOverviewResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets last_success_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastSuccessAt()
     {
@@ -664,7 +664,7 @@ class SourceOverviewResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets last_success_at
      *
-     * @param \DateTime|null $last_success_at last_success_at
+     * @param string|null $last_success_at last_success_at
      *
      * @return self
      */

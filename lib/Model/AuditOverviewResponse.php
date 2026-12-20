@@ -62,12 +62,12 @@ class AuditOverviewResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'run_id' => 'string',
         'status' => 'string',
         'stop_reason' => 'string',
-        'created_at' => '\DateTime',
-        'finished_at' => '\DateTime',
+        'created_at' => 'string',
+        'finished_at' => 'string',
         'scan_date' => '\DateTime',
         'active_run_id' => 'string',
         'active_status' => 'string',
-        'active_created_at' => '\DateTime',
+        'active_created_at' => 'string',
         'report_run_id' => 'string',
         'report_scan_date' => '\DateTime'
     ];
@@ -84,12 +84,12 @@ class AuditOverviewResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'run_id' => 'uuid',
         'status' => null,
         'stop_reason' => null,
-        'created_at' => 'date-time',
-        'finished_at' => 'date-time',
+        'created_at' => null,
+        'finished_at' => null,
         'scan_date' => 'date',
         'active_run_id' => 'uuid',
         'active_status' => null,
-        'active_created_at' => 'date-time',
+        'active_created_at' => null,
         'report_run_id' => 'uuid',
         'report_scan_date' => 'date'
     ];
@@ -502,7 +502,7 @@ class AuditOverviewResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets created_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getCreatedAt()
     {
@@ -512,7 +512,7 @@ class AuditOverviewResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets created_at
      *
-     * @param \DateTime|null $created_at created_at
+     * @param string|null $created_at created_at
      *
      * @return self
      */
@@ -536,7 +536,7 @@ class AuditOverviewResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets finished_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getFinishedAt()
     {
@@ -546,7 +546,7 @@ class AuditOverviewResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets finished_at
      *
-     * @param \DateTime|null $finished_at finished_at
+     * @param string|null $finished_at finished_at
      *
      * @return self
      */
@@ -672,7 +672,7 @@ class AuditOverviewResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets active_created_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getActiveCreatedAt()
     {
@@ -682,7 +682,7 @@ class AuditOverviewResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets active_created_at
      *
-     * @param \DateTime|null $active_created_at active_created_at
+     * @param string|null $active_created_at active_created_at
      *
      * @return self
      */

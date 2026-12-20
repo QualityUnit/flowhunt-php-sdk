@@ -10,6 +10,6 @@ Name | Type | Description | Notes
 **citations** | **int** |  |
 **engines** | **string[]** |  |
 **prompt_ids** | **string[]** |  | [optional]
-**last** | **\DateTime** |  | [optional]
+**last** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

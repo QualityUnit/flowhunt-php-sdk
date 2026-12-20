@@ -65,6 +65,7 @@ class AmICitedPromptMetricRow implements ModelInterface, ArrayAccess, \JsonSeria
         'country' => 'string',
         'tag_id' => 'string',
         'providers' => 'string[]',
+        'collector' => 'string',
         'status' => 'string',
         'processing_status' => 'string',
         'error_message' => 'string',
@@ -100,6 +101,7 @@ class AmICitedPromptMetricRow implements ModelInterface, ArrayAccess, \JsonSeria
         'country' => null,
         'tag_id' => 'uuid',
         'providers' => null,
+        'collector' => null,
         'status' => null,
         'processing_status' => null,
         'error_message' => null,
@@ -133,6 +135,7 @@ class AmICitedPromptMetricRow implements ModelInterface, ArrayAccess, \JsonSeria
         'country' => true,
         'tag_id' => true,
         'providers' => true,
+        'collector' => true,
         'status' => false,
         'processing_status' => false,
         'error_message' => true,
@@ -246,6 +249,7 @@ class AmICitedPromptMetricRow implements ModelInterface, ArrayAccess, \JsonSeria
         'country' => 'country',
         'tag_id' => 'tag_id',
         'providers' => 'providers',
+        'collector' => 'collector',
         'status' => 'status',
         'processing_status' => 'processing_status',
         'error_message' => 'error_message',
@@ -279,6 +283,7 @@ class AmICitedPromptMetricRow implements ModelInterface, ArrayAccess, \JsonSeria
         'country' => 'setCountry',
         'tag_id' => 'setTagId',
         'providers' => 'setProviders',
+        'collector' => 'setCollector',
         'status' => 'setStatus',
         'processing_status' => 'setProcessingStatus',
         'error_message' => 'setErrorMessage',
@@ -312,6 +317,7 @@ class AmICitedPromptMetricRow implements ModelInterface, ArrayAccess, \JsonSeria
         'country' => 'getCountry',
         'tag_id' => 'getTagId',
         'providers' => 'getProviders',
+        'collector' => 'getCollector',
         'status' => 'getStatus',
         'processing_status' => 'getProcessingStatus',
         'error_message' => 'getErrorMessage',
@@ -373,6 +379,19 @@ class AmICitedPromptMetricRow implements ModelInterface, ArrayAccess, \JsonSeria
         return self::$openAPIModelName;
     }
 
+    public const COLLECTOR_DESKTOP = 'desktop';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getCollectorAllowableValues()
+    {
+        return [
+            self::COLLECTOR_DESKTOP,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -396,6 +415,7 @@ class AmICitedPromptMetricRow implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('country', $data ?? [], null);
         $this->setIfExists('tag_id', $data ?? [], null);
         $this->setIfExists('providers', $data ?? [], null);
+        $this->setIfExists('collector', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('processing_status', $data ?? [], null);
         $this->setIfExists('error_message', $data ?? [], null);
@@ -452,6 +472,15 @@ class AmICitedPromptMetricRow implements ModelInterface, ArrayAccess, \JsonSeria
         if ($this->container['schedule'] === null) {
             $invalidProperties[] = "'schedule' can't be null";
         }
+        $allowedValues = $this->getCollectorAllowableValues();
+        if (!is_null($this->container['collector']) && !in_array($this->container['collector'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'collector', must be one of '%s'",
+                $this->container['collector'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['status'] === null) {
             $invalidProperties[] = "'status' can't be null";
         }
@@ -691,6 +720,50 @@ class AmICitedPromptMetricRow implements ModelInterface, ArrayAccess, \JsonSeria
             }
         }
         $this->container['providers'] = $providers;
+
+        return $this;
+    }
+
+    /**
+     * Gets collector
+     *
+     * @return string|null
+     */
+    public function getCollector()
+    {
+        return $this->container['collector'];
+    }
+
+    /**
+     * Sets collector
+     *
+     * @param string|null $collector collector
+     *
+     * @return self
+     */
+    public function setCollector($collector)
+    {
+        if (is_null($collector)) {
+            array_push($this->openAPINullablesSetToNull, 'collector');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('collector', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getCollectorAllowableValues();
+        if (!is_null($collector) && !in_array($collector, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'collector', must be one of '%s'",
+                    $collector,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['collector'] = $collector;
 
         return $this;
     }

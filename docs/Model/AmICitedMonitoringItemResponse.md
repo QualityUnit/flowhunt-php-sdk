@@ -18,6 +18,6 @@ Name | Type | Description | Notes
 **one_time_premium_responses** | **int** |  |
 **estimated_period_remaining_responses** | **int** |  |
 **estimated_period_remaining_premium_responses** | **int** |  |
-**next_run_at** | **\DateTime** |  | [optional]
+**next_run_at** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

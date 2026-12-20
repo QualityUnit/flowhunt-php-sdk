@@ -67,7 +67,7 @@ class AmICitedSentimentMention implements ModelInterface, ArrayAccess, \JsonSeri
         'sentiment' => 'int',
         'band' => 'string',
         'excerpt' => 'string',
-        'observed_at' => '\DateTime',
+        'observed_at' => 'string',
         'response_id' => 'string'
     ];
 
@@ -88,7 +88,7 @@ class AmICitedSentimentMention implements ModelInterface, ArrayAccess, \JsonSeri
         'sentiment' => null,
         'band' => null,
         'excerpt' => null,
-        'observed_at' => 'date-time',
+        'observed_at' => null,
         'response_id' => null
     ];
 
@@ -687,7 +687,7 @@ class AmICitedSentimentMention implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets observed_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getObservedAt()
     {
@@ -697,7 +697,7 @@ class AmICitedSentimentMention implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets observed_at
      *
-     * @param \DateTime $observed_at observed_at
+     * @param string $observed_at observed_at
      *
      * @return self
      */

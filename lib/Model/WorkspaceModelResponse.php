@@ -62,8 +62,8 @@ class WorkspaceModelResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'name' => 'string',
         'config' => '\FlowHunt\Model\WorkspaceModelConfigEntry[]',
         'is_default' => 'bool',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -78,8 +78,8 @@ class WorkspaceModelResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'name' => null,
         'config' => null,
         'is_default' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -448,7 +448,7 @@ class WorkspaceModelResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -458,7 +458,7 @@ class WorkspaceModelResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -475,7 +475,7 @@ class WorkspaceModelResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -485,7 +485,7 @@ class WorkspaceModelResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

@@ -566,7 +566,7 @@ $apiInstance = new FlowHunt\Api\FineTuningsApi(
 );
 $ft_type = new \FlowHunt\Model\\FlowHunt\Model\FTType(); // \FlowHunt\Model\FTType
 $workspace_id = 'workspace_id_example'; // string
-$file = 'file_example'; // string
+$file = '/path/to/file.txt'; // \SplFileObject
 
 try {
     $result = $apiInstance->uploadImageFt($ft_type, $workspace_id, $file);
@@ -582,7 +582,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **ft_type** | [**\FlowHunt\Model\FTType**](../Model/.md)|  | |
 | **workspace_id** | **string**|  | |
-| **file** | **string**|  | |
+| **file** | **\SplFileObject****\SplFileObject**|  | |
 
 ### Return type
 

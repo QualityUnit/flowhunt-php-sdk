@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**checked_at** | **\DateTime** |  |
+**checked_at** | **string** |  |
 **status** | **string** |  |
 **fetch_method** | **string** |  | [optional]
 **transition** | **string** |  | [optional]

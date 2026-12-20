@@ -2753,7 +2753,7 @@ $apiInstance = new FlowHunt\Api\AmICitedChatGPTAdsApi(
     $config
 );
 $workspace_id = 'workspace_id_example'; // string | Workspace scope
-$file = 'file_example'; // string | Creative image: PNG, JPEG or WEBP
+$file = '/path/to/file.txt'; // \SplFileObject | Creative image: PNG, JPEG or WEBP
 
 try {
     $result = $apiInstance->uploadChatgptAdsCreative($workspace_id, $file);
@@ -2768,7 +2768,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **workspace_id** | **string**| Workspace scope | |
-| **file** | **string**| Creative image: PNG, JPEG or WEBP | |
+| **file** | **\SplFileObject****\SplFileObject**| Creative image: PNG, JPEG or WEBP | |
 
 ### Return type
 
@@ -2820,7 +2820,7 @@ $apiInstance = new FlowHunt\Api\AmICitedChatGPTAdsApi(
     $config
 );
 $workspace_id = 'workspace_id_example'; // string | Workspace scope
-$file = 'file_example'; // string | Audience identifier file
+$file = '/path/to/file.txt'; // \SplFileObject | Audience identifier file
 
 try {
     $result = $apiInstance->uploadChatgptAdsCustomAudienceFile($workspace_id, $file);
@@ -2835,7 +2835,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **workspace_id** | **string**| Workspace scope | |
-| **file** | **string**| Audience identifier file | |
+| **file** | **\SplFileObject****\SplFileObject**| Audience identifier file | |
 
 ### Return type
 

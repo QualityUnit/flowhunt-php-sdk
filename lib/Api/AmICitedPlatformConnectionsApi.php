@@ -95,13 +95,22 @@ class AmICitedPlatformConnectionsApi
         'listImportOptions' => [
             'application/json',
         ],
+        'listMetaCampaigns' => [
+            'application/json',
+        ],
         'listPlatformSyncStatuses' => [
+            'application/json',
+        ],
+        'previewMetaCampaigns' => [
             'application/json',
         ],
         'reimportHistory' => [
             'application/json',
         ],
         'retryImport' => [
+            'application/json',
+        ],
+        'setMetaCampaignScope' => [
             'application/json',
         ],
         'upsertDomainPlatformConnection' => [
@@ -2441,6 +2450,318 @@ class AmICitedPlatformConnectionsApi
     }
 
     /**
+     * Operation listMetaCampaigns
+     *
+     * List Meta Campaigns
+     *
+     * @param  string $domain_id domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listMetaCampaigns'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function listMetaCampaigns($domain_id, $workspace_id, string $contentType = self::contentTypes['listMetaCampaigns'][0])
+    {
+        list($response) = $this->listMetaCampaignsWithHttpInfo($domain_id, $workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listMetaCampaignsWithHttpInfo
+     *
+     * List Meta Campaigns
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listMetaCampaigns'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listMetaCampaignsWithHttpInfo($domain_id, $workspace_id, string $contentType = self::contentTypes['listMetaCampaigns'][0])
+    {
+        $request = $this->listMetaCampaignsRequest($domain_id, $workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listMetaCampaignsAsync
+     *
+     * List Meta Campaigns
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listMetaCampaigns'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listMetaCampaignsAsync($domain_id, $workspace_id, string $contentType = self::contentTypes['listMetaCampaigns'][0])
+    {
+        return $this->listMetaCampaignsAsyncWithHttpInfo($domain_id, $workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listMetaCampaignsAsyncWithHttpInfo
+     *
+     * List Meta Campaigns
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listMetaCampaigns'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listMetaCampaignsAsyncWithHttpInfo($domain_id, $workspace_id, string $contentType = self::contentTypes['listMetaCampaigns'][0])
+    {
+        $returnType = '\FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse';
+        $request = $this->listMetaCampaignsRequest($domain_id, $workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listMetaCampaigns'
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listMetaCampaigns'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listMetaCampaignsRequest($domain_id, $workspace_id, string $contentType = self::contentTypes['listMetaCampaigns'][0])
+    {
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling listMetaCampaigns'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling listMetaCampaigns'
+            );
+        }
+
+
+        $resourcePath = '/v2/amicited/platform-connections/domains/{domain_id}/meta/campaigns';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($domain_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'domain_id' . '}',
+                ObjectSerializer::toPathValue($domain_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation listPlatformSyncStatuses
      *
      * List Platform Sync Statuses
@@ -2822,6 +3143,337 @@ class AmICitedPlatformConnectionsApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation previewMetaCampaigns
+     *
+     * Preview Meta Campaigns
+     *
+     * @param  string $domain_id domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\AmICitedMetaCampaignScopeRequest $am_i_cited_meta_campaign_scope_request am_i_cited_meta_campaign_scope_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['previewMetaCampaigns'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function previewMetaCampaigns($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, string $contentType = self::contentTypes['previewMetaCampaigns'][0])
+    {
+        list($response) = $this->previewMetaCampaignsWithHttpInfo($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation previewMetaCampaignsWithHttpInfo
+     *
+     * Preview Meta Campaigns
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\AmICitedMetaCampaignScopeRequest $am_i_cited_meta_campaign_scope_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['previewMetaCampaigns'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function previewMetaCampaignsWithHttpInfo($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, string $contentType = self::contentTypes['previewMetaCampaigns'][0])
+    {
+        $request = $this->previewMetaCampaignsRequest($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation previewMetaCampaignsAsync
+     *
+     * Preview Meta Campaigns
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\AmICitedMetaCampaignScopeRequest $am_i_cited_meta_campaign_scope_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['previewMetaCampaigns'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function previewMetaCampaignsAsync($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, string $contentType = self::contentTypes['previewMetaCampaigns'][0])
+    {
+        return $this->previewMetaCampaignsAsyncWithHttpInfo($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation previewMetaCampaignsAsyncWithHttpInfo
+     *
+     * Preview Meta Campaigns
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\AmICitedMetaCampaignScopeRequest $am_i_cited_meta_campaign_scope_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['previewMetaCampaigns'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function previewMetaCampaignsAsyncWithHttpInfo($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, string $contentType = self::contentTypes['previewMetaCampaigns'][0])
+    {
+        $returnType = '\FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse';
+        $request = $this->previewMetaCampaignsRequest($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'previewMetaCampaigns'
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\AmICitedMetaCampaignScopeRequest $am_i_cited_meta_campaign_scope_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['previewMetaCampaigns'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function previewMetaCampaignsRequest($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, string $contentType = self::contentTypes['previewMetaCampaigns'][0])
+    {
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling previewMetaCampaigns'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling previewMetaCampaigns'
+            );
+        }
+
+        // verify the required parameter 'am_i_cited_meta_campaign_scope_request' is set
+        if ($am_i_cited_meta_campaign_scope_request === null || (is_array($am_i_cited_meta_campaign_scope_request) && count($am_i_cited_meta_campaign_scope_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $am_i_cited_meta_campaign_scope_request when calling previewMetaCampaigns'
+            );
+        }
+
+
+        $resourcePath = '/v2/amicited/platform-connections/domains/{domain_id}/meta/campaigns/preview';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($domain_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'domain_id' . '}',
+                ObjectSerializer::toPathValue($domain_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($am_i_cited_meta_campaign_scope_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($am_i_cited_meta_campaign_scope_request));
+            } else {
+                $httpBody = $am_i_cited_meta_campaign_scope_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -3374,6 +4026,337 @@ class AmICitedPlatformConnectionsApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation setMetaCampaignScope
+     *
+     * Set Meta Campaign Scope
+     *
+     * @param  string $domain_id domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\AmICitedMetaCampaignScopeRequest $am_i_cited_meta_campaign_scope_request am_i_cited_meta_campaign_scope_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setMetaCampaignScope'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function setMetaCampaignScope($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, string $contentType = self::contentTypes['setMetaCampaignScope'][0])
+    {
+        list($response) = $this->setMetaCampaignScopeWithHttpInfo($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation setMetaCampaignScopeWithHttpInfo
+     *
+     * Set Meta Campaign Scope
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\AmICitedMetaCampaignScopeRequest $am_i_cited_meta_campaign_scope_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setMetaCampaignScope'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function setMetaCampaignScopeWithHttpInfo($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, string $contentType = self::contentTypes['setMetaCampaignScope'][0])
+    {
+        $request = $this->setMetaCampaignScopeRequest($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation setMetaCampaignScopeAsync
+     *
+     * Set Meta Campaign Scope
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\AmICitedMetaCampaignScopeRequest $am_i_cited_meta_campaign_scope_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setMetaCampaignScope'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function setMetaCampaignScopeAsync($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, string $contentType = self::contentTypes['setMetaCampaignScope'][0])
+    {
+        return $this->setMetaCampaignScopeAsyncWithHttpInfo($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation setMetaCampaignScopeAsyncWithHttpInfo
+     *
+     * Set Meta Campaign Scope
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\AmICitedMetaCampaignScopeRequest $am_i_cited_meta_campaign_scope_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setMetaCampaignScope'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function setMetaCampaignScopeAsyncWithHttpInfo($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, string $contentType = self::contentTypes['setMetaCampaignScope'][0])
+    {
+        $returnType = '\FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse';
+        $request = $this->setMetaCampaignScopeRequest($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'setMetaCampaignScope'
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\AmICitedMetaCampaignScopeRequest $am_i_cited_meta_campaign_scope_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setMetaCampaignScope'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function setMetaCampaignScopeRequest($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request, string $contentType = self::contentTypes['setMetaCampaignScope'][0])
+    {
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling setMetaCampaignScope'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling setMetaCampaignScope'
+            );
+        }
+
+        // verify the required parameter 'am_i_cited_meta_campaign_scope_request' is set
+        if ($am_i_cited_meta_campaign_scope_request === null || (is_array($am_i_cited_meta_campaign_scope_request) && count($am_i_cited_meta_campaign_scope_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $am_i_cited_meta_campaign_scope_request when calling setMetaCampaignScope'
+            );
+        }
+
+
+        $resourcePath = '/v2/amicited/platform-connections/domains/{domain_id}/meta/campaign-scope';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($domain_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'domain_id' . '}',
+                ObjectSerializer::toPathValue($domain_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($am_i_cited_meta_campaign_scope_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($am_i_cited_meta_campaign_scope_request));
+            } else {
+                $httpBody = $am_i_cited_meta_campaign_scope_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

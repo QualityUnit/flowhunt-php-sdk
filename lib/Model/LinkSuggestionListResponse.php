@@ -58,7 +58,7 @@ class LinkSuggestionListResponse implements ModelInterface, ArrayAccess, \JsonSe
       * @var string[]
       */
     protected static $openAPITypes = [
-        'suggestions' => '\FlowHunt\Model\LinkSuggestionSchema[]',
+        'suggestions' => '\FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema[]',
         'total' => 'int',
         'page' => 'int',
         'page_size' => 'int'
@@ -314,7 +314,7 @@ class LinkSuggestionListResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets suggestions
      *
-     * @return \FlowHunt\Model\LinkSuggestionSchema[]|null
+     * @return \FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema[]|null
      */
     public function getSuggestions()
     {
@@ -324,7 +324,7 @@ class LinkSuggestionListResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets suggestions
      *
-     * @param \FlowHunt\Model\LinkSuggestionSchema[]|null $suggestions suggestions
+     * @param \FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema[]|null $suggestions suggestions
      *
      * @return self
      */

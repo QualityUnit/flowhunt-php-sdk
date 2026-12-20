@@ -114,4 +114,13 @@ class AmICitedMonitoringProposalTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "update_duplicates"
+     */
+    public function testPropertyUpdateDuplicates()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

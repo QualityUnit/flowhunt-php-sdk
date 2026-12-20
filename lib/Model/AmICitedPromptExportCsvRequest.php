@@ -73,7 +73,7 @@ class AmICitedPromptExportCsvRequest implements ModelInterface, ArrayAccess, \Js
       */
     protected static $openAPIFormats = [
         'domain_id' => 'uuid',
-        'tag_id' => 'uuid',
+        'tag_id' => null,
         'country' => null,
         'search' => null
     ];
@@ -299,6 +299,10 @@ class AmICitedPromptExportCsvRequest implements ModelInterface, ArrayAccess, \Js
         if ($this->container['domain_id'] === null) {
             $invalidProperties[] = "'domain_id' can't be null";
         }
+        if (!is_null($this->container['tag_id']) && (mb_strlen($this->container['tag_id']) > 5000)) {
+            $invalidProperties[] = "invalid value for 'tag_id', the character length must be smaller than or equal to 5000.";
+        }
+
         if (!is_null($this->container['search']) && (mb_strlen($this->container['search']) > 200)) {
             $invalidProperties[] = "invalid value for 'search', the character length must be smaller than or equal to 200.";
         }
@@ -374,6 +378,10 @@ class AmICitedPromptExportCsvRequest implements ModelInterface, ArrayAccess, \Js
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
+        if (!is_null($tag_id) && (mb_strlen($tag_id) > 5000)) {
+            throw new \InvalidArgumentException('invalid length for $tag_id when calling AmICitedPromptExportCsvRequest., must be smaller than or equal to 5000.');
+        }
+
         $this->container['tag_id'] = $tag_id;
 
         return $this;

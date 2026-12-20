@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **failed_rows** | **int** |  |
 **created_at** | **\DateTime** |  | [optional]
 **updated_at** | **\DateTime** |  | [optional]
+**running_rows** | **int** | Number of rows in the whole batch that are running now | [optional] [default to 0]
 **rows** | [**\FlowHunt\Model\FlowBatchRowResponse[]**](FlowBatchRowResponse.md) |  | [optional]
 **next_cursor** | **int** |  | [optional]
 

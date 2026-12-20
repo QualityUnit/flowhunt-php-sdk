@@ -68,17 +68,16 @@ class AmICitedDomainResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'alert_settings' => '\FlowHunt\Model\AmICitedAlertSettings',
         'cms_source' => 'string',
         'cms_mcp_connector_ids' => 'string[]',
-        'is_active' => 'bool',
         'sitemap_annotations_enabled' => 'bool',
         'page_query_mode' => '\FlowHunt\Model\PageQueryMode',
         'page_query_parameters' => 'string[]',
         'trailing_slash_style' => '\FlowHunt\Model\TrailingSlashStyle',
         'trailing_slash_resolved' => '\FlowHunt\Model\TrailingSlashStyle',
-        'credit_blocked_at' => '\DateTime',
+        'credit_blocked_at' => 'string',
         'crawl_header_names' => 'string[]',
         'crawl_headers' => 'string',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -99,17 +98,16 @@ class AmICitedDomainResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'alert_settings' => null,
         'cms_source' => null,
         'cms_mcp_connector_ids' => 'uuid',
-        'is_active' => null,
         'sitemap_annotations_enabled' => null,
         'page_query_mode' => null,
         'page_query_parameters' => null,
         'trailing_slash_style' => null,
         'trailing_slash_resolved' => null,
-        'credit_blocked_at' => 'date-time',
+        'credit_blocked_at' => null,
         'crawl_header_names' => null,
         'crawl_headers' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -128,7 +126,6 @@ class AmICitedDomainResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'alert_settings' => false,
         'cms_source' => true,
         'cms_mcp_connector_ids' => false,
-        'is_active' => false,
         'sitemap_annotations_enabled' => false,
         'page_query_mode' => false,
         'page_query_parameters' => false,
@@ -237,7 +234,6 @@ class AmICitedDomainResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'alert_settings' => 'alert_settings',
         'cms_source' => 'cms_source',
         'cms_mcp_connector_ids' => 'cms_mcp_connector_ids',
-        'is_active' => 'is_active',
         'sitemap_annotations_enabled' => 'sitemap_annotations_enabled',
         'page_query_mode' => 'page_query_mode',
         'page_query_parameters' => 'page_query_parameters',
@@ -266,7 +262,6 @@ class AmICitedDomainResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'alert_settings' => 'setAlertSettings',
         'cms_source' => 'setCmsSource',
         'cms_mcp_connector_ids' => 'setCmsMcpConnectorIds',
-        'is_active' => 'setIsActive',
         'sitemap_annotations_enabled' => 'setSitemapAnnotationsEnabled',
         'page_query_mode' => 'setPageQueryMode',
         'page_query_parameters' => 'setPageQueryParameters',
@@ -295,7 +290,6 @@ class AmICitedDomainResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'alert_settings' => 'getAlertSettings',
         'cms_source' => 'getCmsSource',
         'cms_mcp_connector_ids' => 'getCmsMcpConnectorIds',
-        'is_active' => 'getIsActive',
         'sitemap_annotations_enabled' => 'getSitemapAnnotationsEnabled',
         'page_query_mode' => 'getPageQueryMode',
         'page_query_parameters' => 'getPageQueryParameters',
@@ -375,7 +369,6 @@ class AmICitedDomainResponse implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('alert_settings', $data ?? [], null);
         $this->setIfExists('cms_source', $data ?? [], null);
         $this->setIfExists('cms_mcp_connector_ids', $data ?? [], null);
-        $this->setIfExists('is_active', $data ?? [], null);
         $this->setIfExists('sitemap_annotations_enabled', $data ?? [], null);
         $this->setIfExists('page_query_mode', $data ?? [], null);
         $this->setIfExists('page_query_parameters', $data ?? [], null);
@@ -429,9 +422,6 @@ class AmICitedDomainResponse implements ModelInterface, ArrayAccess, \JsonSerial
         }
         if ($this->container['homepage_url'] === null) {
             $invalidProperties[] = "'homepage_url' can't be null";
-        }
-        if ($this->container['is_active'] === null) {
-            $invalidProperties[] = "'is_active' can't be null";
         }
         if ($this->container['sitemap_annotations_enabled'] === null) {
             $invalidProperties[] = "'sitemap_annotations_enabled' can't be null";
@@ -751,33 +741,6 @@ class AmICitedDomainResponse implements ModelInterface, ArrayAccess, \JsonSerial
     }
 
     /**
-     * Gets is_active
-     *
-     * @return bool
-     */
-    public function getIsActive()
-    {
-        return $this->container['is_active'];
-    }
-
-    /**
-     * Sets is_active
-     *
-     * @param bool $is_active is_active
-     *
-     * @return self
-     */
-    public function setIsActive($is_active)
-    {
-        if (is_null($is_active)) {
-            throw new \InvalidArgumentException('non-nullable is_active cannot be null');
-        }
-        $this->container['is_active'] = $is_active;
-
-        return $this;
-    }
-
-    /**
      * Gets sitemap_annotations_enabled
      *
      * @return bool
@@ -922,7 +885,7 @@ class AmICitedDomainResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets credit_blocked_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getCreditBlockedAt()
     {
@@ -932,7 +895,7 @@ class AmICitedDomainResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets credit_blocked_at
      *
-     * @param \DateTime|null $credit_blocked_at credit_blocked_at
+     * @param string|null $credit_blocked_at credit_blocked_at
      *
      * @return self
      */
@@ -1017,7 +980,7 @@ class AmICitedDomainResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -1027,7 +990,7 @@ class AmICitedDomainResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -1044,7 +1007,7 @@ class AmICitedDomainResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -1054,7 +1017,7 @@ class AmICitedDomainResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

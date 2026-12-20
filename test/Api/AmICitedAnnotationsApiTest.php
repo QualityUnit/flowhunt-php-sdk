@@ -132,6 +132,18 @@ class AmICitedAnnotationsApiTest extends TestCase
     }
 
     /**
+     * Test case for getAnnotationBehaviour
+     *
+     * Get Annotation Behaviour.
+     *
+     */
+    public function testGetAnnotationBehaviour()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getAnnotationMetricRegistry
      *
      * Get Annotation Metric Registry.

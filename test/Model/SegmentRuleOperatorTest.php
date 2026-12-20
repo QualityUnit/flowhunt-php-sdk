@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * SegmentRuleOperatorTest Class Doc Comment
  *
  * @category    Class
- * @description How one predicate compares a mart column to the value beside it.  A closed set, and closed is the point: this enum and the column allowlist are the two things standing between an operator&#39;s text box and the SQL the warehouse runs. Anything not named here is rejected rather than passed through, so no operator string can ever reach a statement.  &#x60;&#x60;CONTAINS&#x60;&#x60; is the only one that is not a bare comparison, and it is here because \&quot;brand contains &#39;nike&#39;\&quot; is the question a category or brand filter actually asks -- the mart&#39;s &#x60;&#x60;top_brand&#x60;&#x60; holds whatever the shop&#39;s own feed called it, and an exact match on free text finds nothing.
+ * @description How one predicate compares a mart column to the value beside it.  A closed set, and closed is the point: this enum and the column allowlist are the two things standing between an operator&#39;s text box and the SQL the warehouse runs. Anything not named here is rejected rather than passed through, so no operator string can ever reach a statement.  &#x60;&#x60;contains&#x60;&#x60; is the only one that is not a bare comparison, and it is here because \&quot;brand contains &#39;nike&#39;\&quot; is the question a category or brand filter actually asks -- the mart&#39;s &#x60;&#x60;top_brand&#x60;&#x60; holds whatever the shop&#39;s own feed called it, and an exact match on free text finds nothing.
  * @package     FlowHunt
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

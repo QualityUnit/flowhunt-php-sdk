@@ -104,7 +104,7 @@ class AnnotationExpectationUpsertRequest implements ModelInterface, ArrayAccess,
         'operator' => false,
         'target_type' => false,
         'target_value' => false,
-        'currency_code' => false,
+        'currency_code' => true,
         'dimensions' => false,
         'baseline_days' => false,
         'detrend' => false,
@@ -579,7 +579,14 @@ class AnnotationExpectationUpsertRequest implements ModelInterface, ArrayAccess,
     public function setCurrencyCode($currency_code)
     {
         if (is_null($currency_code)) {
-            throw new \InvalidArgumentException('non-nullable currency_code cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'currency_code');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('currency_code', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['currency_code'] = $currency_code;
 

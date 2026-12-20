@@ -60,8 +60,8 @@ class AmICitedUsageResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $openAPITypes = [
         'plan' => '\FlowHunt\Model\SubscriptionPlan',
         'billing_mode' => 'string',
-        'period_start' => '\DateTime',
-        'period_end' => '\DateTime',
+        'period_start' => 'string',
+        'period_end' => 'string',
         'features' => '\FlowHunt\Model\AmICitedUsageFeatureResponse[]',
         'credit_spend' => '\FlowHunt\Model\AmICitedCreditSpendResponse'
     ];
@@ -76,8 +76,8 @@ class AmICitedUsageResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $openAPIFormats = [
         'plan' => null,
         'billing_mode' => null,
-        'period_start' => 'date-time',
-        'period_end' => 'date-time',
+        'period_start' => null,
+        'period_end' => null,
         'features' => null,
         'credit_spend' => null
     ];
@@ -433,7 +433,7 @@ class AmICitedUsageResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets period_start
      *
-     * @return \DateTime
+     * @return string
      */
     public function getPeriodStart()
     {
@@ -443,7 +443,7 @@ class AmICitedUsageResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets period_start
      *
-     * @param \DateTime $period_start period_start
+     * @param string $period_start period_start
      *
      * @return self
      */
@@ -467,7 +467,7 @@ class AmICitedUsageResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets period_end
      *
-     * @return \DateTime
+     * @return string
      */
     public function getPeriodEnd()
     {
@@ -477,7 +477,7 @@ class AmICitedUsageResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets period_end
      *
-     * @param \DateTime $period_end period_end
+     * @param string $period_end period_end
      *
      * @return self
      */

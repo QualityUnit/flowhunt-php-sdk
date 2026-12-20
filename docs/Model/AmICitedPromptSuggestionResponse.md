@@ -11,9 +11,9 @@ Name | Type | Description | Notes
 **title** | **string** |  |
 **source_type** | **string** |  |
 **occurrence_count** | **int** |  |
-**first_seen** | **\DateTime** |  |
-**last_seen** | **\DateTime** |  |
-**created_at** | **\DateTime** |  |
-**updated_at** | **\DateTime** |  |
+**first_seen** | **string** |  |
+**last_seen** | **string** |  |
+**created_at** | **string** |  |
+**updated_at** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

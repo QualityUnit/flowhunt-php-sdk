@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**start** | **\DateTime** |  |
+**start** | **string** |  |
 **requests** | **int** |  |
 **failures** | **int** |  |
 **median_ms** | **int** |  | [optional]

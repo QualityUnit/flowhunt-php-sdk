@@ -60,6 +60,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'scheduled_prompt_id' => 'string',
         'domain_id' => 'string',
+        'system_key' => 'string',
         'name' => 'string',
         'prompt' => 'string',
         'prompt_version' => 'int',
@@ -72,13 +73,13 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
         'status' => '\FlowHunt\Model\ScheduledPromptStatus',
         'paused_reason' => '\FlowHunt\Model\PausedReason',
         'paused_by_user_id' => 'string',
-        'paused_at' => '\DateTime',
-        'next_run_at' => '\DateTime',
-        'last_run_at' => '\DateTime',
+        'paused_at' => 'string',
+        'next_run_at' => 'string',
+        'last_run_at' => 'string',
         'created_by_user_id' => 'string',
         'updated_by_user_id' => 'string',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime',
+        'created_at' => 'string',
+        'updated_at' => 'string',
         'active_run' => '\FlowHunt\Model\ScheduledPromptRun',
         'last_run' => '\FlowHunt\Model\ScheduledPromptRun'
     ];
@@ -93,6 +94,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'scheduled_prompt_id' => 'uuid',
         'domain_id' => 'uuid',
+        'system_key' => null,
         'name' => null,
         'prompt' => null,
         'prompt_version' => null,
@@ -105,13 +107,13 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
         'status' => null,
         'paused_reason' => null,
         'paused_by_user_id' => 'uuid',
-        'paused_at' => 'date-time',
-        'next_run_at' => 'date-time',
-        'last_run_at' => 'date-time',
+        'paused_at' => null,
+        'next_run_at' => null,
+        'last_run_at' => null,
         'created_by_user_id' => 'uuid',
         'updated_by_user_id' => 'uuid',
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time',
+        'created_at' => null,
+        'updated_at' => null,
         'active_run' => null,
         'last_run' => null
     ];
@@ -124,6 +126,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'scheduled_prompt_id' => false,
         'domain_id' => false,
+        'system_key' => true,
         'name' => false,
         'prompt' => false,
         'prompt_version' => false,
@@ -235,6 +238,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'scheduled_prompt_id' => 'scheduled_prompt_id',
         'domain_id' => 'domain_id',
+        'system_key' => 'system_key',
         'name' => 'name',
         'prompt' => 'prompt',
         'prompt_version' => 'prompt_version',
@@ -266,6 +270,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'scheduled_prompt_id' => 'setScheduledPromptId',
         'domain_id' => 'setDomainId',
+        'system_key' => 'setSystemKey',
         'name' => 'setName',
         'prompt' => 'setPrompt',
         'prompt_version' => 'setPromptVersion',
@@ -297,6 +302,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'scheduled_prompt_id' => 'getScheduledPromptId',
         'domain_id' => 'getDomainId',
+        'system_key' => 'getSystemKey',
         'name' => 'getName',
         'prompt' => 'getPrompt',
         'prompt_version' => 'getPromptVersion',
@@ -379,6 +385,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('scheduled_prompt_id', $data ?? [], null);
         $this->setIfExists('domain_id', $data ?? [], null);
+        $this->setIfExists('system_key', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('prompt', $data ?? [], null);
         $this->setIfExists('prompt_version', $data ?? [], null);
@@ -554,6 +561,40 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable domain_id cannot be null');
         }
         $this->container['domain_id'] = $domain_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets system_key
+     *
+     * @return string|null
+     */
+    public function getSystemKey()
+    {
+        return $this->container['system_key'];
+    }
+
+    /**
+     * Sets system_key
+     *
+     * @param string|null $system_key system_key
+     *
+     * @return self
+     */
+    public function setSystemKey($system_key)
+    {
+        if (is_null($system_key)) {
+            array_push($this->openAPINullablesSetToNull, 'system_key');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('system_key', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['system_key'] = $system_key;
 
         return $this;
     }
@@ -913,7 +954,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets paused_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getPausedAt()
     {
@@ -923,7 +964,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets paused_at
      *
-     * @param \DateTime $paused_at paused_at
+     * @param string $paused_at paused_at
      *
      * @return self
      */
@@ -947,7 +988,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets next_run_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getNextRunAt()
     {
@@ -957,7 +998,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets next_run_at
      *
-     * @param \DateTime $next_run_at next_run_at
+     * @param string $next_run_at next_run_at
      *
      * @return self
      */
@@ -981,7 +1022,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets last_run_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getLastRunAt()
     {
@@ -991,7 +1032,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets last_run_at
      *
-     * @param \DateTime $last_run_at last_run_at
+     * @param string $last_run_at last_run_at
      *
      * @return self
      */
@@ -1069,7 +1110,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -1079,7 +1120,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -1096,7 +1137,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -1106,7 +1147,7 @@ class ScheduledPrompt implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

@@ -7946,7 +7946,7 @@ class FlowBatchApi
      * @param  string $flow_id flow_id (required)
      * @param  string $batch_run_id batch_run_id (required)
      * @param  string $workspace_id workspace_id (required)
-     * @param  string $file file (required)
+     * @param  \SplFileObject $file file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importCsv'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -7967,7 +7967,7 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importCsv'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -8069,7 +8069,7 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importCsv'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -8093,7 +8093,7 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importCsv'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -8146,7 +8146,7 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importCsv'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -8300,7 +8300,7 @@ class FlowBatchApi
      * @param  string $flow_id flow_id (required)
      * @param  string $batch_run_id batch_run_id (required)
      * @param  string $workspace_id workspace_id (required)
-     * @param  string $file file (required)
+     * @param  \SplFileObject $file file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importCsv_0'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -8321,7 +8321,7 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importCsv_0'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -8423,7 +8423,7 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importCsv_0'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -8447,7 +8447,7 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importCsv_0'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -8500,7 +8500,7 @@ class FlowBatchApi
      * @param  string $flow_id (required)
      * @param  string $batch_run_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importCsv_0'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

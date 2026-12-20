@@ -5,16 +5,16 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **host** | **string** |  |
-**checked_at** | **\DateTime** |  |
+**checked_at** | **string** |  |
 **ssl_ok** | **bool** |  | [optional]
-**ssl_expires_at** | **\DateTime** |  | [optional]
+**ssl_expires_at** | **string** |  | [optional]
 **ssl_days_remaining** | **int** |  | [optional]
 **ssl_issuer** | **string** |  | [optional]
 **ssl_error** | **string** |  | [optional]
 **dns_ok** | **bool** |  | [optional]
 **dns_addresses** | **string[]** |  | [optional]
 **dns_error** | **string** |  | [optional]
-**domain_expires_at** | **\DateTime** |  | [optional]
+**domain_expires_at** | **string** |  | [optional]
 **domain_days_remaining** | **int** |  | [optional]
 **domain_registrar** | **string** |  | [optional]
 **domain_error** | **string** |  | [optional]

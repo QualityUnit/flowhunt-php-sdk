@@ -26,6 +26,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**listSuggestions()**](AmICitedLinkBuildingApi.md#listSuggestions) | **GET** /v2/amicited/domains/{domain_id}/link-building/suggestions | List Suggestions |
 | [**pauseRule()**](AmICitedLinkBuildingApi.md#pauseRule) | **POST** /v2/amicited/domains/{domain_id}/link-building/rules/{rule_id}/pause | Pause Rule |
 | [**previewUrl()**](AmICitedLinkBuildingApi.md#previewUrl) | **GET** /v2/amicited/domains/{domain_id}/link-building/suggestions/preview | Preview Url |
+| [**refreshPageSuggestions()**](AmICitedLinkBuildingApi.md#refreshPageSuggestions) | **POST** /v2/amicited/domains/{domain_id}/link-building/suggestions/pages/refresh | Refresh Page Suggestions |
 | [**removeAll()**](AmICitedLinkBuildingApi.md#removeAll) | **POST** /v2/amicited/domains/{domain_id}/link-building/remove | Remove All |
 | [**resumeRule()**](AmICitedLinkBuildingApi.md#resumeRule) | **POST** /v2/amicited/domains/{domain_id}/link-building/rules/{rule_id}/resume | Resume Rule |
 | [**setRulesLocaleBulk()**](AmICitedLinkBuildingApi.md#setRulesLocaleBulk) | **POST** /v2/amicited/domains/{domain_id}/link-building/rules/bulk-locale | Set Rules Locale Bulk |
@@ -313,7 +314,7 @@ try {
 ## `disableSuggestion()`
 
 ```php
-disableSuggestion($domain_id, $suggestion_id, $workspace_id): \FlowHunt\Model\LinkSuggestionSchema
+disableSuggestion($domain_id, $suggestion_id, $workspace_id): \FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema
 ```
 
 Disable Suggestion
@@ -364,7 +365,7 @@ try {
 
 ### Return type
 
-[**\FlowHunt\Model\LinkSuggestionSchema**](../Model/LinkSuggestionSchema.md)
+[**\FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema**](../Model/AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema.md)
 
 ### Authorization
 
@@ -382,7 +383,7 @@ try {
 ## `enableSuggestion()`
 
 ```php
-enableSuggestion($domain_id, $suggestion_id, $workspace_id): \FlowHunt\Model\LinkSuggestionSchema
+enableSuggestion($domain_id, $suggestion_id, $workspace_id): \FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema
 ```
 
 Enable Suggestion
@@ -433,7 +434,7 @@ try {
 
 ### Return type
 
-[**\FlowHunt\Model\LinkSuggestionSchema**](../Model/LinkSuggestionSchema.md)
+[**\FlowHunt\Model\AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema**](../Model/AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema.md)
 
 ### Authorization
 
@@ -451,7 +452,7 @@ try {
 ## `exportPlacements()`
 
 ```php
-exportPlacements($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size): \FlowHunt\Model\LinkPlacementListResponse
+exportPlacements($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size): \FlowHunt\Model\LinkPlacementListResponse
 ```
 
 Export Placements
@@ -484,11 +485,13 @@ $domain_id = 'domain_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
 $filter = array('filter_example'); // string[]
 $rule_id = 'rule_id_example'; // string
+$sort = new \FlowHunt\Model\\FlowHunt\Model\LinkPlacementSort(); // \FlowHunt\Model\LinkPlacementSort
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\LinkRuleSortOrder(); // \FlowHunt\Model\LinkRuleSortOrder
 $page = 1; // int
 $page_size = 50; // int
 
 try {
-    $result = $apiInstance->exportPlacements($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size);
+    $result = $apiInstance->exportPlacements($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AmICitedLinkBuildingApi->exportPlacements: ', $e->getMessage(), PHP_EOL;
@@ -503,6 +506,8 @@ try {
 | **workspace_id** | **string**|  | |
 | **filter** | [**string[]**](../Model/string.md)|  | [optional] |
 | **rule_id** | **string**|  | [optional] |
+| **sort** | [**\FlowHunt\Model\LinkPlacementSort**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\LinkRuleSortOrder**](../Model/.md)|  | [optional] |
 | **page** | **int**|  | [optional] [default to 1] |
 | **page_size** | **int**|  | [optional] [default to 50] |
 
@@ -684,7 +689,7 @@ try {
 ## `exportSuggestions()`
 
 ```php
-exportSuggestions($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size): \FlowHunt\Model\LinkSuggestionListResponse
+exportSuggestions($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size): \FlowHunt\Model\LinkSuggestionListResponse
 ```
 
 Export Suggestions
@@ -717,11 +722,13 @@ $domain_id = 'domain_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
 $filter = array('filter_example'); // string[]
 $rule_id = 'rule_id_example'; // string
+$sort = new \FlowHunt\Model\\FlowHunt\Model\LinkSuggestionSort(); // \FlowHunt\Model\LinkSuggestionSort
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\LinkRuleSortOrder(); // \FlowHunt\Model\LinkRuleSortOrder
 $page = 1; // int
 $page_size = 50; // int
 
 try {
-    $result = $apiInstance->exportSuggestions($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size);
+    $result = $apiInstance->exportSuggestions($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AmICitedLinkBuildingApi->exportSuggestions: ', $e->getMessage(), PHP_EOL;
@@ -736,6 +743,8 @@ try {
 | **workspace_id** | **string**|  | |
 | **filter** | [**string[]**](../Model/string.md)|  | [optional] |
 | **rule_id** | **string**|  | [optional] |
+| **sort** | [**\FlowHunt\Model\LinkSuggestionSort**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\LinkRuleSortOrder**](../Model/.md)|  | [optional] |
 | **page** | **int**|  | [optional] [default to 1] |
 | **page_size** | **int**|  | [optional] [default to 50] |
 
@@ -1060,7 +1069,7 @@ $apiInstance = new FlowHunt\Api\AmICitedLinkBuildingApi(
 );
 $domain_id = 'domain_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string | Workspace scope
-$file = 'file_example'; // string
+$file = '/path/to/file.txt'; // \SplFileObject
 
 try {
     $result = $apiInstance->importRulesCsv($domain_id, $workspace_id, $file);
@@ -1076,7 +1085,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **domain_id** | **string**|  | |
 | **workspace_id** | **string**| Workspace scope | |
-| **file** | **string**|  | |
+| **file** | **\SplFileObject****\SplFileObject**|  | |
 
 ### Return type
 
@@ -1165,7 +1174,7 @@ try {
 ## `listPlacements()`
 
 ```php
-listPlacements($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size): \FlowHunt\Model\LinkPlacementListResponse
+listPlacements($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size): \FlowHunt\Model\LinkPlacementListResponse
 ```
 
 List Placements
@@ -1198,11 +1207,13 @@ $domain_id = 'domain_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
 $filter = array('filter_example'); // string[]
 $rule_id = 'rule_id_example'; // string
+$sort = new \FlowHunt\Model\\FlowHunt\Model\LinkPlacementSort(); // \FlowHunt\Model\LinkPlacementSort
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\LinkRuleSortOrder(); // \FlowHunt\Model\LinkRuleSortOrder
 $page = 1; // int
 $page_size = 50; // int
 
 try {
-    $result = $apiInstance->listPlacements($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size);
+    $result = $apiInstance->listPlacements($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AmICitedLinkBuildingApi->listPlacements: ', $e->getMessage(), PHP_EOL;
@@ -1217,6 +1228,8 @@ try {
 | **workspace_id** | **string**|  | |
 | **filter** | [**string[]**](../Model/string.md)|  | [optional] |
 | **rule_id** | **string**|  | [optional] |
+| **sort** | [**\FlowHunt\Model\LinkPlacementSort**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\LinkRuleSortOrder**](../Model/.md)|  | [optional] |
 | **page** | **int**|  | [optional] [default to 1] |
 | **page_size** | **int**|  | [optional] [default to 50] |
 
@@ -1398,7 +1411,7 @@ try {
 ## `listSuggestions()`
 
 ```php
-listSuggestions($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size): \FlowHunt\Model\LinkSuggestionListResponse
+listSuggestions($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size): \FlowHunt\Model\LinkSuggestionListResponse
 ```
 
 List Suggestions
@@ -1431,11 +1444,13 @@ $domain_id = 'domain_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
 $filter = array('filter_example'); // string[]
 $rule_id = 'rule_id_example'; // string
+$sort = new \FlowHunt\Model\\FlowHunt\Model\LinkSuggestionSort(); // \FlowHunt\Model\LinkSuggestionSort
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\LinkRuleSortOrder(); // \FlowHunt\Model\LinkRuleSortOrder
 $page = 1; // int
 $page_size = 50; // int
 
 try {
-    $result = $apiInstance->listSuggestions($domain_id, $workspace_id, $filter, $rule_id, $page, $page_size);
+    $result = $apiInstance->listSuggestions($domain_id, $workspace_id, $filter, $rule_id, $sort, $sort_order, $page, $page_size);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AmICitedLinkBuildingApi->listSuggestions: ', $e->getMessage(), PHP_EOL;
@@ -1450,6 +1465,8 @@ try {
 | **workspace_id** | **string**|  | |
 | **filter** | [**string[]**](../Model/string.md)|  | [optional] |
 | **rule_id** | **string**|  | [optional] |
+| **sort** | [**\FlowHunt\Model\LinkSuggestionSort**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\LinkRuleSortOrder**](../Model/.md)|  | [optional] |
 | **page** | **int**|  | [optional] [default to 1] |
 | **page_size** | **int**|  | [optional] [default to 50] |
 
@@ -1602,6 +1619,75 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `refreshPageSuggestions()`
+
+```php
+refreshPageSuggestions($domain_id, $workspace_id, $link_page_refresh_request): \FlowHunt\Model\LinkPageRefreshResponse
+```
+
+Refresh Page Suggestions
+
+Queue one explicit page-scoped suggestion regeneration.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\AmICitedLinkBuildingApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$domain_id = 'domain_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string | Workspace scope
+$link_page_refresh_request = new \FlowHunt\Model\LinkPageRefreshRequest(); // \FlowHunt\Model\LinkPageRefreshRequest
+
+try {
+    $result = $apiInstance->refreshPageSuggestions($domain_id, $workspace_id, $link_page_refresh_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedLinkBuildingApi->refreshPageSuggestions: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **domain_id** | **string**|  | |
+| **workspace_id** | **string**| Workspace scope | |
+| **link_page_refresh_request** | [**\FlowHunt\Model\LinkPageRefreshRequest**](../Model/LinkPageRefreshRequest.md)|  | |
+
+### Return type
+
+[**\FlowHunt\Model\LinkPageRefreshResponse**](../Model/LinkPageRefreshResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

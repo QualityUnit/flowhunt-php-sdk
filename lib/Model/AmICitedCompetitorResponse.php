@@ -65,8 +65,8 @@ class AmICitedCompetitorResponse implements ModelInterface, ArrayAccess, \JsonSe
         'competitor_domain' => 'string',
         'competitor_domain_id' => 'string',
         'is_active' => 'bool',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime',
+        'created_at' => 'string',
+        'updated_at' => 'string',
         'web_vitals' => '\FlowHunt\Model\AmICitedSourceWebVitals'
     ];
 
@@ -85,8 +85,8 @@ class AmICitedCompetitorResponse implements ModelInterface, ArrayAccess, \JsonSe
         'competitor_domain' => null,
         'competitor_domain_id' => null,
         'is_active' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time',
+        'created_at' => null,
+        'updated_at' => null,
         'web_vitals' => null
     ];
 
@@ -580,7 +580,7 @@ class AmICitedCompetitorResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -590,7 +590,7 @@ class AmICitedCompetitorResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -607,7 +607,7 @@ class AmICitedCompetitorResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -617,7 +617,7 @@ class AmICitedCompetitorResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

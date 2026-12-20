@@ -63,8 +63,8 @@ class SequenceStepResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'title' => 'string',
         'product' => 'string',
         'blocks' => 'array<string,mixed>[]',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -80,8 +80,8 @@ class SequenceStepResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'title' => null,
         'product' => null,
         'blocks' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -491,7 +491,7 @@ class SequenceStepResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -501,7 +501,7 @@ class SequenceStepResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -518,7 +518,7 @@ class SequenceStepResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -528,7 +528,7 @@ class SequenceStepResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

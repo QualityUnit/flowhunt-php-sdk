@@ -312,4 +312,31 @@ class SiteAuditRunSchemaTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "pages_per_minute"
+     */
+    public function testPropertyPagesPerMinute()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "estimated_finish_at"
+     */
+    public function testPropertyEstimatedFinishAt()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "slowed_down"
+     */
+    public function testPropertySlowedDown()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

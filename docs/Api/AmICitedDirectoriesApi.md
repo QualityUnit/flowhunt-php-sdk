@@ -49,7 +49,7 @@ $comparison_end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime 
 $directory = '/'; // string
 $depth = 56; // int
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\DirectoryTreeSort(); // \FlowHunt\Model\DirectoryTreeSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -75,7 +75,7 @@ try {
 | **directory** | **string**|  | [optional] [default to &#39;/&#39;] |
 | **depth** | **int**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\DirectoryTreeSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 

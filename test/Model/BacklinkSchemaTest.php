@@ -152,6 +152,15 @@ class BacklinkSchemaTest extends TestCase
     }
 
     /**
+     * Test attribute "source_domain_rank"
+     */
+    public function testPropertySourceDomainRank()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "render_with_browser"
      */
     public function testPropertyRenderWithBrowser()
@@ -278,6 +287,42 @@ class BacklinkSchemaTest extends TestCase
     }
 
     /**
+     * Test attribute "partner_id"
+     */
+    public function testPropertyPartnerId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "owner_user_id"
+     */
+    public function testPropertyOwnerUserId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "cost_amount"
+     */
+    public function testPropertyCostAmount()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "cost_currency"
+     */
+    public function testPropertyCostCurrency()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "first_seen_at"
      */
     public function testPropertyFirstSeenAt()
@@ -308,6 +353,15 @@ class BacklinkSchemaTest extends TestCase
      * Test attribute "last_checked_at"
      */
     public function testPropertyLastCheckedAt()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "last_status_change_at"
+     */
+    public function testPropertyLastStatusChangeAt()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

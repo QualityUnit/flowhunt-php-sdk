@@ -6,49 +6,38 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | ------------- | ------------- | ------------- |
 | [**bulkDeleteFlows()**](FlowsApi.md#bulkDeleteFlows) | **POST** /v2/flows/delete | Bulk Delete Flows |
 | [**bulkUpdateFlows()**](FlowsApi.md#bulkUpdateFlows) | **POST** /v2/flows/update | Bulk Update Flows |
-| [**cancelFlowSession()**](FlowsApi.md#cancelFlowSession) | **POST** /v2/flows/sessions/{session_id}/cancel | Cancel Flow Session |
 | [**cancelFlowSessionV3()**](FlowsApi.md#cancelFlowSessionV3) | **POST** /v3/flows/sessions/cancel | Cancel Flow Session V3 |
-| [**createChatbotSession()**](FlowsApi.md#createChatbotSession) | **POST** /v2/flows/sessions/create | Create Chatbot Session |
 | [**createChatbotSessionV3()**](FlowsApi.md#createChatbotSessionV3) | **POST** /v3/flows/sessions/create | Create Chatbot Session V3 |
 | [**createFlow()**](FlowsApi.md#createFlow) | **POST** /v2/flows/create | Create Flow |
 | [**createFlowCategory()**](FlowsApi.md#createFlowCategory) | **POST** /v2/flows/categories/create | Create Flow Category |
 | [**createFlowCron()**](FlowsApi.md#createFlowCron) | **POST** /v2/flows/crons/create | Create Flow Cron |
-| [**createFlowSession()**](FlowsApi.md#createFlowSession) | **POST** /v2/flows/sessions/from_flow/create | Create Flow Session |
 | [**createFlowSessionV3()**](FlowsApi.md#createFlowSessionV3) | **POST** /v3/flows/sessions/from_flow/create | Create Flow Session V3 |
-| [**createMessageFeedback()**](FlowsApi.md#createMessageFeedback) | **POST** /v2/flows/sessions/{session_id}/feedback | Create Message Feedback |
 | [**createMessageFeedbackV3()**](FlowsApi.md#createMessageFeedbackV3) | **POST** /v3/flows/sessions/feedback | Create Message Feedback V3 |
-| [**deleteAttachment()**](FlowsApi.md#deleteAttachment) | **DELETE** /v2/flows/sessions/{session_id}/attachments/{file_id} | Delete Attachment |
 | [**deleteAttachmentV3()**](FlowsApi.md#deleteAttachmentV3) | **DELETE** /v3/flows/sessions/attachments/{file_id} | Delete Attachment V3 |
 | [**deleteFlow()**](FlowsApi.md#deleteFlow) | **DELETE** /v2/flows/{flow_id} | Delete Flow |
 | [**deleteFlowCategory()**](FlowsApi.md#deleteFlowCategory) | **DELETE** /v2/flows/categories/{cat_id} | Delete Flow Category |
 | [**deleteFlowCron()**](FlowsApi.md#deleteFlowCron) | **DELETE** /v2/flows/crons/{flow_id}/{cron_id} | Delete Flow Cron |
 | [**downloadAttachment()**](FlowsApi.md#downloadAttachment) | **GET** /v2/flows/sessions/{session_id}/attachments/{file_id} | Download attachment |
 | [**executeFlowCron()**](FlowsApi.md#executeFlowCron) | **POST** /v2/flows/crons/{flow_id}/{cron_id}/execute | Execute Flow Cron |
-| [**fireChatHook()**](FlowsApi.md#fireChatHook) | **POST** /v2/flows/sessions/{session_id}/hook | Fire Chat Hook |
 | [**fireChatHookV3()**](FlowsApi.md#fireChatHookV3) | **POST** /v3/flows/sessions/hook | Fire Chat Hook V3 |
 | [**generateCommitMessage()**](FlowsApi.md#generateCommitMessage) | **POST** /v2/flows/{flow_id}/generate-commit-msg | Generate Commit Message |
 | [**get()**](FlowsApi.md#get) | **GET** /v2/flows/{flow_id} | Get |
-| [**getAllComponents()**](FlowsApi.md#getAllComponents) | **GET** /v2/flows/components/all | Get All Components |
-| [**getArtefactContent()**](FlowsApi.md#getArtefactContent) | **GET** /v2/flows/sessions/{session_id}/artefacts/{artefact_id} | Get artefact content |
 | [**getArtefactContentV3()**](FlowsApi.md#getArtefactContentV3) | **GET** /v3/flows/sessions/artefacts/{artefact_id} | Get artefact content |
-| [**getAttachments()**](FlowsApi.md#getAttachments) | **GET** /v2/flows/sessions/{session_id}/attachments | Get Attachments |
 | [**getAttachmentsV3()**](FlowsApi.md#getAttachmentsV3) | **GET** /v3/flows/sessions/attachments | Get Attachments V3 |
+| [**getFlowVersionPromptChanges()**](FlowsApi.md#getFlowVersionPromptChanges) | **GET** /v2/flows/{flow_id}/version_history/{version_nr}/prompt_changes | Get Flow Version Prompt Changes |
 | [**getFlowVersions()**](FlowsApi.md#getFlowVersions) | **GET** /v2/flows/{flow_id}/version_history | Get Flow Versions |
 | [**getInvokedFlowResults()**](FlowsApi.md#getInvokedFlowResults) | **GET** /v2/flows/{flow_id}/{task_id} | Get Invoked Flow Results |
 | [**getPublicFlow()**](FlowsApi.md#getPublicFlow) | **GET** /v2/flows/public/{flow_id} | Get Public Flow |
 | [**getTriggerTypes()**](FlowsApi.md#getTriggerTypes) | **POST** /v2/flows/{flow_id}/triggers | Get Trigger Types |
-| [**goBack()**](FlowsApi.md#goBack) | **POST** /v2/flows/sessions/{session_id}/back | Go Back |
 | [**goBackV3()**](FlowsApi.md#goBackV3) | **POST** /v3/flows/sessions/back | Go Back V3 |
 | [**invokeFlow()**](FlowsApi.md#invokeFlow) | **POST** /v2/flows/{flow_id}/invoke | Invoke Flow |
-| [**invokeFlowResponse()**](FlowsApi.md#invokeFlowResponse) | **POST** /v2/flows/sessions/{session_id}/invoke | Invoke Flow Response |
 | [**invokeFlowResponseV3()**](FlowsApi.md#invokeFlowResponseV3) | **POST** /v3/flows/sessions/invoke | Invoke Flow Response V3 |
 | [**invokeFlowSingleton()**](FlowsApi.md#invokeFlowSingleton) | **POST** /v2/flows/{flow_id}/invoke_singleton | Invoke Flow Singleton |
+| [**invokeFlowSync()**](FlowsApi.md#invokeFlowSync) | **POST** /v2/flows/{flow_id}/invoke_sync | Invoke Flow Sync |
 | [**invokeSearchV3()**](FlowsApi.md#invokeSearchV3) | **POST** /v3/flows/sessions/search | Invoke Search V3 |
-| [**pollFlowResponse()**](FlowsApi.md#pollFlowResponse) | **POST** /v2/flows/sessions/{session_id}/invocation_response/{from_timestamp} | Poll Flow Response |
 | [**pollFlowResponseV3()**](FlowsApi.md#pollFlowResponseV3) | **POST** /v3/flows/sessions/invocation_response/{from_timestamp} | Poll Flow Response V3 |
 | [**publishFlow()**](FlowsApi.md#publishFlow) | **POST** /v2/flows/{flow_id}/publish | Publish Flow |
 | [**restoreFlowVersion()**](FlowsApi.md#restoreFlowVersion) | **POST** /v2/flows/{flow_id}/version_history/{branch}/restore | Restore Flow Version |
-| [**resumeHook()**](FlowsApi.md#resumeHook) | **POST** /v2/flows/sessions/{session_id}/resume-hook | Resume Hook |
 | [**resumeHookV3()**](FlowsApi.md#resumeHookV3) | **POST** /v3/flows/sessions/resume-hook | Resume Hook V3 |
 | [**search()**](FlowsApi.md#search) | **POST** /v2/flows/ | Search |
 | [**searchAll()**](FlowsApi.md#searchAll) | **POST** /v2/flows/all | Search All |
@@ -57,9 +46,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**updateFlow()**](FlowsApi.md#updateFlow) | **PUT** /v2/flows/{flow_id} | Update Flow |
 | [**updateFlowCategory()**](FlowsApi.md#updateFlowCategory) | **PUT** /v2/flows/categories/{cat_id} | Update Flow Category |
 | [**updateFlowCron()**](FlowsApi.md#updateFlowCron) | **PUT** /v2/flows/crons/{flow_id}/{cron_id} | Update Flow Cron |
-| [**updateSessionVariables()**](FlowsApi.md#updateSessionVariables) | **PATCH** /v2/flows/sessions/{session_id}/variables | Update Session Variables |
 | [**updateSessionVariablesV3()**](FlowsApi.md#updateSessionVariablesV3) | **PATCH** /v3/flows/sessions/variables | Update Session Variables V3 |
-| [**uploadAttachments()**](FlowsApi.md#uploadAttachments) | **POST** /v2/flows/sessions/{session_id}/attachments | Upload Attachments |
 | [**uploadAttachmentsV3()**](FlowsApi.md#uploadAttachmentsV3) | **POST** /v3/flows/sessions/attachments | Upload Attachments V3 |
 
 
@@ -193,62 +180,6 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `cancelFlowSession()`
-
-```php
-cancelFlowSession($session_id): \FlowHunt\Model\Completed
-```
-
-Cancel Flow Session
-
-**Deprecated — use `POST /v3/flows/sessions/cancel` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\FlowsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$session_id = 'session_id_example'; // string
-
-try {
-    $result = $apiInstance->cancelFlowSession($session_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FlowsApi->cancelFlowSession: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **session_id** | **string**|  | |
-
-### Return type
-
-[**\FlowHunt\Model\Completed**](../Model/Completed.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
 ## `cancelFlowSessionV3()`
 
 ```php
@@ -299,64 +230,6 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `createChatbotSession()`
-
-```php
-createChatbotSession($workspace_id, $flow_session_create_request): \FlowHunt\Model\FlowSessionResponse
-```
-
-Create Chatbot Session
-
-**Deprecated — use `POST /v3/flows/sessions/create` instead.** It returns the `session_id` that later v3 calls send in the `X-FH-Session-Id` header. v2 remains fully operational during the migration window.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\FlowsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$workspace_id = 'workspace_id_example'; // string
-$flow_session_create_request = new \FlowHunt\Model\FlowSessionCreateRequest(); // \FlowHunt\Model\FlowSessionCreateRequest
-
-try {
-    $result = $apiInstance->createChatbotSession($workspace_id, $flow_session_create_request);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FlowsApi->createChatbotSession: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **workspace_id** | **string**|  | |
-| **flow_session_create_request** | [**\FlowHunt\Model\FlowSessionCreateRequest**](../Model/FlowSessionCreateRequest.md)|  | |
-
-### Return type
-
-[**\FlowHunt\Model\FlowSessionResponse**](../Model/FlowSessionResponse.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -616,73 +489,6 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `createFlowSession()`
-
-```php
-createFlowSession($workspace_id, $flow_session_create_from_flow_request): \FlowHunt\Model\FlowSessionResponse
-```
-
-Create Flow Session
-
-**Deprecated — use `POST /v3/flows/sessions/from_flow/create` instead.** It returns the `session_id` that later v3 calls send in the `X-FH-Session-Id` header. v2 remains fully operational during the migration window.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure API key authorization: APIKeyHeader
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
-
-// Configure Bearer authorization: HTTPBearer
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new FlowHunt\Api\FlowsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$workspace_id = 'workspace_id_example'; // string
-$flow_session_create_from_flow_request = new \FlowHunt\Model\FlowSessionCreateFromFlowRequest(); // \FlowHunt\Model\FlowSessionCreateFromFlowRequest
-
-try {
-    $result = $apiInstance->createFlowSession($workspace_id, $flow_session_create_from_flow_request);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FlowsApi->createFlowSession: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **workspace_id** | **string**|  | |
-| **flow_session_create_from_flow_request** | [**\FlowHunt\Model\FlowSessionCreateFromFlowRequest**](../Model/FlowSessionCreateFromFlowRequest.md)|  | |
-
-### Return type
-
-[**\FlowHunt\Model\FlowSessionResponse**](../Model/FlowSessionResponse.md)
-
-### Authorization
-
-[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
 ## `createFlowSessionV3()`
 
 ```php
@@ -750,64 +556,6 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `createMessageFeedback()`
-
-```php
-createMessageFeedback($session_id, $flow_message_feedback_request): \FlowHunt\Model\FlowMessageFeedbackResponse
-```
-
-Create Message Feedback
-
-**Deprecated — use `POST /v3/flows/sessions/feedback` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\FlowsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$session_id = 'session_id_example'; // string
-$flow_message_feedback_request = new \FlowHunt\Model\FlowMessageFeedbackRequest(); // \FlowHunt\Model\FlowMessageFeedbackRequest
-
-try {
-    $result = $apiInstance->createMessageFeedback($session_id, $flow_message_feedback_request);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FlowsApi->createMessageFeedback: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **session_id** | **string**|  | |
-| **flow_message_feedback_request** | [**\FlowHunt\Model\FlowMessageFeedbackRequest**](../Model/FlowMessageFeedbackRequest.md)|  | |
-
-### Return type
-
-[**\FlowHunt\Model\FlowMessageFeedbackResponse**](../Model/FlowMessageFeedbackResponse.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
 ## `createMessageFeedbackV3()`
 
 ```php
@@ -860,64 +608,6 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `deleteAttachment()`
-
-```php
-deleteAttachment($session_id, $file_id): \FlowHunt\Model\Completed
-```
-
-Delete Attachment
-
-**Deprecated — use `DELETE /v3/flows/sessions/attachments/{file_id}` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\FlowsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$session_id = 'session_id_example'; // string
-$file_id = 'file_id_example'; // string
-
-try {
-    $result = $apiInstance->deleteAttachment($session_id, $file_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FlowsApi->deleteAttachment: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **session_id** | **string**|  | |
-| **file_id** | **string**|  | |
-
-### Return type
-
-[**\FlowHunt\Model\Completed**](../Model/Completed.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1313,64 +1003,6 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `fireChatHook()`
-
-```php
-fireChatHook($session_id, $flow_session_hook_request): \FlowHunt\Model\FlowSessionInvocationResponse
-```
-
-Fire Chat Hook
-
-**Deprecated — use `POST /v3/flows/sessions/hook` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\FlowsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$session_id = 'session_id_example'; // string
-$flow_session_hook_request = new \FlowHunt\Model\FlowSessionHookRequest(); // \FlowHunt\Model\FlowSessionHookRequest
-
-try {
-    $result = $apiInstance->fireChatHook($session_id, $flow_session_hook_request);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FlowsApi->fireChatHook: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **session_id** | **string**|  | |
-| **flow_session_hook_request** | [**\FlowHunt\Model\FlowSessionHookRequest**](../Model/FlowSessionHookRequest.md)|  | |
-
-### Return type
-
-[**\FlowHunt\Model\FlowSessionInvocationResponse**](../Model/FlowSessionInvocationResponse.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
 ## `fireChatHookV3()`
 
 ```php
@@ -1561,124 +1193,6 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getAllComponents()`
-
-```php
-getAllComponents(): mixed
-```
-
-Get All Components
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure API key authorization: APIKeyHeader
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
-
-// Configure Bearer authorization: HTTPBearer
-$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new FlowHunt\Api\FlowsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-
-try {
-    $result = $apiInstance->getAllComponents();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FlowsApi->getAllComponents: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-This endpoint does not need any parameter.
-
-### Return type
-
-**mixed**
-
-### Authorization
-
-[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `getArtefactContent()`
-
-```php
-getArtefactContent($session_id, $artefact_id): \FlowHunt\Model\FlowSessionArtefactContentResponse
-```
-
-Get artefact content
-
-Retrieve the content of a specific artefact file created by Deep Agent. **Deprecated — use `GET /v3/flows/sessions/artefacts/{artefact_id}` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\FlowsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$session_id = 'session_id_example'; // string
-$artefact_id = 'artefact_id_example'; // string
-
-try {
-    $result = $apiInstance->getArtefactContent($session_id, $artefact_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FlowsApi->getArtefactContent: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **session_id** | **string**|  | |
-| **artefact_id** | **string**|  | |
-
-### Return type
-
-[**\FlowHunt\Model\FlowSessionArtefactContentResponse**](../Model/FlowSessionArtefactContentResponse.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
 ## `getArtefactContentV3()`
 
 ```php
@@ -1723,62 +1237,6 @@ try {
 ### Return type
 
 [**\FlowHunt\Model\FlowSessionArtefactContentResponse**](../Model/FlowSessionArtefactContentResponse.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `getAttachments()`
-
-```php
-getAttachments($session_id): \FlowHunt\Model\InhouseAttachment[]
-```
-
-Get Attachments
-
-**Deprecated — use `GET /v3/flows/sessions/attachments` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\FlowsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$session_id = 'session_id_example'; // string
-
-try {
-    $result = $apiInstance->getAttachments($session_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FlowsApi->getAttachments: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **session_id** | **string**|  | |
-
-### Return type
-
-[**\FlowHunt\Model\InhouseAttachment[]**](../Model/InhouseAttachment.md)
 
 ### Authorization
 
@@ -1839,6 +1297,75 @@ try {
 ### Authorization
 
 No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getFlowVersionPromptChanges()`
+
+```php
+getFlowVersionPromptChanges($flow_id, $version_nr, $workspace_id): \FlowHunt\Model\FlowVersionPromptChangesResponse
+```
+
+Get Flow Version Prompt Changes
+
+Return the agent system prompts that changed in a flow version.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\FlowsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$flow_id = 'flow_id_example'; // string
+$version_nr = 56; // int
+$workspace_id = 'workspace_id_example'; // string
+
+try {
+    $result = $apiInstance->getFlowVersionPromptChanges($flow_id, $version_nr, $workspace_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FlowsApi->getFlowVersionPromptChanges: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **flow_id** | **string**|  | |
+| **version_nr** | **int**|  | |
+| **workspace_id** | **string**|  | |
+
+### Return type
+
+[**\FlowHunt\Model\FlowVersionPromptChangesResponse**](../Model/FlowVersionPromptChangesResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
 
 ### HTTP request headers
 
@@ -2109,64 +1636,6 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `goBack()`
-
-```php
-goBack($session_id, $flow_session_back_request): \FlowHunt\Model\Completed
-```
-
-Go Back
-
-**Deprecated — use `POST /v3/flows/sessions/back` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\FlowsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$session_id = 'session_id_example'; // string
-$flow_session_back_request = new \FlowHunt\Model\FlowSessionBackRequest(); // \FlowHunt\Model\FlowSessionBackRequest
-
-try {
-    $result = $apiInstance->goBack($session_id, $flow_session_back_request);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FlowsApi->goBack: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **session_id** | **string**|  | |
-| **flow_session_back_request** | [**\FlowHunt\Model\FlowSessionBackRequest**](../Model/FlowSessionBackRequest.md)|  | [optional] |
-
-### Return type
-
-[**\FlowHunt\Model\Completed**](../Model/Completed.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
 ## `goBackV3()`
 
 ```php
@@ -2282,64 +1751,6 @@ try {
 ### Authorization
 
 [APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `invokeFlowResponse()`
-
-```php
-invokeFlowResponse($session_id, $flow_session_invoke_request): \FlowHunt\Model\FlowSessionInvocationResponse
-```
-
-Invoke Flow Response
-
-**Deprecated — use `POST /v3/flows/sessions/invoke` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\FlowsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$session_id = 'session_id_example'; // string
-$flow_session_invoke_request = new \FlowHunt\Model\FlowSessionInvokeRequest(); // \FlowHunt\Model\FlowSessionInvokeRequest
-
-try {
-    $result = $apiInstance->invokeFlowResponse($session_id, $flow_session_invoke_request);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FlowsApi->invokeFlowResponse: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **session_id** | **string**|  | |
-| **flow_session_invoke_request** | [**\FlowHunt\Model\FlowSessionInvokeRequest**](../Model/FlowSessionInvokeRequest.md)|  | |
-
-### Return type
-
-[**\FlowHunt\Model\FlowSessionInvocationResponse**](../Model/FlowSessionInvocationResponse.md)
-
-### Authorization
-
-No authorization required
 
 ### HTTP request headers
 
@@ -2475,6 +1886,75 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `invokeFlowSync()`
+
+```php
+invokeFlowSync($flow_id, $workspace_id, $flow_invoke_sync_request): \FlowHunt\Model\FlowInvokeResponse
+```
+
+Invoke Flow Sync
+
+Run the published flow and return its answer in the same response.  Waits up to `timeout_seconds` (1 to 120). A run that fails returns 200 with status ERROR; a run that does not finish in time is cancelled and returns 504.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\FlowsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$flow_id = 'flow_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string
+$flow_invoke_sync_request = new \FlowHunt\Model\FlowInvokeSyncRequest(); // \FlowHunt\Model\FlowInvokeSyncRequest
+
+try {
+    $result = $apiInstance->invokeFlowSync($flow_id, $workspace_id, $flow_invoke_sync_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FlowsApi->invokeFlowSync: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **flow_id** | **string**|  | |
+| **workspace_id** | **string**|  | |
+| **flow_invoke_sync_request** | [**\FlowHunt\Model\FlowInvokeSyncRequest**](../Model/FlowInvokeSyncRequest.md)|  | |
+
+### Return type
+
+[**\FlowHunt\Model\FlowInvokeResponse**](../Model/FlowInvokeResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `invokeSearchV3()`
 
 ```php
@@ -2527,64 +2007,6 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `pollFlowResponse()`
-
-```php
-pollFlowResponse($session_id, $from_timestamp): \FlowHunt\Model\FlowSessionEvent[]
-```
-
-Poll Flow Response
-
-**Deprecated — use `POST /v3/flows/sessions/invocation_response/{from_timestamp}` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\FlowsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$session_id = 'session_id_example'; // string
-$from_timestamp = 56; // int
-
-try {
-    $result = $apiInstance->pollFlowResponse($session_id, $from_timestamp);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FlowsApi->pollFlowResponse: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **session_id** | **string**|  | |
-| **from_timestamp** | **int**|  | |
-
-### Return type
-
-[**\FlowHunt\Model\FlowSessionEvent[]**](../Model/FlowSessionEvent.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2777,64 +2199,6 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `resumeHook()`
-
-```php
-resumeHook($session_id, $flow_session_resume_hook_request): \FlowHunt\Model\Completed
-```
-
-Resume Hook
-
-**Deprecated — use `POST /v3/flows/sessions/resume-hook` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\FlowsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$session_id = 'session_id_example'; // string
-$flow_session_resume_hook_request = new \FlowHunt\Model\FlowSessionResumeHookRequest(); // \FlowHunt\Model\FlowSessionResumeHookRequest
-
-try {
-    $result = $apiInstance->resumeHook($session_id, $flow_session_resume_hook_request);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FlowsApi->resumeHook: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **session_id** | **string**|  | |
-| **flow_session_resume_hook_request** | [**\FlowHunt\Model\FlowSessionResumeHookRequest**](../Model/FlowSessionResumeHookRequest.md)|  | |
-
-### Return type
-
-[**\FlowHunt\Model\Completed**](../Model/Completed.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3362,64 +2726,6 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `updateSessionVariables()`
-
-```php
-updateSessionVariables($session_id, $flow_session_variables_request): \FlowHunt\Model\FlowSessionVariablesResponse
-```
-
-Update Session Variables
-
-**Deprecated — use `PATCH /v3/flows/sessions/variables` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\FlowsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$session_id = 'session_id_example'; // string
-$flow_session_variables_request = new \FlowHunt\Model\FlowSessionVariablesRequest(); // \FlowHunt\Model\FlowSessionVariablesRequest
-
-try {
-    $result = $apiInstance->updateSessionVariables($session_id, $flow_session_variables_request);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FlowsApi->updateSessionVariables: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **session_id** | **string**|  | |
-| **flow_session_variables_request** | [**\FlowHunt\Model\FlowSessionVariablesRequest**](../Model/FlowSessionVariablesRequest.md)|  | |
-
-### Return type
-
-[**\FlowHunt\Model\FlowSessionVariablesResponse**](../Model/FlowSessionVariablesResponse.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
 ## `updateSessionVariablesV3()`
 
 ```php
@@ -3478,64 +2784,6 @@ No authorization required
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `uploadAttachments()`
-
-```php
-uploadAttachments($session_id, $file): \FlowHunt\Model\InhouseAttachment
-```
-
-Upload Attachments
-
-**Deprecated — use `POST /v3/flows/sessions/attachments` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\FlowsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$session_id = 'session_id_example'; // string
-$file = 'file_example'; // string
-
-try {
-    $result = $apiInstance->uploadAttachments($session_id, $file);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling FlowsApi->uploadAttachments: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **session_id** | **string**|  | |
-| **file** | **string**|  | |
-
-### Return type
-
-[**\FlowHunt\Model\InhouseAttachment**](../Model/InhouseAttachment.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: `multipart/form-data`
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
 ## `uploadAttachmentsV3()`
 
 ```php
@@ -3560,7 +2808,7 @@ $apiInstance = new FlowHunt\Api\FlowsApi(
     new GuzzleHttp\Client()
 );
 $x_fh_session_id = 'x_fh_session_id_example'; // string
-$file = 'file_example'; // string
+$file = '/path/to/file.txt'; // \SplFileObject
 
 try {
     $result = $apiInstance->uploadAttachmentsV3($x_fh_session_id, $file);
@@ -3575,7 +2823,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **x_fh_session_id** | **string**|  | |
-| **file** | **string**|  | |
+| **file** | **\SplFileObject****\SplFileObject**|  | |
 
 ### Return type
 

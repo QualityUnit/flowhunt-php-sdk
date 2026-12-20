@@ -170,15 +170,6 @@ class AmICitedDomainResponseTest extends TestCase
     }
 
     /**
-     * Test attribute "is_active"
-     */
-    public function testPropertyIsActive()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "sitemap_annotations_enabled"
      */
     public function testPropertySitemapAnnotationsEnabled()

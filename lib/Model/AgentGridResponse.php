@@ -64,8 +64,8 @@ class AgentGridResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         'description' => 'string',
         'schema_fields' => '\FlowHunt\Model\AgentGridFieldResponse[]',
         'semantic_search_enabled' => 'bool',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime',
+        'created_at' => 'string',
+        'updated_at' => 'string',
         'row_count' => 'int',
         'free_row_allowance' => 'int',
         'projected_monthly_overage_credits' => 'int'
@@ -85,8 +85,8 @@ class AgentGridResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         'description' => null,
         'schema_fields' => null,
         'semantic_search_enabled' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time',
+        'created_at' => null,
+        'updated_at' => null,
         'row_count' => null,
         'free_row_allowance' => null,
         'projected_monthly_overage_credits' => null
@@ -553,7 +553,7 @@ class AgentGridResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -563,7 +563,7 @@ class AgentGridResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at Creation timestamp
+     * @param string $created_at Creation timestamp
      *
      * @return self
      */
@@ -580,7 +580,7 @@ class AgentGridResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -590,7 +590,7 @@ class AgentGridResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at Last update timestamp
+     * @param string $updated_at Last update timestamp
      *
      * @return self
      */

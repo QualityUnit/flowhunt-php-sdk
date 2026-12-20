@@ -35,7 +35,7 @@ use \FlowHunt\ObjectSerializer;
  * AmICitedMonitoringProposalPrompt Class Doc Comment
  *
  * @category Class
- * @description One proposed prompt whose creation is forecast without persisting it.
+ * @description Proposed prompt.
  * @package  FlowHunt
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

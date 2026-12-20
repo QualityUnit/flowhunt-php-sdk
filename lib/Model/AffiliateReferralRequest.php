@@ -35,7 +35,7 @@ use \FlowHunt\ObjectSerializer;
  * AffiliateReferralRequest Class Doc Comment
  *
  * @category Class
- * @description The affiliate identifiers a freshly created account came in with.  Both are attacker-controlled (a cookie and a query param off a public link), so they are length-capped here and treated as opaque strings from then on — stored and forwarded to Post Affiliate Pro as JSON, never interpolated.
+ * @description The affiliate identifiers a freshly created account came in with.  Both are attacker-controlled (a cookie and a query param off a public link), so they are length-capped here and treated as opaque strings from then on — stored and forwarded to Post Affiliate Pro as JSON, never interpolated. Control characters are refused too: no real PAP id carries one, and Postgres rejects a NUL byte in a text column, which would surface as a 500 the browser retries on every app load.
  * @package  FlowHunt
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -60,7 +60,26 @@ class AffiliateReferralRequest implements ModelInterface, ArrayAccess, \JsonSeri
     protected static $openAPITypes = [
         'expected_user_id' => 'string',
         'pap_visitor_id' => 'string',
-        'a_aid' => 'string'
+        'a_aid' => 'string',
+        'app' => 'string',
+        'utm_source' => 'string',
+        'utm_medium' => 'string',
+        'utm_campaign' => 'string',
+        'utm_term' => 'string',
+        'utm_content' => 'string',
+        'gclid' => 'string',
+        'gbraid' => 'string',
+        'wbraid' => 'string',
+        'msclkid' => 'string',
+        'fbc' => 'string',
+        'fbp' => 'string',
+        'li_fat_id' => 'string',
+        'ttclid' => 'string',
+        'ga_client_id' => 'string',
+        'ga_session_id' => 'string',
+        'ga_session_number' => 'string',
+        'referrer_host' => 'string',
+        'landing_path' => 'string'
     ];
 
     /**
@@ -73,7 +92,26 @@ class AffiliateReferralRequest implements ModelInterface, ArrayAccess, \JsonSeri
     protected static $openAPIFormats = [
         'expected_user_id' => 'uuid',
         'pap_visitor_id' => null,
-        'a_aid' => null
+        'a_aid' => null,
+        'app' => null,
+        'utm_source' => null,
+        'utm_medium' => null,
+        'utm_campaign' => null,
+        'utm_term' => null,
+        'utm_content' => null,
+        'gclid' => null,
+        'gbraid' => null,
+        'wbraid' => null,
+        'msclkid' => null,
+        'fbc' => null,
+        'fbp' => null,
+        'li_fat_id' => null,
+        'ttclid' => null,
+        'ga_client_id' => null,
+        'ga_session_id' => null,
+        'ga_session_number' => null,
+        'referrer_host' => null,
+        'landing_path' => null
     ];
 
     /**
@@ -84,7 +122,26 @@ class AffiliateReferralRequest implements ModelInterface, ArrayAccess, \JsonSeri
     protected static array $openAPINullables = [
         'expected_user_id' => true,
         'pap_visitor_id' => true,
-        'a_aid' => true
+        'a_aid' => true,
+        'app' => true,
+        'utm_source' => true,
+        'utm_medium' => true,
+        'utm_campaign' => true,
+        'utm_term' => true,
+        'utm_content' => true,
+        'gclid' => true,
+        'gbraid' => true,
+        'wbraid' => true,
+        'msclkid' => true,
+        'fbc' => true,
+        'fbp' => true,
+        'li_fat_id' => true,
+        'ttclid' => true,
+        'ga_client_id' => true,
+        'ga_session_id' => true,
+        'ga_session_number' => true,
+        'referrer_host' => true,
+        'landing_path' => true
     ];
 
     /**
@@ -175,7 +232,26 @@ class AffiliateReferralRequest implements ModelInterface, ArrayAccess, \JsonSeri
     protected static $attributeMap = [
         'expected_user_id' => 'expected_user_id',
         'pap_visitor_id' => 'pap_visitor_id',
-        'a_aid' => 'a_aid'
+        'a_aid' => 'a_aid',
+        'app' => 'app',
+        'utm_source' => 'utm_source',
+        'utm_medium' => 'utm_medium',
+        'utm_campaign' => 'utm_campaign',
+        'utm_term' => 'utm_term',
+        'utm_content' => 'utm_content',
+        'gclid' => 'gclid',
+        'gbraid' => 'gbraid',
+        'wbraid' => 'wbraid',
+        'msclkid' => 'msclkid',
+        'fbc' => 'fbc',
+        'fbp' => 'fbp',
+        'li_fat_id' => 'li_fat_id',
+        'ttclid' => 'ttclid',
+        'ga_client_id' => 'ga_client_id',
+        'ga_session_id' => 'ga_session_id',
+        'ga_session_number' => 'ga_session_number',
+        'referrer_host' => 'referrer_host',
+        'landing_path' => 'landing_path'
     ];
 
     /**
@@ -186,7 +262,26 @@ class AffiliateReferralRequest implements ModelInterface, ArrayAccess, \JsonSeri
     protected static $setters = [
         'expected_user_id' => 'setExpectedUserId',
         'pap_visitor_id' => 'setPapVisitorId',
-        'a_aid' => 'setAAid'
+        'a_aid' => 'setAAid',
+        'app' => 'setApp',
+        'utm_source' => 'setUtmSource',
+        'utm_medium' => 'setUtmMedium',
+        'utm_campaign' => 'setUtmCampaign',
+        'utm_term' => 'setUtmTerm',
+        'utm_content' => 'setUtmContent',
+        'gclid' => 'setGclid',
+        'gbraid' => 'setGbraid',
+        'wbraid' => 'setWbraid',
+        'msclkid' => 'setMsclkid',
+        'fbc' => 'setFbc',
+        'fbp' => 'setFbp',
+        'li_fat_id' => 'setLiFatId',
+        'ttclid' => 'setTtclid',
+        'ga_client_id' => 'setGaClientId',
+        'ga_session_id' => 'setGaSessionId',
+        'ga_session_number' => 'setGaSessionNumber',
+        'referrer_host' => 'setReferrerHost',
+        'landing_path' => 'setLandingPath'
     ];
 
     /**
@@ -197,7 +292,26 @@ class AffiliateReferralRequest implements ModelInterface, ArrayAccess, \JsonSeri
     protected static $getters = [
         'expected_user_id' => 'getExpectedUserId',
         'pap_visitor_id' => 'getPapVisitorId',
-        'a_aid' => 'getAAid'
+        'a_aid' => 'getAAid',
+        'app' => 'getApp',
+        'utm_source' => 'getUtmSource',
+        'utm_medium' => 'getUtmMedium',
+        'utm_campaign' => 'getUtmCampaign',
+        'utm_term' => 'getUtmTerm',
+        'utm_content' => 'getUtmContent',
+        'gclid' => 'getGclid',
+        'gbraid' => 'getGbraid',
+        'wbraid' => 'getWbraid',
+        'msclkid' => 'getMsclkid',
+        'fbc' => 'getFbc',
+        'fbp' => 'getFbp',
+        'li_fat_id' => 'getLiFatId',
+        'ttclid' => 'getTtclid',
+        'ga_client_id' => 'getGaClientId',
+        'ga_session_id' => 'getGaSessionId',
+        'ga_session_number' => 'getGaSessionNumber',
+        'referrer_host' => 'getReferrerHost',
+        'landing_path' => 'getLandingPath'
     ];
 
     /**
@@ -260,6 +374,25 @@ class AffiliateReferralRequest implements ModelInterface, ArrayAccess, \JsonSeri
         $this->setIfExists('expected_user_id', $data ?? [], null);
         $this->setIfExists('pap_visitor_id', $data ?? [], null);
         $this->setIfExists('a_aid', $data ?? [], null);
+        $this->setIfExists('app', $data ?? [], null);
+        $this->setIfExists('utm_source', $data ?? [], null);
+        $this->setIfExists('utm_medium', $data ?? [], null);
+        $this->setIfExists('utm_campaign', $data ?? [], null);
+        $this->setIfExists('utm_term', $data ?? [], null);
+        $this->setIfExists('utm_content', $data ?? [], null);
+        $this->setIfExists('gclid', $data ?? [], null);
+        $this->setIfExists('gbraid', $data ?? [], null);
+        $this->setIfExists('wbraid', $data ?? [], null);
+        $this->setIfExists('msclkid', $data ?? [], null);
+        $this->setIfExists('fbc', $data ?? [], null);
+        $this->setIfExists('fbp', $data ?? [], null);
+        $this->setIfExists('li_fat_id', $data ?? [], null);
+        $this->setIfExists('ttclid', $data ?? [], null);
+        $this->setIfExists('ga_client_id', $data ?? [], null);
+        $this->setIfExists('ga_session_id', $data ?? [], null);
+        $this->setIfExists('ga_session_number', $data ?? [], null);
+        $this->setIfExists('referrer_host', $data ?? [], null);
+        $this->setIfExists('landing_path', $data ?? [], null);
     }
 
     /**
@@ -293,8 +426,168 @@ class AffiliateReferralRequest implements ModelInterface, ArrayAccess, \JsonSeri
             $invalidProperties[] = "invalid value for 'pap_visitor_id', the character length must be smaller than or equal to 64.";
         }
 
+        if (!is_null($this->container['pap_visitor_id']) && !preg_match("/^[^\\x00-\\x1f\\x7f]*$/", $this->container['pap_visitor_id'])) {
+            $invalidProperties[] = "invalid value for 'pap_visitor_id', must be conform to the pattern /^[^\\x00-\\x1f\\x7f]*$/.";
+        }
+
         if (!is_null($this->container['a_aid']) && (mb_strlen($this->container['a_aid']) > 200)) {
             $invalidProperties[] = "invalid value for 'a_aid', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['a_aid']) && !preg_match("/^[^\\x00-\\x1f\\x7f]*$/", $this->container['a_aid'])) {
+            $invalidProperties[] = "invalid value for 'a_aid', must be conform to the pattern /^[^\\x00-\\x1f\\x7f]*$/.";
+        }
+
+        if (!is_null($this->container['app']) && (mb_strlen($this->container['app']) > 200)) {
+            $invalidProperties[] = "invalid value for 'app', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['app']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['app'])) {
+            $invalidProperties[] = "invalid value for 'app', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['utm_source']) && (mb_strlen($this->container['utm_source']) > 200)) {
+            $invalidProperties[] = "invalid value for 'utm_source', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['utm_source']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['utm_source'])) {
+            $invalidProperties[] = "invalid value for 'utm_source', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['utm_medium']) && (mb_strlen($this->container['utm_medium']) > 200)) {
+            $invalidProperties[] = "invalid value for 'utm_medium', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['utm_medium']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['utm_medium'])) {
+            $invalidProperties[] = "invalid value for 'utm_medium', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['utm_campaign']) && (mb_strlen($this->container['utm_campaign']) > 200)) {
+            $invalidProperties[] = "invalid value for 'utm_campaign', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['utm_campaign']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['utm_campaign'])) {
+            $invalidProperties[] = "invalid value for 'utm_campaign', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['utm_term']) && (mb_strlen($this->container['utm_term']) > 200)) {
+            $invalidProperties[] = "invalid value for 'utm_term', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['utm_term']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['utm_term'])) {
+            $invalidProperties[] = "invalid value for 'utm_term', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['utm_content']) && (mb_strlen($this->container['utm_content']) > 200)) {
+            $invalidProperties[] = "invalid value for 'utm_content', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['utm_content']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['utm_content'])) {
+            $invalidProperties[] = "invalid value for 'utm_content', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['gclid']) && (mb_strlen($this->container['gclid']) > 200)) {
+            $invalidProperties[] = "invalid value for 'gclid', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['gclid']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['gclid'])) {
+            $invalidProperties[] = "invalid value for 'gclid', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['gbraid']) && (mb_strlen($this->container['gbraid']) > 200)) {
+            $invalidProperties[] = "invalid value for 'gbraid', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['gbraid']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['gbraid'])) {
+            $invalidProperties[] = "invalid value for 'gbraid', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['wbraid']) && (mb_strlen($this->container['wbraid']) > 200)) {
+            $invalidProperties[] = "invalid value for 'wbraid', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['wbraid']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['wbraid'])) {
+            $invalidProperties[] = "invalid value for 'wbraid', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['msclkid']) && (mb_strlen($this->container['msclkid']) > 200)) {
+            $invalidProperties[] = "invalid value for 'msclkid', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['msclkid']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['msclkid'])) {
+            $invalidProperties[] = "invalid value for 'msclkid', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['fbc']) && (mb_strlen($this->container['fbc']) > 200)) {
+            $invalidProperties[] = "invalid value for 'fbc', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['fbc']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['fbc'])) {
+            $invalidProperties[] = "invalid value for 'fbc', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['fbp']) && (mb_strlen($this->container['fbp']) > 200)) {
+            $invalidProperties[] = "invalid value for 'fbp', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['fbp']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['fbp'])) {
+            $invalidProperties[] = "invalid value for 'fbp', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['li_fat_id']) && (mb_strlen($this->container['li_fat_id']) > 200)) {
+            $invalidProperties[] = "invalid value for 'li_fat_id', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['li_fat_id']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['li_fat_id'])) {
+            $invalidProperties[] = "invalid value for 'li_fat_id', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['ttclid']) && (mb_strlen($this->container['ttclid']) > 200)) {
+            $invalidProperties[] = "invalid value for 'ttclid', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['ttclid']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['ttclid'])) {
+            $invalidProperties[] = "invalid value for 'ttclid', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['ga_client_id']) && (mb_strlen($this->container['ga_client_id']) > 200)) {
+            $invalidProperties[] = "invalid value for 'ga_client_id', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['ga_client_id']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['ga_client_id'])) {
+            $invalidProperties[] = "invalid value for 'ga_client_id', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['ga_session_id']) && (mb_strlen($this->container['ga_session_id']) > 200)) {
+            $invalidProperties[] = "invalid value for 'ga_session_id', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['ga_session_id']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['ga_session_id'])) {
+            $invalidProperties[] = "invalid value for 'ga_session_id', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['ga_session_number']) && (mb_strlen($this->container['ga_session_number']) > 200)) {
+            $invalidProperties[] = "invalid value for 'ga_session_number', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['ga_session_number']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['ga_session_number'])) {
+            $invalidProperties[] = "invalid value for 'ga_session_number', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['referrer_host']) && (mb_strlen($this->container['referrer_host']) > 200)) {
+            $invalidProperties[] = "invalid value for 'referrer_host', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['referrer_host']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['referrer_host'])) {
+            $invalidProperties[] = "invalid value for 'referrer_host', must be conform to the pattern /^[^\\p{Cc}]*$/.";
+        }
+
+        if (!is_null($this->container['landing_path']) && (mb_strlen($this->container['landing_path']) > 200)) {
+            $invalidProperties[] = "invalid value for 'landing_path', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['landing_path']) && !preg_match("/^[^\\p{Cc}]*$/", $this->container['landing_path'])) {
+            $invalidProperties[] = "invalid value for 'landing_path', must be conform to the pattern /^[^\\p{Cc}]*$/.";
         }
 
         return $invalidProperties;
@@ -378,6 +671,9 @@ class AffiliateReferralRequest implements ModelInterface, ArrayAccess, \JsonSeri
         if (!is_null($pap_visitor_id) && (mb_strlen($pap_visitor_id) > 64)) {
             throw new \InvalidArgumentException('invalid length for $pap_visitor_id when calling AffiliateReferralRequest., must be smaller than or equal to 64.');
         }
+        if (!is_null($pap_visitor_id) && (!preg_match("/^[^\\x00-\\x1f\\x7f]*$/", ObjectSerializer::toString($pap_visitor_id)))) {
+            throw new \InvalidArgumentException("invalid value for \$pap_visitor_id when calling AffiliateReferralRequest., must conform to the pattern /^[^\\x00-\\x1f\\x7f]*$/.");
+        }
 
         $this->container['pap_visitor_id'] = $pap_visitor_id;
 
@@ -416,8 +712,790 @@ class AffiliateReferralRequest implements ModelInterface, ArrayAccess, \JsonSeri
         if (!is_null($a_aid) && (mb_strlen($a_aid) > 200)) {
             throw new \InvalidArgumentException('invalid length for $a_aid when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
         }
+        if (!is_null($a_aid) && (!preg_match("/^[^\\x00-\\x1f\\x7f]*$/", ObjectSerializer::toString($a_aid)))) {
+            throw new \InvalidArgumentException("invalid value for \$a_aid when calling AffiliateReferralRequest., must conform to the pattern /^[^\\x00-\\x1f\\x7f]*$/.");
+        }
 
         $this->container['a_aid'] = $a_aid;
+
+        return $this;
+    }
+
+    /**
+     * Gets app
+     *
+     * @return string|null
+     */
+    public function getApp()
+    {
+        return $this->container['app'];
+    }
+
+    /**
+     * Sets app
+     *
+     * @param string|null $app app
+     *
+     * @return self
+     */
+    public function setApp($app)
+    {
+        if (is_null($app)) {
+            array_push($this->openAPINullablesSetToNull, 'app');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('app', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($app) && (mb_strlen($app) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $app when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($app) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($app)))) {
+            throw new \InvalidArgumentException("invalid value for \$app when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['app'] = $app;
+
+        return $this;
+    }
+
+    /**
+     * Gets utm_source
+     *
+     * @return string|null
+     */
+    public function getUtmSource()
+    {
+        return $this->container['utm_source'];
+    }
+
+    /**
+     * Sets utm_source
+     *
+     * @param string|null $utm_source utm_source
+     *
+     * @return self
+     */
+    public function setUtmSource($utm_source)
+    {
+        if (is_null($utm_source)) {
+            array_push($this->openAPINullablesSetToNull, 'utm_source');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('utm_source', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($utm_source) && (mb_strlen($utm_source) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $utm_source when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($utm_source) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($utm_source)))) {
+            throw new \InvalidArgumentException("invalid value for \$utm_source when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['utm_source'] = $utm_source;
+
+        return $this;
+    }
+
+    /**
+     * Gets utm_medium
+     *
+     * @return string|null
+     */
+    public function getUtmMedium()
+    {
+        return $this->container['utm_medium'];
+    }
+
+    /**
+     * Sets utm_medium
+     *
+     * @param string|null $utm_medium utm_medium
+     *
+     * @return self
+     */
+    public function setUtmMedium($utm_medium)
+    {
+        if (is_null($utm_medium)) {
+            array_push($this->openAPINullablesSetToNull, 'utm_medium');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('utm_medium', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($utm_medium) && (mb_strlen($utm_medium) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $utm_medium when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($utm_medium) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($utm_medium)))) {
+            throw new \InvalidArgumentException("invalid value for \$utm_medium when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['utm_medium'] = $utm_medium;
+
+        return $this;
+    }
+
+    /**
+     * Gets utm_campaign
+     *
+     * @return string|null
+     */
+    public function getUtmCampaign()
+    {
+        return $this->container['utm_campaign'];
+    }
+
+    /**
+     * Sets utm_campaign
+     *
+     * @param string|null $utm_campaign utm_campaign
+     *
+     * @return self
+     */
+    public function setUtmCampaign($utm_campaign)
+    {
+        if (is_null($utm_campaign)) {
+            array_push($this->openAPINullablesSetToNull, 'utm_campaign');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('utm_campaign', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($utm_campaign) && (mb_strlen($utm_campaign) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $utm_campaign when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($utm_campaign) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($utm_campaign)))) {
+            throw new \InvalidArgumentException("invalid value for \$utm_campaign when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['utm_campaign'] = $utm_campaign;
+
+        return $this;
+    }
+
+    /**
+     * Gets utm_term
+     *
+     * @return string|null
+     */
+    public function getUtmTerm()
+    {
+        return $this->container['utm_term'];
+    }
+
+    /**
+     * Sets utm_term
+     *
+     * @param string|null $utm_term utm_term
+     *
+     * @return self
+     */
+    public function setUtmTerm($utm_term)
+    {
+        if (is_null($utm_term)) {
+            array_push($this->openAPINullablesSetToNull, 'utm_term');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('utm_term', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($utm_term) && (mb_strlen($utm_term) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $utm_term when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($utm_term) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($utm_term)))) {
+            throw new \InvalidArgumentException("invalid value for \$utm_term when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['utm_term'] = $utm_term;
+
+        return $this;
+    }
+
+    /**
+     * Gets utm_content
+     *
+     * @return string|null
+     */
+    public function getUtmContent()
+    {
+        return $this->container['utm_content'];
+    }
+
+    /**
+     * Sets utm_content
+     *
+     * @param string|null $utm_content utm_content
+     *
+     * @return self
+     */
+    public function setUtmContent($utm_content)
+    {
+        if (is_null($utm_content)) {
+            array_push($this->openAPINullablesSetToNull, 'utm_content');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('utm_content', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($utm_content) && (mb_strlen($utm_content) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $utm_content when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($utm_content) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($utm_content)))) {
+            throw new \InvalidArgumentException("invalid value for \$utm_content when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['utm_content'] = $utm_content;
+
+        return $this;
+    }
+
+    /**
+     * Gets gclid
+     *
+     * @return string|null
+     */
+    public function getGclid()
+    {
+        return $this->container['gclid'];
+    }
+
+    /**
+     * Sets gclid
+     *
+     * @param string|null $gclid gclid
+     *
+     * @return self
+     */
+    public function setGclid($gclid)
+    {
+        if (is_null($gclid)) {
+            array_push($this->openAPINullablesSetToNull, 'gclid');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('gclid', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($gclid) && (mb_strlen($gclid) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $gclid when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($gclid) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($gclid)))) {
+            throw new \InvalidArgumentException("invalid value for \$gclid when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['gclid'] = $gclid;
+
+        return $this;
+    }
+
+    /**
+     * Gets gbraid
+     *
+     * @return string|null
+     */
+    public function getGbraid()
+    {
+        return $this->container['gbraid'];
+    }
+
+    /**
+     * Sets gbraid
+     *
+     * @param string|null $gbraid gbraid
+     *
+     * @return self
+     */
+    public function setGbraid($gbraid)
+    {
+        if (is_null($gbraid)) {
+            array_push($this->openAPINullablesSetToNull, 'gbraid');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('gbraid', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($gbraid) && (mb_strlen($gbraid) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $gbraid when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($gbraid) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($gbraid)))) {
+            throw new \InvalidArgumentException("invalid value for \$gbraid when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['gbraid'] = $gbraid;
+
+        return $this;
+    }
+
+    /**
+     * Gets wbraid
+     *
+     * @return string|null
+     */
+    public function getWbraid()
+    {
+        return $this->container['wbraid'];
+    }
+
+    /**
+     * Sets wbraid
+     *
+     * @param string|null $wbraid wbraid
+     *
+     * @return self
+     */
+    public function setWbraid($wbraid)
+    {
+        if (is_null($wbraid)) {
+            array_push($this->openAPINullablesSetToNull, 'wbraid');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('wbraid', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($wbraid) && (mb_strlen($wbraid) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $wbraid when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($wbraid) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($wbraid)))) {
+            throw new \InvalidArgumentException("invalid value for \$wbraid when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['wbraid'] = $wbraid;
+
+        return $this;
+    }
+
+    /**
+     * Gets msclkid
+     *
+     * @return string|null
+     */
+    public function getMsclkid()
+    {
+        return $this->container['msclkid'];
+    }
+
+    /**
+     * Sets msclkid
+     *
+     * @param string|null $msclkid msclkid
+     *
+     * @return self
+     */
+    public function setMsclkid($msclkid)
+    {
+        if (is_null($msclkid)) {
+            array_push($this->openAPINullablesSetToNull, 'msclkid');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('msclkid', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($msclkid) && (mb_strlen($msclkid) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $msclkid when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($msclkid) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($msclkid)))) {
+            throw new \InvalidArgumentException("invalid value for \$msclkid when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['msclkid'] = $msclkid;
+
+        return $this;
+    }
+
+    /**
+     * Gets fbc
+     *
+     * @return string|null
+     */
+    public function getFbc()
+    {
+        return $this->container['fbc'];
+    }
+
+    /**
+     * Sets fbc
+     *
+     * @param string|null $fbc fbc
+     *
+     * @return self
+     */
+    public function setFbc($fbc)
+    {
+        if (is_null($fbc)) {
+            array_push($this->openAPINullablesSetToNull, 'fbc');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('fbc', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($fbc) && (mb_strlen($fbc) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $fbc when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($fbc) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($fbc)))) {
+            throw new \InvalidArgumentException("invalid value for \$fbc when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['fbc'] = $fbc;
+
+        return $this;
+    }
+
+    /**
+     * Gets fbp
+     *
+     * @return string|null
+     */
+    public function getFbp()
+    {
+        return $this->container['fbp'];
+    }
+
+    /**
+     * Sets fbp
+     *
+     * @param string|null $fbp fbp
+     *
+     * @return self
+     */
+    public function setFbp($fbp)
+    {
+        if (is_null($fbp)) {
+            array_push($this->openAPINullablesSetToNull, 'fbp');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('fbp', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($fbp) && (mb_strlen($fbp) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $fbp when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($fbp) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($fbp)))) {
+            throw new \InvalidArgumentException("invalid value for \$fbp when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['fbp'] = $fbp;
+
+        return $this;
+    }
+
+    /**
+     * Gets li_fat_id
+     *
+     * @return string|null
+     */
+    public function getLiFatId()
+    {
+        return $this->container['li_fat_id'];
+    }
+
+    /**
+     * Sets li_fat_id
+     *
+     * @param string|null $li_fat_id li_fat_id
+     *
+     * @return self
+     */
+    public function setLiFatId($li_fat_id)
+    {
+        if (is_null($li_fat_id)) {
+            array_push($this->openAPINullablesSetToNull, 'li_fat_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('li_fat_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($li_fat_id) && (mb_strlen($li_fat_id) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $li_fat_id when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($li_fat_id) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($li_fat_id)))) {
+            throw new \InvalidArgumentException("invalid value for \$li_fat_id when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['li_fat_id'] = $li_fat_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets ttclid
+     *
+     * @return string|null
+     */
+    public function getTtclid()
+    {
+        return $this->container['ttclid'];
+    }
+
+    /**
+     * Sets ttclid
+     *
+     * @param string|null $ttclid ttclid
+     *
+     * @return self
+     */
+    public function setTtclid($ttclid)
+    {
+        if (is_null($ttclid)) {
+            array_push($this->openAPINullablesSetToNull, 'ttclid');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ttclid', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($ttclid) && (mb_strlen($ttclid) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $ttclid when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($ttclid) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($ttclid)))) {
+            throw new \InvalidArgumentException("invalid value for \$ttclid when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['ttclid'] = $ttclid;
+
+        return $this;
+    }
+
+    /**
+     * Gets ga_client_id
+     *
+     * @return string|null
+     */
+    public function getGaClientId()
+    {
+        return $this->container['ga_client_id'];
+    }
+
+    /**
+     * Sets ga_client_id
+     *
+     * @param string|null $ga_client_id ga_client_id
+     *
+     * @return self
+     */
+    public function setGaClientId($ga_client_id)
+    {
+        if (is_null($ga_client_id)) {
+            array_push($this->openAPINullablesSetToNull, 'ga_client_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ga_client_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($ga_client_id) && (mb_strlen($ga_client_id) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $ga_client_id when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($ga_client_id) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($ga_client_id)))) {
+            throw new \InvalidArgumentException("invalid value for \$ga_client_id when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['ga_client_id'] = $ga_client_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets ga_session_id
+     *
+     * @return string|null
+     */
+    public function getGaSessionId()
+    {
+        return $this->container['ga_session_id'];
+    }
+
+    /**
+     * Sets ga_session_id
+     *
+     * @param string|null $ga_session_id ga_session_id
+     *
+     * @return self
+     */
+    public function setGaSessionId($ga_session_id)
+    {
+        if (is_null($ga_session_id)) {
+            array_push($this->openAPINullablesSetToNull, 'ga_session_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ga_session_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($ga_session_id) && (mb_strlen($ga_session_id) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $ga_session_id when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($ga_session_id) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($ga_session_id)))) {
+            throw new \InvalidArgumentException("invalid value for \$ga_session_id when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['ga_session_id'] = $ga_session_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets ga_session_number
+     *
+     * @return string|null
+     */
+    public function getGaSessionNumber()
+    {
+        return $this->container['ga_session_number'];
+    }
+
+    /**
+     * Sets ga_session_number
+     *
+     * @param string|null $ga_session_number ga_session_number
+     *
+     * @return self
+     */
+    public function setGaSessionNumber($ga_session_number)
+    {
+        if (is_null($ga_session_number)) {
+            array_push($this->openAPINullablesSetToNull, 'ga_session_number');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ga_session_number', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($ga_session_number) && (mb_strlen($ga_session_number) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $ga_session_number when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($ga_session_number) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($ga_session_number)))) {
+            throw new \InvalidArgumentException("invalid value for \$ga_session_number when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['ga_session_number'] = $ga_session_number;
+
+        return $this;
+    }
+
+    /**
+     * Gets referrer_host
+     *
+     * @return string|null
+     */
+    public function getReferrerHost()
+    {
+        return $this->container['referrer_host'];
+    }
+
+    /**
+     * Sets referrer_host
+     *
+     * @param string|null $referrer_host referrer_host
+     *
+     * @return self
+     */
+    public function setReferrerHost($referrer_host)
+    {
+        if (is_null($referrer_host)) {
+            array_push($this->openAPINullablesSetToNull, 'referrer_host');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('referrer_host', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($referrer_host) && (mb_strlen($referrer_host) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $referrer_host when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($referrer_host) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($referrer_host)))) {
+            throw new \InvalidArgumentException("invalid value for \$referrer_host when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['referrer_host'] = $referrer_host;
+
+        return $this;
+    }
+
+    /**
+     * Gets landing_path
+     *
+     * @return string|null
+     */
+    public function getLandingPath()
+    {
+        return $this->container['landing_path'];
+    }
+
+    /**
+     * Sets landing_path
+     *
+     * @param string|null $landing_path landing_path
+     *
+     * @return self
+     */
+    public function setLandingPath($landing_path)
+    {
+        if (is_null($landing_path)) {
+            array_push($this->openAPINullablesSetToNull, 'landing_path');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('landing_path', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($landing_path) && (mb_strlen($landing_path) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $landing_path when calling AffiliateReferralRequest., must be smaller than or equal to 200.');
+        }
+        if (!is_null($landing_path) && (!preg_match("/^[^\\p{Cc}]*$/", ObjectSerializer::toString($landing_path)))) {
+            throw new \InvalidArgumentException("invalid value for \$landing_path when calling AffiliateReferralRequest., must conform to the pattern /^[^\\p{Cc}]*$/.");
+        }
+
+        $this->container['landing_path'] = $landing_path;
 
         return $this;
     }

@@ -65,7 +65,8 @@ class AmICitedPromptBulkCreateRequest implements ModelInterface, ArrayAccess, \J
         'semantic_map_enabled' => 'bool',
         'priority' => 'bool',
         'country' => 'string',
-        'providers' => 'string[]'
+        'providers' => 'string[]',
+        'update_duplicates' => 'bool'
     ];
 
     /**
@@ -83,7 +84,8 @@ class AmICitedPromptBulkCreateRequest implements ModelInterface, ArrayAccess, \J
         'semantic_map_enabled' => null,
         'priority' => null,
         'country' => null,
-        'providers' => null
+        'providers' => null,
+        'update_duplicates' => null
     ];
 
     /**
@@ -99,7 +101,8 @@ class AmICitedPromptBulkCreateRequest implements ModelInterface, ArrayAccess, \J
         'semantic_map_enabled' => false,
         'priority' => false,
         'country' => false,
-        'providers' => true
+        'providers' => true,
+        'update_duplicates' => false
     ];
 
     /**
@@ -195,7 +198,8 @@ class AmICitedPromptBulkCreateRequest implements ModelInterface, ArrayAccess, \J
         'semantic_map_enabled' => 'semantic_map_enabled',
         'priority' => 'priority',
         'country' => 'country',
-        'providers' => 'providers'
+        'providers' => 'providers',
+        'update_duplicates' => 'update_duplicates'
     ];
 
     /**
@@ -211,7 +215,8 @@ class AmICitedPromptBulkCreateRequest implements ModelInterface, ArrayAccess, \J
         'semantic_map_enabled' => 'setSemanticMapEnabled',
         'priority' => 'setPriority',
         'country' => 'setCountry',
-        'providers' => 'setProviders'
+        'providers' => 'setProviders',
+        'update_duplicates' => 'setUpdateDuplicates'
     ];
 
     /**
@@ -227,7 +232,8 @@ class AmICitedPromptBulkCreateRequest implements ModelInterface, ArrayAccess, \J
         'semantic_map_enabled' => 'getSemanticMapEnabled',
         'priority' => 'getPriority',
         'country' => 'getCountry',
-        'providers' => 'getProviders'
+        'providers' => 'getProviders',
+        'update_duplicates' => 'getUpdateDuplicates'
     ];
 
     /**
@@ -295,6 +301,7 @@ class AmICitedPromptBulkCreateRequest implements ModelInterface, ArrayAccess, \J
         $this->setIfExists('priority', $data ?? [], false);
         $this->setIfExists('country', $data ?? [], 'US');
         $this->setIfExists('providers', $data ?? [], null);
+        $this->setIfExists('update_duplicates', $data ?? [], false);
     }
 
     /**
@@ -586,6 +593,33 @@ class AmICitedPromptBulkCreateRequest implements ModelInterface, ArrayAccess, \J
             }
         }
         $this->container['providers'] = $providers;
+
+        return $this;
+    }
+
+    /**
+     * Gets update_duplicates
+     *
+     * @return bool|null
+     */
+    public function getUpdateDuplicates()
+    {
+        return $this->container['update_duplicates'];
+    }
+
+    /**
+     * Sets update_duplicates
+     *
+     * @param bool|null $update_duplicates Also apply schedule, providers, tag and semantic map to prompts that already exist with the same text and country.
+     *
+     * @return self
+     */
+    public function setUpdateDuplicates($update_duplicates)
+    {
+        if (is_null($update_duplicates)) {
+            throw new \InvalidArgumentException('non-nullable update_duplicates cannot be null');
+        }
+        $this->container['update_duplicates'] = $update_duplicates;
 
         return $this;
     }

@@ -87,4 +87,13 @@ class WorkspaceCreateRequestTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "owner_workspace_id"
+     */
+    public function testPropertyOwnerWorkspaceId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

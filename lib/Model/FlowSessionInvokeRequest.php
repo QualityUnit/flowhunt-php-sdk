@@ -305,10 +305,6 @@ class FlowSessionInvokeRequest implements ModelInterface, ArrayAccess, \JsonSeri
         if ($this->container['message'] === null) {
             $invalidProperties[] = "'message' can't be null";
         }
-        if ((mb_strlen($this->container['message']) > 16384)) {
-            $invalidProperties[] = "invalid value for 'message', the character length must be smaller than or equal to 16384.";
-        }
-
         if (!is_null($this->container['operation_id']) && (mb_strlen($this->container['operation_id']) > 64)) {
             $invalidProperties[] = "invalid value for 'operation_id', the character length must be smaller than or equal to 64.";
         }
@@ -350,10 +346,6 @@ class FlowSessionInvokeRequest implements ModelInterface, ArrayAccess, \JsonSeri
         if (is_null($message)) {
             throw new \InvalidArgumentException('non-nullable message cannot be null');
         }
-        if ((mb_strlen($message) > 16384)) {
-            throw new \InvalidArgumentException('invalid length for $message when calling FlowSessionInvokeRequest., must be smaller than or equal to 16384.');
-        }
-
         $this->container['message'] = $message;
 
         return $this;

@@ -63,7 +63,10 @@ class OnboardingStateResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'completed_at' => 'string',
         'amicited_integrations' => '\FlowHunt\Model\AmICitedOnboardingIntegration[]',
         'aistudio_integrations' => '\FlowHunt\Model\AIStudioOnboardingIntegration[]',
-        'aistudio_completed' => 'bool'
+        'aistudio_completed' => 'bool',
+        'phone_number' => 'string',
+        'acquisition_channel' => '\FlowHunt\Model\AcquisitionChannel',
+        'acquisition_channel_other' => 'string'
     ];
 
     /**
@@ -79,7 +82,10 @@ class OnboardingStateResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'completed_at' => null,
         'amicited_integrations' => null,
         'aistudio_integrations' => null,
-        'aistudio_completed' => null
+        'aistudio_completed' => null,
+        'phone_number' => null,
+        'acquisition_channel' => null,
+        'acquisition_channel_other' => null
     ];
 
     /**
@@ -93,7 +99,10 @@ class OnboardingStateResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'completed_at' => true,
         'amicited_integrations' => false,
         'aistudio_integrations' => false,
-        'aistudio_completed' => false
+        'aistudio_completed' => false,
+        'phone_number' => true,
+        'acquisition_channel' => true,
+        'acquisition_channel_other' => true
     ];
 
     /**
@@ -187,7 +196,10 @@ class OnboardingStateResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'completed_at' => 'completed_at',
         'amicited_integrations' => 'amicited_integrations',
         'aistudio_integrations' => 'aistudio_integrations',
-        'aistudio_completed' => 'aistudio_completed'
+        'aistudio_completed' => 'aistudio_completed',
+        'phone_number' => 'phone_number',
+        'acquisition_channel' => 'acquisition_channel',
+        'acquisition_channel_other' => 'acquisition_channel_other'
     ];
 
     /**
@@ -201,7 +213,10 @@ class OnboardingStateResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'completed_at' => 'setCompletedAt',
         'amicited_integrations' => 'setAmicitedIntegrations',
         'aistudio_integrations' => 'setAistudioIntegrations',
-        'aistudio_completed' => 'setAistudioCompleted'
+        'aistudio_completed' => 'setAistudioCompleted',
+        'phone_number' => 'setPhoneNumber',
+        'acquisition_channel' => 'setAcquisitionChannel',
+        'acquisition_channel_other' => 'setAcquisitionChannelOther'
     ];
 
     /**
@@ -215,7 +230,10 @@ class OnboardingStateResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'completed_at' => 'getCompletedAt',
         'amicited_integrations' => 'getAmicitedIntegrations',
         'aistudio_integrations' => 'getAistudioIntegrations',
-        'aistudio_completed' => 'getAistudioCompleted'
+        'aistudio_completed' => 'getAistudioCompleted',
+        'phone_number' => 'getPhoneNumber',
+        'acquisition_channel' => 'getAcquisitionChannel',
+        'acquisition_channel_other' => 'getAcquisitionChannelOther'
     ];
 
     /**
@@ -281,6 +299,9 @@ class OnboardingStateResponse implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('amicited_integrations', $data ?? [], null);
         $this->setIfExists('aistudio_integrations', $data ?? [], null);
         $this->setIfExists('aistudio_completed', $data ?? [], false);
+        $this->setIfExists('phone_number', $data ?? [], null);
+        $this->setIfExists('acquisition_channel', $data ?? [], null);
+        $this->setIfExists('acquisition_channel_other', $data ?? [], null);
     }
 
     /**
@@ -500,6 +521,108 @@ class OnboardingStateResponse implements ModelInterface, ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable aistudio_completed cannot be null');
         }
         $this->container['aistudio_completed'] = $aistudio_completed;
+
+        return $this;
+    }
+
+    /**
+     * Gets phone_number
+     *
+     * @return string|null
+     */
+    public function getPhoneNumber()
+    {
+        return $this->container['phone_number'];
+    }
+
+    /**
+     * Sets phone_number
+     *
+     * @param string|null $phone_number phone_number
+     *
+     * @return self
+     */
+    public function setPhoneNumber($phone_number)
+    {
+        if (is_null($phone_number)) {
+            array_push($this->openAPINullablesSetToNull, 'phone_number');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('phone_number', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['phone_number'] = $phone_number;
+
+        return $this;
+    }
+
+    /**
+     * Gets acquisition_channel
+     *
+     * @return \FlowHunt\Model\AcquisitionChannel|null
+     */
+    public function getAcquisitionChannel()
+    {
+        return $this->container['acquisition_channel'];
+    }
+
+    /**
+     * Sets acquisition_channel
+     *
+     * @param \FlowHunt\Model\AcquisitionChannel|null $acquisition_channel acquisition_channel
+     *
+     * @return self
+     */
+    public function setAcquisitionChannel($acquisition_channel)
+    {
+        if (is_null($acquisition_channel)) {
+            array_push($this->openAPINullablesSetToNull, 'acquisition_channel');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('acquisition_channel', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['acquisition_channel'] = $acquisition_channel;
+
+        return $this;
+    }
+
+    /**
+     * Gets acquisition_channel_other
+     *
+     * @return string|null
+     */
+    public function getAcquisitionChannelOther()
+    {
+        return $this->container['acquisition_channel_other'];
+    }
+
+    /**
+     * Sets acquisition_channel_other
+     *
+     * @param string|null $acquisition_channel_other acquisition_channel_other
+     *
+     * @return self
+     */
+    public function setAcquisitionChannelOther($acquisition_channel_other)
+    {
+        if (is_null($acquisition_channel_other)) {
+            array_push($this->openAPINullablesSetToNull, 'acquisition_channel_other');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('acquisition_channel_other', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['acquisition_channel_other'] = $acquisition_channel_other;
 
         return $this;
     }

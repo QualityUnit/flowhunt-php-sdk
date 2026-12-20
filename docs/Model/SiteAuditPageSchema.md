@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 **in_sitemap** | **string** |  | [optional] [default to 'yes']
 **organic_rank** | **int** |  | [optional]
 **link_equity_gap** | **int** |  | [optional]
-**fetched_at** | **\DateTime** |  |
+**fetched_at** | **string** |  |
 **response_ms** | **int** |  | [optional]
 **bytes** | **int** |  | [optional]
 **content_type** | **string** |  | [optional]

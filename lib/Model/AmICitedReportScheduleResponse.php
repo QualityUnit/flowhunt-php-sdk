@@ -66,10 +66,10 @@ class AmICitedReportScheduleResponse implements ModelInterface, ArrayAccess, \Js
         'send_hour_utc' => 'int',
         'recipient_user_ids' => 'string[]',
         'enabled' => 'bool',
-        'last_sent_at' => '\DateTime',
+        'last_sent_at' => 'string',
         'created_by' => 'string',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -88,10 +88,10 @@ class AmICitedReportScheduleResponse implements ModelInterface, ArrayAccess, \Js
         'send_hour_utc' => null,
         'recipient_user_ids' => 'uuid',
         'enabled' => null,
-        'last_sent_at' => 'date-time',
+        'last_sent_at' => null,
         'created_by' => 'uuid',
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -616,7 +616,7 @@ class AmICitedReportScheduleResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets last_sent_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastSentAt()
     {
@@ -626,7 +626,7 @@ class AmICitedReportScheduleResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets last_sent_at
      *
-     * @param \DateTime|null $last_sent_at last_sent_at
+     * @param string|null $last_sent_at last_sent_at
      *
      * @return self
      */
@@ -684,7 +684,7 @@ class AmICitedReportScheduleResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -694,7 +694,7 @@ class AmICitedReportScheduleResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -711,7 +711,7 @@ class AmICitedReportScheduleResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -721,7 +721,7 @@ class AmICitedReportScheduleResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

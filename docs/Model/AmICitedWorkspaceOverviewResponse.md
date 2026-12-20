@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **items** | [**\FlowHunt\Model\WorkspaceOverviewItemResponse[]**](WorkspaceOverviewItemResponse.md) |  |
-**generated_at** | **\DateTime** |  |
+**generated_at** | **string** |  |
 **total_domains** | **int** |  |
 **attention_domain_count** | **int** |  |
 **attention_complete** | **bool** |  |

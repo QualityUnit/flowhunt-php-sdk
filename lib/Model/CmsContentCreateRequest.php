@@ -511,7 +511,7 @@ class CmsContentCreateRequest implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets body_markdown
      *
-     * @param string $body_markdown The body in markdown; images in it are uploaded to the CMS.
+     * @param string $body_markdown The body in markdown. Image uploads depend on the CMS.
      *
      * @return self
      */

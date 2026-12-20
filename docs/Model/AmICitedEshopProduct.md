@@ -19,8 +19,8 @@ Name | Type | Description | Notes
 **list_price_micros** | **int** |  |
 **regular_price_micros** | **int** |  |
 **sale_price_micros** | **int** |  |
-**sale_starts_at** | **\DateTime** |  |
-**sale_ends_at** | **\DateTime** |  |
+**sale_starts_at** | **string** |  |
+**sale_ends_at** | **string** |  |
 **markdown** | **float** |  |
 **purchase_cost_micros** | **int** |  |
 **stock_value_cost_micros** | **int** |  |

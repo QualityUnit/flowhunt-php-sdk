@@ -267,7 +267,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\AuthorityScopeFilter|null $scope scope (optional)
      * @param  \FlowHunt\Model\AuthoritySort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAuthority'] to see the possible values for this operation
@@ -295,7 +295,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\AuthorityScopeFilter|null $scope (optional)
      * @param  \FlowHunt\Model\AuthoritySort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAuthority'] to see the possible values for this operation
@@ -404,7 +404,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\AuthorityScopeFilter|null $scope (optional)
      * @param  \FlowHunt\Model\AuthoritySort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAuthority'] to see the possible values for this operation
@@ -435,7 +435,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\AuthorityScopeFilter|null $scope (optional)
      * @param  \FlowHunt\Model\AuthoritySort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAuthority'] to see the possible values for this operation
@@ -495,7 +495,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\AuthorityScopeFilter|null $scope (optional)
      * @param  \FlowHunt\Model\AuthoritySort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAuthority'] to see the possible values for this operation
@@ -634,7 +634,7 @@ class AmICitedReportsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -3311,7 +3311,7 @@ class AmICitedReportsApi
      * @param  int|null $limit limit (optional, default to 100)
      * @param  int|null $days days (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  int|null $depth depth (optional, default to 1)
      * @param  bool|null $include_restamped include_restamped (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompetitorSitemapVelocity'] to see the possible values for this operation
@@ -3337,7 +3337,7 @@ class AmICitedReportsApi
      * @param  int|null $limit (optional, default to 100)
      * @param  int|null $days (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  int|null $depth (optional, default to 1)
      * @param  bool|null $include_restamped (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompetitorSitemapVelocity'] to see the possible values for this operation
@@ -3444,7 +3444,7 @@ class AmICitedReportsApi
      * @param  int|null $limit (optional, default to 100)
      * @param  int|null $days (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  int|null $depth (optional, default to 1)
      * @param  bool|null $include_restamped (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompetitorSitemapVelocity'] to see the possible values for this operation
@@ -3473,7 +3473,7 @@ class AmICitedReportsApi
      * @param  int|null $limit (optional, default to 100)
      * @param  int|null $days (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  int|null $depth (optional, default to 1)
      * @param  bool|null $include_restamped (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompetitorSitemapVelocity'] to see the possible values for this operation
@@ -3531,7 +3531,7 @@ class AmICitedReportsApi
      * @param  int|null $limit (optional, default to 100)
      * @param  int|null $days (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  int|null $depth (optional, default to 1)
      * @param  bool|null $include_restamped (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCompetitorSitemapVelocity'] to see the possible values for this operation
@@ -4499,7 +4499,7 @@ class AmICitedReportsApi
      * @param  string|null $directory directory (optional, default to '/')
      * @param  bool|null $include_restamped include_restamped (optional, default to false)
      * @param  \FlowHunt\Model\ContentChangeSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getContentChanges'] to see the possible values for this operation
@@ -4531,7 +4531,7 @@ class AmICitedReportsApi
      * @param  string|null $directory (optional, default to '/')
      * @param  bool|null $include_restamped (optional, default to false)
      * @param  \FlowHunt\Model\ContentChangeSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getContentChanges'] to see the possible values for this operation
@@ -4644,7 +4644,7 @@ class AmICitedReportsApi
      * @param  string|null $directory (optional, default to '/')
      * @param  bool|null $include_restamped (optional, default to false)
      * @param  \FlowHunt\Model\ContentChangeSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getContentChanges'] to see the possible values for this operation
@@ -4679,7 +4679,7 @@ class AmICitedReportsApi
      * @param  string|null $directory (optional, default to '/')
      * @param  bool|null $include_restamped (optional, default to false)
      * @param  \FlowHunt\Model\ContentChangeSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getContentChanges'] to see the possible values for this operation
@@ -4743,7 +4743,7 @@ class AmICitedReportsApi
      * @param  string|null $directory (optional, default to '/')
      * @param  bool|null $include_restamped (optional, default to false)
      * @param  \FlowHunt\Model\ContentChangeSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getContentChanges'] to see the possible values for this operation
@@ -4925,7 +4925,7 @@ class AmICitedReportsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -5031,7 +5031,7 @@ class AmICitedReportsApi
      * @param  int|null $min_occurrences min_occurrences (optional, default to 3)
      * @param  string|null $keyword_contains keyword_contains (optional)
      * @param  \FlowHunt\Model\ContentKeywordPagePairSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getContentKeywordPagePairs'] to see the possible values for this operation
@@ -5063,7 +5063,7 @@ class AmICitedReportsApi
      * @param  int|null $min_occurrences (optional, default to 3)
      * @param  string|null $keyword_contains (optional)
      * @param  \FlowHunt\Model\ContentKeywordPagePairSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getContentKeywordPagePairs'] to see the possible values for this operation
@@ -5176,7 +5176,7 @@ class AmICitedReportsApi
      * @param  int|null $min_occurrences (optional, default to 3)
      * @param  string|null $keyword_contains (optional)
      * @param  \FlowHunt\Model\ContentKeywordPagePairSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getContentKeywordPagePairs'] to see the possible values for this operation
@@ -5211,7 +5211,7 @@ class AmICitedReportsApi
      * @param  int|null $min_occurrences (optional, default to 3)
      * @param  string|null $keyword_contains (optional)
      * @param  \FlowHunt\Model\ContentKeywordPagePairSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getContentKeywordPagePairs'] to see the possible values for this operation
@@ -5275,7 +5275,7 @@ class AmICitedReportsApi
      * @param  int|null $min_occurrences (optional, default to 3)
      * @param  string|null $keyword_contains (optional)
      * @param  \FlowHunt\Model\ContentKeywordPagePairSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getContentKeywordPagePairs'] to see the possible values for this operation
@@ -5469,7 +5469,7 @@ class AmICitedReportsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -5576,7 +5576,7 @@ class AmICitedReportsApi
      * @param  int|null $min_impressions min_impressions (optional, default to 100)
      * @param  float|null $min_gap_ratio min_gap_ratio (optional, default to 0.2)
      * @param  \FlowHunt\Model\CtrGapSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCtrGap'] to see the possible values for this operation
@@ -5609,7 +5609,7 @@ class AmICitedReportsApi
      * @param  int|null $min_impressions (optional, default to 100)
      * @param  float|null $min_gap_ratio (optional, default to 0.2)
      * @param  \FlowHunt\Model\CtrGapSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCtrGap'] to see the possible values for this operation
@@ -5723,7 +5723,7 @@ class AmICitedReportsApi
      * @param  int|null $min_impressions (optional, default to 100)
      * @param  float|null $min_gap_ratio (optional, default to 0.2)
      * @param  \FlowHunt\Model\CtrGapSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCtrGap'] to see the possible values for this operation
@@ -5759,7 +5759,7 @@ class AmICitedReportsApi
      * @param  int|null $min_impressions (optional, default to 100)
      * @param  float|null $min_gap_ratio (optional, default to 0.2)
      * @param  \FlowHunt\Model\CtrGapSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCtrGap'] to see the possible values for this operation
@@ -5824,7 +5824,7 @@ class AmICitedReportsApi
      * @param  int|null $min_impressions (optional, default to 100)
      * @param  float|null $min_gap_ratio (optional, default to 0.2)
      * @param  \FlowHunt\Model\CtrGapSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCtrGap'] to see the possible values for this operation
@@ -6034,7 +6034,7 @@ class AmICitedReportsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -6142,7 +6142,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $last_impression_before last_impression_before (optional)
      * @param  bool|null $refresh_verdicts refresh_verdicts (optional, default to false)
      * @param  \FlowHunt\Model\IndexBloatSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getIndexBloat'] to see the possible values for this operation
@@ -6176,7 +6176,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $last_impression_before (optional)
      * @param  bool|null $refresh_verdicts (optional, default to false)
      * @param  \FlowHunt\Model\IndexBloatSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getIndexBloat'] to see the possible values for this operation
@@ -6291,7 +6291,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $last_impression_before (optional)
      * @param  bool|null $refresh_verdicts (optional, default to false)
      * @param  \FlowHunt\Model\IndexBloatSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getIndexBloat'] to see the possible values for this operation
@@ -6328,7 +6328,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $last_impression_before (optional)
      * @param  bool|null $refresh_verdicts (optional, default to false)
      * @param  \FlowHunt\Model\IndexBloatSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getIndexBloat'] to see the possible values for this operation
@@ -6394,7 +6394,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $last_impression_before (optional)
      * @param  bool|null $refresh_verdicts (optional, default to false)
      * @param  \FlowHunt\Model\IndexBloatSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getIndexBloat'] to see the possible values for this operation
@@ -6608,7 +6608,7 @@ class AmICitedReportsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -7466,7 +7466,7 @@ class AmICitedReportsApi
      * @param  float|null $min_position min_position (optional, default to 20.0)
      * @param  int|null $min_citations min_citations (optional, default to 1)
      * @param  \FlowHunt\Model\InverseGapSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInverseGap'] to see the possible values for this operation
@@ -7495,7 +7495,7 @@ class AmICitedReportsApi
      * @param  float|null $min_position (optional, default to 20.0)
      * @param  int|null $min_citations (optional, default to 1)
      * @param  \FlowHunt\Model\InverseGapSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInverseGap'] to see the possible values for this operation
@@ -7605,7 +7605,7 @@ class AmICitedReportsApi
      * @param  float|null $min_position (optional, default to 20.0)
      * @param  int|null $min_citations (optional, default to 1)
      * @param  \FlowHunt\Model\InverseGapSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInverseGap'] to see the possible values for this operation
@@ -7637,7 +7637,7 @@ class AmICitedReportsApi
      * @param  float|null $min_position (optional, default to 20.0)
      * @param  int|null $min_citations (optional, default to 1)
      * @param  \FlowHunt\Model\InverseGapSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInverseGap'] to see the possible values for this operation
@@ -7698,7 +7698,7 @@ class AmICitedReportsApi
      * @param  float|null $min_position (optional, default to 20.0)
      * @param  int|null $min_citations (optional, default to 1)
      * @param  \FlowHunt\Model\InverseGapSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInverseGap'] to see the possible values for this operation
@@ -7856,7 +7856,7 @@ class AmICitedReportsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -8412,7 +8412,7 @@ class AmICitedReportsApi
      * @param  float|null $max_citation_rate max_citation_rate (optional, default to 0.2)
      * @param  bool|null $include_low_confidence include_low_confidence (optional, default to true)
      * @param  \FlowHunt\Model\InvisibleWinnerSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string|null $intent intent (optional)
@@ -8444,7 +8444,7 @@ class AmICitedReportsApi
      * @param  float|null $max_citation_rate (optional, default to 0.2)
      * @param  bool|null $include_low_confidence (optional, default to true)
      * @param  \FlowHunt\Model\InvisibleWinnerSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string|null $intent (optional)
@@ -8557,7 +8557,7 @@ class AmICitedReportsApi
      * @param  float|null $max_citation_rate (optional, default to 0.2)
      * @param  bool|null $include_low_confidence (optional, default to true)
      * @param  \FlowHunt\Model\InvisibleWinnerSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string|null $intent (optional)
@@ -8592,7 +8592,7 @@ class AmICitedReportsApi
      * @param  float|null $max_citation_rate (optional, default to 0.2)
      * @param  bool|null $include_low_confidence (optional, default to true)
      * @param  \FlowHunt\Model\InvisibleWinnerSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string|null $intent (optional)
@@ -8656,7 +8656,7 @@ class AmICitedReportsApi
      * @param  float|null $max_citation_rate (optional, default to 0.2)
      * @param  bool|null $include_low_confidence (optional, default to true)
      * @param  \FlowHunt\Model\InvisibleWinnerSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string|null $intent (optional)
@@ -8845,7 +8845,7 @@ class AmICitedReportsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -8957,7 +8957,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_start_date First day of the comparison window (optional)
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\KeywordPagePairSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getKeywordPagePairs'] to see the possible values for this operation
@@ -8986,7 +8986,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_start_date First day of the comparison window (optional)
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\KeywordPagePairSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getKeywordPagePairs'] to see the possible values for this operation
@@ -9096,7 +9096,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_start_date First day of the comparison window (optional)
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\KeywordPagePairSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getKeywordPagePairs'] to see the possible values for this operation
@@ -9128,7 +9128,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_start_date First day of the comparison window (optional)
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\KeywordPagePairSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getKeywordPagePairs'] to see the possible values for this operation
@@ -9189,7 +9189,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_start_date First day of the comparison window (optional)
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\KeywordPagePairSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getKeywordPagePairs'] to see the possible values for this operation
@@ -9344,7 +9344,7 @@ class AmICitedReportsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -12587,7 +12587,7 @@ class AmICitedReportsApi
      * @param  string|null $search search (optional)
      * @param  string|null $intent intent (optional)
      * @param  \FlowHunt\Model\PaidGapsSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPaidGaps'] to see the possible values for this operation
@@ -12620,7 +12620,7 @@ class AmICitedReportsApi
      * @param  string|null $search (optional)
      * @param  string|null $intent (optional)
      * @param  \FlowHunt\Model\PaidGapsSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPaidGaps'] to see the possible values for this operation
@@ -12734,7 +12734,7 @@ class AmICitedReportsApi
      * @param  string|null $search (optional)
      * @param  string|null $intent (optional)
      * @param  \FlowHunt\Model\PaidGapsSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPaidGaps'] to see the possible values for this operation
@@ -12770,7 +12770,7 @@ class AmICitedReportsApi
      * @param  string|null $search (optional)
      * @param  string|null $intent (optional)
      * @param  \FlowHunt\Model\PaidGapsSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPaidGaps'] to see the possible values for this operation
@@ -12835,7 +12835,7 @@ class AmICitedReportsApi
      * @param  string|null $search (optional)
      * @param  string|null $intent (optional)
      * @param  \FlowHunt\Model\PaidGapsSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPaidGaps'] to see the possible values for this operation
@@ -13036,7 +13036,7 @@ class AmICitedReportsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -13139,7 +13139,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_start_date First day of the comparison window (optional)
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\PaidKeywordPagePairSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPaidKeywordPagePairs'] to see the possible values for this operation
@@ -13168,7 +13168,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_start_date First day of the comparison window (optional)
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\PaidKeywordPagePairSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPaidKeywordPagePairs'] to see the possible values for this operation
@@ -13278,7 +13278,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_start_date First day of the comparison window (optional)
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\PaidKeywordPagePairSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPaidKeywordPagePairs'] to see the possible values for this operation
@@ -13310,7 +13310,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_start_date First day of the comparison window (optional)
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\PaidKeywordPagePairSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPaidKeywordPagePairs'] to see the possible values for this operation
@@ -13371,7 +13371,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_start_date First day of the comparison window (optional)
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\PaidKeywordPagePairSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPaidKeywordPagePairs'] to see the possible values for this operation
@@ -13526,7 +13526,7 @@ class AmICitedReportsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -17968,7 +17968,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  string|null $directory directory (optional)
      * @param  \FlowHunt\Model\QueryCoverageSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getQueryCoverage'] to see the possible values for this operation
@@ -17997,7 +17997,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  string|null $directory (optional)
      * @param  \FlowHunt\Model\QueryCoverageSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getQueryCoverage'] to see the possible values for this operation
@@ -18107,7 +18107,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  string|null $directory (optional)
      * @param  \FlowHunt\Model\QueryCoverageSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getQueryCoverage'] to see the possible values for this operation
@@ -18139,7 +18139,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  string|null $directory (optional)
      * @param  \FlowHunt\Model\QueryCoverageSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getQueryCoverage'] to see the possible values for this operation
@@ -18200,7 +18200,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  string|null $directory (optional)
      * @param  \FlowHunt\Model\QueryCoverageSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getQueryCoverage'] to see the possible values for this operation
@@ -18352,7 +18352,7 @@ class AmICitedReportsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -19640,7 +19640,7 @@ class AmICitedReportsApi
      * @param  int|null $min_impressions min_impressions (optional, default to 100)
      * @param  float|null $target_position target_position (optional, default to 3.0)
      * @param  \FlowHunt\Model\StrikingDistanceSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getStrikingDistance'] to see the possible values for this operation
@@ -19672,7 +19672,7 @@ class AmICitedReportsApi
      * @param  int|null $min_impressions (optional, default to 100)
      * @param  float|null $target_position (optional, default to 3.0)
      * @param  \FlowHunt\Model\StrikingDistanceSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getStrikingDistance'] to see the possible values for this operation
@@ -19785,7 +19785,7 @@ class AmICitedReportsApi
      * @param  int|null $min_impressions (optional, default to 100)
      * @param  float|null $target_position (optional, default to 3.0)
      * @param  \FlowHunt\Model\StrikingDistanceSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getStrikingDistance'] to see the possible values for this operation
@@ -19820,7 +19820,7 @@ class AmICitedReportsApi
      * @param  int|null $min_impressions (optional, default to 100)
      * @param  float|null $target_position (optional, default to 3.0)
      * @param  \FlowHunt\Model\StrikingDistanceSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getStrikingDistance'] to see the possible values for this operation
@@ -19884,7 +19884,7 @@ class AmICitedReportsApi
      * @param  int|null $min_impressions (optional, default to 100)
      * @param  float|null $target_position (optional, default to 3.0)
      * @param  \FlowHunt\Model\StrikingDistanceSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getStrikingDistance'] to see the possible values for this operation
@@ -20087,7 +20087,7 @@ class AmICitedReportsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -20188,15 +20188,16 @@ class AmICitedReportsApi
      * @param  string[]|null $filter filter (optional)
      * @param  \FlowHunt\Model\AnnotationScopeType|null $scope_type scope_type (optional)
      * @param  string|null $scope_value scope_value (optional)
+     * @param  string[]|null $scope_values Several page URLs read in one call, each answered separately in &#x60;scopes&#x60;. Needs &#x60;scope_type&#x3D;url&#x60; and no &#x60;scope_value&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTrafficSeries'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\AmICitedTrafficSeriesResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function getTrafficSeries($workspace_id, $domain_id, $start_date, $end_date, $filter = null, $scope_type = null, $scope_value = null, string $contentType = self::contentTypes['getTrafficSeries'][0])
+    public function getTrafficSeries($workspace_id, $domain_id, $start_date, $end_date, $filter = null, $scope_type = null, $scope_value = null, $scope_values = null, string $contentType = self::contentTypes['getTrafficSeries'][0])
     {
-        list($response) = $this->getTrafficSeriesWithHttpInfo($workspace_id, $domain_id, $start_date, $end_date, $filter, $scope_type, $scope_value, $contentType);
+        list($response) = $this->getTrafficSeriesWithHttpInfo($workspace_id, $domain_id, $start_date, $end_date, $filter, $scope_type, $scope_value, $scope_values, $contentType);
         return $response;
     }
 
@@ -20212,15 +20213,16 @@ class AmICitedReportsApi
      * @param  string[]|null $filter (optional)
      * @param  \FlowHunt\Model\AnnotationScopeType|null $scope_type (optional)
      * @param  string|null $scope_value (optional)
+     * @param  string[]|null $scope_values Several page URLs read in one call, each answered separately in &#x60;scopes&#x60;. Needs &#x60;scope_type&#x3D;url&#x60; and no &#x60;scope_value&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTrafficSeries'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\AmICitedTrafficSeriesResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getTrafficSeriesWithHttpInfo($workspace_id, $domain_id, $start_date, $end_date, $filter = null, $scope_type = null, $scope_value = null, string $contentType = self::contentTypes['getTrafficSeries'][0])
+    public function getTrafficSeriesWithHttpInfo($workspace_id, $domain_id, $start_date, $end_date, $filter = null, $scope_type = null, $scope_value = null, $scope_values = null, string $contentType = self::contentTypes['getTrafficSeries'][0])
     {
-        $request = $this->getTrafficSeriesRequest($workspace_id, $domain_id, $start_date, $end_date, $filter, $scope_type, $scope_value, $contentType);
+        $request = $this->getTrafficSeriesRequest($workspace_id, $domain_id, $start_date, $end_date, $filter, $scope_type, $scope_value, $scope_values, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -20317,14 +20319,15 @@ class AmICitedReportsApi
      * @param  string[]|null $filter (optional)
      * @param  \FlowHunt\Model\AnnotationScopeType|null $scope_type (optional)
      * @param  string|null $scope_value (optional)
+     * @param  string[]|null $scope_values Several page URLs read in one call, each answered separately in &#x60;scopes&#x60;. Needs &#x60;scope_type&#x3D;url&#x60; and no &#x60;scope_value&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTrafficSeries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getTrafficSeriesAsync($workspace_id, $domain_id, $start_date, $end_date, $filter = null, $scope_type = null, $scope_value = null, string $contentType = self::contentTypes['getTrafficSeries'][0])
+    public function getTrafficSeriesAsync($workspace_id, $domain_id, $start_date, $end_date, $filter = null, $scope_type = null, $scope_value = null, $scope_values = null, string $contentType = self::contentTypes['getTrafficSeries'][0])
     {
-        return $this->getTrafficSeriesAsyncWithHttpInfo($workspace_id, $domain_id, $start_date, $end_date, $filter, $scope_type, $scope_value, $contentType)
+        return $this->getTrafficSeriesAsyncWithHttpInfo($workspace_id, $domain_id, $start_date, $end_date, $filter, $scope_type, $scope_value, $scope_values, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -20344,15 +20347,16 @@ class AmICitedReportsApi
      * @param  string[]|null $filter (optional)
      * @param  \FlowHunt\Model\AnnotationScopeType|null $scope_type (optional)
      * @param  string|null $scope_value (optional)
+     * @param  string[]|null $scope_values Several page URLs read in one call, each answered separately in &#x60;scopes&#x60;. Needs &#x60;scope_type&#x3D;url&#x60; and no &#x60;scope_value&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTrafficSeries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getTrafficSeriesAsyncWithHttpInfo($workspace_id, $domain_id, $start_date, $end_date, $filter = null, $scope_type = null, $scope_value = null, string $contentType = self::contentTypes['getTrafficSeries'][0])
+    public function getTrafficSeriesAsyncWithHttpInfo($workspace_id, $domain_id, $start_date, $end_date, $filter = null, $scope_type = null, $scope_value = null, $scope_values = null, string $contentType = self::contentTypes['getTrafficSeries'][0])
     {
         $returnType = '\FlowHunt\Model\AmICitedTrafficSeriesResponse';
-        $request = $this->getTrafficSeriesRequest($workspace_id, $domain_id, $start_date, $end_date, $filter, $scope_type, $scope_value, $contentType);
+        $request = $this->getTrafficSeriesRequest($workspace_id, $domain_id, $start_date, $end_date, $filter, $scope_type, $scope_value, $scope_values, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -20400,12 +20404,13 @@ class AmICitedReportsApi
      * @param  string[]|null $filter (optional)
      * @param  \FlowHunt\Model\AnnotationScopeType|null $scope_type (optional)
      * @param  string|null $scope_value (optional)
+     * @param  string[]|null $scope_values Several page URLs read in one call, each answered separately in &#x60;scopes&#x60;. Needs &#x60;scope_type&#x3D;url&#x60; and no &#x60;scope_value&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTrafficSeries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getTrafficSeriesRequest($workspace_id, $domain_id, $start_date, $end_date, $filter = null, $scope_type = null, $scope_value = null, string $contentType = self::contentTypes['getTrafficSeries'][0])
+    public function getTrafficSeriesRequest($workspace_id, $domain_id, $start_date, $end_date, $filter = null, $scope_type = null, $scope_value = null, $scope_values = null, string $contentType = self::contentTypes['getTrafficSeries'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
@@ -20442,6 +20447,10 @@ class AmICitedReportsApi
         
 
 
+        if ($scope_values !== null && count($scope_values) > 200) {
+            throw new \InvalidArgumentException('invalid value for "$scope_values" when calling AmICitedReportsApi.getTrafficSeries, number of items must be less than or equal to 200.');
+        }
+        
 
         $resourcePath = '/v2/amicited/reports/traffic-series';
         $formParams = [];
@@ -20509,6 +20518,15 @@ class AmICitedReportsApi
             $scope_value,
             'scope_value', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $scope_values,
+            'scope_values', // param base name
+            'array', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -21013,7 +21031,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_start_date First day of the comparison window (optional)
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  string|null $sort_by sort_by (optional, default to 'organic_clicks')
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUnifiedPages'] to see the possible values for this operation
@@ -21041,7 +21059,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_start_date First day of the comparison window (optional)
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  string|null $sort_by (optional, default to 'organic_clicks')
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUnifiedPages'] to see the possible values for this operation
@@ -21150,7 +21168,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_start_date First day of the comparison window (optional)
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  string|null $sort_by (optional, default to 'organic_clicks')
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUnifiedPages'] to see the possible values for this operation
@@ -21181,7 +21199,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_start_date First day of the comparison window (optional)
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  string|null $sort_by (optional, default to 'organic_clicks')
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUnifiedPages'] to see the possible values for this operation
@@ -21241,7 +21259,7 @@ class AmICitedReportsApi
      * @param  \DateTime|null $comparison_start_date First day of the comparison window (optional)
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  string|null $sort_by (optional, default to 'organic_clicks')
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUnifiedPages'] to see the possible values for this operation
@@ -21383,7 +21401,7 @@ class AmICitedReportsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required

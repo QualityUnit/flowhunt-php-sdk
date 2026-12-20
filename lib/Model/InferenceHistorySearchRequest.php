@@ -61,7 +61,7 @@ class InferenceHistorySearchRequest implements ModelInterface, ArrayAccess, \Jso
         'to_date' => '\DateTime',
         'limit' => 'int',
         'search_after' => '\FlowHunt\Model\InferenceHistorySearchRequestSearchAfterInner[]',
-        'base_model' => '\FlowHunt\Model\BaseFoundationModel',
+        'base_model' => '\FlowHunt\Model\BaseModel',
         'style' => 'string',
         'effect' => 'string',
         'aspect_ratio' => '\FlowHunt\Model\AspecRatio'
@@ -486,7 +486,7 @@ class InferenceHistorySearchRequest implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets base_model
      *
-     * @return \FlowHunt\Model\BaseFoundationModel|null
+     * @return \FlowHunt\Model\BaseModel|null
      */
     public function getBaseModel()
     {
@@ -496,7 +496,7 @@ class InferenceHistorySearchRequest implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets base_model
      *
-     * @param \FlowHunt\Model\BaseFoundationModel|null $base_model base_model
+     * @param \FlowHunt\Model\BaseModel|null $base_model base_model
      *
      * @return self
      */

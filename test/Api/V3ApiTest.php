@@ -84,18 +84,6 @@ class V3ApiTest extends TestCase
     }
 
     /**
-     * Test case for checkMigrationReadiness
-     *
-     * Check Migration Readiness.
-     *
-     */
-    public function testCheckMigrationReadiness()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for createChatbotSessionV3
      *
      * Create Chatbot Session V3.
@@ -294,18 +282,6 @@ class V3ApiTest extends TestCase
      *
      */
     public function testListTools()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for migrateFlowToV3
-     *
-     * Migrate Flow To V3.
-     *
-     */
-    public function testMigrateFlowToV3()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

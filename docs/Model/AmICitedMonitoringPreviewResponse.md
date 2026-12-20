@@ -11,6 +11,6 @@ Name | Type | Description | Notes
 **delta** | [**\FlowHunt\Model\AmICitedMonitoringDeltaResponse**](AmICitedMonitoringDeltaResponse.md) |  |
 **allowance_after** | [**\FlowHunt\Model\AmICitedMonitoringProjectedAllowanceResponse**](AmICitedMonitoringProjectedAllowanceResponse.md) |  |
 **deduplicated_count** | **int** |  |
-**period_end** | **\DateTime** |  | [optional]
+**period_end** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -73,7 +73,9 @@ class AmICitedUnifiedKeywordResponse implements ModelInterface, ArrayAccess, \Js
         'revenue' => '\FlowHunt\Model\AmICitedUnifiedKeywordMoneyResponse[]',
         'conversions' => 'float',
         'intent' => 'string',
-        'intent_confidence' => 'float'
+        'intent_confidence' => 'float',
+        'search_demand' => 'int',
+        'search_demand_status' => 'string'
     ];
 
     /**
@@ -99,7 +101,9 @@ class AmICitedUnifiedKeywordResponse implements ModelInterface, ArrayAccess, \Js
         'revenue' => null,
         'conversions' => null,
         'intent' => null,
-        'intent_confidence' => null
+        'intent_confidence' => null,
+        'search_demand' => null,
+        'search_demand_status' => null
     ];
 
     /**
@@ -123,7 +127,9 @@ class AmICitedUnifiedKeywordResponse implements ModelInterface, ArrayAccess, \Js
         'revenue' => false,
         'conversions' => true,
         'intent' => true,
-        'intent_confidence' => true
+        'intent_confidence' => true,
+        'search_demand' => true,
+        'search_demand_status' => true
     ];
 
     /**
@@ -227,7 +233,9 @@ class AmICitedUnifiedKeywordResponse implements ModelInterface, ArrayAccess, \Js
         'revenue' => 'revenue',
         'conversions' => 'conversions',
         'intent' => 'intent',
-        'intent_confidence' => 'intent_confidence'
+        'intent_confidence' => 'intent_confidence',
+        'search_demand' => 'search_demand',
+        'search_demand_status' => 'search_demand_status'
     ];
 
     /**
@@ -251,7 +259,9 @@ class AmICitedUnifiedKeywordResponse implements ModelInterface, ArrayAccess, \Js
         'revenue' => 'setRevenue',
         'conversions' => 'setConversions',
         'intent' => 'setIntent',
-        'intent_confidence' => 'setIntentConfidence'
+        'intent_confidence' => 'setIntentConfidence',
+        'search_demand' => 'setSearchDemand',
+        'search_demand_status' => 'setSearchDemandStatus'
     ];
 
     /**
@@ -275,7 +285,9 @@ class AmICitedUnifiedKeywordResponse implements ModelInterface, ArrayAccess, \Js
         'revenue' => 'getRevenue',
         'conversions' => 'getConversions',
         'intent' => 'getIntent',
-        'intent_confidence' => 'getIntentConfidence'
+        'intent_confidence' => 'getIntentConfidence',
+        'search_demand' => 'getSearchDemand',
+        'search_demand_status' => 'getSearchDemandStatus'
     ];
 
     /**
@@ -351,6 +363,8 @@ class AmICitedUnifiedKeywordResponse implements ModelInterface, ArrayAccess, \Js
         $this->setIfExists('conversions', $data ?? [], null);
         $this->setIfExists('intent', $data ?? [], null);
         $this->setIfExists('intent_confidence', $data ?? [], null);
+        $this->setIfExists('search_demand', $data ?? [], null);
+        $this->setIfExists('search_demand_status', $data ?? [], null);
     }
 
     /**
@@ -895,6 +909,74 @@ class AmICitedUnifiedKeywordResponse implements ModelInterface, ArrayAccess, \Js
             }
         }
         $this->container['intent_confidence'] = $intent_confidence;
+
+        return $this;
+    }
+
+    /**
+     * Gets search_demand
+     *
+     * @return int|null
+     */
+    public function getSearchDemand()
+    {
+        return $this->container['search_demand'];
+    }
+
+    /**
+     * Sets search_demand
+     *
+     * @param int|null $search_demand search_demand
+     *
+     * @return self
+     */
+    public function setSearchDemand($search_demand)
+    {
+        if (is_null($search_demand)) {
+            array_push($this->openAPINullablesSetToNull, 'search_demand');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('search_demand', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['search_demand'] = $search_demand;
+
+        return $this;
+    }
+
+    /**
+     * Gets search_demand_status
+     *
+     * @return string|null
+     */
+    public function getSearchDemandStatus()
+    {
+        return $this->container['search_demand_status'];
+    }
+
+    /**
+     * Sets search_demand_status
+     *
+     * @param string|null $search_demand_status search_demand_status
+     *
+     * @return self
+     */
+    public function setSearchDemandStatus($search_demand_status)
+    {
+        if (is_null($search_demand_status)) {
+            array_push($this->openAPINullablesSetToNull, 'search_demand_status');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('search_demand_status', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['search_demand_status'] = $search_demand_status;
 
         return $this;
     }

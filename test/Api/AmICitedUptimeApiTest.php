@@ -168,6 +168,18 @@ class AmICitedUptimeApiTest extends TestCase
     }
 
     /**
+     * Test case for enableHeartbeatBadge
+     *
+     * Enable Heartbeat Badge.
+     *
+     */
+    public function testEnableHeartbeatBadge()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for enableUptimeBadge
      *
      * Enable Uptime Badge.
@@ -384,6 +396,42 @@ class AmICitedUptimeApiTest extends TestCase
     }
 
     /**
+     * Test case for heartbeatBadgeChart24h
+     *
+     * Heartbeat Badge Chart 24H.
+     *
+     */
+    public function testHeartbeatBadgeChart24h()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for heartbeatBadgeChart90d
+     *
+     * Heartbeat Badge Chart 90D.
+     *
+     */
+    public function testHeartbeatBadgeChart90d()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for heartbeatBadgeWidget
+     *
+     * Heartbeat Badge Widget.
+     *
+     */
+    public function testHeartbeatBadgeWidget()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for heartbeatChart24h
      *
      * Heartbeat Chart 24H.
@@ -522,6 +570,18 @@ class AmICitedUptimeApiTest extends TestCase
      *
      */
     public function testResumeUptimeMonitor()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for revokeHeartbeatBadge
+     *
+     * Revoke Heartbeat Badge.
+     *
+     */
+    public function testRevokeHeartbeatBadge()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

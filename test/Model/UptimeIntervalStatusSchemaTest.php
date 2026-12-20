@@ -134,6 +134,15 @@ class UptimeIntervalStatusSchemaTest extends TestCase
     }
 
     /**
+     * Test attribute "blocked_checks"
+     */
+    public function testPropertyBlockedChecks()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "uptime_ratio"
      */
     public function testPropertyUptimeRatio()

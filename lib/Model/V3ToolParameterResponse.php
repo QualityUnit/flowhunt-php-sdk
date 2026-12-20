@@ -70,6 +70,7 @@ class V3ToolParameterResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'input_type' => 'string',
         'advanced' => 'bool',
         'user_specified_param' => 'bool',
+        'available_plans' => 'string[]',
         'loading_options_api' => 'string',
         'grouped_options' => 'array<string,string[]>',
         'exclusive_group' => 'string',
@@ -98,6 +99,7 @@ class V3ToolParameterResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'input_type' => null,
         'advanced' => null,
         'user_specified_param' => null,
+        'available_plans' => null,
         'loading_options_api' => null,
         'grouped_options' => null,
         'exclusive_group' => null,
@@ -124,6 +126,7 @@ class V3ToolParameterResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'input_type' => true,
         'advanced' => true,
         'user_specified_param' => false,
+        'available_plans' => true,
         'loading_options_api' => true,
         'grouped_options' => true,
         'exclusive_group' => true,
@@ -230,6 +233,7 @@ class V3ToolParameterResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'input_type' => 'input_type',
         'advanced' => 'advanced',
         'user_specified_param' => 'user_specified_param',
+        'available_plans' => 'available_plans',
         'loading_options_api' => 'loading_options_api',
         'grouped_options' => 'grouped_options',
         'exclusive_group' => 'exclusive_group',
@@ -256,6 +260,7 @@ class V3ToolParameterResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'input_type' => 'setInputType',
         'advanced' => 'setAdvanced',
         'user_specified_param' => 'setUserSpecifiedParam',
+        'available_plans' => 'setAvailablePlans',
         'loading_options_api' => 'setLoadingOptionsApi',
         'grouped_options' => 'setGroupedOptions',
         'exclusive_group' => 'setExclusiveGroup',
@@ -282,6 +287,7 @@ class V3ToolParameterResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'input_type' => 'getInputType',
         'advanced' => 'getAdvanced',
         'user_specified_param' => 'getUserSpecifiedParam',
+        'available_plans' => 'getAvailablePlans',
         'loading_options_api' => 'getLoadingOptionsApi',
         'grouped_options' => 'getGroupedOptions',
         'exclusive_group' => 'getExclusiveGroup',
@@ -359,6 +365,7 @@ class V3ToolParameterResponse implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('input_type', $data ?? [], null);
         $this->setIfExists('advanced', $data ?? [], null);
         $this->setIfExists('user_specified_param', $data ?? [], false);
+        $this->setIfExists('available_plans', $data ?? [], null);
         $this->setIfExists('loading_options_api', $data ?? [], null);
         $this->setIfExists('grouped_options', $data ?? [], null);
         $this->setIfExists('exclusive_group', $data ?? [], null);
@@ -780,6 +787,40 @@ class V3ToolParameterResponse implements ModelInterface, ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable user_specified_param cannot be null');
         }
         $this->container['user_specified_param'] = $user_specified_param;
+
+        return $this;
+    }
+
+    /**
+     * Gets available_plans
+     *
+     * @return string[]|null
+     */
+    public function getAvailablePlans()
+    {
+        return $this->container['available_plans'];
+    }
+
+    /**
+     * Sets available_plans
+     *
+     * @param string[]|null $available_plans available_plans
+     *
+     * @return self
+     */
+    public function setAvailablePlans($available_plans)
+    {
+        if (is_null($available_plans)) {
+            array_push($this->openAPINullablesSetToNull, 'available_plans');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('available_plans', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['available_plans'] = $available_plans;
 
         return $this;
     }

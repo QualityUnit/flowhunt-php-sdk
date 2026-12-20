@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **post_type** | **string** | A post type slug from &#x60;cms_list_post_types&#x60;, e.g. post or page. |
 **title** | **string** | The title. |
-**body_markdown** | **string** | The body in markdown; images in it are uploaded to the CMS. |
+**body_markdown** | **string** | The body in markdown. Image uploads depend on the CMS. |
 **slug** | **string** |  | [optional]
 **excerpt** | **string** |  | [optional]
 **cover_image_url** | **string** |  | [optional]

@@ -60,7 +60,7 @@ class IntegrationDetailResponse implements ModelInterface, ArrayAccess, \JsonSer
         'slug' => 'string',
         'integration_id' => 'string',
         'integration_name' => 'string',
-        'created_at' => '\DateTime',
+        'created_at' => 'string',
         'metadata' => 'AnyOf'
     ];
 
@@ -75,7 +75,7 @@ class IntegrationDetailResponse implements ModelInterface, ArrayAccess, \JsonSer
         'slug' => null,
         'integration_id' => 'uuid',
         'integration_name' => null,
-        'created_at' => 'date-time',
+        'created_at' => null,
         'metadata' => null
     ];
 
@@ -410,7 +410,7 @@ class IntegrationDetailResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -420,7 +420,7 @@ class IntegrationDetailResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at The creation date of the integration.
+     * @param string $created_at The creation date of the integration.
      *
      * @return self
      */

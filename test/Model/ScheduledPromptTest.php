@@ -98,6 +98,15 @@ class ScheduledPromptTest extends TestCase
     }
 
     /**
+     * Test attribute "system_key"
+     */
+    public function testPropertySystemKey()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "name"
      */
     public function testPropertyName()

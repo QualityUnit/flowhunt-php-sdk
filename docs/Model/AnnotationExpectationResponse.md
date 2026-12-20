@@ -14,8 +14,8 @@ Name | Type | Description | Notes
 **dimensions** | **array<string,mixed>** |  | [optional]
 **baseline_days** | **int** |  |
 **detrend** | [**\FlowHunt\Model\DetrendReference**](DetrendReference.md) |  |
-**created_at** | **\DateTime** |  |
-**updated_at** | **\DateTime** |  |
+**created_at** | **string** |  |
+**updated_at** | **string** |  |
 **checkpoints** | [**\FlowHunt\Model\AnnotationCheckpointResponse[]**](AnnotationCheckpointResponse.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

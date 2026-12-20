@@ -11,9 +11,12 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**listAvailablePlatformResources()**](AmICitedPlatformConnectionsApi.md#listAvailablePlatformResources) | **GET** /v2/amicited/platform-connections/resources/{platform} | List Available Platform Resources |
 | [**listDomainPlatformConnections()**](AmICitedPlatformConnectionsApi.md#listDomainPlatformConnections) | **GET** /v2/amicited/platform-connections/domains/{domain_id} | List Domain Platform Connections |
 | [**listImportOptions()**](AmICitedPlatformConnectionsApi.md#listImportOptions) | **POST** /v2/amicited/platform-connections/domains/{domain_id}/{platform}/import-options | List Import Options |
+| [**listMetaCampaigns()**](AmICitedPlatformConnectionsApi.md#listMetaCampaigns) | **GET** /v2/amicited/platform-connections/domains/{domain_id}/meta/campaigns | List Meta Campaigns |
 | [**listPlatformSyncStatuses()**](AmICitedPlatformConnectionsApi.md#listPlatformSyncStatuses) | **GET** /v2/amicited/platform-connections/sync-status | List Platform Sync Statuses |
+| [**previewMetaCampaigns()**](AmICitedPlatformConnectionsApi.md#previewMetaCampaigns) | **POST** /v2/amicited/platform-connections/domains/{domain_id}/meta/campaigns/preview | Preview Meta Campaigns |
 | [**reimportHistory()**](AmICitedPlatformConnectionsApi.md#reimportHistory) | **POST** /v2/amicited/platform-connections/domains/{domain_id}/{platform}/reimport-history | Reimport History |
 | [**retryImport()**](AmICitedPlatformConnectionsApi.md#retryImport) | **POST** /v2/amicited/platform-connections/domains/{domain_id}/{platform}/retry-import | Retry Import |
+| [**setMetaCampaignScope()**](AmICitedPlatformConnectionsApi.md#setMetaCampaignScope) | **PUT** /v2/amicited/platform-connections/domains/{domain_id}/meta/campaign-scope | Set Meta Campaign Scope |
 | [**upsertDomainPlatformConnection()**](AmICitedPlatformConnectionsApi.md#upsertDomainPlatformConnection) | **PUT** /v2/amicited/platform-connections/domains/{domain_id}/{platform} | Upsert Domain Platform Connection |
 
 
@@ -501,6 +504,73 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `listMetaCampaigns()`
+
+```php
+listMetaCampaigns($domain_id, $workspace_id): \FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse
+```
+
+List Meta Campaigns
+
+List the mapped Meta accounts' campaigns and which domain imports each.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\AmICitedPlatformConnectionsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$domain_id = 'domain_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string | Workspace scope
+
+try {
+    $result = $apiInstance->listMetaCampaigns($domain_id, $workspace_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedPlatformConnectionsApi->listMetaCampaigns: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **domain_id** | **string**|  | |
+| **workspace_id** | **string**| Workspace scope | |
+
+### Return type
+
+[**\FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse**](../Model/AmICitedMetaCampaignAssignmentsResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `listPlatformSyncStatuses()`
 
 ```php
@@ -572,6 +642,75 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `previewMetaCampaigns()`
+
+```php
+previewMetaCampaigns($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request): \FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse
+```
+
+Preview Meta Campaigns
+
+Show how a proposed scope would assign the campaigns, without saving it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\AmICitedPlatformConnectionsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$domain_id = 'domain_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string | Workspace scope
+$am_i_cited_meta_campaign_scope_request = new \FlowHunt\Model\AmICitedMetaCampaignScopeRequest(); // \FlowHunt\Model\AmICitedMetaCampaignScopeRequest
+
+try {
+    $result = $apiInstance->previewMetaCampaigns($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedPlatformConnectionsApi->previewMetaCampaigns: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **domain_id** | **string**|  | |
+| **workspace_id** | **string**| Workspace scope | |
+| **am_i_cited_meta_campaign_scope_request** | [**\FlowHunt\Model\AmICitedMetaCampaignScopeRequest**](../Model/AmICitedMetaCampaignScopeRequest.md)|  | |
+
+### Return type
+
+[**\FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse**](../Model/AmICitedMetaCampaignAssignmentsResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -708,6 +847,75 @@ void (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `setMetaCampaignScope()`
+
+```php
+setMetaCampaignScope($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request): \FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse
+```
+
+Set Meta Campaign Scope
+
+Save the scope and re-import the domain's Meta history under it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\AmICitedPlatformConnectionsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$domain_id = 'domain_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string | Workspace scope
+$am_i_cited_meta_campaign_scope_request = new \FlowHunt\Model\AmICitedMetaCampaignScopeRequest(); // \FlowHunt\Model\AmICitedMetaCampaignScopeRequest
+
+try {
+    $result = $apiInstance->setMetaCampaignScope($domain_id, $workspace_id, $am_i_cited_meta_campaign_scope_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedPlatformConnectionsApi->setMetaCampaignScope: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **domain_id** | **string**|  | |
+| **workspace_id** | **string**| Workspace scope | |
+| **am_i_cited_meta_campaign_scope_request** | [**\FlowHunt\Model\AmICitedMetaCampaignScopeRequest**](../Model/AmICitedMetaCampaignScopeRequest.md)|  | |
+
+### Return type
+
+[**\FlowHunt\Model\AmICitedMetaCampaignAssignmentsResponse**](../Model/AmICitedMetaCampaignAssignmentsResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

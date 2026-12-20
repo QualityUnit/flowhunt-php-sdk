@@ -21,6 +21,6 @@ Name | Type | Description | Notes
 **sample_size** | **int** |  | [optional]
 **currency_code** | **string** |  | [optional]
 **superseded_by_evaluation_id** | **string** |  | [optional]
-**evaluated_at** | **\DateTime** |  |
+**evaluated_at** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

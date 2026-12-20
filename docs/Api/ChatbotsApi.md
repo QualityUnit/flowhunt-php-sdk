@@ -276,7 +276,7 @@ try {
 ## `getChatbot()`
 
 ```php
-getChatbot($chatbot_id, $workspace_id): \FlowHunt\Model\ChatbotResponse
+getChatbot($chatbot_id, $workspace_id): \FlowHunt\Model\ChatbotEmbedResponse
 ```
 
 Get Chatbot
@@ -316,7 +316,7 @@ try {
 
 ### Return type
 
-[**\FlowHunt\Model\ChatbotResponse**](../Model/ChatbotResponse.md)
+[**\FlowHunt\Model\ChatbotEmbedResponse**](../Model/ChatbotEmbedResponse.md)
 
 ### Authorization
 

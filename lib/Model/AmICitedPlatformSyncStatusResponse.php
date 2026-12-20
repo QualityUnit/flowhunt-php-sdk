@@ -65,8 +65,8 @@ class AmICitedPlatformSyncStatusResponse implements ModelInterface, ArrayAccess,
         'eligible_cutoff' => '\DateTime',
         'expected_delay_days' => 'int',
         'published_through' => '\DateTime',
-        'last_run_at' => '\DateTime',
-        'last_success_at' => '\DateTime',
+        'last_run_at' => 'string',
+        'last_success_at' => 'string',
         'rows_imported_last_run' => 'int',
         'covered_from' => '\DateTime',
         'covered_to' => '\DateTime',
@@ -74,7 +74,8 @@ class AmICitedPlatformSyncStatusResponse implements ModelInterface, ArrayAccess,
         'pending_to' => '\DateTime',
         'last_error' => 'string',
         'last_note' => 'string',
-        'updated_at' => '\DateTime'
+        'resumes_after_reconnect' => 'bool',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -92,8 +93,8 @@ class AmICitedPlatformSyncStatusResponse implements ModelInterface, ArrayAccess,
         'eligible_cutoff' => 'date',
         'expected_delay_days' => null,
         'published_through' => 'date',
-        'last_run_at' => 'date-time',
-        'last_success_at' => 'date-time',
+        'last_run_at' => null,
+        'last_success_at' => null,
         'rows_imported_last_run' => null,
         'covered_from' => 'date',
         'covered_to' => 'date',
@@ -101,7 +102,8 @@ class AmICitedPlatformSyncStatusResponse implements ModelInterface, ArrayAccess,
         'pending_to' => 'date',
         'last_error' => null,
         'last_note' => null,
-        'updated_at' => 'date-time'
+        'resumes_after_reconnect' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -126,6 +128,7 @@ class AmICitedPlatformSyncStatusResponse implements ModelInterface, ArrayAccess,
         'pending_to' => true,
         'last_error' => true,
         'last_note' => true,
+        'resumes_after_reconnect' => false,
         'updated_at' => false
     ];
 
@@ -231,6 +234,7 @@ class AmICitedPlatformSyncStatusResponse implements ModelInterface, ArrayAccess,
         'pending_to' => 'pending_to',
         'last_error' => 'last_error',
         'last_note' => 'last_note',
+        'resumes_after_reconnect' => 'resumes_after_reconnect',
         'updated_at' => 'updated_at'
     ];
 
@@ -256,6 +260,7 @@ class AmICitedPlatformSyncStatusResponse implements ModelInterface, ArrayAccess,
         'pending_to' => 'setPendingTo',
         'last_error' => 'setLastError',
         'last_note' => 'setLastNote',
+        'resumes_after_reconnect' => 'setResumesAfterReconnect',
         'updated_at' => 'setUpdatedAt'
     ];
 
@@ -281,6 +286,7 @@ class AmICitedPlatformSyncStatusResponse implements ModelInterface, ArrayAccess,
         'pending_to' => 'getPendingTo',
         'last_error' => 'getLastError',
         'last_note' => 'getLastNote',
+        'resumes_after_reconnect' => 'getResumesAfterReconnect',
         'updated_at' => 'getUpdatedAt'
     ];
 
@@ -357,6 +363,7 @@ class AmICitedPlatformSyncStatusResponse implements ModelInterface, ArrayAccess,
         $this->setIfExists('pending_to', $data ?? [], null);
         $this->setIfExists('last_error', $data ?? [], null);
         $this->setIfExists('last_note', $data ?? [], null);
+        $this->setIfExists('resumes_after_reconnect', $data ?? [], false);
         $this->setIfExists('updated_at', $data ?? [], null);
     }
 
@@ -633,7 +640,7 @@ class AmICitedPlatformSyncStatusResponse implements ModelInterface, ArrayAccess,
     /**
      * Gets last_run_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastRunAt()
     {
@@ -643,7 +650,7 @@ class AmICitedPlatformSyncStatusResponse implements ModelInterface, ArrayAccess,
     /**
      * Sets last_run_at
      *
-     * @param \DateTime|null $last_run_at last_run_at
+     * @param string|null $last_run_at last_run_at
      *
      * @return self
      */
@@ -667,7 +674,7 @@ class AmICitedPlatformSyncStatusResponse implements ModelInterface, ArrayAccess,
     /**
      * Gets last_success_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastSuccessAt()
     {
@@ -677,7 +684,7 @@ class AmICitedPlatformSyncStatusResponse implements ModelInterface, ArrayAccess,
     /**
      * Sets last_success_at
      *
-     * @param \DateTime|null $last_success_at last_success_at
+     * @param string|null $last_success_at last_success_at
      *
      * @return self
      */
@@ -930,9 +937,36 @@ class AmICitedPlatformSyncStatusResponse implements ModelInterface, ArrayAccess,
     }
 
     /**
+     * Gets resumes_after_reconnect
+     *
+     * @return bool|null
+     */
+    public function getResumesAfterReconnect()
+    {
+        return $this->container['resumes_after_reconnect'];
+    }
+
+    /**
+     * Sets resumes_after_reconnect
+     *
+     * @param bool|null $resumes_after_reconnect resumes_after_reconnect
+     *
+     * @return self
+     */
+    public function setResumesAfterReconnect($resumes_after_reconnect)
+    {
+        if (is_null($resumes_after_reconnect)) {
+            throw new \InvalidArgumentException('non-nullable resumes_after_reconnect cannot be null');
+        }
+        $this->container['resumes_after_reconnect'] = $resumes_after_reconnect;
+
+        return $this;
+    }
+
+    /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -942,7 +976,7 @@ class AmICitedPlatformSyncStatusResponse implements ModelInterface, ArrayAccess,
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

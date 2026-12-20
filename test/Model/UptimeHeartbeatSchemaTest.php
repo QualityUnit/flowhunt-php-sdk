@@ -116,6 +116,15 @@ class UptimeHeartbeatSchemaTest extends TestCase
     }
 
     /**
+     * Test attribute "badge_url"
+     */
+    public function testPropertyBadgeUrl()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "expected_interval_seconds"
      */
     public function testPropertyExpectedIntervalSeconds()

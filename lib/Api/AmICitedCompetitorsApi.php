@@ -2130,7 +2130,7 @@ class AmICitedCompetitorsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict to one AI provider. Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict to one tracking country (ISO alpha-2). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAmicitedCompetitorCandidates'] to see the possible values for this operation
      *
@@ -2154,7 +2154,7 @@ class AmICitedCompetitorsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict to one AI provider. Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict to one tracking country (ISO alpha-2). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAmicitedCompetitorCandidates'] to see the possible values for this operation
      *
@@ -2259,7 +2259,7 @@ class AmICitedCompetitorsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict to one AI provider. Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict to one tracking country (ISO alpha-2). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAmicitedCompetitorCandidates'] to see the possible values for this operation
      *
@@ -2286,7 +2286,7 @@ class AmICitedCompetitorsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict to one AI provider. Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict to one tracking country (ISO alpha-2). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAmicitedCompetitorCandidates'] to see the possible values for this operation
      *
@@ -2342,7 +2342,7 @@ class AmICitedCompetitorsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict to one AI provider. Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict to one tracking country (ISO alpha-2). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAmicitedCompetitorCandidates'] to see the possible values for this operation
      *
@@ -2366,8 +2366,8 @@ class AmICitedCompetitorsApi
             );
         }
 
-        if ($days !== null && $days > 180) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedCompetitorsApi.listAmicitedCompetitorCandidates, must be smaller than or equal to 180.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedCompetitorsApi.listAmicitedCompetitorCandidates, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedCompetitorsApi.listAmicitedCompetitorCandidates, must be bigger than or equal to 1.');
@@ -2375,7 +2375,10 @@ class AmICitedCompetitorsApi
         
 
 
-
+        if ($provider !== null && strlen($provider) > 2500) {
+            throw new \InvalidArgumentException('invalid length for "$provider" when calling AmICitedCompetitorsApi.listAmicitedCompetitorCandidates, must be smaller than or equal to 2500.');
+        }
+        
 
 
         $resourcePath = '/v2/amicited/competitors/candidates';

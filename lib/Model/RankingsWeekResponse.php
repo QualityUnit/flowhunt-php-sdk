@@ -61,7 +61,7 @@ class RankingsWeekResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'week_start' => '\DateTime',
         'label' => 'string',
         'data_to' => '\DateTime',
-        'published_at' => '\DateTime'
+        'published_at' => 'string'
     ];
 
     /**
@@ -75,7 +75,7 @@ class RankingsWeekResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'week_start' => 'date',
         'label' => null,
         'data_to' => 'date',
-        'published_at' => 'date-time'
+        'published_at' => null
     ];
 
     /**
@@ -407,7 +407,7 @@ class RankingsWeekResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets published_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getPublishedAt()
     {
@@ -417,7 +417,7 @@ class RankingsWeekResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets published_at
      *
-     * @param \DateTime $published_at published_at
+     * @param string $published_at published_at
      *
      * @return self
      */

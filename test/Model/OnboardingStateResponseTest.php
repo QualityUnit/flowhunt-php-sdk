@@ -132,4 +132,31 @@ class OnboardingStateResponseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "phone_number"
+     */
+    public function testPropertyPhoneNumber()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "acquisition_channel"
+     */
+    public function testPropertyAcquisitionChannel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "acquisition_channel_other"
+     */
+    public function testPropertyAcquisitionChannelOther()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

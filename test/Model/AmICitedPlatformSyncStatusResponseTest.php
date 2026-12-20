@@ -224,6 +224,15 @@ class AmICitedPlatformSyncStatusResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "resumes_after_reconnect"
+     */
+    public function testPropertyResumesAfterReconnect()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "updated_at"
      */
     public function testPropertyUpdatedAt()

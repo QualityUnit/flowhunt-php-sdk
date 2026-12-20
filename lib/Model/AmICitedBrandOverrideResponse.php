@@ -65,7 +65,7 @@ class AmICitedBrandOverrideResponse implements ModelInterface, ArrayAccess, \Jso
         'action' => 'string',
         'target_name' => 'string',
         'target_normalized' => 'string',
-        'created_at' => '\DateTime'
+        'created_at' => 'string'
     ];
 
     /**
@@ -83,7 +83,7 @@ class AmICitedBrandOverrideResponse implements ModelInterface, ArrayAccess, \Jso
         'action' => null,
         'target_name' => null,
         'target_normalized' => null,
-        'created_at' => 'date-time'
+        'created_at' => null
     ];
 
     /**
@@ -597,7 +597,7 @@ class AmICitedBrandOverrideResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -607,7 +607,7 @@ class AmICitedBrandOverrideResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */

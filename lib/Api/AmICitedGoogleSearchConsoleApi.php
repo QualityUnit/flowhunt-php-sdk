@@ -77,6 +77,9 @@ class AmICitedGoogleSearchConsoleApi
         'deleteGscSitemap' => [
             'application/json',
         ],
+        'getGscAdvancedReport' => [
+            'application/json',
+        ],
         'getGscCountries' => [
             'application/json',
         ],
@@ -87,6 +90,9 @@ class AmICitedGoogleSearchConsoleApi
             'application/json',
         ],
         'getGscDirectories' => [
+            'application/json',
+        ],
+        'getGscHourlyInsight' => [
             'application/json',
         ],
         'getGscIndexCoverage' => [
@@ -461,6 +467,418 @@ class AmICitedGoogleSearchConsoleApi
     }
 
     /**
+     * Operation getGscAdvancedReport
+     *
+     * Get Gsc Advanced Report
+     *
+     * @param  string $domain_id domain_id (required)
+     * @param  \DateTime $start_date start_date (required)
+     * @param  \DateTime $end_date end_date (required)
+     * @param  string $mode mode (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  string[]|null $countries countries (optional)
+     * @param  string[]|null $devices devices (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscAdvancedReport'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\GSCAdvancedReportResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function getGscAdvancedReport($domain_id, $start_date, $end_date, $mode, $workspace_id, $countries = null, $devices = null, string $contentType = self::contentTypes['getGscAdvancedReport'][0])
+    {
+        list($response) = $this->getGscAdvancedReportWithHttpInfo($domain_id, $start_date, $end_date, $mode, $workspace_id, $countries, $devices, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getGscAdvancedReportWithHttpInfo
+     *
+     * Get Gsc Advanced Report
+     *
+     * @param  string $domain_id (required)
+     * @param  \DateTime $start_date (required)
+     * @param  \DateTime $end_date (required)
+     * @param  string $mode (required)
+     * @param  string $workspace_id (required)
+     * @param  string[]|null $countries (optional)
+     * @param  string[]|null $devices (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscAdvancedReport'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\GSCAdvancedReportResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getGscAdvancedReportWithHttpInfo($domain_id, $start_date, $end_date, $mode, $workspace_id, $countries = null, $devices = null, string $contentType = self::contentTypes['getGscAdvancedReport'][0])
+    {
+        $request = $this->getGscAdvancedReportRequest($domain_id, $start_date, $end_date, $mode, $workspace_id, $countries, $devices, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\GSCAdvancedReportResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\GSCAdvancedReportResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\GSCAdvancedReportResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getGscAdvancedReportAsync
+     *
+     * Get Gsc Advanced Report
+     *
+     * @param  string $domain_id (required)
+     * @param  \DateTime $start_date (required)
+     * @param  \DateTime $end_date (required)
+     * @param  string $mode (required)
+     * @param  string $workspace_id (required)
+     * @param  string[]|null $countries (optional)
+     * @param  string[]|null $devices (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscAdvancedReport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getGscAdvancedReportAsync($domain_id, $start_date, $end_date, $mode, $workspace_id, $countries = null, $devices = null, string $contentType = self::contentTypes['getGscAdvancedReport'][0])
+    {
+        return $this->getGscAdvancedReportAsyncWithHttpInfo($domain_id, $start_date, $end_date, $mode, $workspace_id, $countries, $devices, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getGscAdvancedReportAsyncWithHttpInfo
+     *
+     * Get Gsc Advanced Report
+     *
+     * @param  string $domain_id (required)
+     * @param  \DateTime $start_date (required)
+     * @param  \DateTime $end_date (required)
+     * @param  string $mode (required)
+     * @param  string $workspace_id (required)
+     * @param  string[]|null $countries (optional)
+     * @param  string[]|null $devices (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscAdvancedReport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getGscAdvancedReportAsyncWithHttpInfo($domain_id, $start_date, $end_date, $mode, $workspace_id, $countries = null, $devices = null, string $contentType = self::contentTypes['getGscAdvancedReport'][0])
+    {
+        $returnType = '\FlowHunt\Model\GSCAdvancedReportResponse';
+        $request = $this->getGscAdvancedReportRequest($domain_id, $start_date, $end_date, $mode, $workspace_id, $countries, $devices, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getGscAdvancedReport'
+     *
+     * @param  string $domain_id (required)
+     * @param  \DateTime $start_date (required)
+     * @param  \DateTime $end_date (required)
+     * @param  string $mode (required)
+     * @param  string $workspace_id (required)
+     * @param  string[]|null $countries (optional)
+     * @param  string[]|null $devices (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscAdvancedReport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getGscAdvancedReportRequest($domain_id, $start_date, $end_date, $mode, $workspace_id, $countries = null, $devices = null, string $contentType = self::contentTypes['getGscAdvancedReport'][0])
+    {
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling getGscAdvancedReport'
+            );
+        }
+
+        // verify the required parameter 'start_date' is set
+        if ($start_date === null || (is_array($start_date) && count($start_date) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $start_date when calling getGscAdvancedReport'
+            );
+        }
+
+        // verify the required parameter 'end_date' is set
+        if ($end_date === null || (is_array($end_date) && count($end_date) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $end_date when calling getGscAdvancedReport'
+            );
+        }
+
+        // verify the required parameter 'mode' is set
+        if ($mode === null || (is_array($mode) && count($mode) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $mode when calling getGscAdvancedReport'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling getGscAdvancedReport'
+            );
+        }
+
+        if ($countries !== null && count($countries) > 249) {
+            throw new \InvalidArgumentException('invalid value for "$countries" when calling AmICitedGoogleSearchConsoleApi.getGscAdvancedReport, number of items must be less than or equal to 249.');
+        }
+        
+        if ($devices !== null && count($devices) > 3) {
+            throw new \InvalidArgumentException('invalid value for "$devices" when calling AmICitedGoogleSearchConsoleApi.getGscAdvancedReport, number of items must be less than or equal to 3.');
+        }
+        
+
+        $resourcePath = '/v2/amicited/google-search-platform/advanced';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_id,
+            'domain_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $start_date,
+            'start_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $end_date,
+            'end_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $countries,
+            'countries', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $devices,
+            'devices', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $mode,
+            'mode', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation getGscCountries
      *
      * Get Gsc Countries
@@ -483,7 +901,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min position_min (optional)
      * @param  float|null $position_max position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscCountries'] to see the possible values for this operation
@@ -521,7 +939,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscCountries'] to see the possible values for this operation
@@ -640,7 +1058,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscCountries'] to see the possible values for this operation
@@ -681,7 +1099,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscCountries'] to see the possible values for this operation
@@ -751,7 +1169,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscCountries'] to see the possible values for this operation
@@ -1020,7 +1438,7 @@ class AmICitedGoogleSearchConsoleApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -1487,7 +1905,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min position_min (optional)
      * @param  float|null $position_max position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscDevices'] to see the possible values for this operation
@@ -1525,7 +1943,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscDevices'] to see the possible values for this operation
@@ -1644,7 +2062,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscDevices'] to see the possible values for this operation
@@ -1685,7 +2103,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscDevices'] to see the possible values for this operation
@@ -1755,7 +2173,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscDevices'] to see the possible values for this operation
@@ -2024,7 +2442,7 @@ class AmICitedGoogleSearchConsoleApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -2136,7 +2554,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min position_min (optional)
      * @param  float|null $position_max position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscDirectories'] to see the possible values for this operation
@@ -2174,7 +2592,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscDirectories'] to see the possible values for this operation
@@ -2293,7 +2711,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscDirectories'] to see the possible values for this operation
@@ -2334,7 +2752,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscDirectories'] to see the possible values for this operation
@@ -2404,7 +2822,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscDirectories'] to see the possible values for this operation
@@ -2673,7 +3091,7 @@ class AmICitedGoogleSearchConsoleApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -2695,6 +3113,472 @@ class AmICitedGoogleSearchConsoleApi
             'form', // style
             true, // explode
             false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getGscHourlyInsight
+     *
+     * Get Gsc Hourly Insight
+     *
+     * @param  string $domain_id domain_id (required)
+     * @param  \DateTime $start_date start_date (required)
+     * @param  \DateTime $end_date end_date (required)
+     * @param  \FlowHunt\Model\GscHourlyInsight $report report (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  string[]|null $countries countries (optional)
+     * @param  string[]|null $devices devices (optional)
+     * @param  string|null $timezone timezone (optional, default to 'UTC')
+     * @param  string|null $model model (optional, default to 'last_touch')
+     * @param  int|null $window_hours window_hours (optional, default to 24)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscHourlyInsight'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\ResponseGetGscHourlyInsight|\FlowHunt\Model\HTTPValidationError
+     */
+    public function getGscHourlyInsight($domain_id, $start_date, $end_date, $report, $workspace_id, $countries = null, $devices = null, $timezone = 'UTC', $model = 'last_touch', $window_hours = 24, string $contentType = self::contentTypes['getGscHourlyInsight'][0])
+    {
+        list($response) = $this->getGscHourlyInsightWithHttpInfo($domain_id, $start_date, $end_date, $report, $workspace_id, $countries, $devices, $timezone, $model, $window_hours, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getGscHourlyInsightWithHttpInfo
+     *
+     * Get Gsc Hourly Insight
+     *
+     * @param  string $domain_id (required)
+     * @param  \DateTime $start_date (required)
+     * @param  \DateTime $end_date (required)
+     * @param  \FlowHunt\Model\GscHourlyInsight $report (required)
+     * @param  string $workspace_id (required)
+     * @param  string[]|null $countries (optional)
+     * @param  string[]|null $devices (optional)
+     * @param  string|null $timezone (optional, default to 'UTC')
+     * @param  string|null $model (optional, default to 'last_touch')
+     * @param  int|null $window_hours (optional, default to 24)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscHourlyInsight'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\ResponseGetGscHourlyInsight|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getGscHourlyInsightWithHttpInfo($domain_id, $start_date, $end_date, $report, $workspace_id, $countries = null, $devices = null, $timezone = 'UTC', $model = 'last_touch', $window_hours = 24, string $contentType = self::contentTypes['getGscHourlyInsight'][0])
+    {
+        $request = $this->getGscHourlyInsightRequest($domain_id, $start_date, $end_date, $report, $workspace_id, $countries, $devices, $timezone, $model, $window_hours, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\ResponseGetGscHourlyInsight',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\ResponseGetGscHourlyInsight',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\ResponseGetGscHourlyInsight',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getGscHourlyInsightAsync
+     *
+     * Get Gsc Hourly Insight
+     *
+     * @param  string $domain_id (required)
+     * @param  \DateTime $start_date (required)
+     * @param  \DateTime $end_date (required)
+     * @param  \FlowHunt\Model\GscHourlyInsight $report (required)
+     * @param  string $workspace_id (required)
+     * @param  string[]|null $countries (optional)
+     * @param  string[]|null $devices (optional)
+     * @param  string|null $timezone (optional, default to 'UTC')
+     * @param  string|null $model (optional, default to 'last_touch')
+     * @param  int|null $window_hours (optional, default to 24)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscHourlyInsight'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getGscHourlyInsightAsync($domain_id, $start_date, $end_date, $report, $workspace_id, $countries = null, $devices = null, $timezone = 'UTC', $model = 'last_touch', $window_hours = 24, string $contentType = self::contentTypes['getGscHourlyInsight'][0])
+    {
+        return $this->getGscHourlyInsightAsyncWithHttpInfo($domain_id, $start_date, $end_date, $report, $workspace_id, $countries, $devices, $timezone, $model, $window_hours, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getGscHourlyInsightAsyncWithHttpInfo
+     *
+     * Get Gsc Hourly Insight
+     *
+     * @param  string $domain_id (required)
+     * @param  \DateTime $start_date (required)
+     * @param  \DateTime $end_date (required)
+     * @param  \FlowHunt\Model\GscHourlyInsight $report (required)
+     * @param  string $workspace_id (required)
+     * @param  string[]|null $countries (optional)
+     * @param  string[]|null $devices (optional)
+     * @param  string|null $timezone (optional, default to 'UTC')
+     * @param  string|null $model (optional, default to 'last_touch')
+     * @param  int|null $window_hours (optional, default to 24)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscHourlyInsight'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getGscHourlyInsightAsyncWithHttpInfo($domain_id, $start_date, $end_date, $report, $workspace_id, $countries = null, $devices = null, $timezone = 'UTC', $model = 'last_touch', $window_hours = 24, string $contentType = self::contentTypes['getGscHourlyInsight'][0])
+    {
+        $returnType = '\FlowHunt\Model\ResponseGetGscHourlyInsight';
+        $request = $this->getGscHourlyInsightRequest($domain_id, $start_date, $end_date, $report, $workspace_id, $countries, $devices, $timezone, $model, $window_hours, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getGscHourlyInsight'
+     *
+     * @param  string $domain_id (required)
+     * @param  \DateTime $start_date (required)
+     * @param  \DateTime $end_date (required)
+     * @param  \FlowHunt\Model\GscHourlyInsight $report (required)
+     * @param  string $workspace_id (required)
+     * @param  string[]|null $countries (optional)
+     * @param  string[]|null $devices (optional)
+     * @param  string|null $timezone (optional, default to 'UTC')
+     * @param  string|null $model (optional, default to 'last_touch')
+     * @param  int|null $window_hours (optional, default to 24)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscHourlyInsight'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getGscHourlyInsightRequest($domain_id, $start_date, $end_date, $report, $workspace_id, $countries = null, $devices = null, $timezone = 'UTC', $model = 'last_touch', $window_hours = 24, string $contentType = self::contentTypes['getGscHourlyInsight'][0])
+    {
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling getGscHourlyInsight'
+            );
+        }
+
+        // verify the required parameter 'start_date' is set
+        if ($start_date === null || (is_array($start_date) && count($start_date) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $start_date when calling getGscHourlyInsight'
+            );
+        }
+
+        // verify the required parameter 'end_date' is set
+        if ($end_date === null || (is_array($end_date) && count($end_date) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $end_date when calling getGscHourlyInsight'
+            );
+        }
+
+        // verify the required parameter 'report' is set
+        if ($report === null || (is_array($report) && count($report) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $report when calling getGscHourlyInsight'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling getGscHourlyInsight'
+            );
+        }
+
+        if ($countries !== null && count($countries) > 249) {
+            throw new \InvalidArgumentException('invalid value for "$countries" when calling AmICitedGoogleSearchConsoleApi.getGscHourlyInsight, number of items must be less than or equal to 249.');
+        }
+        
+        if ($devices !== null && count($devices) > 3) {
+            throw new \InvalidArgumentException('invalid value for "$devices" when calling AmICitedGoogleSearchConsoleApi.getGscHourlyInsight, number of items must be less than or equal to 3.');
+        }
+        
+        if ($timezone !== null && strlen($timezone) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$timezone" when calling AmICitedGoogleSearchConsoleApi.getGscHourlyInsight, must be smaller than or equal to 64.');
+        }
+        
+
+        if ($window_hours !== null && $window_hours > 72) {
+            throw new \InvalidArgumentException('invalid value for "$window_hours" when calling AmICitedGoogleSearchConsoleApi.getGscHourlyInsight, must be smaller than or equal to 72.');
+        }
+        if ($window_hours !== null && $window_hours < 1) {
+            throw new \InvalidArgumentException('invalid value for "$window_hours" when calling AmICitedGoogleSearchConsoleApi.getGscHourlyInsight, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/v2/amicited/google-search-platform/hourly-insights';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_id,
+            'domain_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $start_date,
+            'start_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $end_date,
+            'end_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $countries,
+            'countries', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $devices,
+            'devices', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $report,
+            'report', // param base name
+            'GscHourlyInsight', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $timezone,
+            'timezone', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $model,
+            'model', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $window_hours,
+            'window_hours', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
         ) ?? []);
 
 
@@ -2785,7 +3669,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min position_min (optional)
      * @param  float|null $position_max position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscIndexCoverage'] to see the possible values for this operation
@@ -2823,7 +3707,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscIndexCoverage'] to see the possible values for this operation
@@ -2942,7 +3826,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscIndexCoverage'] to see the possible values for this operation
@@ -2983,7 +3867,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscIndexCoverage'] to see the possible values for this operation
@@ -3053,7 +3937,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscIndexCoverage'] to see the possible values for this operation
@@ -3322,7 +4206,7 @@ class AmICitedGoogleSearchConsoleApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -3434,7 +4318,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min position_min (optional)
      * @param  float|null $position_max position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscOverview'] to see the possible values for this operation
@@ -3472,7 +4356,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscOverview'] to see the possible values for this operation
@@ -3591,7 +4475,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscOverview'] to see the possible values for this operation
@@ -3632,7 +4516,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscOverview'] to see the possible values for this operation
@@ -3702,7 +4586,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscOverview'] to see the possible values for this operation
@@ -3971,7 +4855,7 @@ class AmICitedGoogleSearchConsoleApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -4083,7 +4967,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min position_min (optional)
      * @param  float|null $position_max position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscPages'] to see the possible values for this operation
@@ -4121,7 +5005,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscPages'] to see the possible values for this operation
@@ -4240,7 +5124,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscPages'] to see the possible values for this operation
@@ -4281,7 +5165,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscPages'] to see the possible values for this operation
@@ -4351,7 +5235,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscPages'] to see the possible values for this operation
@@ -4620,7 +5504,7 @@ class AmICitedGoogleSearchConsoleApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -4732,7 +5616,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min position_min (optional)
      * @param  float|null $position_max position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscQueries'] to see the possible values for this operation
@@ -4770,7 +5654,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscQueries'] to see the possible values for this operation
@@ -4889,7 +5773,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscQueries'] to see the possible values for this operation
@@ -4930,7 +5814,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscQueries'] to see the possible values for this operation
@@ -5000,7 +5884,7 @@ class AmICitedGoogleSearchConsoleApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGscQueries'] to see the possible values for this operation
@@ -5269,7 +6153,7 @@ class AmICitedGoogleSearchConsoleApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required

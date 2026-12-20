@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **version** | **int** |  |
 **status** | **string** |  |
 **dataset_fingerprint** | **string** |  |
-**trained_at** | **\DateTime** |  |
+**trained_at** | **string** |  |
 **result** | [**\FlowHunt\Model\MmmModelResult**](MmmModelResult.md) |  |
 **diagnostics** | [**\FlowHunt\Model\MmmDiagnostics**](MmmDiagnostics.md) |  |
 **comparable_to_previous** | **bool** |  |

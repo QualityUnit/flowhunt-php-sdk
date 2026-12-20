@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **brand** | **string** |  | [optional]
 **homepage_url** | **string** |  |
 **setup_status** | **string** |  |
-**credit_blocked_at** | **\DateTime** |  | [optional]
+**credit_blocked_at** | **string** |  | [optional]
 **organic** | [**\FlowHunt\Model\OrganicOverviewResponse**](OrganicOverviewResponse.md) |  |
 **audit** | [**\FlowHunt\Model\AuditOverviewResponse**](AuditOverviewResponse.md) |  |
 **uptime** | [**\FlowHunt\Model\UptimeOverviewResponse**](UptimeOverviewResponse.md) |  |

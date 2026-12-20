@@ -65,8 +65,8 @@ class StatusPageSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'monitor_ids' => 'string[]',
         'is_published' => 'bool',
         'show_history_days' => 'int',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -84,8 +84,8 @@ class StatusPageSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'monitor_ids' => 'uuid',
         'is_published' => null,
         'show_history_days' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -566,7 +566,7 @@ class StatusPageSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -576,7 +576,7 @@ class StatusPageSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -593,7 +593,7 @@ class StatusPageSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -603,7 +603,7 @@ class StatusPageSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

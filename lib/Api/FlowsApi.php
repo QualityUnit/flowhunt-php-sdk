@@ -80,13 +80,7 @@ class FlowsApi
         'bulkUpdateFlows' => [
             'application/json',
         ],
-        'cancelFlowSession' => [
-            'application/json',
-        ],
         'cancelFlowSessionV3' => [
-            'application/json',
-        ],
-        'createChatbotSession' => [
             'application/json',
         ],
         'createChatbotSessionV3' => [
@@ -101,19 +95,10 @@ class FlowsApi
         'createFlowCron' => [
             'application/json',
         ],
-        'createFlowSession' => [
-            'application/json',
-        ],
         'createFlowSessionV3' => [
             'application/json',
         ],
-        'createMessageFeedback' => [
-            'application/json',
-        ],
         'createMessageFeedbackV3' => [
-            'application/json',
-        ],
-        'deleteAttachment' => [
             'application/json',
         ],
         'deleteAttachmentV3' => [
@@ -134,9 +119,6 @@ class FlowsApi
         'executeFlowCron' => [
             'application/json',
         ],
-        'fireChatHook' => [
-            'application/json',
-        ],
         'fireChatHookV3' => [
             'application/json',
         ],
@@ -146,19 +128,13 @@ class FlowsApi
         'get' => [
             'application/json',
         ],
-        'getAllComponents' => [
-            'application/json',
-        ],
-        'getArtefactContent' => [
-            'application/json',
-        ],
         'getArtefactContentV3' => [
             'application/json',
         ],
-        'getAttachments' => [
+        'getAttachmentsV3' => [
             'application/json',
         ],
-        'getAttachmentsV3' => [
+        'getFlowVersionPromptChanges' => [
             'application/json',
         ],
         'getFlowVersions' => [
@@ -173,16 +149,10 @@ class FlowsApi
         'getTriggerTypes' => [
             'application/json',
         ],
-        'goBack' => [
-            'application/json',
-        ],
         'goBackV3' => [
             'application/json',
         ],
         'invokeFlow' => [
-            'application/json',
-        ],
-        'invokeFlowResponse' => [
             'application/json',
         ],
         'invokeFlowResponseV3' => [
@@ -191,10 +161,10 @@ class FlowsApi
         'invokeFlowSingleton' => [
             'application/json',
         ],
-        'invokeSearchV3' => [
+        'invokeFlowSync' => [
             'application/json',
         ],
-        'pollFlowResponse' => [
+        'invokeSearchV3' => [
             'application/json',
         ],
         'pollFlowResponseV3' => [
@@ -204,9 +174,6 @@ class FlowsApi
             'application/json',
         ],
         'restoreFlowVersion' => [
-            'application/json',
-        ],
-        'resumeHook' => [
             'application/json',
         ],
         'resumeHookV3' => [
@@ -233,14 +200,8 @@ class FlowsApi
         'updateFlowCron' => [
             'application/json',
         ],
-        'updateSessionVariables' => [
-            'application/json',
-        ],
         'updateSessionVariablesV3' => [
             'application/json',
-        ],
-        'uploadAttachments' => [
-            'multipart/form-data',
         ],
         'uploadAttachmentsV3' => [
             'multipart/form-data',
@@ -916,293 +877,6 @@ class FlowsApi
     }
 
     /**
-     * Operation cancelFlowSession
-     *
-     * Cancel Flow Session
-     *
-     * @param  string $session_id session_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['cancelFlowSession'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError
-     * @deprecated
-     */
-    public function cancelFlowSession($session_id, string $contentType = self::contentTypes['cancelFlowSession'][0])
-    {
-        list($response) = $this->cancelFlowSessionWithHttpInfo($session_id, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation cancelFlowSessionWithHttpInfo
-     *
-     * Cancel Flow Session
-     *
-     * @param  string $session_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['cancelFlowSession'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     * @deprecated
-     */
-    public function cancelFlowSessionWithHttpInfo($session_id, string $contentType = self::contentTypes['cancelFlowSession'][0])
-    {
-        $request = $this->cancelFlowSessionRequest($session_id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\Completed',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\Completed',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\Completed',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation cancelFlowSessionAsync
-     *
-     * Cancel Flow Session
-     *
-     * @param  string $session_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['cancelFlowSession'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function cancelFlowSessionAsync($session_id, string $contentType = self::contentTypes['cancelFlowSession'][0])
-    {
-        return $this->cancelFlowSessionAsyncWithHttpInfo($session_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation cancelFlowSessionAsyncWithHttpInfo
-     *
-     * Cancel Flow Session
-     *
-     * @param  string $session_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['cancelFlowSession'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function cancelFlowSessionAsyncWithHttpInfo($session_id, string $contentType = self::contentTypes['cancelFlowSession'][0])
-    {
-        $returnType = '\FlowHunt\Model\Completed';
-        $request = $this->cancelFlowSessionRequest($session_id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'cancelFlowSession'
-     *
-     * @param  string $session_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['cancelFlowSession'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     * @deprecated
-     */
-    public function cancelFlowSessionRequest($session_id, string $contentType = self::contentTypes['cancelFlowSession'][0])
-    {
-
-        // verify the required parameter 'session_id' is set
-        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $session_id when calling cancelFlowSession'
-            );
-        }
-
-
-        $resourcePath = '/v2/flows/sessions/{session_id}/cancel';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($session_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'session_id' . '}',
-                ObjectSerializer::toPathValue($session_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
      * Operation cancelFlowSessionV3
      *
      * Cancel Flow Session V3
@@ -1435,313 +1109,6 @@ class FlowsApi
 
         // for model (json/xml)
         if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation createChatbotSession
-     *
-     * Create Chatbot Session
-     *
-     * @param  string $workspace_id workspace_id (required)
-     * @param  \FlowHunt\Model\FlowSessionCreateRequest $flow_session_create_request flow_session_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createChatbotSession'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\FlowSessionResponse|\FlowHunt\Model\HTTPValidationError
-     * @deprecated
-     */
-    public function createChatbotSession($workspace_id, $flow_session_create_request, string $contentType = self::contentTypes['createChatbotSession'][0])
-    {
-        list($response) = $this->createChatbotSessionWithHttpInfo($workspace_id, $flow_session_create_request, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation createChatbotSessionWithHttpInfo
-     *
-     * Create Chatbot Session
-     *
-     * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\FlowSessionCreateRequest $flow_session_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createChatbotSession'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\FlowSessionResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     * @deprecated
-     */
-    public function createChatbotSessionWithHttpInfo($workspace_id, $flow_session_create_request, string $contentType = self::contentTypes['createChatbotSession'][0])
-    {
-        $request = $this->createChatbotSessionRequest($workspace_id, $flow_session_create_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 201:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\FlowSessionResponse',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\FlowSessionResponse',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 201:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\FlowSessionResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation createChatbotSessionAsync
-     *
-     * Create Chatbot Session
-     *
-     * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\FlowSessionCreateRequest $flow_session_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createChatbotSession'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function createChatbotSessionAsync($workspace_id, $flow_session_create_request, string $contentType = self::contentTypes['createChatbotSession'][0])
-    {
-        return $this->createChatbotSessionAsyncWithHttpInfo($workspace_id, $flow_session_create_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation createChatbotSessionAsyncWithHttpInfo
-     *
-     * Create Chatbot Session
-     *
-     * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\FlowSessionCreateRequest $flow_session_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createChatbotSession'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function createChatbotSessionAsyncWithHttpInfo($workspace_id, $flow_session_create_request, string $contentType = self::contentTypes['createChatbotSession'][0])
-    {
-        $returnType = '\FlowHunt\Model\FlowSessionResponse';
-        $request = $this->createChatbotSessionRequest($workspace_id, $flow_session_create_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'createChatbotSession'
-     *
-     * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\FlowSessionCreateRequest $flow_session_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createChatbotSession'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     * @deprecated
-     */
-    public function createChatbotSessionRequest($workspace_id, $flow_session_create_request, string $contentType = self::contentTypes['createChatbotSession'][0])
-    {
-
-        // verify the required parameter 'workspace_id' is set
-        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling createChatbotSession'
-            );
-        }
-
-        // verify the required parameter 'flow_session_create_request' is set
-        if ($flow_session_create_request === null || (is_array($flow_session_create_request) && count($flow_session_create_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $flow_session_create_request when calling createChatbotSession'
-            );
-        }
-
-
-        $resourcePath = '/v2/flows/sessions/create';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $workspace_id,
-            'workspace_id', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            true // required
-        ) ?? []);
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($flow_session_create_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_session_create_request));
-            } else {
-                $httpBody = $flow_session_create_request;
-            }
-        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3023,322 +2390,6 @@ class FlowsApi
     }
 
     /**
-     * Operation createFlowSession
-     *
-     * Create Flow Session
-     *
-     * @param  string $workspace_id workspace_id (required)
-     * @param  \FlowHunt\Model\FlowSessionCreateFromFlowRequest $flow_session_create_from_flow_request flow_session_create_from_flow_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createFlowSession'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\FlowSessionResponse|\FlowHunt\Model\HTTPValidationError
-     * @deprecated
-     */
-    public function createFlowSession($workspace_id, $flow_session_create_from_flow_request, string $contentType = self::contentTypes['createFlowSession'][0])
-    {
-        list($response) = $this->createFlowSessionWithHttpInfo($workspace_id, $flow_session_create_from_flow_request, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation createFlowSessionWithHttpInfo
-     *
-     * Create Flow Session
-     *
-     * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\FlowSessionCreateFromFlowRequest $flow_session_create_from_flow_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createFlowSession'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\FlowSessionResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     * @deprecated
-     */
-    public function createFlowSessionWithHttpInfo($workspace_id, $flow_session_create_from_flow_request, string $contentType = self::contentTypes['createFlowSession'][0])
-    {
-        $request = $this->createFlowSessionRequest($workspace_id, $flow_session_create_from_flow_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 201:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\FlowSessionResponse',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\FlowSessionResponse',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 201:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\FlowSessionResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation createFlowSessionAsync
-     *
-     * Create Flow Session
-     *
-     * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\FlowSessionCreateFromFlowRequest $flow_session_create_from_flow_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createFlowSession'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function createFlowSessionAsync($workspace_id, $flow_session_create_from_flow_request, string $contentType = self::contentTypes['createFlowSession'][0])
-    {
-        return $this->createFlowSessionAsyncWithHttpInfo($workspace_id, $flow_session_create_from_flow_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation createFlowSessionAsyncWithHttpInfo
-     *
-     * Create Flow Session
-     *
-     * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\FlowSessionCreateFromFlowRequest $flow_session_create_from_flow_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createFlowSession'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function createFlowSessionAsyncWithHttpInfo($workspace_id, $flow_session_create_from_flow_request, string $contentType = self::contentTypes['createFlowSession'][0])
-    {
-        $returnType = '\FlowHunt\Model\FlowSessionResponse';
-        $request = $this->createFlowSessionRequest($workspace_id, $flow_session_create_from_flow_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'createFlowSession'
-     *
-     * @param  string $workspace_id (required)
-     * @param  \FlowHunt\Model\FlowSessionCreateFromFlowRequest $flow_session_create_from_flow_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createFlowSession'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     * @deprecated
-     */
-    public function createFlowSessionRequest($workspace_id, $flow_session_create_from_flow_request, string $contentType = self::contentTypes['createFlowSession'][0])
-    {
-
-        // verify the required parameter 'workspace_id' is set
-        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling createFlowSession'
-            );
-        }
-
-        // verify the required parameter 'flow_session_create_from_flow_request' is set
-        if ($flow_session_create_from_flow_request === null || (is_array($flow_session_create_from_flow_request) && count($flow_session_create_from_flow_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $flow_session_create_from_flow_request when calling createFlowSession'
-            );
-        }
-
-
-        $resourcePath = '/v2/flows/sessions/from_flow/create';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $workspace_id,
-            'workspace_id', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            true // required
-        ) ?? []);
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($flow_session_create_from_flow_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_session_create_from_flow_request));
-            } else {
-                $httpBody = $flow_session_create_from_flow_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires API key authentication
-        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
-        if ($apiKey !== null) {
-            $headers['Api-Key'] = $apiKey;
-        }
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
      * Operation createFlowSessionV3
      *
      * Create Flow Session V3
@@ -3627,312 +2678,6 @@ class FlowsApi
         if (!empty($this->config->getAccessToken())) {
             $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
         }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation createMessageFeedback
-     *
-     * Create Message Feedback
-     *
-     * @param  string $session_id session_id (required)
-     * @param  \FlowHunt\Model\FlowMessageFeedbackRequest $flow_message_feedback_request flow_message_feedback_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createMessageFeedback'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\FlowMessageFeedbackResponse|\FlowHunt\Model\HTTPValidationError
-     * @deprecated
-     */
-    public function createMessageFeedback($session_id, $flow_message_feedback_request, string $contentType = self::contentTypes['createMessageFeedback'][0])
-    {
-        list($response) = $this->createMessageFeedbackWithHttpInfo($session_id, $flow_message_feedback_request, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation createMessageFeedbackWithHttpInfo
-     *
-     * Create Message Feedback
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowMessageFeedbackRequest $flow_message_feedback_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createMessageFeedback'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\FlowMessageFeedbackResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     * @deprecated
-     */
-    public function createMessageFeedbackWithHttpInfo($session_id, $flow_message_feedback_request, string $contentType = self::contentTypes['createMessageFeedback'][0])
-    {
-        $request = $this->createMessageFeedbackRequest($session_id, $flow_message_feedback_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\FlowMessageFeedbackResponse',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\FlowMessageFeedbackResponse',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\FlowMessageFeedbackResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation createMessageFeedbackAsync
-     *
-     * Create Message Feedback
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowMessageFeedbackRequest $flow_message_feedback_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createMessageFeedback'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function createMessageFeedbackAsync($session_id, $flow_message_feedback_request, string $contentType = self::contentTypes['createMessageFeedback'][0])
-    {
-        return $this->createMessageFeedbackAsyncWithHttpInfo($session_id, $flow_message_feedback_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation createMessageFeedbackAsyncWithHttpInfo
-     *
-     * Create Message Feedback
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowMessageFeedbackRequest $flow_message_feedback_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createMessageFeedback'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function createMessageFeedbackAsyncWithHttpInfo($session_id, $flow_message_feedback_request, string $contentType = self::contentTypes['createMessageFeedback'][0])
-    {
-        $returnType = '\FlowHunt\Model\FlowMessageFeedbackResponse';
-        $request = $this->createMessageFeedbackRequest($session_id, $flow_message_feedback_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'createMessageFeedback'
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowMessageFeedbackRequest $flow_message_feedback_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createMessageFeedback'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     * @deprecated
-     */
-    public function createMessageFeedbackRequest($session_id, $flow_message_feedback_request, string $contentType = self::contentTypes['createMessageFeedback'][0])
-    {
-
-        // verify the required parameter 'session_id' is set
-        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $session_id when calling createMessageFeedback'
-            );
-        }
-
-        // verify the required parameter 'flow_message_feedback_request' is set
-        if ($flow_message_feedback_request === null || (is_array($flow_message_feedback_request) && count($flow_message_feedback_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $flow_message_feedback_request when calling createMessageFeedback'
-            );
-        }
-
-
-        $resourcePath = '/v2/flows/sessions/{session_id}/feedback';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($session_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'session_id' . '}',
-                ObjectSerializer::toPathValue($session_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($flow_message_feedback_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_message_feedback_request));
-            } else {
-                $httpBody = $flow_message_feedback_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {
@@ -4246,313 +2991,6 @@ class FlowsApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation deleteAttachment
-     *
-     * Delete Attachment
-     *
-     * @param  string $session_id session_id (required)
-     * @param  string $file_id file_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteAttachment'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError
-     * @deprecated
-     */
-    public function deleteAttachment($session_id, $file_id, string $contentType = self::contentTypes['deleteAttachment'][0])
-    {
-        list($response) = $this->deleteAttachmentWithHttpInfo($session_id, $file_id, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation deleteAttachmentWithHttpInfo
-     *
-     * Delete Attachment
-     *
-     * @param  string $session_id (required)
-     * @param  string $file_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteAttachment'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     * @deprecated
-     */
-    public function deleteAttachmentWithHttpInfo($session_id, $file_id, string $contentType = self::contentTypes['deleteAttachment'][0])
-    {
-        $request = $this->deleteAttachmentRequest($session_id, $file_id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\Completed',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\Completed',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\Completed',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation deleteAttachmentAsync
-     *
-     * Delete Attachment
-     *
-     * @param  string $session_id (required)
-     * @param  string $file_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteAttachment'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function deleteAttachmentAsync($session_id, $file_id, string $contentType = self::contentTypes['deleteAttachment'][0])
-    {
-        return $this->deleteAttachmentAsyncWithHttpInfo($session_id, $file_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation deleteAttachmentAsyncWithHttpInfo
-     *
-     * Delete Attachment
-     *
-     * @param  string $session_id (required)
-     * @param  string $file_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteAttachment'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function deleteAttachmentAsyncWithHttpInfo($session_id, $file_id, string $contentType = self::contentTypes['deleteAttachment'][0])
-    {
-        $returnType = '\FlowHunt\Model\Completed';
-        $request = $this->deleteAttachmentRequest($session_id, $file_id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'deleteAttachment'
-     *
-     * @param  string $session_id (required)
-     * @param  string $file_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteAttachment'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     * @deprecated
-     */
-    public function deleteAttachmentRequest($session_id, $file_id, string $contentType = self::contentTypes['deleteAttachment'][0])
-    {
-
-        // verify the required parameter 'session_id' is set
-        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $session_id when calling deleteAttachment'
-            );
-        }
-
-        // verify the required parameter 'file_id' is set
-        if ($file_id === null || (is_array($file_id) && count($file_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $file_id when calling deleteAttachment'
-            );
-        }
-
-
-        $resourcePath = '/v2/flows/sessions/{session_id}/attachments/{file_id}';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($session_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'session_id' . '}',
-                ObjectSerializer::toPathValue($session_id),
-                $resourcePath
-            );
-        }
-        // path params
-        if ($file_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'file_id' . '}',
-                ObjectSerializer::toPathValue($file_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'DELETE',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -6457,312 +4895,6 @@ class FlowsApi
     }
 
     /**
-     * Operation fireChatHook
-     *
-     * Fire Chat Hook
-     *
-     * @param  string $session_id session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionHookRequest $flow_session_hook_request flow_session_hook_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fireChatHook'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\FlowSessionInvocationResponse|\FlowHunt\Model\HTTPValidationError
-     * @deprecated
-     */
-    public function fireChatHook($session_id, $flow_session_hook_request, string $contentType = self::contentTypes['fireChatHook'][0])
-    {
-        list($response) = $this->fireChatHookWithHttpInfo($session_id, $flow_session_hook_request, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation fireChatHookWithHttpInfo
-     *
-     * Fire Chat Hook
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionHookRequest $flow_session_hook_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fireChatHook'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\FlowSessionInvocationResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     * @deprecated
-     */
-    public function fireChatHookWithHttpInfo($session_id, $flow_session_hook_request, string $contentType = self::contentTypes['fireChatHook'][0])
-    {
-        $request = $this->fireChatHookRequest($session_id, $flow_session_hook_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\FlowSessionInvocationResponse',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\FlowSessionInvocationResponse',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\FlowSessionInvocationResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation fireChatHookAsync
-     *
-     * Fire Chat Hook
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionHookRequest $flow_session_hook_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fireChatHook'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function fireChatHookAsync($session_id, $flow_session_hook_request, string $contentType = self::contentTypes['fireChatHook'][0])
-    {
-        return $this->fireChatHookAsyncWithHttpInfo($session_id, $flow_session_hook_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation fireChatHookAsyncWithHttpInfo
-     *
-     * Fire Chat Hook
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionHookRequest $flow_session_hook_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fireChatHook'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function fireChatHookAsyncWithHttpInfo($session_id, $flow_session_hook_request, string $contentType = self::contentTypes['fireChatHook'][0])
-    {
-        $returnType = '\FlowHunt\Model\FlowSessionInvocationResponse';
-        $request = $this->fireChatHookRequest($session_id, $flow_session_hook_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'fireChatHook'
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionHookRequest $flow_session_hook_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fireChatHook'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     * @deprecated
-     */
-    public function fireChatHookRequest($session_id, $flow_session_hook_request, string $contentType = self::contentTypes['fireChatHook'][0])
-    {
-
-        // verify the required parameter 'session_id' is set
-        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $session_id when calling fireChatHook'
-            );
-        }
-
-        // verify the required parameter 'flow_session_hook_request' is set
-        if ($flow_session_hook_request === null || (is_array($flow_session_hook_request) && count($flow_session_hook_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $flow_session_hook_request when calling fireChatHook'
-            );
-        }
-
-
-        $resourcePath = '/v2/flows/sessions/{session_id}/hook';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($session_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'session_id' . '}',
-                ObjectSerializer::toPathValue($session_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($flow_session_hook_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_session_hook_request));
-            } else {
-                $httpBody = $flow_session_hook_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
      * Operation fireChatHookV3
      *
      * Fire Chat Hook V3
@@ -7699,570 +5831,6 @@ class FlowsApi
     }
 
     /**
-     * Operation getAllComponents
-     *
-     * Get All Components
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllComponents'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return mixed
-     */
-    public function getAllComponents(string $contentType = self::contentTypes['getAllComponents'][0])
-    {
-        list($response) = $this->getAllComponentsWithHttpInfo($contentType);
-        return $response;
-    }
-
-    /**
-     * Operation getAllComponentsWithHttpInfo
-     *
-     * Get All Components
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllComponents'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of mixed, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function getAllComponentsWithHttpInfo(string $contentType = self::contentTypes['getAllComponents'][0])
-    {
-        $request = $this->getAllComponentsRequest($contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        'mixed',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                'mixed',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        'mixed',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation getAllComponentsAsync
-     *
-     * Get All Components
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllComponents'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function getAllComponentsAsync(string $contentType = self::contentTypes['getAllComponents'][0])
-    {
-        return $this->getAllComponentsAsyncWithHttpInfo($contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation getAllComponentsAsyncWithHttpInfo
-     *
-     * Get All Components
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllComponents'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function getAllComponentsAsyncWithHttpInfo(string $contentType = self::contentTypes['getAllComponents'][0])
-    {
-        $returnType = 'mixed';
-        $request = $this->getAllComponentsRequest($contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'getAllComponents'
-     *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllComponents'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function getAllComponentsRequest(string $contentType = self::contentTypes['getAllComponents'][0])
-    {
-
-
-        $resourcePath = '/v2/flows/components/all';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires API key authentication
-        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
-        if ($apiKey !== null) {
-            $headers['Api-Key'] = $apiKey;
-        }
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation getArtefactContent
-     *
-     * Get artefact content
-     *
-     * @param  string $session_id session_id (required)
-     * @param  string $artefact_id artefact_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getArtefactContent'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\FlowSessionArtefactContentResponse|\FlowHunt\Model\HTTPValidationError
-     * @deprecated
-     */
-    public function getArtefactContent($session_id, $artefact_id, string $contentType = self::contentTypes['getArtefactContent'][0])
-    {
-        list($response) = $this->getArtefactContentWithHttpInfo($session_id, $artefact_id, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation getArtefactContentWithHttpInfo
-     *
-     * Get artefact content
-     *
-     * @param  string $session_id (required)
-     * @param  string $artefact_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getArtefactContent'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\FlowSessionArtefactContentResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     * @deprecated
-     */
-    public function getArtefactContentWithHttpInfo($session_id, $artefact_id, string $contentType = self::contentTypes['getArtefactContent'][0])
-    {
-        $request = $this->getArtefactContentRequest($session_id, $artefact_id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\FlowSessionArtefactContentResponse',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\FlowSessionArtefactContentResponse',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\FlowSessionArtefactContentResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation getArtefactContentAsync
-     *
-     * Get artefact content
-     *
-     * @param  string $session_id (required)
-     * @param  string $artefact_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getArtefactContent'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function getArtefactContentAsync($session_id, $artefact_id, string $contentType = self::contentTypes['getArtefactContent'][0])
-    {
-        return $this->getArtefactContentAsyncWithHttpInfo($session_id, $artefact_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation getArtefactContentAsyncWithHttpInfo
-     *
-     * Get artefact content
-     *
-     * @param  string $session_id (required)
-     * @param  string $artefact_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getArtefactContent'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function getArtefactContentAsyncWithHttpInfo($session_id, $artefact_id, string $contentType = self::contentTypes['getArtefactContent'][0])
-    {
-        $returnType = '\FlowHunt\Model\FlowSessionArtefactContentResponse';
-        $request = $this->getArtefactContentRequest($session_id, $artefact_id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'getArtefactContent'
-     *
-     * @param  string $session_id (required)
-     * @param  string $artefact_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getArtefactContent'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     * @deprecated
-     */
-    public function getArtefactContentRequest($session_id, $artefact_id, string $contentType = self::contentTypes['getArtefactContent'][0])
-    {
-
-        // verify the required parameter 'session_id' is set
-        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $session_id when calling getArtefactContent'
-            );
-        }
-
-        // verify the required parameter 'artefact_id' is set
-        if ($artefact_id === null || (is_array($artefact_id) && count($artefact_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $artefact_id when calling getArtefactContent'
-            );
-        }
-
-
-        $resourcePath = '/v2/flows/sessions/{session_id}/artefacts/{artefact_id}';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($session_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'session_id' . '}',
-                ObjectSerializer::toPathValue($session_id),
-                $resourcePath
-            );
-        }
-        // path params
-        if ($artefact_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'artefact_id' . '}',
-                ObjectSerializer::toPathValue($artefact_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
      * Operation getArtefactContentV3
      *
      * Get artefact content
@@ -8502,293 +6070,6 @@ class FlowsApi
             $resourcePath = str_replace(
                 '{' . 'artefact_id' . '}',
                 ObjectSerializer::toPathValue($artefact_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation getAttachments
-     *
-     * Get Attachments
-     *
-     * @param  string $session_id session_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAttachments'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\InhouseAttachment[]|\FlowHunt\Model\HTTPValidationError
-     * @deprecated
-     */
-    public function getAttachments($session_id, string $contentType = self::contentTypes['getAttachments'][0])
-    {
-        list($response) = $this->getAttachmentsWithHttpInfo($session_id, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation getAttachmentsWithHttpInfo
-     *
-     * Get Attachments
-     *
-     * @param  string $session_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAttachments'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\InhouseAttachment[]|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     * @deprecated
-     */
-    public function getAttachmentsWithHttpInfo($session_id, string $contentType = self::contentTypes['getAttachments'][0])
-    {
-        $request = $this->getAttachmentsRequest($session_id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\InhouseAttachment[]',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\InhouseAttachment[]',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\InhouseAttachment[]',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation getAttachmentsAsync
-     *
-     * Get Attachments
-     *
-     * @param  string $session_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAttachments'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function getAttachmentsAsync($session_id, string $contentType = self::contentTypes['getAttachments'][0])
-    {
-        return $this->getAttachmentsAsyncWithHttpInfo($session_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation getAttachmentsAsyncWithHttpInfo
-     *
-     * Get Attachments
-     *
-     * @param  string $session_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAttachments'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function getAttachmentsAsyncWithHttpInfo($session_id, string $contentType = self::contentTypes['getAttachments'][0])
-    {
-        $returnType = '\FlowHunt\Model\InhouseAttachment[]';
-        $request = $this->getAttachmentsRequest($session_id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'getAttachments'
-     *
-     * @param  string $session_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAttachments'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     * @deprecated
-     */
-    public function getAttachmentsRequest($session_id, string $contentType = self::contentTypes['getAttachments'][0])
-    {
-
-        // verify the required parameter 'session_id' is set
-        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $session_id when calling getAttachments'
-            );
-        }
-
-
-        $resourcePath = '/v2/flows/sessions/{session_id}/attachments';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($session_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'session_id' . '}',
-                ObjectSerializer::toPathValue($session_id),
                 $resourcePath
             );
         }
@@ -9103,6 +6384,338 @@ class FlowsApi
             }
         }
 
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getFlowVersionPromptChanges
+     *
+     * Get Flow Version Prompt Changes
+     *
+     * @param  string $flow_id flow_id (required)
+     * @param  int $version_nr version_nr (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFlowVersionPromptChanges'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\FlowVersionPromptChangesResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function getFlowVersionPromptChanges($flow_id, $version_nr, $workspace_id, string $contentType = self::contentTypes['getFlowVersionPromptChanges'][0])
+    {
+        list($response) = $this->getFlowVersionPromptChangesWithHttpInfo($flow_id, $version_nr, $workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getFlowVersionPromptChangesWithHttpInfo
+     *
+     * Get Flow Version Prompt Changes
+     *
+     * @param  string $flow_id (required)
+     * @param  int $version_nr (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFlowVersionPromptChanges'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\FlowVersionPromptChangesResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getFlowVersionPromptChangesWithHttpInfo($flow_id, $version_nr, $workspace_id, string $contentType = self::contentTypes['getFlowVersionPromptChanges'][0])
+    {
+        $request = $this->getFlowVersionPromptChangesRequest($flow_id, $version_nr, $workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\FlowVersionPromptChangesResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\FlowVersionPromptChangesResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\FlowVersionPromptChangesResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getFlowVersionPromptChangesAsync
+     *
+     * Get Flow Version Prompt Changes
+     *
+     * @param  string $flow_id (required)
+     * @param  int $version_nr (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFlowVersionPromptChanges'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getFlowVersionPromptChangesAsync($flow_id, $version_nr, $workspace_id, string $contentType = self::contentTypes['getFlowVersionPromptChanges'][0])
+    {
+        return $this->getFlowVersionPromptChangesAsyncWithHttpInfo($flow_id, $version_nr, $workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getFlowVersionPromptChangesAsyncWithHttpInfo
+     *
+     * Get Flow Version Prompt Changes
+     *
+     * @param  string $flow_id (required)
+     * @param  int $version_nr (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFlowVersionPromptChanges'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getFlowVersionPromptChangesAsyncWithHttpInfo($flow_id, $version_nr, $workspace_id, string $contentType = self::contentTypes['getFlowVersionPromptChanges'][0])
+    {
+        $returnType = '\FlowHunt\Model\FlowVersionPromptChangesResponse';
+        $request = $this->getFlowVersionPromptChangesRequest($flow_id, $version_nr, $workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getFlowVersionPromptChanges'
+     *
+     * @param  string $flow_id (required)
+     * @param  int $version_nr (required)
+     * @param  string $workspace_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFlowVersionPromptChanges'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getFlowVersionPromptChangesRequest($flow_id, $version_nr, $workspace_id, string $contentType = self::contentTypes['getFlowVersionPromptChanges'][0])
+    {
+
+        // verify the required parameter 'flow_id' is set
+        if ($flow_id === null || (is_array($flow_id) && count($flow_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $flow_id when calling getFlowVersionPromptChanges'
+            );
+        }
+
+        // verify the required parameter 'version_nr' is set
+        if ($version_nr === null || (is_array($version_nr) && count($version_nr) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $version_nr when calling getFlowVersionPromptChanges'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling getFlowVersionPromptChanges'
+            );
+        }
+
+
+        $resourcePath = '/v2/flows/{flow_id}/version_history/{version_nr}/prompt_changes';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($flow_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'flow_id' . '}',
+                ObjectSerializer::toPathValue($flow_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($version_nr !== null) {
+            $resourcePath = str_replace(
+                '{' . 'version_nr' . '}',
+                ObjectSerializer::toPathValue($version_nr),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {
@@ -10373,306 +7986,6 @@ class FlowsApi
     }
 
     /**
-     * Operation goBack
-     *
-     * Go Back
-     *
-     * @param  string $session_id session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionBackRequest|null $flow_session_back_request flow_session_back_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['goBack'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError
-     * @deprecated
-     */
-    public function goBack($session_id, $flow_session_back_request = null, string $contentType = self::contentTypes['goBack'][0])
-    {
-        list($response) = $this->goBackWithHttpInfo($session_id, $flow_session_back_request, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation goBackWithHttpInfo
-     *
-     * Go Back
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionBackRequest|null $flow_session_back_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['goBack'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     * @deprecated
-     */
-    public function goBackWithHttpInfo($session_id, $flow_session_back_request = null, string $contentType = self::contentTypes['goBack'][0])
-    {
-        $request = $this->goBackRequest($session_id, $flow_session_back_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\Completed',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\Completed',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\Completed',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation goBackAsync
-     *
-     * Go Back
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionBackRequest|null $flow_session_back_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['goBack'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function goBackAsync($session_id, $flow_session_back_request = null, string $contentType = self::contentTypes['goBack'][0])
-    {
-        return $this->goBackAsyncWithHttpInfo($session_id, $flow_session_back_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation goBackAsyncWithHttpInfo
-     *
-     * Go Back
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionBackRequest|null $flow_session_back_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['goBack'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function goBackAsyncWithHttpInfo($session_id, $flow_session_back_request = null, string $contentType = self::contentTypes['goBack'][0])
-    {
-        $returnType = '\FlowHunt\Model\Completed';
-        $request = $this->goBackRequest($session_id, $flow_session_back_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'goBack'
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionBackRequest|null $flow_session_back_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['goBack'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     * @deprecated
-     */
-    public function goBackRequest($session_id, $flow_session_back_request = null, string $contentType = self::contentTypes['goBack'][0])
-    {
-
-        // verify the required parameter 'session_id' is set
-        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $session_id when calling goBack'
-            );
-        }
-
-
-
-        $resourcePath = '/v2/flows/sessions/{session_id}/back';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($session_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'session_id' . '}',
-                ObjectSerializer::toPathValue($session_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($flow_session_back_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_session_back_request));
-            } else {
-                $httpBody = $flow_session_back_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
      * Operation goBackV3
      *
      * Go Back V3
@@ -11272,312 +8585,6 @@ class FlowsApi
         if (!empty($this->config->getAccessToken())) {
             $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
         }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation invokeFlowResponse
-     *
-     * Invoke Flow Response
-     *
-     * @param  string $session_id session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionInvokeRequest $flow_session_invoke_request flow_session_invoke_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invokeFlowResponse'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\FlowSessionInvocationResponse|\FlowHunt\Model\HTTPValidationError
-     * @deprecated
-     */
-    public function invokeFlowResponse($session_id, $flow_session_invoke_request, string $contentType = self::contentTypes['invokeFlowResponse'][0])
-    {
-        list($response) = $this->invokeFlowResponseWithHttpInfo($session_id, $flow_session_invoke_request, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation invokeFlowResponseWithHttpInfo
-     *
-     * Invoke Flow Response
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionInvokeRequest $flow_session_invoke_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invokeFlowResponse'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\FlowSessionInvocationResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     * @deprecated
-     */
-    public function invokeFlowResponseWithHttpInfo($session_id, $flow_session_invoke_request, string $contentType = self::contentTypes['invokeFlowResponse'][0])
-    {
-        $request = $this->invokeFlowResponseRequest($session_id, $flow_session_invoke_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\FlowSessionInvocationResponse',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\FlowSessionInvocationResponse',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\FlowSessionInvocationResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation invokeFlowResponseAsync
-     *
-     * Invoke Flow Response
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionInvokeRequest $flow_session_invoke_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invokeFlowResponse'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function invokeFlowResponseAsync($session_id, $flow_session_invoke_request, string $contentType = self::contentTypes['invokeFlowResponse'][0])
-    {
-        return $this->invokeFlowResponseAsyncWithHttpInfo($session_id, $flow_session_invoke_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation invokeFlowResponseAsyncWithHttpInfo
-     *
-     * Invoke Flow Response
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionInvokeRequest $flow_session_invoke_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invokeFlowResponse'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function invokeFlowResponseAsyncWithHttpInfo($session_id, $flow_session_invoke_request, string $contentType = self::contentTypes['invokeFlowResponse'][0])
-    {
-        $returnType = '\FlowHunt\Model\FlowSessionInvocationResponse';
-        $request = $this->invokeFlowResponseRequest($session_id, $flow_session_invoke_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'invokeFlowResponse'
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionInvokeRequest $flow_session_invoke_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invokeFlowResponse'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     * @deprecated
-     */
-    public function invokeFlowResponseRequest($session_id, $flow_session_invoke_request, string $contentType = self::contentTypes['invokeFlowResponse'][0])
-    {
-
-        // verify the required parameter 'session_id' is set
-        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $session_id when calling invokeFlowResponse'
-            );
-        }
-
-        // verify the required parameter 'flow_session_invoke_request' is set
-        if ($flow_session_invoke_request === null || (is_array($flow_session_invoke_request) && count($flow_session_invoke_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $flow_session_invoke_request when calling invokeFlowResponse'
-            );
-        }
-
-
-        $resourcePath = '/v2/flows/sessions/{session_id}/invoke';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($session_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'session_id' . '}',
-                ObjectSerializer::toPathValue($session_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($flow_session_invoke_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_session_invoke_request));
-            } else {
-                $httpBody = $flow_session_invoke_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {
@@ -12229,6 +9236,351 @@ class FlowsApi
     }
 
     /**
+     * Operation invokeFlowSync
+     *
+     * Invoke Flow Sync
+     *
+     * @param  string $flow_id flow_id (required)
+     * @param  string $workspace_id workspace_id (required)
+     * @param  \FlowHunt\Model\FlowInvokeSyncRequest $flow_invoke_sync_request flow_invoke_sync_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invokeFlowSync'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\FlowInvokeResponse|\FlowHunt\Model\FlowInvokeResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function invokeFlowSync($flow_id, $workspace_id, $flow_invoke_sync_request, string $contentType = self::contentTypes['invokeFlowSync'][0])
+    {
+        list($response) = $this->invokeFlowSyncWithHttpInfo($flow_id, $workspace_id, $flow_invoke_sync_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation invokeFlowSyncWithHttpInfo
+     *
+     * Invoke Flow Sync
+     *
+     * @param  string $flow_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowInvokeSyncRequest $flow_invoke_sync_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invokeFlowSync'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\FlowInvokeResponse|\FlowHunt\Model\FlowInvokeResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function invokeFlowSyncWithHttpInfo($flow_id, $workspace_id, $flow_invoke_sync_request, string $contentType = self::contentTypes['invokeFlowSync'][0])
+    {
+        $request = $this->invokeFlowSyncRequest($flow_id, $workspace_id, $flow_invoke_sync_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\FlowInvokeResponse',
+                        $request,
+                        $response,
+                    );
+                case 504:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\FlowInvokeResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\FlowInvokeResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\FlowInvokeResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 504:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\FlowInvokeResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation invokeFlowSyncAsync
+     *
+     * Invoke Flow Sync
+     *
+     * @param  string $flow_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowInvokeSyncRequest $flow_invoke_sync_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invokeFlowSync'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function invokeFlowSyncAsync($flow_id, $workspace_id, $flow_invoke_sync_request, string $contentType = self::contentTypes['invokeFlowSync'][0])
+    {
+        return $this->invokeFlowSyncAsyncWithHttpInfo($flow_id, $workspace_id, $flow_invoke_sync_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation invokeFlowSyncAsyncWithHttpInfo
+     *
+     * Invoke Flow Sync
+     *
+     * @param  string $flow_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowInvokeSyncRequest $flow_invoke_sync_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invokeFlowSync'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function invokeFlowSyncAsyncWithHttpInfo($flow_id, $workspace_id, $flow_invoke_sync_request, string $contentType = self::contentTypes['invokeFlowSync'][0])
+    {
+        $returnType = '\FlowHunt\Model\FlowInvokeResponse';
+        $request = $this->invokeFlowSyncRequest($flow_id, $workspace_id, $flow_invoke_sync_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'invokeFlowSync'
+     *
+     * @param  string $flow_id (required)
+     * @param  string $workspace_id (required)
+     * @param  \FlowHunt\Model\FlowInvokeSyncRequest $flow_invoke_sync_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invokeFlowSync'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function invokeFlowSyncRequest($flow_id, $workspace_id, $flow_invoke_sync_request, string $contentType = self::contentTypes['invokeFlowSync'][0])
+    {
+
+        // verify the required parameter 'flow_id' is set
+        if ($flow_id === null || (is_array($flow_id) && count($flow_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $flow_id when calling invokeFlowSync'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling invokeFlowSync'
+            );
+        }
+
+        // verify the required parameter 'flow_invoke_sync_request' is set
+        if ($flow_invoke_sync_request === null || (is_array($flow_invoke_sync_request) && count($flow_invoke_sync_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $flow_invoke_sync_request when calling invokeFlowSync'
+            );
+        }
+
+
+        $resourcePath = '/v2/flows/{flow_id}/invoke_sync';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($flow_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'flow_id' . '}',
+                ObjectSerializer::toPathValue($flow_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($flow_invoke_sync_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_invoke_sync_request));
+            } else {
+                $httpBody = $flow_invoke_sync_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation invokeSearchV3
      *
      * Invoke Search V3
@@ -12480,313 +9832,6 @@ class FlowsApi
                 $httpBody = $flow_session_search_request;
             }
         } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation pollFlowResponse
-     *
-     * Poll Flow Response
-     *
-     * @param  string $session_id session_id (required)
-     * @param  int $from_timestamp from_timestamp (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollFlowResponse'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\FlowSessionEvent[]|\FlowHunt\Model\HTTPValidationError
-     * @deprecated
-     */
-    public function pollFlowResponse($session_id, $from_timestamp, string $contentType = self::contentTypes['pollFlowResponse'][0])
-    {
-        list($response) = $this->pollFlowResponseWithHttpInfo($session_id, $from_timestamp, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation pollFlowResponseWithHttpInfo
-     *
-     * Poll Flow Response
-     *
-     * @param  string $session_id (required)
-     * @param  int $from_timestamp (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollFlowResponse'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\FlowSessionEvent[]|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     * @deprecated
-     */
-    public function pollFlowResponseWithHttpInfo($session_id, $from_timestamp, string $contentType = self::contentTypes['pollFlowResponse'][0])
-    {
-        $request = $this->pollFlowResponseRequest($session_id, $from_timestamp, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\FlowSessionEvent[]',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\FlowSessionEvent[]',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\FlowSessionEvent[]',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation pollFlowResponseAsync
-     *
-     * Poll Flow Response
-     *
-     * @param  string $session_id (required)
-     * @param  int $from_timestamp (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollFlowResponse'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function pollFlowResponseAsync($session_id, $from_timestamp, string $contentType = self::contentTypes['pollFlowResponse'][0])
-    {
-        return $this->pollFlowResponseAsyncWithHttpInfo($session_id, $from_timestamp, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation pollFlowResponseAsyncWithHttpInfo
-     *
-     * Poll Flow Response
-     *
-     * @param  string $session_id (required)
-     * @param  int $from_timestamp (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollFlowResponse'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function pollFlowResponseAsyncWithHttpInfo($session_id, $from_timestamp, string $contentType = self::contentTypes['pollFlowResponse'][0])
-    {
-        $returnType = '\FlowHunt\Model\FlowSessionEvent[]';
-        $request = $this->pollFlowResponseRequest($session_id, $from_timestamp, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'pollFlowResponse'
-     *
-     * @param  string $session_id (required)
-     * @param  int $from_timestamp (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pollFlowResponse'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     * @deprecated
-     */
-    public function pollFlowResponseRequest($session_id, $from_timestamp, string $contentType = self::contentTypes['pollFlowResponse'][0])
-    {
-
-        // verify the required parameter 'session_id' is set
-        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $session_id when calling pollFlowResponse'
-            );
-        }
-
-        // verify the required parameter 'from_timestamp' is set
-        if ($from_timestamp === null || (is_array($from_timestamp) && count($from_timestamp) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $from_timestamp when calling pollFlowResponse'
-            );
-        }
-
-
-        $resourcePath = '/v2/flows/sessions/{session_id}/invocation_response/{from_timestamp}';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($session_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'session_id' . '}',
-                ObjectSerializer::toPathValue($session_id),
-                $resourcePath
-            );
-        }
-        // path params
-        if ($from_timestamp !== null) {
-            $resourcePath = str_replace(
-                '{' . 'from_timestamp' . '}',
-                ObjectSerializer::toPathValue($from_timestamp),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -13771,312 +10816,6 @@ class FlowsApi
         if (!empty($this->config->getAccessToken())) {
             $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
         }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation resumeHook
-     *
-     * Resume Hook
-     *
-     * @param  string $session_id session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionResumeHookRequest $flow_session_resume_hook_request flow_session_resume_hook_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resumeHook'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError
-     * @deprecated
-     */
-    public function resumeHook($session_id, $flow_session_resume_hook_request, string $contentType = self::contentTypes['resumeHook'][0])
-    {
-        list($response) = $this->resumeHookWithHttpInfo($session_id, $flow_session_resume_hook_request, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation resumeHookWithHttpInfo
-     *
-     * Resume Hook
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionResumeHookRequest $flow_session_resume_hook_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resumeHook'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\Completed|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     * @deprecated
-     */
-    public function resumeHookWithHttpInfo($session_id, $flow_session_resume_hook_request, string $contentType = self::contentTypes['resumeHook'][0])
-    {
-        $request = $this->resumeHookRequest($session_id, $flow_session_resume_hook_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\Completed',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\Completed',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\Completed',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation resumeHookAsync
-     *
-     * Resume Hook
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionResumeHookRequest $flow_session_resume_hook_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resumeHook'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function resumeHookAsync($session_id, $flow_session_resume_hook_request, string $contentType = self::contentTypes['resumeHook'][0])
-    {
-        return $this->resumeHookAsyncWithHttpInfo($session_id, $flow_session_resume_hook_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation resumeHookAsyncWithHttpInfo
-     *
-     * Resume Hook
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionResumeHookRequest $flow_session_resume_hook_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resumeHook'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function resumeHookAsyncWithHttpInfo($session_id, $flow_session_resume_hook_request, string $contentType = self::contentTypes['resumeHook'][0])
-    {
-        $returnType = '\FlowHunt\Model\Completed';
-        $request = $this->resumeHookRequest($session_id, $flow_session_resume_hook_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'resumeHook'
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionResumeHookRequest $flow_session_resume_hook_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resumeHook'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     * @deprecated
-     */
-    public function resumeHookRequest($session_id, $flow_session_resume_hook_request, string $contentType = self::contentTypes['resumeHook'][0])
-    {
-
-        // verify the required parameter 'session_id' is set
-        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $session_id when calling resumeHook'
-            );
-        }
-
-        // verify the required parameter 'flow_session_resume_hook_request' is set
-        if ($flow_session_resume_hook_request === null || (is_array($flow_session_resume_hook_request) && count($flow_session_resume_hook_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $flow_session_resume_hook_request when calling resumeHook'
-            );
-        }
-
-
-        $resourcePath = '/v2/flows/sessions/{session_id}/resume-hook';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($session_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'session_id' . '}',
-                ObjectSerializer::toPathValue($session_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($flow_session_resume_hook_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_session_resume_hook_request));
-            } else {
-                $httpBody = $flow_session_resume_hook_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {
@@ -16654,312 +13393,6 @@ class FlowsApi
     }
 
     /**
-     * Operation updateSessionVariables
-     *
-     * Update Session Variables
-     *
-     * @param  string $session_id session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionVariablesRequest $flow_session_variables_request flow_session_variables_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateSessionVariables'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\FlowSessionVariablesResponse|\FlowHunt\Model\HTTPValidationError
-     * @deprecated
-     */
-    public function updateSessionVariables($session_id, $flow_session_variables_request, string $contentType = self::contentTypes['updateSessionVariables'][0])
-    {
-        list($response) = $this->updateSessionVariablesWithHttpInfo($session_id, $flow_session_variables_request, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation updateSessionVariablesWithHttpInfo
-     *
-     * Update Session Variables
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionVariablesRequest $flow_session_variables_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateSessionVariables'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\FlowSessionVariablesResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     * @deprecated
-     */
-    public function updateSessionVariablesWithHttpInfo($session_id, $flow_session_variables_request, string $contentType = self::contentTypes['updateSessionVariables'][0])
-    {
-        $request = $this->updateSessionVariablesRequest($session_id, $flow_session_variables_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\FlowSessionVariablesResponse',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\FlowSessionVariablesResponse',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\FlowSessionVariablesResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation updateSessionVariablesAsync
-     *
-     * Update Session Variables
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionVariablesRequest $flow_session_variables_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateSessionVariables'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function updateSessionVariablesAsync($session_id, $flow_session_variables_request, string $contentType = self::contentTypes['updateSessionVariables'][0])
-    {
-        return $this->updateSessionVariablesAsyncWithHttpInfo($session_id, $flow_session_variables_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation updateSessionVariablesAsyncWithHttpInfo
-     *
-     * Update Session Variables
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionVariablesRequest $flow_session_variables_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateSessionVariables'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function updateSessionVariablesAsyncWithHttpInfo($session_id, $flow_session_variables_request, string $contentType = self::contentTypes['updateSessionVariables'][0])
-    {
-        $returnType = '\FlowHunt\Model\FlowSessionVariablesResponse';
-        $request = $this->updateSessionVariablesRequest($session_id, $flow_session_variables_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'updateSessionVariables'
-     *
-     * @param  string $session_id (required)
-     * @param  \FlowHunt\Model\FlowSessionVariablesRequest $flow_session_variables_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateSessionVariables'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     * @deprecated
-     */
-    public function updateSessionVariablesRequest($session_id, $flow_session_variables_request, string $contentType = self::contentTypes['updateSessionVariables'][0])
-    {
-
-        // verify the required parameter 'session_id' is set
-        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $session_id when calling updateSessionVariables'
-            );
-        }
-
-        // verify the required parameter 'flow_session_variables_request' is set
-        if ($flow_session_variables_request === null || (is_array($flow_session_variables_request) && count($flow_session_variables_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $flow_session_variables_request when calling updateSessionVariables'
-            );
-        }
-
-
-        $resourcePath = '/v2/flows/sessions/{session_id}/variables';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($session_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'session_id' . '}',
-                ObjectSerializer::toPathValue($session_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($flow_session_variables_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($flow_session_variables_request));
-            } else {
-                $httpBody = $flow_session_variables_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'PATCH',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
      * Operation updateSessionVariablesV3
      *
      * Update Session Variables V3
@@ -17257,321 +13690,12 @@ class FlowsApi
     }
 
     /**
-     * Operation uploadAttachments
-     *
-     * Upload Attachments
-     *
-     * @param  string $session_id session_id (required)
-     * @param  string $file file (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadAttachments'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\InhouseAttachment|\FlowHunt\Model\HTTPValidationError
-     * @deprecated
-     */
-    public function uploadAttachments($session_id, $file, string $contentType = self::contentTypes['uploadAttachments'][0])
-    {
-        list($response) = $this->uploadAttachmentsWithHttpInfo($session_id, $file, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation uploadAttachmentsWithHttpInfo
-     *
-     * Upload Attachments
-     *
-     * @param  string $session_id (required)
-     * @param  string $file (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadAttachments'] to see the possible values for this operation
-     *
-     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\InhouseAttachment|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
-     * @deprecated
-     */
-    public function uploadAttachmentsWithHttpInfo($session_id, $file, string $contentType = self::contentTypes['uploadAttachments'][0])
-    {
-        $request = $this->uploadAttachmentsRequest($session_id, $file, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\InhouseAttachment',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\InhouseAttachment',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\InhouseAttachment',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\FlowHunt\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation uploadAttachmentsAsync
-     *
-     * Upload Attachments
-     *
-     * @param  string $session_id (required)
-     * @param  string $file (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadAttachments'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function uploadAttachmentsAsync($session_id, $file, string $contentType = self::contentTypes['uploadAttachments'][0])
-    {
-        return $this->uploadAttachmentsAsyncWithHttpInfo($session_id, $file, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation uploadAttachmentsAsyncWithHttpInfo
-     *
-     * Upload Attachments
-     *
-     * @param  string $session_id (required)
-     * @param  string $file (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadAttachments'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     * @deprecated
-     */
-    public function uploadAttachmentsAsyncWithHttpInfo($session_id, $file, string $contentType = self::contentTypes['uploadAttachments'][0])
-    {
-        $returnType = '\FlowHunt\Model\InhouseAttachment';
-        $request = $this->uploadAttachmentsRequest($session_id, $file, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'uploadAttachments'
-     *
-     * @param  string $session_id (required)
-     * @param  string $file (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadAttachments'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     * @deprecated
-     */
-    public function uploadAttachmentsRequest($session_id, $file, string $contentType = self::contentTypes['uploadAttachments'][0])
-    {
-
-        // verify the required parameter 'session_id' is set
-        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $session_id when calling uploadAttachments'
-            );
-        }
-
-        // verify the required parameter 'file' is set
-        if ($file === null || (is_array($file) && count($file) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $file when calling uploadAttachments'
-            );
-        }
-
-
-        $resourcePath = '/v2/flows/sessions/{session_id}/attachments';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($session_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'session_id' . '}',
-                ObjectSerializer::toPathValue($session_id),
-                $resourcePath
-            );
-        }
-
-        // form params
-        $formDataProcessor = new FormDataProcessor();
-
-        $formData = $formDataProcessor->prepare([
-            'file' => $file,
-        ]);
-
-        $formParams = $formDataProcessor->flatten($formData);
-        $multipart = $formDataProcessor->has_file;
-
-        $multipart = true;
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
      * Operation uploadAttachmentsV3
      *
      * Upload Attachments V3
      *
      * @param  string $x_fh_session_id x_fh_session_id (required)
-     * @param  string $file file (required)
+     * @param  \SplFileObject $file file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadAttachmentsV3'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -17590,7 +13714,7 @@ class FlowsApi
      * Upload Attachments V3
      *
      * @param  string $x_fh_session_id (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadAttachmentsV3'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -17690,7 +13814,7 @@ class FlowsApi
      * Upload Attachments V3
      *
      * @param  string $x_fh_session_id (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadAttachmentsV3'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -17712,7 +13836,7 @@ class FlowsApi
      * Upload Attachments V3
      *
      * @param  string $x_fh_session_id (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadAttachmentsV3'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -17763,7 +13887,7 @@ class FlowsApi
      * Create request for operation 'uploadAttachmentsV3'
      *
      * @param  string $x_fh_session_id (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadAttachmentsV3'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

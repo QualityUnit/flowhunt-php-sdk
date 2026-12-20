@@ -64,8 +64,8 @@ class WebVitalsSensitivityResponse implements ModelInterface, ArrayAccess, \Json
         'fcp' => '\FlowHunt\Model\WebVitalsSensitivityMetricResponse',
         'ttfb' => '\FlowHunt\Model\WebVitalsSensitivityMetricResponse',
         'top_urls' => 'int',
-        'source_at' => '\DateTime',
-        'computed_at' => '\DateTime',
+        'source_at' => 'string',
+        'computed_at' => 'string',
         'algorithm_version' => 'int'
     ];
 
@@ -83,8 +83,8 @@ class WebVitalsSensitivityResponse implements ModelInterface, ArrayAccess, \Json
         'fcp' => null,
         'ttfb' => null,
         'top_urls' => null,
-        'source_at' => 'date-time',
-        'computed_at' => 'date-time',
+        'source_at' => null,
+        'computed_at' => null,
         'algorithm_version' => null
     ];
 
@@ -535,7 +535,7 @@ class WebVitalsSensitivityResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets source_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getSourceAt()
     {
@@ -545,7 +545,7 @@ class WebVitalsSensitivityResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets source_at
      *
-     * @param \DateTime|null $source_at source_at
+     * @param string|null $source_at source_at
      *
      * @return self
      */
@@ -569,7 +569,7 @@ class WebVitalsSensitivityResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets computed_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getComputedAt()
     {
@@ -579,7 +579,7 @@ class WebVitalsSensitivityResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets computed_at
      *
-     * @param \DateTime $computed_at computed_at
+     * @param string $computed_at computed_at
      *
      * @return self
      */

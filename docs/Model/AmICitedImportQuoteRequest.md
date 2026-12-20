@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **integration_id** | **string** |  |
 **external_account_id** | **string** |  | [optional]
+**external_account_ids** | **string[]** |  | [optional]
 **external_property** | **string** |  | [optional]
 **lookback_days** | **int** |  | [optional]
 

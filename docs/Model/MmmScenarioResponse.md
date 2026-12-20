@@ -9,6 +9,6 @@ Name | Type | Description | Notes
 **model_version_id** | **string** |  |
 **multipliers** | **array<string,float>** |  |
 **result** | [**\FlowHunt\Model\MmmScenarioResult**](MmmScenarioResult.md) |  |
-**created_at** | **\DateTime** |  |
+**created_at** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -74,6 +74,9 @@ class AmICitedBacklinksApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
+        'bulkBacklinkAction' => [
+            'application/json',
+        ],
         'createBacklink' => [
             'application/json',
         ],
@@ -95,6 +98,12 @@ class AmICitedBacklinksApi
         'getBacklinkSourceMetrics' => [
             'application/json',
         ],
+        'getBacklinkStatistics' => [
+            'application/json',
+        ],
+        'getBacklinkStatusHistory' => [
+            'application/json',
+        ],
         'getBacklinkTraffic' => [
             'application/json',
         ],
@@ -102,6 +111,9 @@ class AmICitedBacklinksApi
             'application/json',
         ],
         'getDailyStatus' => [
+            'application/json',
+        ],
+        'listBacklinkIds' => [
             'application/json',
         ],
         'listBacklinks' => [
@@ -168,6 +180,337 @@ class AmICitedBacklinksApi
     public function getConfig()
     {
         return $this->config;
+    }
+
+    /**
+     * Operation bulkBacklinkAction
+     *
+     * Bulk Backlink Action
+     *
+     * @param  string $domain_id domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkBulkActionRequest $backlink_bulk_action_request backlink_bulk_action_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkBacklinkAction'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\BacklinkBulkActionResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function bulkBacklinkAction($domain_id, $workspace_id, $backlink_bulk_action_request, string $contentType = self::contentTypes['bulkBacklinkAction'][0])
+    {
+        list($response) = $this->bulkBacklinkActionWithHttpInfo($domain_id, $workspace_id, $backlink_bulk_action_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation bulkBacklinkActionWithHttpInfo
+     *
+     * Bulk Backlink Action
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkBulkActionRequest $backlink_bulk_action_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkBacklinkAction'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\BacklinkBulkActionResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function bulkBacklinkActionWithHttpInfo($domain_id, $workspace_id, $backlink_bulk_action_request, string $contentType = self::contentTypes['bulkBacklinkAction'][0])
+    {
+        $request = $this->bulkBacklinkActionRequest($domain_id, $workspace_id, $backlink_bulk_action_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\BacklinkBulkActionResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\BacklinkBulkActionResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\BacklinkBulkActionResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation bulkBacklinkActionAsync
+     *
+     * Bulk Backlink Action
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkBulkActionRequest $backlink_bulk_action_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkBacklinkAction'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function bulkBacklinkActionAsync($domain_id, $workspace_id, $backlink_bulk_action_request, string $contentType = self::contentTypes['bulkBacklinkAction'][0])
+    {
+        return $this->bulkBacklinkActionAsyncWithHttpInfo($domain_id, $workspace_id, $backlink_bulk_action_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation bulkBacklinkActionAsyncWithHttpInfo
+     *
+     * Bulk Backlink Action
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkBulkActionRequest $backlink_bulk_action_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkBacklinkAction'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function bulkBacklinkActionAsyncWithHttpInfo($domain_id, $workspace_id, $backlink_bulk_action_request, string $contentType = self::contentTypes['bulkBacklinkAction'][0])
+    {
+        $returnType = '\FlowHunt\Model\BacklinkBulkActionResponse';
+        $request = $this->bulkBacklinkActionRequest($domain_id, $workspace_id, $backlink_bulk_action_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'bulkBacklinkAction'
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkBulkActionRequest $backlink_bulk_action_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkBacklinkAction'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function bulkBacklinkActionRequest($domain_id, $workspace_id, $backlink_bulk_action_request, string $contentType = self::contentTypes['bulkBacklinkAction'][0])
+    {
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling bulkBacklinkAction'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling bulkBacklinkAction'
+            );
+        }
+
+        // verify the required parameter 'backlink_bulk_action_request' is set
+        if ($backlink_bulk_action_request === null || (is_array($backlink_bulk_action_request) && count($backlink_bulk_action_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $backlink_bulk_action_request when calling bulkBacklinkAction'
+            );
+        }
+
+
+        $resourcePath = '/v2/amicited/domains/{domain_id}/backlinks/bulk-action';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($domain_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'domain_id' . '}',
+                ObjectSerializer::toPathValue($domain_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($backlink_bulk_action_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($backlink_bulk_action_request));
+            } else {
+                $httpBody = $backlink_bulk_action_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
     }
 
     /**
@@ -1505,15 +1848,33 @@ class AmICitedBacklinksApi
      * @param  \DateTime $start_date First day of the window (required)
      * @param  \DateTime $end_date Last day of the window, inclusive (required)
      * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status status (optional)
+     * @param  \FlowHunt\Model\Issue1|null $issue issue (optional)
+     * @param  bool|null $enabled enabled (optional)
+     * @param  string|null $search search (optional)
+     * @param  \DateTime|null $added_from added_from (optional)
+     * @param  \DateTime|null $added_to added_to (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change change (optional)
+     * @param  \DateTime|null $changed_from changed_from (optional)
+     * @param  \DateTime|null $changed_to changed_to (optional)
+     * @param  float|null $relevancy_min relevancy_min (optional)
+     * @param  float|null $relevancy_max relevancy_max (optional)
+     * @param  int|null $domain_rank_min domain_rank_min (optional)
+     * @param  int|null $domain_rank_max domain_rank_max (optional)
+     * @param  \DateTime|null $last_checked_from last_checked_from (optional)
+     * @param  \DateTime|null $last_checked_to last_checked_to (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type link_type (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method fetch_method (optional)
+     * @param  int|null $check_interval_seconds check_interval_seconds (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBacklinkOrganicTimeseries'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\BacklinkOrganicTimeseriesResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function getBacklinkOrganicTimeseries($domain_id, $start_date, $end_date, $workspace_id, string $contentType = self::contentTypes['getBacklinkOrganicTimeseries'][0])
+    public function getBacklinkOrganicTimeseries($domain_id, $start_date, $end_date, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, string $contentType = self::contentTypes['getBacklinkOrganicTimeseries'][0])
     {
-        list($response) = $this->getBacklinkOrganicTimeseriesWithHttpInfo($domain_id, $start_date, $end_date, $workspace_id, $contentType);
+        list($response) = $this->getBacklinkOrganicTimeseriesWithHttpInfo($domain_id, $start_date, $end_date, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $contentType);
         return $response;
     }
 
@@ -1526,15 +1887,33 @@ class AmICitedBacklinksApi
      * @param  \DateTime $start_date First day of the window (required)
      * @param  \DateTime $end_date Last day of the window, inclusive (required)
      * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status (optional)
+     * @param  \FlowHunt\Model\Issue1|null $issue (optional)
+     * @param  bool|null $enabled (optional)
+     * @param  string|null $search (optional)
+     * @param  \DateTime|null $added_from (optional)
+     * @param  \DateTime|null $added_to (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change (optional)
+     * @param  \DateTime|null $changed_from (optional)
+     * @param  \DateTime|null $changed_to (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min (optional)
+     * @param  int|null $domain_rank_max (optional)
+     * @param  \DateTime|null $last_checked_from (optional)
+     * @param  \DateTime|null $last_checked_to (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method (optional)
+     * @param  int|null $check_interval_seconds (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBacklinkOrganicTimeseries'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\BacklinkOrganicTimeseriesResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getBacklinkOrganicTimeseriesWithHttpInfo($domain_id, $start_date, $end_date, $workspace_id, string $contentType = self::contentTypes['getBacklinkOrganicTimeseries'][0])
+    public function getBacklinkOrganicTimeseriesWithHttpInfo($domain_id, $start_date, $end_date, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, string $contentType = self::contentTypes['getBacklinkOrganicTimeseries'][0])
     {
-        $request = $this->getBacklinkOrganicTimeseriesRequest($domain_id, $start_date, $end_date, $workspace_id, $contentType);
+        $request = $this->getBacklinkOrganicTimeseriesRequest($domain_id, $start_date, $end_date, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1628,14 +2007,32 @@ class AmICitedBacklinksApi
      * @param  \DateTime $start_date First day of the window (required)
      * @param  \DateTime $end_date Last day of the window, inclusive (required)
      * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status (optional)
+     * @param  \FlowHunt\Model\Issue1|null $issue (optional)
+     * @param  bool|null $enabled (optional)
+     * @param  string|null $search (optional)
+     * @param  \DateTime|null $added_from (optional)
+     * @param  \DateTime|null $added_to (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change (optional)
+     * @param  \DateTime|null $changed_from (optional)
+     * @param  \DateTime|null $changed_to (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min (optional)
+     * @param  int|null $domain_rank_max (optional)
+     * @param  \DateTime|null $last_checked_from (optional)
+     * @param  \DateTime|null $last_checked_to (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method (optional)
+     * @param  int|null $check_interval_seconds (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBacklinkOrganicTimeseries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getBacklinkOrganicTimeseriesAsync($domain_id, $start_date, $end_date, $workspace_id, string $contentType = self::contentTypes['getBacklinkOrganicTimeseries'][0])
+    public function getBacklinkOrganicTimeseriesAsync($domain_id, $start_date, $end_date, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, string $contentType = self::contentTypes['getBacklinkOrganicTimeseries'][0])
     {
-        return $this->getBacklinkOrganicTimeseriesAsyncWithHttpInfo($domain_id, $start_date, $end_date, $workspace_id, $contentType)
+        return $this->getBacklinkOrganicTimeseriesAsyncWithHttpInfo($domain_id, $start_date, $end_date, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1652,15 +2049,33 @@ class AmICitedBacklinksApi
      * @param  \DateTime $start_date First day of the window (required)
      * @param  \DateTime $end_date Last day of the window, inclusive (required)
      * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status (optional)
+     * @param  \FlowHunt\Model\Issue1|null $issue (optional)
+     * @param  bool|null $enabled (optional)
+     * @param  string|null $search (optional)
+     * @param  \DateTime|null $added_from (optional)
+     * @param  \DateTime|null $added_to (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change (optional)
+     * @param  \DateTime|null $changed_from (optional)
+     * @param  \DateTime|null $changed_to (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min (optional)
+     * @param  int|null $domain_rank_max (optional)
+     * @param  \DateTime|null $last_checked_from (optional)
+     * @param  \DateTime|null $last_checked_to (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method (optional)
+     * @param  int|null $check_interval_seconds (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBacklinkOrganicTimeseries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getBacklinkOrganicTimeseriesAsyncWithHttpInfo($domain_id, $start_date, $end_date, $workspace_id, string $contentType = self::contentTypes['getBacklinkOrganicTimeseries'][0])
+    public function getBacklinkOrganicTimeseriesAsyncWithHttpInfo($domain_id, $start_date, $end_date, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, string $contentType = self::contentTypes['getBacklinkOrganicTimeseries'][0])
     {
         $returnType = '\FlowHunt\Model\BacklinkOrganicTimeseriesResponse';
-        $request = $this->getBacklinkOrganicTimeseriesRequest($domain_id, $start_date, $end_date, $workspace_id, $contentType);
+        $request = $this->getBacklinkOrganicTimeseriesRequest($domain_id, $start_date, $end_date, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1705,12 +2120,30 @@ class AmICitedBacklinksApi
      * @param  \DateTime $start_date First day of the window (required)
      * @param  \DateTime $end_date Last day of the window, inclusive (required)
      * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status (optional)
+     * @param  \FlowHunt\Model\Issue1|null $issue (optional)
+     * @param  bool|null $enabled (optional)
+     * @param  string|null $search (optional)
+     * @param  \DateTime|null $added_from (optional)
+     * @param  \DateTime|null $added_to (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change (optional)
+     * @param  \DateTime|null $changed_from (optional)
+     * @param  \DateTime|null $changed_to (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min (optional)
+     * @param  int|null $domain_rank_max (optional)
+     * @param  \DateTime|null $last_checked_from (optional)
+     * @param  \DateTime|null $last_checked_to (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method (optional)
+     * @param  int|null $check_interval_seconds (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBacklinkOrganicTimeseries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getBacklinkOrganicTimeseriesRequest($domain_id, $start_date, $end_date, $workspace_id, string $contentType = self::contentTypes['getBacklinkOrganicTimeseries'][0])
+    public function getBacklinkOrganicTimeseriesRequest($domain_id, $start_date, $end_date, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, string $contentType = self::contentTypes['getBacklinkOrganicTimeseries'][0])
     {
 
         // verify the required parameter 'domain_id' is set
@@ -1742,6 +2175,57 @@ class AmICitedBacklinksApi
         }
 
 
+
+
+        if ($search !== null && strlen($search) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$search" when calling AmICitedBacklinksApi.getBacklinkOrganicTimeseries, must be smaller than or equal to 255.');
+        }
+        
+
+
+
+
+
+        if ($relevancy_min !== null && $relevancy_min > 1) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_min" when calling AmICitedBacklinksApi.getBacklinkOrganicTimeseries, must be smaller than or equal to 1.');
+        }
+        if ($relevancy_min !== null && $relevancy_min < 0) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_min" when calling AmICitedBacklinksApi.getBacklinkOrganicTimeseries, must be bigger than or equal to 0.');
+        }
+        
+        if ($relevancy_max !== null && $relevancy_max > 1) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_max" when calling AmICitedBacklinksApi.getBacklinkOrganicTimeseries, must be smaller than or equal to 1.');
+        }
+        if ($relevancy_max !== null && $relevancy_max < 0) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_max" when calling AmICitedBacklinksApi.getBacklinkOrganicTimeseries, must be bigger than or equal to 0.');
+        }
+        
+        if ($domain_rank_min !== null && $domain_rank_min > 1000) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_min" when calling AmICitedBacklinksApi.getBacklinkOrganicTimeseries, must be smaller than or equal to 1000.');
+        }
+        if ($domain_rank_min !== null && $domain_rank_min < 0) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_min" when calling AmICitedBacklinksApi.getBacklinkOrganicTimeseries, must be bigger than or equal to 0.');
+        }
+        
+        if ($domain_rank_max !== null && $domain_rank_max > 1000) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_max" when calling AmICitedBacklinksApi.getBacklinkOrganicTimeseries, must be smaller than or equal to 1000.');
+        }
+        if ($domain_rank_max !== null && $domain_rank_max < 0) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_max" when calling AmICitedBacklinksApi.getBacklinkOrganicTimeseries, must be bigger than or equal to 0.');
+        }
+        
+
+
+
+
+        if ($check_interval_seconds !== null && $check_interval_seconds > 2592000) {
+            throw new \InvalidArgumentException('invalid value for "$check_interval_seconds" when calling AmICitedBacklinksApi.getBacklinkOrganicTimeseries, must be smaller than or equal to 2592000.');
+        }
+        if ($check_interval_seconds !== null && $check_interval_seconds < 86400) {
+            throw new \InvalidArgumentException('invalid value for "$check_interval_seconds" when calling AmICitedBacklinksApi.getBacklinkOrganicTimeseries, must be bigger than or equal to 86400.');
+        }
+        
+
         $resourcePath = '/v2/amicited/domains/{domain_id}/backlinks/organic-timeseries';
         $formParams = [];
         $queryParams = [];
@@ -1766,6 +2250,168 @@ class AmICitedBacklinksApi
             'form', // style
             true, // explode
             true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $status,
+            'status', // param base name
+            'BacklinkStatus', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $issue,
+            'issue', // param base name
+            'anyOf&lt;BacklinkIssue,string&gt;', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $enabled,
+            'enabled', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $added_from,
+            'added_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $added_to,
+            'added_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $change,
+            'change', // param base name
+            'BacklinkChange', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $changed_from,
+            'changed_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $changed_to,
+            'changed_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $relevancy_min,
+            'relevancy_min', // param base name
+            'number', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $relevancy_max,
+            'relevancy_max', // param base name
+            'number', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_rank_min,
+            'domain_rank_min', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_rank_max,
+            'domain_rank_max', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $last_checked_from,
+            'last_checked_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $last_checked_to,
+            'last_checked_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $link_type,
+            'link_type', // param base name
+            'BacklinkLinkTypeFilter', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $fetch_method,
+            'fetch_method', // param base name
+            'BacklinkFetchMethod', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $check_interval_seconds,
+            'check_interval_seconds', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
@@ -2427,6 +3073,1320 @@ class AmICitedBacklinksApi
             $resourcePath = str_replace(
                 '{' . 'backlink_id' . '}',
                 ObjectSerializer::toPathValue($backlink_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getBacklinkStatistics
+     *
+     * Get Backlink Statistics
+     *
+     * @param  string $domain_id domain_id (required)
+     * @param  \DateTime $start_date First day of the window (required)
+     * @param  \DateTime $end_date Last day of the window, inclusive (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status status (optional)
+     * @param  \FlowHunt\Model\Issue1|null $issue issue (optional)
+     * @param  bool|null $enabled enabled (optional)
+     * @param  string|null $search search (optional)
+     * @param  \DateTime|null $added_from added_from (optional)
+     * @param  \DateTime|null $added_to added_to (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change change (optional)
+     * @param  \DateTime|null $changed_from changed_from (optional)
+     * @param  \DateTime|null $changed_to changed_to (optional)
+     * @param  float|null $relevancy_min relevancy_min (optional)
+     * @param  float|null $relevancy_max relevancy_max (optional)
+     * @param  int|null $domain_rank_min domain_rank_min (optional)
+     * @param  int|null $domain_rank_max domain_rank_max (optional)
+     * @param  \DateTime|null $last_checked_from last_checked_from (optional)
+     * @param  \DateTime|null $last_checked_to last_checked_to (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type link_type (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method fetch_method (optional)
+     * @param  int|null $check_interval_seconds check_interval_seconds (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBacklinkStatistics'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\BacklinkStatisticsResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function getBacklinkStatistics($domain_id, $start_date, $end_date, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, string $contentType = self::contentTypes['getBacklinkStatistics'][0])
+    {
+        list($response) = $this->getBacklinkStatisticsWithHttpInfo($domain_id, $start_date, $end_date, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getBacklinkStatisticsWithHttpInfo
+     *
+     * Get Backlink Statistics
+     *
+     * @param  string $domain_id (required)
+     * @param  \DateTime $start_date First day of the window (required)
+     * @param  \DateTime $end_date Last day of the window, inclusive (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status (optional)
+     * @param  \FlowHunt\Model\Issue1|null $issue (optional)
+     * @param  bool|null $enabled (optional)
+     * @param  string|null $search (optional)
+     * @param  \DateTime|null $added_from (optional)
+     * @param  \DateTime|null $added_to (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change (optional)
+     * @param  \DateTime|null $changed_from (optional)
+     * @param  \DateTime|null $changed_to (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min (optional)
+     * @param  int|null $domain_rank_max (optional)
+     * @param  \DateTime|null $last_checked_from (optional)
+     * @param  \DateTime|null $last_checked_to (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method (optional)
+     * @param  int|null $check_interval_seconds (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBacklinkStatistics'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\BacklinkStatisticsResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getBacklinkStatisticsWithHttpInfo($domain_id, $start_date, $end_date, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, string $contentType = self::contentTypes['getBacklinkStatistics'][0])
+    {
+        $request = $this->getBacklinkStatisticsRequest($domain_id, $start_date, $end_date, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\BacklinkStatisticsResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\BacklinkStatisticsResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\BacklinkStatisticsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getBacklinkStatisticsAsync
+     *
+     * Get Backlink Statistics
+     *
+     * @param  string $domain_id (required)
+     * @param  \DateTime $start_date First day of the window (required)
+     * @param  \DateTime $end_date Last day of the window, inclusive (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status (optional)
+     * @param  \FlowHunt\Model\Issue1|null $issue (optional)
+     * @param  bool|null $enabled (optional)
+     * @param  string|null $search (optional)
+     * @param  \DateTime|null $added_from (optional)
+     * @param  \DateTime|null $added_to (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change (optional)
+     * @param  \DateTime|null $changed_from (optional)
+     * @param  \DateTime|null $changed_to (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min (optional)
+     * @param  int|null $domain_rank_max (optional)
+     * @param  \DateTime|null $last_checked_from (optional)
+     * @param  \DateTime|null $last_checked_to (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method (optional)
+     * @param  int|null $check_interval_seconds (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBacklinkStatistics'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getBacklinkStatisticsAsync($domain_id, $start_date, $end_date, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, string $contentType = self::contentTypes['getBacklinkStatistics'][0])
+    {
+        return $this->getBacklinkStatisticsAsyncWithHttpInfo($domain_id, $start_date, $end_date, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getBacklinkStatisticsAsyncWithHttpInfo
+     *
+     * Get Backlink Statistics
+     *
+     * @param  string $domain_id (required)
+     * @param  \DateTime $start_date First day of the window (required)
+     * @param  \DateTime $end_date Last day of the window, inclusive (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status (optional)
+     * @param  \FlowHunt\Model\Issue1|null $issue (optional)
+     * @param  bool|null $enabled (optional)
+     * @param  string|null $search (optional)
+     * @param  \DateTime|null $added_from (optional)
+     * @param  \DateTime|null $added_to (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change (optional)
+     * @param  \DateTime|null $changed_from (optional)
+     * @param  \DateTime|null $changed_to (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min (optional)
+     * @param  int|null $domain_rank_max (optional)
+     * @param  \DateTime|null $last_checked_from (optional)
+     * @param  \DateTime|null $last_checked_to (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method (optional)
+     * @param  int|null $check_interval_seconds (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBacklinkStatistics'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getBacklinkStatisticsAsyncWithHttpInfo($domain_id, $start_date, $end_date, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, string $contentType = self::contentTypes['getBacklinkStatistics'][0])
+    {
+        $returnType = '\FlowHunt\Model\BacklinkStatisticsResponse';
+        $request = $this->getBacklinkStatisticsRequest($domain_id, $start_date, $end_date, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getBacklinkStatistics'
+     *
+     * @param  string $domain_id (required)
+     * @param  \DateTime $start_date First day of the window (required)
+     * @param  \DateTime $end_date Last day of the window, inclusive (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status (optional)
+     * @param  \FlowHunt\Model\Issue1|null $issue (optional)
+     * @param  bool|null $enabled (optional)
+     * @param  string|null $search (optional)
+     * @param  \DateTime|null $added_from (optional)
+     * @param  \DateTime|null $added_to (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change (optional)
+     * @param  \DateTime|null $changed_from (optional)
+     * @param  \DateTime|null $changed_to (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min (optional)
+     * @param  int|null $domain_rank_max (optional)
+     * @param  \DateTime|null $last_checked_from (optional)
+     * @param  \DateTime|null $last_checked_to (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method (optional)
+     * @param  int|null $check_interval_seconds (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBacklinkStatistics'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getBacklinkStatisticsRequest($domain_id, $start_date, $end_date, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, string $contentType = self::contentTypes['getBacklinkStatistics'][0])
+    {
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling getBacklinkStatistics'
+            );
+        }
+
+        // verify the required parameter 'start_date' is set
+        if ($start_date === null || (is_array($start_date) && count($start_date) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $start_date when calling getBacklinkStatistics'
+            );
+        }
+
+        // verify the required parameter 'end_date' is set
+        if ($end_date === null || (is_array($end_date) && count($end_date) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $end_date when calling getBacklinkStatistics'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling getBacklinkStatistics'
+            );
+        }
+
+
+
+
+        if ($search !== null && strlen($search) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$search" when calling AmICitedBacklinksApi.getBacklinkStatistics, must be smaller than or equal to 255.');
+        }
+        
+
+
+
+
+
+        if ($relevancy_min !== null && $relevancy_min > 1) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_min" when calling AmICitedBacklinksApi.getBacklinkStatistics, must be smaller than or equal to 1.');
+        }
+        if ($relevancy_min !== null && $relevancy_min < 0) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_min" when calling AmICitedBacklinksApi.getBacklinkStatistics, must be bigger than or equal to 0.');
+        }
+        
+        if ($relevancy_max !== null && $relevancy_max > 1) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_max" when calling AmICitedBacklinksApi.getBacklinkStatistics, must be smaller than or equal to 1.');
+        }
+        if ($relevancy_max !== null && $relevancy_max < 0) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_max" when calling AmICitedBacklinksApi.getBacklinkStatistics, must be bigger than or equal to 0.');
+        }
+        
+        if ($domain_rank_min !== null && $domain_rank_min > 1000) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_min" when calling AmICitedBacklinksApi.getBacklinkStatistics, must be smaller than or equal to 1000.');
+        }
+        if ($domain_rank_min !== null && $domain_rank_min < 0) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_min" when calling AmICitedBacklinksApi.getBacklinkStatistics, must be bigger than or equal to 0.');
+        }
+        
+        if ($domain_rank_max !== null && $domain_rank_max > 1000) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_max" when calling AmICitedBacklinksApi.getBacklinkStatistics, must be smaller than or equal to 1000.');
+        }
+        if ($domain_rank_max !== null && $domain_rank_max < 0) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_max" when calling AmICitedBacklinksApi.getBacklinkStatistics, must be bigger than or equal to 0.');
+        }
+        
+
+
+
+
+        if ($check_interval_seconds !== null && $check_interval_seconds > 2592000) {
+            throw new \InvalidArgumentException('invalid value for "$check_interval_seconds" when calling AmICitedBacklinksApi.getBacklinkStatistics, must be smaller than or equal to 2592000.');
+        }
+        if ($check_interval_seconds !== null && $check_interval_seconds < 86400) {
+            throw new \InvalidArgumentException('invalid value for "$check_interval_seconds" when calling AmICitedBacklinksApi.getBacklinkStatistics, must be bigger than or equal to 86400.');
+        }
+        
+
+        $resourcePath = '/v2/amicited/domains/{domain_id}/backlinks/statistics';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $start_date,
+            'start_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $end_date,
+            'end_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $status,
+            'status', // param base name
+            'BacklinkStatus', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $issue,
+            'issue', // param base name
+            'anyOf&lt;BacklinkIssue,string&gt;', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $enabled,
+            'enabled', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $added_from,
+            'added_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $added_to,
+            'added_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $change,
+            'change', // param base name
+            'BacklinkChange', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $changed_from,
+            'changed_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $changed_to,
+            'changed_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $relevancy_min,
+            'relevancy_min', // param base name
+            'number', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $relevancy_max,
+            'relevancy_max', // param base name
+            'number', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_rank_min,
+            'domain_rank_min', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_rank_max,
+            'domain_rank_max', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $last_checked_from,
+            'last_checked_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $last_checked_to,
+            'last_checked_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $link_type,
+            'link_type', // param base name
+            'BacklinkLinkTypeFilter', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $fetch_method,
+            'fetch_method', // param base name
+            'BacklinkFetchMethod', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $check_interval_seconds,
+            'check_interval_seconds', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($domain_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'domain_id' . '}',
+                ObjectSerializer::toPathValue($domain_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getBacklinkStatusHistory
+     *
+     * Get Backlink Status History
+     *
+     * @param  string $domain_id domain_id (required)
+     * @param  \DateTime $start_date First day of the window (required)
+     * @param  \DateTime $end_date Last day of the window, inclusive (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status status (optional)
+     * @param  \FlowHunt\Model\Issue1|null $issue issue (optional)
+     * @param  bool|null $enabled enabled (optional)
+     * @param  string|null $search search (optional)
+     * @param  \DateTime|null $added_from added_from (optional)
+     * @param  \DateTime|null $added_to added_to (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change change (optional)
+     * @param  \DateTime|null $changed_from changed_from (optional)
+     * @param  \DateTime|null $changed_to changed_to (optional)
+     * @param  float|null $relevancy_min relevancy_min (optional)
+     * @param  float|null $relevancy_max relevancy_max (optional)
+     * @param  int|null $domain_rank_min domain_rank_min (optional)
+     * @param  int|null $domain_rank_max domain_rank_max (optional)
+     * @param  \DateTime|null $last_checked_from last_checked_from (optional)
+     * @param  \DateTime|null $last_checked_to last_checked_to (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type link_type (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method fetch_method (optional)
+     * @param  int|null $check_interval_seconds check_interval_seconds (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBacklinkStatusHistory'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\BacklinkStatusHistoryResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function getBacklinkStatusHistory($domain_id, $start_date, $end_date, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, string $contentType = self::contentTypes['getBacklinkStatusHistory'][0])
+    {
+        list($response) = $this->getBacklinkStatusHistoryWithHttpInfo($domain_id, $start_date, $end_date, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getBacklinkStatusHistoryWithHttpInfo
+     *
+     * Get Backlink Status History
+     *
+     * @param  string $domain_id (required)
+     * @param  \DateTime $start_date First day of the window (required)
+     * @param  \DateTime $end_date Last day of the window, inclusive (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status (optional)
+     * @param  \FlowHunt\Model\Issue1|null $issue (optional)
+     * @param  bool|null $enabled (optional)
+     * @param  string|null $search (optional)
+     * @param  \DateTime|null $added_from (optional)
+     * @param  \DateTime|null $added_to (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change (optional)
+     * @param  \DateTime|null $changed_from (optional)
+     * @param  \DateTime|null $changed_to (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min (optional)
+     * @param  int|null $domain_rank_max (optional)
+     * @param  \DateTime|null $last_checked_from (optional)
+     * @param  \DateTime|null $last_checked_to (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method (optional)
+     * @param  int|null $check_interval_seconds (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBacklinkStatusHistory'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\BacklinkStatusHistoryResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getBacklinkStatusHistoryWithHttpInfo($domain_id, $start_date, $end_date, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, string $contentType = self::contentTypes['getBacklinkStatusHistory'][0])
+    {
+        $request = $this->getBacklinkStatusHistoryRequest($domain_id, $start_date, $end_date, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\BacklinkStatusHistoryResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\BacklinkStatusHistoryResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\BacklinkStatusHistoryResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getBacklinkStatusHistoryAsync
+     *
+     * Get Backlink Status History
+     *
+     * @param  string $domain_id (required)
+     * @param  \DateTime $start_date First day of the window (required)
+     * @param  \DateTime $end_date Last day of the window, inclusive (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status (optional)
+     * @param  \FlowHunt\Model\Issue1|null $issue (optional)
+     * @param  bool|null $enabled (optional)
+     * @param  string|null $search (optional)
+     * @param  \DateTime|null $added_from (optional)
+     * @param  \DateTime|null $added_to (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change (optional)
+     * @param  \DateTime|null $changed_from (optional)
+     * @param  \DateTime|null $changed_to (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min (optional)
+     * @param  int|null $domain_rank_max (optional)
+     * @param  \DateTime|null $last_checked_from (optional)
+     * @param  \DateTime|null $last_checked_to (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method (optional)
+     * @param  int|null $check_interval_seconds (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBacklinkStatusHistory'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getBacklinkStatusHistoryAsync($domain_id, $start_date, $end_date, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, string $contentType = self::contentTypes['getBacklinkStatusHistory'][0])
+    {
+        return $this->getBacklinkStatusHistoryAsyncWithHttpInfo($domain_id, $start_date, $end_date, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getBacklinkStatusHistoryAsyncWithHttpInfo
+     *
+     * Get Backlink Status History
+     *
+     * @param  string $domain_id (required)
+     * @param  \DateTime $start_date First day of the window (required)
+     * @param  \DateTime $end_date Last day of the window, inclusive (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status (optional)
+     * @param  \FlowHunt\Model\Issue1|null $issue (optional)
+     * @param  bool|null $enabled (optional)
+     * @param  string|null $search (optional)
+     * @param  \DateTime|null $added_from (optional)
+     * @param  \DateTime|null $added_to (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change (optional)
+     * @param  \DateTime|null $changed_from (optional)
+     * @param  \DateTime|null $changed_to (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min (optional)
+     * @param  int|null $domain_rank_max (optional)
+     * @param  \DateTime|null $last_checked_from (optional)
+     * @param  \DateTime|null $last_checked_to (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method (optional)
+     * @param  int|null $check_interval_seconds (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBacklinkStatusHistory'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getBacklinkStatusHistoryAsyncWithHttpInfo($domain_id, $start_date, $end_date, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, string $contentType = self::contentTypes['getBacklinkStatusHistory'][0])
+    {
+        $returnType = '\FlowHunt\Model\BacklinkStatusHistoryResponse';
+        $request = $this->getBacklinkStatusHistoryRequest($domain_id, $start_date, $end_date, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getBacklinkStatusHistory'
+     *
+     * @param  string $domain_id (required)
+     * @param  \DateTime $start_date First day of the window (required)
+     * @param  \DateTime $end_date Last day of the window, inclusive (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status (optional)
+     * @param  \FlowHunt\Model\Issue1|null $issue (optional)
+     * @param  bool|null $enabled (optional)
+     * @param  string|null $search (optional)
+     * @param  \DateTime|null $added_from (optional)
+     * @param  \DateTime|null $added_to (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change (optional)
+     * @param  \DateTime|null $changed_from (optional)
+     * @param  \DateTime|null $changed_to (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min (optional)
+     * @param  int|null $domain_rank_max (optional)
+     * @param  \DateTime|null $last_checked_from (optional)
+     * @param  \DateTime|null $last_checked_to (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method (optional)
+     * @param  int|null $check_interval_seconds (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBacklinkStatusHistory'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getBacklinkStatusHistoryRequest($domain_id, $start_date, $end_date, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, string $contentType = self::contentTypes['getBacklinkStatusHistory'][0])
+    {
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling getBacklinkStatusHistory'
+            );
+        }
+
+        // verify the required parameter 'start_date' is set
+        if ($start_date === null || (is_array($start_date) && count($start_date) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $start_date when calling getBacklinkStatusHistory'
+            );
+        }
+
+        // verify the required parameter 'end_date' is set
+        if ($end_date === null || (is_array($end_date) && count($end_date) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $end_date when calling getBacklinkStatusHistory'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling getBacklinkStatusHistory'
+            );
+        }
+
+
+
+
+        if ($search !== null && strlen($search) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$search" when calling AmICitedBacklinksApi.getBacklinkStatusHistory, must be smaller than or equal to 255.');
+        }
+        
+
+
+
+
+
+        if ($relevancy_min !== null && $relevancy_min > 1) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_min" when calling AmICitedBacklinksApi.getBacklinkStatusHistory, must be smaller than or equal to 1.');
+        }
+        if ($relevancy_min !== null && $relevancy_min < 0) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_min" when calling AmICitedBacklinksApi.getBacklinkStatusHistory, must be bigger than or equal to 0.');
+        }
+        
+        if ($relevancy_max !== null && $relevancy_max > 1) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_max" when calling AmICitedBacklinksApi.getBacklinkStatusHistory, must be smaller than or equal to 1.');
+        }
+        if ($relevancy_max !== null && $relevancy_max < 0) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_max" when calling AmICitedBacklinksApi.getBacklinkStatusHistory, must be bigger than or equal to 0.');
+        }
+        
+        if ($domain_rank_min !== null && $domain_rank_min > 1000) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_min" when calling AmICitedBacklinksApi.getBacklinkStatusHistory, must be smaller than or equal to 1000.');
+        }
+        if ($domain_rank_min !== null && $domain_rank_min < 0) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_min" when calling AmICitedBacklinksApi.getBacklinkStatusHistory, must be bigger than or equal to 0.');
+        }
+        
+        if ($domain_rank_max !== null && $domain_rank_max > 1000) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_max" when calling AmICitedBacklinksApi.getBacklinkStatusHistory, must be smaller than or equal to 1000.');
+        }
+        if ($domain_rank_max !== null && $domain_rank_max < 0) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_max" when calling AmICitedBacklinksApi.getBacklinkStatusHistory, must be bigger than or equal to 0.');
+        }
+        
+
+
+
+
+        if ($check_interval_seconds !== null && $check_interval_seconds > 2592000) {
+            throw new \InvalidArgumentException('invalid value for "$check_interval_seconds" when calling AmICitedBacklinksApi.getBacklinkStatusHistory, must be smaller than or equal to 2592000.');
+        }
+        if ($check_interval_seconds !== null && $check_interval_seconds < 86400) {
+            throw new \InvalidArgumentException('invalid value for "$check_interval_seconds" when calling AmICitedBacklinksApi.getBacklinkStatusHistory, must be bigger than or equal to 86400.');
+        }
+        
+
+        $resourcePath = '/v2/amicited/domains/{domain_id}/backlinks/status-history';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $start_date,
+            'start_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $end_date,
+            'end_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $status,
+            'status', // param base name
+            'BacklinkStatus', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $issue,
+            'issue', // param base name
+            'anyOf&lt;BacklinkIssue,string&gt;', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $enabled,
+            'enabled', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $added_from,
+            'added_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $added_to,
+            'added_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $change,
+            'change', // param base name
+            'BacklinkChange', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $changed_from,
+            'changed_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $changed_to,
+            'changed_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $relevancy_min,
+            'relevancy_min', // param base name
+            'number', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $relevancy_max,
+            'relevancy_max', // param base name
+            'number', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_rank_min,
+            'domain_rank_min', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_rank_max,
+            'domain_rank_max', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $last_checked_from,
+            'last_checked_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $last_checked_to,
+            'last_checked_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $link_type,
+            'link_type', // param base name
+            'BacklinkLinkTypeFilter', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $fetch_method,
+            'fetch_method', // param base name
+            'BacklinkFetchMethod', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $check_interval_seconds,
+            'check_interval_seconds', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($domain_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'domain_id' . '}',
+                ObjectSerializer::toPathValue($domain_id),
                 $resourcePath
             );
         }
@@ -3532,6 +5492,690 @@ class AmICitedBacklinksApi
     }
 
     /**
+     * Operation listBacklinkIds
+     *
+     * List Backlink Ids
+     *
+     * @param  string $domain_id domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status Current status (optional)
+     * @param  \FlowHunt\Model\Issue|null $issue Observed issue or any non-empty issue list (optional)
+     * @param  bool|null $enabled Monitoring switched on (optional)
+     * @param  string|null $search Source, destination or anchor substring (optional)
+     * @param  \DateTime|null $added_from Added on or after (optional)
+     * @param  \DateTime|null $added_to Added on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change A status change recorded by a check (optional)
+     * @param  \DateTime|null $changed_from Changed on or after (optional)
+     * @param  \DateTime|null $changed_to Changed on or before (optional)
+     * @param  float|null $relevancy_min relevancy_min (optional)
+     * @param  float|null $relevancy_max relevancy_max (optional)
+     * @param  int|null $domain_rank_min Source domain rank at least (optional)
+     * @param  int|null $domain_rank_max Source domain rank at most (optional)
+     * @param  \DateTime|null $last_checked_from Checked on or after (optional)
+     * @param  \DateTime|null $last_checked_to Checked on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type Rel the link was last seen with (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method How the last check read the source page (optional)
+     * @param  int|null $check_interval_seconds check_interval_seconds (optional)
+     * @param  \FlowHunt\Model\BacklinkSort|null $sort Ordering (optional)
+     * @param  \FlowHunt\Model\BacklinkSortOrder|null $sort_order Ordering direction (optional)
+     * @param  int|null $page page (optional, default to 1)
+     * @param  int|null $page_size page_size (optional, default to 50)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBacklinkIds'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\BacklinkIdsResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function listBacklinkIds($domain_id, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listBacklinkIds'][0])
+    {
+        list($response) = $this->listBacklinkIdsWithHttpInfo($domain_id, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $sort, $sort_order, $page, $page_size, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listBacklinkIdsWithHttpInfo
+     *
+     * List Backlink Ids
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status Current status (optional)
+     * @param  \FlowHunt\Model\Issue|null $issue Observed issue or any non-empty issue list (optional)
+     * @param  bool|null $enabled Monitoring switched on (optional)
+     * @param  string|null $search Source, destination or anchor substring (optional)
+     * @param  \DateTime|null $added_from Added on or after (optional)
+     * @param  \DateTime|null $added_to Added on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change A status change recorded by a check (optional)
+     * @param  \DateTime|null $changed_from Changed on or after (optional)
+     * @param  \DateTime|null $changed_to Changed on or before (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min Source domain rank at least (optional)
+     * @param  int|null $domain_rank_max Source domain rank at most (optional)
+     * @param  \DateTime|null $last_checked_from Checked on or after (optional)
+     * @param  \DateTime|null $last_checked_to Checked on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type Rel the link was last seen with (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method How the last check read the source page (optional)
+     * @param  int|null $check_interval_seconds (optional)
+     * @param  \FlowHunt\Model\BacklinkSort|null $sort Ordering (optional)
+     * @param  \FlowHunt\Model\BacklinkSortOrder|null $sort_order Ordering direction (optional)
+     * @param  int|null $page (optional, default to 1)
+     * @param  int|null $page_size (optional, default to 50)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBacklinkIds'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\BacklinkIdsResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listBacklinkIdsWithHttpInfo($domain_id, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listBacklinkIds'][0])
+    {
+        $request = $this->listBacklinkIdsRequest($domain_id, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $sort, $sort_order, $page, $page_size, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\BacklinkIdsResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\BacklinkIdsResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\BacklinkIdsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listBacklinkIdsAsync
+     *
+     * List Backlink Ids
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status Current status (optional)
+     * @param  \FlowHunt\Model\Issue|null $issue Observed issue or any non-empty issue list (optional)
+     * @param  bool|null $enabled Monitoring switched on (optional)
+     * @param  string|null $search Source, destination or anchor substring (optional)
+     * @param  \DateTime|null $added_from Added on or after (optional)
+     * @param  \DateTime|null $added_to Added on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change A status change recorded by a check (optional)
+     * @param  \DateTime|null $changed_from Changed on or after (optional)
+     * @param  \DateTime|null $changed_to Changed on or before (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min Source domain rank at least (optional)
+     * @param  int|null $domain_rank_max Source domain rank at most (optional)
+     * @param  \DateTime|null $last_checked_from Checked on or after (optional)
+     * @param  \DateTime|null $last_checked_to Checked on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type Rel the link was last seen with (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method How the last check read the source page (optional)
+     * @param  int|null $check_interval_seconds (optional)
+     * @param  \FlowHunt\Model\BacklinkSort|null $sort Ordering (optional)
+     * @param  \FlowHunt\Model\BacklinkSortOrder|null $sort_order Ordering direction (optional)
+     * @param  int|null $page (optional, default to 1)
+     * @param  int|null $page_size (optional, default to 50)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBacklinkIds'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listBacklinkIdsAsync($domain_id, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listBacklinkIds'][0])
+    {
+        return $this->listBacklinkIdsAsyncWithHttpInfo($domain_id, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $sort, $sort_order, $page, $page_size, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listBacklinkIdsAsyncWithHttpInfo
+     *
+     * List Backlink Ids
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status Current status (optional)
+     * @param  \FlowHunt\Model\Issue|null $issue Observed issue or any non-empty issue list (optional)
+     * @param  bool|null $enabled Monitoring switched on (optional)
+     * @param  string|null $search Source, destination or anchor substring (optional)
+     * @param  \DateTime|null $added_from Added on or after (optional)
+     * @param  \DateTime|null $added_to Added on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change A status change recorded by a check (optional)
+     * @param  \DateTime|null $changed_from Changed on or after (optional)
+     * @param  \DateTime|null $changed_to Changed on or before (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min Source domain rank at least (optional)
+     * @param  int|null $domain_rank_max Source domain rank at most (optional)
+     * @param  \DateTime|null $last_checked_from Checked on or after (optional)
+     * @param  \DateTime|null $last_checked_to Checked on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type Rel the link was last seen with (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method How the last check read the source page (optional)
+     * @param  int|null $check_interval_seconds (optional)
+     * @param  \FlowHunt\Model\BacklinkSort|null $sort Ordering (optional)
+     * @param  \FlowHunt\Model\BacklinkSortOrder|null $sort_order Ordering direction (optional)
+     * @param  int|null $page (optional, default to 1)
+     * @param  int|null $page_size (optional, default to 50)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBacklinkIds'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listBacklinkIdsAsyncWithHttpInfo($domain_id, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listBacklinkIds'][0])
+    {
+        $returnType = '\FlowHunt\Model\BacklinkIdsResponse';
+        $request = $this->listBacklinkIdsRequest($domain_id, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $sort, $sort_order, $page, $page_size, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listBacklinkIds'
+     *
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  \FlowHunt\Model\BacklinkStatus|null $status Current status (optional)
+     * @param  \FlowHunt\Model\Issue|null $issue Observed issue or any non-empty issue list (optional)
+     * @param  bool|null $enabled Monitoring switched on (optional)
+     * @param  string|null $search Source, destination or anchor substring (optional)
+     * @param  \DateTime|null $added_from Added on or after (optional)
+     * @param  \DateTime|null $added_to Added on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change A status change recorded by a check (optional)
+     * @param  \DateTime|null $changed_from Changed on or after (optional)
+     * @param  \DateTime|null $changed_to Changed on or before (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min Source domain rank at least (optional)
+     * @param  int|null $domain_rank_max Source domain rank at most (optional)
+     * @param  \DateTime|null $last_checked_from Checked on or after (optional)
+     * @param  \DateTime|null $last_checked_to Checked on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type Rel the link was last seen with (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method How the last check read the source page (optional)
+     * @param  int|null $check_interval_seconds (optional)
+     * @param  \FlowHunt\Model\BacklinkSort|null $sort Ordering (optional)
+     * @param  \FlowHunt\Model\BacklinkSortOrder|null $sort_order Ordering direction (optional)
+     * @param  int|null $page (optional, default to 1)
+     * @param  int|null $page_size (optional, default to 50)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBacklinkIds'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listBacklinkIdsRequest($domain_id, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listBacklinkIds'][0])
+    {
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling listBacklinkIds'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling listBacklinkIds'
+            );
+        }
+
+
+
+
+        if ($search !== null && strlen($search) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$search" when calling AmICitedBacklinksApi.listBacklinkIds, must be smaller than or equal to 255.');
+        }
+        
+
+
+
+
+
+        if ($relevancy_min !== null && $relevancy_min > 1) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_min" when calling AmICitedBacklinksApi.listBacklinkIds, must be smaller than or equal to 1.');
+        }
+        if ($relevancy_min !== null && $relevancy_min < 0) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_min" when calling AmICitedBacklinksApi.listBacklinkIds, must be bigger than or equal to 0.');
+        }
+        
+        if ($relevancy_max !== null && $relevancy_max > 1) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_max" when calling AmICitedBacklinksApi.listBacklinkIds, must be smaller than or equal to 1.');
+        }
+        if ($relevancy_max !== null && $relevancy_max < 0) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_max" when calling AmICitedBacklinksApi.listBacklinkIds, must be bigger than or equal to 0.');
+        }
+        
+        if ($domain_rank_min !== null && $domain_rank_min > 1000) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_min" when calling AmICitedBacklinksApi.listBacklinkIds, must be smaller than or equal to 1000.');
+        }
+        if ($domain_rank_min !== null && $domain_rank_min < 0) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_min" when calling AmICitedBacklinksApi.listBacklinkIds, must be bigger than or equal to 0.');
+        }
+        
+        if ($domain_rank_max !== null && $domain_rank_max > 1000) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_max" when calling AmICitedBacklinksApi.listBacklinkIds, must be smaller than or equal to 1000.');
+        }
+        if ($domain_rank_max !== null && $domain_rank_max < 0) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_max" when calling AmICitedBacklinksApi.listBacklinkIds, must be bigger than or equal to 0.');
+        }
+        
+
+
+
+
+        if ($check_interval_seconds !== null && $check_interval_seconds > 2592000) {
+            throw new \InvalidArgumentException('invalid value for "$check_interval_seconds" when calling AmICitedBacklinksApi.listBacklinkIds, must be smaller than or equal to 2592000.');
+        }
+        if ($check_interval_seconds !== null && $check_interval_seconds < 86400) {
+            throw new \InvalidArgumentException('invalid value for "$check_interval_seconds" when calling AmICitedBacklinksApi.listBacklinkIds, must be bigger than or equal to 86400.');
+        }
+        
+
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AmICitedBacklinksApi.listBacklinkIds, must be bigger than or equal to 1.');
+        }
+        
+        if ($page_size !== null && $page_size > 200) {
+            throw new \InvalidArgumentException('invalid value for "$page_size" when calling AmICitedBacklinksApi.listBacklinkIds, must be smaller than or equal to 200.');
+        }
+        if ($page_size !== null && $page_size < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page_size" when calling AmICitedBacklinksApi.listBacklinkIds, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/v2/amicited/domains/{domain_id}/backlinks/ids';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $status,
+            'status', // param base name
+            'BacklinkStatus', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $issue,
+            'issue', // param base name
+            'anyOf&lt;BacklinkIssue,string&gt;', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $enabled,
+            'enabled', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $added_from,
+            'added_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $added_to,
+            'added_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $change,
+            'change', // param base name
+            'BacklinkChange', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $changed_from,
+            'changed_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $changed_to,
+            'changed_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $relevancy_min,
+            'relevancy_min', // param base name
+            'number', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $relevancy_max,
+            'relevancy_max', // param base name
+            'number', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_rank_min,
+            'domain_rank_min', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_rank_max,
+            'domain_rank_max', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $last_checked_from,
+            'last_checked_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $last_checked_to,
+            'last_checked_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $link_type,
+            'link_type', // param base name
+            'BacklinkLinkTypeFilter', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $fetch_method,
+            'fetch_method', // param base name
+            'BacklinkFetchMethod', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $check_interval_seconds,
+            'check_interval_seconds', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort,
+            'sort', // param base name
+            'BacklinkSort', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort_order,
+            'sort_order', // param base name
+            'BacklinkSortOrder', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page_size,
+            'page_size', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+        // path params
+        if ($domain_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'domain_id' . '}',
+                ObjectSerializer::toPathValue($domain_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation listBacklinks
      *
      * List Backlinks
@@ -3539,9 +6183,23 @@ class AmICitedBacklinksApi
      * @param  string $domain_id domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
      * @param  \FlowHunt\Model\BacklinkStatus|null $status Current status (optional)
-     * @param  \FlowHunt\Model\BacklinkIssue|null $issue Observed issue (optional)
+     * @param  \FlowHunt\Model\Issue|null $issue Observed issue or any non-empty issue list (optional)
      * @param  bool|null $enabled Monitoring switched on (optional)
      * @param  string|null $search Source, destination or anchor substring (optional)
+     * @param  \DateTime|null $added_from Added on or after (optional)
+     * @param  \DateTime|null $added_to Added on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change A status change recorded by a check (optional)
+     * @param  \DateTime|null $changed_from Changed on or after (optional)
+     * @param  \DateTime|null $changed_to Changed on or before (optional)
+     * @param  float|null $relevancy_min relevancy_min (optional)
+     * @param  float|null $relevancy_max relevancy_max (optional)
+     * @param  int|null $domain_rank_min Source domain rank at least (optional)
+     * @param  int|null $domain_rank_max Source domain rank at most (optional)
+     * @param  \DateTime|null $last_checked_from Checked on or after (optional)
+     * @param  \DateTime|null $last_checked_to Checked on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type Rel the link was last seen with (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method How the last check read the source page (optional)
+     * @param  int|null $check_interval_seconds check_interval_seconds (optional)
      * @param  \FlowHunt\Model\BacklinkSort|null $sort Ordering (optional)
      * @param  \FlowHunt\Model\BacklinkSortOrder|null $sort_order Ordering direction (optional)
      * @param  int|null $page page (optional, default to 1)
@@ -3552,9 +6210,9 @@ class AmICitedBacklinksApi
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\BacklinkListResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function listBacklinks($domain_id, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listBacklinks'][0])
+    public function listBacklinks($domain_id, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listBacklinks'][0])
     {
-        list($response) = $this->listBacklinksWithHttpInfo($domain_id, $workspace_id, $status, $issue, $enabled, $search, $sort, $sort_order, $page, $page_size, $contentType);
+        list($response) = $this->listBacklinksWithHttpInfo($domain_id, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $sort, $sort_order, $page, $page_size, $contentType);
         return $response;
     }
 
@@ -3566,9 +6224,23 @@ class AmICitedBacklinksApi
      * @param  string $domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
      * @param  \FlowHunt\Model\BacklinkStatus|null $status Current status (optional)
-     * @param  \FlowHunt\Model\BacklinkIssue|null $issue Observed issue (optional)
+     * @param  \FlowHunt\Model\Issue|null $issue Observed issue or any non-empty issue list (optional)
      * @param  bool|null $enabled Monitoring switched on (optional)
      * @param  string|null $search Source, destination or anchor substring (optional)
+     * @param  \DateTime|null $added_from Added on or after (optional)
+     * @param  \DateTime|null $added_to Added on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change A status change recorded by a check (optional)
+     * @param  \DateTime|null $changed_from Changed on or after (optional)
+     * @param  \DateTime|null $changed_to Changed on or before (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min Source domain rank at least (optional)
+     * @param  int|null $domain_rank_max Source domain rank at most (optional)
+     * @param  \DateTime|null $last_checked_from Checked on or after (optional)
+     * @param  \DateTime|null $last_checked_to Checked on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type Rel the link was last seen with (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method How the last check read the source page (optional)
+     * @param  int|null $check_interval_seconds (optional)
      * @param  \FlowHunt\Model\BacklinkSort|null $sort Ordering (optional)
      * @param  \FlowHunt\Model\BacklinkSortOrder|null $sort_order Ordering direction (optional)
      * @param  int|null $page (optional, default to 1)
@@ -3579,9 +6251,9 @@ class AmICitedBacklinksApi
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\BacklinkListResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listBacklinksWithHttpInfo($domain_id, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listBacklinks'][0])
+    public function listBacklinksWithHttpInfo($domain_id, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listBacklinks'][0])
     {
-        $request = $this->listBacklinksRequest($domain_id, $workspace_id, $status, $issue, $enabled, $search, $sort, $sort_order, $page, $page_size, $contentType);
+        $request = $this->listBacklinksRequest($domain_id, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $sort, $sort_order, $page, $page_size, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3674,9 +6346,23 @@ class AmICitedBacklinksApi
      * @param  string $domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
      * @param  \FlowHunt\Model\BacklinkStatus|null $status Current status (optional)
-     * @param  \FlowHunt\Model\BacklinkIssue|null $issue Observed issue (optional)
+     * @param  \FlowHunt\Model\Issue|null $issue Observed issue or any non-empty issue list (optional)
      * @param  bool|null $enabled Monitoring switched on (optional)
      * @param  string|null $search Source, destination or anchor substring (optional)
+     * @param  \DateTime|null $added_from Added on or after (optional)
+     * @param  \DateTime|null $added_to Added on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change A status change recorded by a check (optional)
+     * @param  \DateTime|null $changed_from Changed on or after (optional)
+     * @param  \DateTime|null $changed_to Changed on or before (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min Source domain rank at least (optional)
+     * @param  int|null $domain_rank_max Source domain rank at most (optional)
+     * @param  \DateTime|null $last_checked_from Checked on or after (optional)
+     * @param  \DateTime|null $last_checked_to Checked on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type Rel the link was last seen with (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method How the last check read the source page (optional)
+     * @param  int|null $check_interval_seconds (optional)
      * @param  \FlowHunt\Model\BacklinkSort|null $sort Ordering (optional)
      * @param  \FlowHunt\Model\BacklinkSortOrder|null $sort_order Ordering direction (optional)
      * @param  int|null $page (optional, default to 1)
@@ -3686,9 +6372,9 @@ class AmICitedBacklinksApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listBacklinksAsync($domain_id, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listBacklinks'][0])
+    public function listBacklinksAsync($domain_id, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listBacklinks'][0])
     {
-        return $this->listBacklinksAsyncWithHttpInfo($domain_id, $workspace_id, $status, $issue, $enabled, $search, $sort, $sort_order, $page, $page_size, $contentType)
+        return $this->listBacklinksAsyncWithHttpInfo($domain_id, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $sort, $sort_order, $page, $page_size, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3704,9 +6390,23 @@ class AmICitedBacklinksApi
      * @param  string $domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
      * @param  \FlowHunt\Model\BacklinkStatus|null $status Current status (optional)
-     * @param  \FlowHunt\Model\BacklinkIssue|null $issue Observed issue (optional)
+     * @param  \FlowHunt\Model\Issue|null $issue Observed issue or any non-empty issue list (optional)
      * @param  bool|null $enabled Monitoring switched on (optional)
      * @param  string|null $search Source, destination or anchor substring (optional)
+     * @param  \DateTime|null $added_from Added on or after (optional)
+     * @param  \DateTime|null $added_to Added on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change A status change recorded by a check (optional)
+     * @param  \DateTime|null $changed_from Changed on or after (optional)
+     * @param  \DateTime|null $changed_to Changed on or before (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min Source domain rank at least (optional)
+     * @param  int|null $domain_rank_max Source domain rank at most (optional)
+     * @param  \DateTime|null $last_checked_from Checked on or after (optional)
+     * @param  \DateTime|null $last_checked_to Checked on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type Rel the link was last seen with (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method How the last check read the source page (optional)
+     * @param  int|null $check_interval_seconds (optional)
      * @param  \FlowHunt\Model\BacklinkSort|null $sort Ordering (optional)
      * @param  \FlowHunt\Model\BacklinkSortOrder|null $sort_order Ordering direction (optional)
      * @param  int|null $page (optional, default to 1)
@@ -3716,10 +6416,10 @@ class AmICitedBacklinksApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listBacklinksAsyncWithHttpInfo($domain_id, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listBacklinks'][0])
+    public function listBacklinksAsyncWithHttpInfo($domain_id, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listBacklinks'][0])
     {
         $returnType = '\FlowHunt\Model\BacklinkListResponse';
-        $request = $this->listBacklinksRequest($domain_id, $workspace_id, $status, $issue, $enabled, $search, $sort, $sort_order, $page, $page_size, $contentType);
+        $request = $this->listBacklinksRequest($domain_id, $workspace_id, $status, $issue, $enabled, $search, $added_from, $added_to, $change, $changed_from, $changed_to, $relevancy_min, $relevancy_max, $domain_rank_min, $domain_rank_max, $last_checked_from, $last_checked_to, $link_type, $fetch_method, $check_interval_seconds, $sort, $sort_order, $page, $page_size, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3763,9 +6463,23 @@ class AmICitedBacklinksApi
      * @param  string $domain_id (required)
      * @param  string $workspace_id Workspace scope (required)
      * @param  \FlowHunt\Model\BacklinkStatus|null $status Current status (optional)
-     * @param  \FlowHunt\Model\BacklinkIssue|null $issue Observed issue (optional)
+     * @param  \FlowHunt\Model\Issue|null $issue Observed issue or any non-empty issue list (optional)
      * @param  bool|null $enabled Monitoring switched on (optional)
      * @param  string|null $search Source, destination or anchor substring (optional)
+     * @param  \DateTime|null $added_from Added on or after (optional)
+     * @param  \DateTime|null $added_to Added on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkChange|null $change A status change recorded by a check (optional)
+     * @param  \DateTime|null $changed_from Changed on or after (optional)
+     * @param  \DateTime|null $changed_to Changed on or before (optional)
+     * @param  float|null $relevancy_min (optional)
+     * @param  float|null $relevancy_max (optional)
+     * @param  int|null $domain_rank_min Source domain rank at least (optional)
+     * @param  int|null $domain_rank_max Source domain rank at most (optional)
+     * @param  \DateTime|null $last_checked_from Checked on or after (optional)
+     * @param  \DateTime|null $last_checked_to Checked on or before (optional)
+     * @param  \FlowHunt\Model\BacklinkLinkTypeFilter|null $link_type Rel the link was last seen with (optional)
+     * @param  \FlowHunt\Model\BacklinkFetchMethod|null $fetch_method How the last check read the source page (optional)
+     * @param  int|null $check_interval_seconds (optional)
      * @param  \FlowHunt\Model\BacklinkSort|null $sort Ordering (optional)
      * @param  \FlowHunt\Model\BacklinkSortOrder|null $sort_order Ordering direction (optional)
      * @param  int|null $page (optional, default to 1)
@@ -3775,7 +6489,7 @@ class AmICitedBacklinksApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listBacklinksRequest($domain_id, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listBacklinks'][0])
+    public function listBacklinksRequest($domain_id, $workspace_id, $status = null, $issue = null, $enabled = null, $search = null, $added_from = null, $added_to = null, $change = null, $changed_from = null, $changed_to = null, $relevancy_min = null, $relevancy_max = null, $domain_rank_min = null, $domain_rank_max = null, $last_checked_from = null, $last_checked_to = null, $link_type = null, $fetch_method = null, $check_interval_seconds = null, $sort = null, $sort_order = null, $page = 1, $page_size = 50, string $contentType = self::contentTypes['listBacklinks'][0])
     {
 
         // verify the required parameter 'domain_id' is set
@@ -3801,6 +6515,50 @@ class AmICitedBacklinksApi
         
 
 
+
+
+
+        if ($relevancy_min !== null && $relevancy_min > 1) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_min" when calling AmICitedBacklinksApi.listBacklinks, must be smaller than or equal to 1.');
+        }
+        if ($relevancy_min !== null && $relevancy_min < 0) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_min" when calling AmICitedBacklinksApi.listBacklinks, must be bigger than or equal to 0.');
+        }
+        
+        if ($relevancy_max !== null && $relevancy_max > 1) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_max" when calling AmICitedBacklinksApi.listBacklinks, must be smaller than or equal to 1.');
+        }
+        if ($relevancy_max !== null && $relevancy_max < 0) {
+            throw new \InvalidArgumentException('invalid value for "$relevancy_max" when calling AmICitedBacklinksApi.listBacklinks, must be bigger than or equal to 0.');
+        }
+        
+        if ($domain_rank_min !== null && $domain_rank_min > 1000) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_min" when calling AmICitedBacklinksApi.listBacklinks, must be smaller than or equal to 1000.');
+        }
+        if ($domain_rank_min !== null && $domain_rank_min < 0) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_min" when calling AmICitedBacklinksApi.listBacklinks, must be bigger than or equal to 0.');
+        }
+        
+        if ($domain_rank_max !== null && $domain_rank_max > 1000) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_max" when calling AmICitedBacklinksApi.listBacklinks, must be smaller than or equal to 1000.');
+        }
+        if ($domain_rank_max !== null && $domain_rank_max < 0) {
+            throw new \InvalidArgumentException('invalid value for "$domain_rank_max" when calling AmICitedBacklinksApi.listBacklinks, must be bigger than or equal to 0.');
+        }
+        
+
+
+
+
+        if ($check_interval_seconds !== null && $check_interval_seconds > 2592000) {
+            throw new \InvalidArgumentException('invalid value for "$check_interval_seconds" when calling AmICitedBacklinksApi.listBacklinks, must be smaller than or equal to 2592000.');
+        }
+        if ($check_interval_seconds !== null && $check_interval_seconds < 86400) {
+            throw new \InvalidArgumentException('invalid value for "$check_interval_seconds" when calling AmICitedBacklinksApi.listBacklinks, must be bigger than or equal to 86400.');
+        }
+        
+
+
         if ($page !== null && $page < 1) {
             throw new \InvalidArgumentException('invalid value for "$page" when calling AmICitedBacklinksApi.listBacklinks, must be bigger than or equal to 1.');
         }
@@ -3822,6 +6580,15 @@ class AmICitedBacklinksApi
 
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $status,
             'status', // param base name
             'BacklinkStatus', // openApiType
@@ -3833,7 +6600,7 @@ class AmICitedBacklinksApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $issue,
             'issue', // param base name
-            'BacklinkIssue', // openApiType
+            'anyOf&lt;BacklinkIssue,string&gt;', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -3852,6 +6619,132 @@ class AmICitedBacklinksApi
             $search,
             'search', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $added_from,
+            'added_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $added_to,
+            'added_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $change,
+            'change', // param base name
+            'BacklinkChange', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $changed_from,
+            'changed_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $changed_to,
+            'changed_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $relevancy_min,
+            'relevancy_min', // param base name
+            'number', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $relevancy_max,
+            'relevancy_max', // param base name
+            'number', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_rank_min,
+            'domain_rank_min', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_rank_max,
+            'domain_rank_max', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $last_checked_from,
+            'last_checked_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $last_checked_to,
+            'last_checked_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $link_type,
+            'link_type', // param base name
+            'BacklinkLinkTypeFilter', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $fetch_method,
+            'fetch_method', // param base name
+            'BacklinkFetchMethod', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $check_interval_seconds,
+            'check_interval_seconds', // param base name
+            'integer', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -3891,15 +6784,6 @@ class AmICitedBacklinksApi
             'form', // style
             true, // explode
             false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $workspace_id,
-            'workspace_id', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            true // required
         ) ?? []);
 
 

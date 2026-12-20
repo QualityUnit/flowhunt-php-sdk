@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **position** | **int** |  |
 **source** | [**\FlowHunt\Model\BrandBookSectionSource**](BrandBookSectionSource.md) |  |
 **created_by_user_id** | **string** |  |
-**created_at** | **\DateTime** |  |
-**updated_at** | **\DateTime** |  |
+**created_at** | **string** |  |
+**updated_at** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

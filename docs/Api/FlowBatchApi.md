@@ -1643,7 +1643,7 @@ $apiInstance = new FlowHunt\Api\FlowBatchApi(
 $flow_id = 'flow_id_example'; // string
 $batch_run_id = 'batch_run_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
-$file = 'file_example'; // string
+$file = '/path/to/file.txt'; // \SplFileObject
 
 try {
     $result = $apiInstance->importCsv($flow_id, $batch_run_id, $workspace_id, $file);
@@ -1660,7 +1660,7 @@ try {
 | **flow_id** | **string**|  | |
 | **batch_run_id** | **string**|  | |
 | **workspace_id** | **string**|  | |
-| **file** | **string**|  | |
+| **file** | **\SplFileObject****\SplFileObject**|  | |
 
 ### Return type
 
@@ -1714,7 +1714,7 @@ $apiInstance = new FlowHunt\Api\FlowBatchApi(
 $flow_id = 'flow_id_example'; // string
 $batch_run_id = 'batch_run_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
-$file = 'file_example'; // string
+$file = '/path/to/file.txt'; // \SplFileObject
 
 try {
     $result = $apiInstance->importCsv_0($flow_id, $batch_run_id, $workspace_id, $file);
@@ -1731,7 +1731,7 @@ try {
 | **flow_id** | **string**|  | |
 | **batch_run_id** | **string**|  | |
 | **workspace_id** | **string**|  | |
-| **file** | **string**|  | |
+| **file** | **\SplFileObject****\SplFileObject**|  | |
 
 ### Return type
 

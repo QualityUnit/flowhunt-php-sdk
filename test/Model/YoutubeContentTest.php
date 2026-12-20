@@ -269,6 +269,15 @@ class YoutubeContentTest extends TestCase
     }
 
     /**
+     * Test attribute "transcript_unavailable_reason"
+     */
+    public function testPropertyTranscriptUnavailableReason()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "duration"
      */
     public function testPropertyDuration()
@@ -353,6 +362,15 @@ class YoutubeContentTest extends TestCase
      * Test attribute "http_last_modified"
      */
     public function testPropertyHttpLastModified()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "retry_after"
+     */
+    public function testPropertyRetryAfter()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

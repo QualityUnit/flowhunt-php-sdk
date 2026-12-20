@@ -89,6 +89,8 @@ class IntegrationSlug
 
     public const PRESTASHOP_INTEGRATION = 'prestashop_integration';
 
+    public const UPGATES_INTEGRATION = 'upgates_integration';
+
     public const SHOPTET_INTEGRATION = 'shoptet_integration';
 
     public const BITRIX24_INTEGRATION = 'bitrix24_integration';
@@ -152,6 +154,8 @@ class IntegrationSlug
     public const S3_INTEGRATION = 's3_integration';
 
     public const OPENAI_ADS_INTEGRATION = 'openai_ads_integration';
+
+    public const CLARITY_INTEGRATION = 'clarity_integration';
 
     public const BING_WEBMASTERS_INTEGRATION = 'bing_webmasters_integration';
 
@@ -227,6 +231,7 @@ class IntegrationSlug
             self::WOOCOMMERCE_INTEGRATION,
             self::STRIPE_INTEGRATION,
             self::PRESTASHOP_INTEGRATION,
+            self::UPGATES_INTEGRATION,
             self::SHOPTET_INTEGRATION,
             self::BITRIX24_INTEGRATION,
             self::API_SPORTS_INTEGRATION,
@@ -259,6 +264,7 @@ class IntegrationSlug
             self::SMTP_MAIL_INTEGRATION,
             self::S3_INTEGRATION,
             self::OPENAI_ADS_INTEGRATION,
+            self::CLARITY_INTEGRATION,
             self::BING_WEBMASTERS_INTEGRATION,
             self::BING_ADS_INTEGRATION,
             self::GOOGLE_CALENDAR_INTEGRATION,

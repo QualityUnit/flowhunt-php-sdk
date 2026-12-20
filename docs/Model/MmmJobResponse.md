@@ -9,9 +9,9 @@ Name | Type | Description | Notes
 **kind** | **string** |  |
 **status** | **string** |  |
 **model_version_id** | **string** |  |
-**created_at** | **\DateTime** |  |
-**started_at** | **\DateTime** |  |
-**finished_at** | **\DateTime** |  |
+**created_at** | **string** |  |
+**started_at** | **string** |  |
+**finished_at** | **string** |  |
 **error_code** | **string** |  |
 **error_message** | **string** |  |
 **progress** | [**\FlowHunt\Model\MmmJobProgress**](MmmJobProgress.md) |  | [optional]

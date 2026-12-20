@@ -107,6 +107,15 @@ class AmICitedPromptGenerateRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "include_preview"
+     */
+    public function testPropertyIncludePreview()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "country"
      */
     public function testPropertyCountry()

@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **channel_id** | **string** |  | [optional]
 **channel_url** | **string** |  | [optional]
 **channel_title** | **string** |  | [optional]
+**transcript_unavailable_reason** | **string** |  | [optional]
 **duration** | **int** |  | [optional]
 **keywords** | **string[]** |  | [optional]
 **doc_type** | [**\FlowHunt\Model\DocumentType**](DocumentType.md) |  | [optional]
@@ -35,6 +36,7 @@ Name | Type | Description | Notes
 **merchant_metadata** | [**\FlowHunt\Model\MerchantMetadata**](MerchantMetadata.md) |  | [optional]
 **etag** | **string** |  | [optional]
 **http_last_modified** | **string** |  | [optional]
+**retry_after** | **int** |  | [optional]
 **variant_key** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

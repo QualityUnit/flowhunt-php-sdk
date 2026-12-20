@@ -10,6 +10,6 @@ Name | Type | Description | Notes
 **meta_description** | **string** |  | [optional]
 **status** | **string** |  |
 **tag_id** | **string** |  | [optional]
-**created_at** | **\DateTime** |  |
+**created_at** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

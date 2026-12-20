@@ -72,7 +72,7 @@ class AmICitedMonitoringItemResponse implements ModelInterface, ArrayAccess, \Js
         'one_time_premium_responses' => 'int',
         'estimated_period_remaining_responses' => 'int',
         'estimated_period_remaining_premium_responses' => 'int',
-        'next_run_at' => '\DateTime'
+        'next_run_at' => 'string'
     ];
 
     /**
@@ -97,7 +97,7 @@ class AmICitedMonitoringItemResponse implements ModelInterface, ArrayAccess, \Js
         'one_time_premium_responses' => null,
         'estimated_period_remaining_responses' => null,
         'estimated_period_remaining_premium_responses' => null,
-        'next_run_at' => 'date-time'
+        'next_run_at' => null
     ];
 
     /**
@@ -815,7 +815,7 @@ class AmICitedMonitoringItemResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets next_run_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getNextRunAt()
     {
@@ -825,7 +825,7 @@ class AmICitedMonitoringItemResponse implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets next_run_at
      *
-     * @param \DateTime|null $next_run_at next_run_at
+     * @param string|null $next_run_at next_run_at
      *
      * @return self
      */

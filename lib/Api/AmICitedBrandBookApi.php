@@ -86,7 +86,16 @@ class AmICitedBrandBookApi
         'getBrandBookSection' => [
             'application/json',
         ],
+        'getBrandBookSectionVersion' => [
+            'application/json',
+        ],
         'getBrandBookSkill' => [
+            'application/json',
+        ],
+        'listBrandBookSectionVersions' => [
+            'application/json',
+        ],
+        'restoreBrandBookSectionVersion' => [
             'application/json',
         ],
         'saveBrandBookSource' => [
@@ -1378,6 +1387,359 @@ class AmICitedBrandBookApi
     }
 
     /**
+     * Operation getBrandBookSectionVersion
+     *
+     * Get Brand Book Section Version
+     *
+     * @param  string $section_id section_id (required)
+     * @param  string $version_id version_id (required)
+     * @param  string $domain_id domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrandBookSectionVersion'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\BrandBookSectionVersion|\FlowHunt\Model\HTTPValidationError
+     */
+    public function getBrandBookSectionVersion($section_id, $version_id, $domain_id, $workspace_id, string $contentType = self::contentTypes['getBrandBookSectionVersion'][0])
+    {
+        list($response) = $this->getBrandBookSectionVersionWithHttpInfo($section_id, $version_id, $domain_id, $workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getBrandBookSectionVersionWithHttpInfo
+     *
+     * Get Brand Book Section Version
+     *
+     * @param  string $section_id (required)
+     * @param  string $version_id (required)
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrandBookSectionVersion'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\BrandBookSectionVersion|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getBrandBookSectionVersionWithHttpInfo($section_id, $version_id, $domain_id, $workspace_id, string $contentType = self::contentTypes['getBrandBookSectionVersion'][0])
+    {
+        $request = $this->getBrandBookSectionVersionRequest($section_id, $version_id, $domain_id, $workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\BrandBookSectionVersion',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\BrandBookSectionVersion',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\BrandBookSectionVersion',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getBrandBookSectionVersionAsync
+     *
+     * Get Brand Book Section Version
+     *
+     * @param  string $section_id (required)
+     * @param  string $version_id (required)
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrandBookSectionVersion'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getBrandBookSectionVersionAsync($section_id, $version_id, $domain_id, $workspace_id, string $contentType = self::contentTypes['getBrandBookSectionVersion'][0])
+    {
+        return $this->getBrandBookSectionVersionAsyncWithHttpInfo($section_id, $version_id, $domain_id, $workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getBrandBookSectionVersionAsyncWithHttpInfo
+     *
+     * Get Brand Book Section Version
+     *
+     * @param  string $section_id (required)
+     * @param  string $version_id (required)
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrandBookSectionVersion'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getBrandBookSectionVersionAsyncWithHttpInfo($section_id, $version_id, $domain_id, $workspace_id, string $contentType = self::contentTypes['getBrandBookSectionVersion'][0])
+    {
+        $returnType = '\FlowHunt\Model\BrandBookSectionVersion';
+        $request = $this->getBrandBookSectionVersionRequest($section_id, $version_id, $domain_id, $workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getBrandBookSectionVersion'
+     *
+     * @param  string $section_id (required)
+     * @param  string $version_id (required)
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrandBookSectionVersion'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getBrandBookSectionVersionRequest($section_id, $version_id, $domain_id, $workspace_id, string $contentType = self::contentTypes['getBrandBookSectionVersion'][0])
+    {
+
+        // verify the required parameter 'section_id' is set
+        if ($section_id === null || (is_array($section_id) && count($section_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $section_id when calling getBrandBookSectionVersion'
+            );
+        }
+
+        // verify the required parameter 'version_id' is set
+        if ($version_id === null || (is_array($version_id) && count($version_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $version_id when calling getBrandBookSectionVersion'
+            );
+        }
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling getBrandBookSectionVersion'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling getBrandBookSectionVersion'
+            );
+        }
+
+
+        $resourcePath = '/v2/amicited/brand-book/sections/{section_id}/versions/{version_id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_id,
+            'domain_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($section_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'section_id' . '}',
+                ObjectSerializer::toPathValue($section_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($version_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'version_id' . '}',
+                ObjectSerializer::toPathValue($version_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation getBrandBookSkill
      *
      * Get Brand Book Skill
@@ -1691,13 +2053,699 @@ class AmICitedBrandBookApi
     }
 
     /**
+     * Operation listBrandBookSectionVersions
+     *
+     * List Brand Book Section Versions
+     *
+     * @param  string $section_id section_id (required)
+     * @param  string $domain_id domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBrandBookSectionVersions'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\BrandBookVersionsResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function listBrandBookSectionVersions($section_id, $domain_id, $workspace_id, string $contentType = self::contentTypes['listBrandBookSectionVersions'][0])
+    {
+        list($response) = $this->listBrandBookSectionVersionsWithHttpInfo($section_id, $domain_id, $workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listBrandBookSectionVersionsWithHttpInfo
+     *
+     * List Brand Book Section Versions
+     *
+     * @param  string $section_id (required)
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBrandBookSectionVersions'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\BrandBookVersionsResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listBrandBookSectionVersionsWithHttpInfo($section_id, $domain_id, $workspace_id, string $contentType = self::contentTypes['listBrandBookSectionVersions'][0])
+    {
+        $request = $this->listBrandBookSectionVersionsRequest($section_id, $domain_id, $workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\BrandBookVersionsResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\BrandBookVersionsResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\BrandBookVersionsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listBrandBookSectionVersionsAsync
+     *
+     * List Brand Book Section Versions
+     *
+     * @param  string $section_id (required)
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBrandBookSectionVersions'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listBrandBookSectionVersionsAsync($section_id, $domain_id, $workspace_id, string $contentType = self::contentTypes['listBrandBookSectionVersions'][0])
+    {
+        return $this->listBrandBookSectionVersionsAsyncWithHttpInfo($section_id, $domain_id, $workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listBrandBookSectionVersionsAsyncWithHttpInfo
+     *
+     * List Brand Book Section Versions
+     *
+     * @param  string $section_id (required)
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBrandBookSectionVersions'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listBrandBookSectionVersionsAsyncWithHttpInfo($section_id, $domain_id, $workspace_id, string $contentType = self::contentTypes['listBrandBookSectionVersions'][0])
+    {
+        $returnType = '\FlowHunt\Model\BrandBookVersionsResponse';
+        $request = $this->listBrandBookSectionVersionsRequest($section_id, $domain_id, $workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listBrandBookSectionVersions'
+     *
+     * @param  string $section_id (required)
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBrandBookSectionVersions'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listBrandBookSectionVersionsRequest($section_id, $domain_id, $workspace_id, string $contentType = self::contentTypes['listBrandBookSectionVersions'][0])
+    {
+
+        // verify the required parameter 'section_id' is set
+        if ($section_id === null || (is_array($section_id) && count($section_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $section_id when calling listBrandBookSectionVersions'
+            );
+        }
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling listBrandBookSectionVersions'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling listBrandBookSectionVersions'
+            );
+        }
+
+
+        $resourcePath = '/v2/amicited/brand-book/sections/{section_id}/versions';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_id,
+            'domain_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($section_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'section_id' . '}',
+                ObjectSerializer::toPathValue($section_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation restoreBrandBookSectionVersion
+     *
+     * Restore Brand Book Section Version
+     *
+     * @param  string $section_id section_id (required)
+     * @param  string $version_id version_id (required)
+     * @param  string $domain_id domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreBrandBookSectionVersion'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\BrandBookSection|\FlowHunt\Model\HTTPValidationError
+     */
+    public function restoreBrandBookSectionVersion($section_id, $version_id, $domain_id, $workspace_id, string $contentType = self::contentTypes['restoreBrandBookSectionVersion'][0])
+    {
+        list($response) = $this->restoreBrandBookSectionVersionWithHttpInfo($section_id, $version_id, $domain_id, $workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation restoreBrandBookSectionVersionWithHttpInfo
+     *
+     * Restore Brand Book Section Version
+     *
+     * @param  string $section_id (required)
+     * @param  string $version_id (required)
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreBrandBookSectionVersion'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\BrandBookSection|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function restoreBrandBookSectionVersionWithHttpInfo($section_id, $version_id, $domain_id, $workspace_id, string $contentType = self::contentTypes['restoreBrandBookSectionVersion'][0])
+    {
+        $request = $this->restoreBrandBookSectionVersionRequest($section_id, $version_id, $domain_id, $workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\BrandBookSection',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\BrandBookSection',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\BrandBookSection',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation restoreBrandBookSectionVersionAsync
+     *
+     * Restore Brand Book Section Version
+     *
+     * @param  string $section_id (required)
+     * @param  string $version_id (required)
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreBrandBookSectionVersion'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function restoreBrandBookSectionVersionAsync($section_id, $version_id, $domain_id, $workspace_id, string $contentType = self::contentTypes['restoreBrandBookSectionVersion'][0])
+    {
+        return $this->restoreBrandBookSectionVersionAsyncWithHttpInfo($section_id, $version_id, $domain_id, $workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation restoreBrandBookSectionVersionAsyncWithHttpInfo
+     *
+     * Restore Brand Book Section Version
+     *
+     * @param  string $section_id (required)
+     * @param  string $version_id (required)
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreBrandBookSectionVersion'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function restoreBrandBookSectionVersionAsyncWithHttpInfo($section_id, $version_id, $domain_id, $workspace_id, string $contentType = self::contentTypes['restoreBrandBookSectionVersion'][0])
+    {
+        $returnType = '\FlowHunt\Model\BrandBookSection';
+        $request = $this->restoreBrandBookSectionVersionRequest($section_id, $version_id, $domain_id, $workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'restoreBrandBookSectionVersion'
+     *
+     * @param  string $section_id (required)
+     * @param  string $version_id (required)
+     * @param  string $domain_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreBrandBookSectionVersion'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function restoreBrandBookSectionVersionRequest($section_id, $version_id, $domain_id, $workspace_id, string $contentType = self::contentTypes['restoreBrandBookSectionVersion'][0])
+    {
+
+        // verify the required parameter 'section_id' is set
+        if ($section_id === null || (is_array($section_id) && count($section_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $section_id when calling restoreBrandBookSectionVersion'
+            );
+        }
+
+        // verify the required parameter 'version_id' is set
+        if ($version_id === null || (is_array($version_id) && count($version_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $version_id when calling restoreBrandBookSectionVersion'
+            );
+        }
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling restoreBrandBookSectionVersion'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling restoreBrandBookSectionVersion'
+            );
+        }
+
+
+        $resourcePath = '/v2/amicited/brand-book/sections/{section_id}/versions/{version_id}/restore';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_id,
+            'domain_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($section_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'section_id' . '}',
+                ObjectSerializer::toPathValue($section_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($version_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'version_id' . '}',
+                ObjectSerializer::toPathValue($version_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation saveBrandBookSource
      *
      * Save Brand Book Source
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string|null $file file (optional)
+     * @param  \SplFileObject|null $file file (optional)
      * @param  string|null $text text (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveBrandBookSource'] to see the possible values for this operation
      *
@@ -1718,7 +2766,7 @@ class AmICitedBrandBookApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string|null $file (optional)
+     * @param  \SplFileObject|null $file (optional)
      * @param  string|null $text (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveBrandBookSource'] to see the possible values for this operation
      *
@@ -1820,7 +2868,7 @@ class AmICitedBrandBookApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string|null $file (optional)
+     * @param  \SplFileObject|null $file (optional)
      * @param  string|null $text (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveBrandBookSource'] to see the possible values for this operation
      *
@@ -1844,7 +2892,7 @@ class AmICitedBrandBookApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string|null $file (optional)
+     * @param  \SplFileObject|null $file (optional)
      * @param  string|null $text (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveBrandBookSource'] to see the possible values for this operation
      *
@@ -1897,7 +2945,7 @@ class AmICitedBrandBookApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string|null $file (optional)
+     * @param  \SplFileObject|null $file (optional)
      * @param  string|null $text (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveBrandBookSource'] to see the possible values for this operation
      *

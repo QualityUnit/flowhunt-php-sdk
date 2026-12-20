@@ -60,7 +60,7 @@ class AmICitedGA4CleansingRulesResponse implements ModelInterface, ArrayAccess, 
     protected static $openAPITypes = [
         'generation_id' => 'string',
         'fingerprint' => 'string',
-        'published_at' => '\DateTime',
+        'published_at' => 'string',
         'event_name_mapping' => '\FlowHunt\Model\AmICitedGA4CleansingRuleRequestOutput[]',
         'conversion_events' => '\FlowHunt\Model\AmICitedGA4CleansingRuleRequestOutput[]',
         'internal_traffic' => '\FlowHunt\Model\AmICitedGA4CleansingRuleRequestOutput[]',
@@ -84,7 +84,7 @@ class AmICitedGA4CleansingRulesResponse implements ModelInterface, ArrayAccess, 
     protected static $openAPIFormats = [
         'generation_id' => 'uuid',
         'fingerprint' => null,
-        'published_at' => 'date-time',
+        'published_at' => null,
         'event_name_mapping' => null,
         'conversion_events' => null,
         'internal_traffic' => null,
@@ -452,7 +452,7 @@ class AmICitedGA4CleansingRulesResponse implements ModelInterface, ArrayAccess, 
     /**
      * Gets published_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getPublishedAt()
     {
@@ -462,7 +462,7 @@ class AmICitedGA4CleansingRulesResponse implements ModelInterface, ArrayAccess, 
     /**
      * Sets published_at
      *
-     * @param \DateTime|null $published_at published_at
+     * @param string|null $published_at published_at
      *
      * @return self
      */

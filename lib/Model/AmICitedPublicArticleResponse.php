@@ -64,7 +64,7 @@ class AmICitedPublicArticleResponse implements ModelInterface, ArrayAccess, \Jso
         'meta_description' => 'string',
         'featured_image_url' => 'string',
         'domain' => 'string',
-        'updated_at' => '\DateTime',
+        'updated_at' => 'string',
         'prompts' => '\FlowHunt\Model\AmICitedPublicArticlePrompt[]'
     ];
 
@@ -82,7 +82,7 @@ class AmICitedPublicArticleResponse implements ModelInterface, ArrayAccess, \Jso
         'meta_description' => null,
         'featured_image_url' => null,
         'domain' => null,
-        'updated_at' => 'date-time',
+        'updated_at' => null,
         'prompts' => null
     ];
 
@@ -541,7 +541,7 @@ class AmICitedPublicArticleResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -551,7 +551,7 @@ class AmICitedPublicArticleResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

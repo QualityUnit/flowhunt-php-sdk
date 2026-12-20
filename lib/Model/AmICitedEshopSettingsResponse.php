@@ -62,7 +62,7 @@ class AmICitedEshopSettingsResponse implements ModelInterface, ArrayAccess, \Jso
         'reporting_timezone' => 'string',
         'store_customer_identity' => 'bool',
         'fx_rates' => 'array<string,float>',
-        'updated_at' => '\DateTime'
+        'updated_at' => 'string'
     ];
 
     /**
@@ -77,7 +77,7 @@ class AmICitedEshopSettingsResponse implements ModelInterface, ArrayAccess, \Jso
         'reporting_timezone' => null,
         'store_customer_identity' => null,
         'fx_rates' => null,
-        'updated_at' => 'date-time'
+        'updated_at' => null
     ];
 
     /**
@@ -438,7 +438,7 @@ class AmICitedEshopSettingsResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -448,7 +448,7 @@ class AmICitedEshopSettingsResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

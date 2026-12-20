@@ -6,7 +6,6 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **homepage_url** | **string** |  | [optional]
 **brand_name** | **string** |  | [optional]
-**is_active** | **bool** |  | [optional]
 **sitemap_annotations_enabled** | **bool** |  | [optional]
 **tags** | **string[]** |  | [optional]
 **alert_settings** | [**\FlowHunt\Model\AmICitedAlertSettings**](AmICitedAlertSettings.md) |  | [optional]

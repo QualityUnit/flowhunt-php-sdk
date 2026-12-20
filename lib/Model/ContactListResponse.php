@@ -60,7 +60,7 @@ class ContactListResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $openAPITypes = [
         'list_id' => 'string',
         'name' => 'string',
-        'created_at' => '\DateTime',
+        'created_at' => 'string',
         'member_count' => 'int',
         'unsubscribed_count' => 'int'
     ];
@@ -75,7 +75,7 @@ class ContactListResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $openAPIFormats = [
         'list_id' => 'uuid',
         'name' => null,
-        'created_at' => 'date-time',
+        'created_at' => null,
         'member_count' => null,
         'unsubscribed_count' => null
     ];
@@ -390,7 +390,7 @@ class ContactListResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -400,7 +400,7 @@ class ContactListResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */

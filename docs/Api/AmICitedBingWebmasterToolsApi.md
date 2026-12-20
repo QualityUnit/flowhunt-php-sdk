@@ -268,7 +268,7 @@ $min_impressions = 0; // int
 $position_min = 3.4; // float
 $position_max = 3.4; // float
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\OrganicSearchSort(); // \FlowHunt\Model\OrganicSearchSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -300,7 +300,7 @@ try {
 | **position_min** | **float**|  | [optional] |
 | **position_max** | **float**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\OrganicSearchSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -369,7 +369,7 @@ $min_impressions = 0; // int
 $position_min = 3.4; // float
 $position_max = 3.4; // float
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\OrganicSearchSort(); // \FlowHunt\Model\OrganicSearchSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -401,7 +401,7 @@ try {
 | **position_min** | **float**|  | [optional] |
 | **position_max** | **float**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\OrganicSearchSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -470,7 +470,7 @@ $min_impressions = 0; // int
 $position_min = 3.4; // float
 $position_max = 3.4; // float
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\OrganicSearchSort(); // \FlowHunt\Model\OrganicSearchSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -502,7 +502,7 @@ try {
 | **position_min** | **float**|  | [optional] |
 | **position_max** | **float**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\OrganicSearchSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -571,7 +571,7 @@ $min_impressions = 0; // int
 $position_min = 3.4; // float
 $position_max = 3.4; // float
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\OrganicSearchSort(); // \FlowHunt\Model\OrganicSearchSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -603,7 +603,7 @@ try {
 | **position_min** | **float**|  | [optional] |
 | **position_max** | **float**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\OrganicSearchSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 

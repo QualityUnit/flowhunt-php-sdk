@@ -63,7 +63,7 @@ class MmmModelVersionResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'version' => 'int',
         'status' => 'string',
         'dataset_fingerprint' => 'string',
-        'trained_at' => '\DateTime',
+        'trained_at' => 'string',
         'result' => '\FlowHunt\Model\MmmModelResult',
         'diagnostics' => '\FlowHunt\Model\MmmDiagnostics',
         'comparable_to_previous' => 'bool',
@@ -83,7 +83,7 @@ class MmmModelVersionResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'version' => null,
         'status' => null,
         'dataset_fingerprint' => null,
-        'trained_at' => 'date-time',
+        'trained_at' => null,
         'result' => null,
         'diagnostics' => null,
         'comparable_to_previous' => null,
@@ -521,7 +521,7 @@ class MmmModelVersionResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets trained_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getTrainedAt()
     {
@@ -531,7 +531,7 @@ class MmmModelVersionResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets trained_at
      *
-     * @param \DateTime $trained_at trained_at
+     * @param string $trained_at trained_at
      *
      * @return self
      */

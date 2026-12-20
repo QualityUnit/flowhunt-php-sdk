@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**expires_at** | **\DateTime** |  | [optional]
+**expires_at** | **string** |  | [optional]
 **days_remaining** | **int** |  | [optional]
 **issuer** | **string** |  | [optional]
 **error** | **string** |  | [optional]

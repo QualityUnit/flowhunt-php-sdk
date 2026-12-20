@@ -58,7 +58,7 @@ class SiteAuditResponseBucketSchema implements ModelInterface, ArrayAccess, \Jso
       * @var string[]
       */
     protected static $openAPITypes = [
-        'start' => '\DateTime',
+        'start' => 'string',
         'requests' => 'int',
         'failures' => 'int',
         'median_ms' => 'int',
@@ -74,7 +74,7 @@ class SiteAuditResponseBucketSchema implements ModelInterface, ArrayAccess, \Jso
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'start' => 'date-time',
+        'start' => null,
         'requests' => null,
         'failures' => null,
         'median_ms' => null,
@@ -337,7 +337,7 @@ class SiteAuditResponseBucketSchema implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets start
      *
-     * @return \DateTime
+     * @return string
      */
     public function getStart()
     {
@@ -347,7 +347,7 @@ class SiteAuditResponseBucketSchema implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets start
      *
-     * @param \DateTime $start start
+     * @param string $start start
      *
      * @return self
      */

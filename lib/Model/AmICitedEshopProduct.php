@@ -73,8 +73,8 @@ class AmICitedEshopProduct implements ModelInterface, ArrayAccess, \JsonSerializ
         'list_price_micros' => 'int',
         'regular_price_micros' => 'int',
         'sale_price_micros' => 'int',
-        'sale_starts_at' => '\DateTime',
-        'sale_ends_at' => '\DateTime',
+        'sale_starts_at' => 'string',
+        'sale_ends_at' => 'string',
         'markdown' => 'float',
         'purchase_cost_micros' => 'int',
         'stock_value_cost_micros' => 'int',
@@ -115,8 +115,8 @@ class AmICitedEshopProduct implements ModelInterface, ArrayAccess, \JsonSerializ
         'list_price_micros' => null,
         'regular_price_micros' => null,
         'sale_price_micros' => null,
-        'sale_starts_at' => 'date-time',
-        'sale_ends_at' => 'date-time',
+        'sale_starts_at' => null,
+        'sale_ends_at' => null,
         'markdown' => null,
         'purchase_cost_micros' => null,
         'stock_value_cost_micros' => null,
@@ -1096,7 +1096,7 @@ class AmICitedEshopProduct implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets sale_starts_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getSaleStartsAt()
     {
@@ -1106,7 +1106,7 @@ class AmICitedEshopProduct implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets sale_starts_at
      *
-     * @param \DateTime $sale_starts_at sale_starts_at
+     * @param string $sale_starts_at sale_starts_at
      *
      * @return self
      */
@@ -1130,7 +1130,7 @@ class AmICitedEshopProduct implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets sale_ends_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getSaleEndsAt()
     {
@@ -1140,7 +1140,7 @@ class AmICitedEshopProduct implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets sale_ends_at
      *
-     * @param \DateTime $sale_ends_at sale_ends_at
+     * @param string $sale_ends_at sale_ends_at
      *
      * @return self
      */

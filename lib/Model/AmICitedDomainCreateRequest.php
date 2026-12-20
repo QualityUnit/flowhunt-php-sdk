@@ -61,7 +61,8 @@ class AmICitedDomainCreateRequest implements ModelInterface, ArrayAccess, \JsonS
         'homepage_url' => 'string',
         'brand_name' => 'string',
         'tags' => 'string[]',
-        'alert_settings' => '\FlowHunt\Model\AmICitedAlertSettings'
+        'alert_settings' => '\FlowHunt\Model\AmICitedAlertSettings',
+        'visibility_only' => 'bool'
     ];
 
     /**
@@ -75,7 +76,8 @@ class AmICitedDomainCreateRequest implements ModelInterface, ArrayAccess, \JsonS
         'homepage_url' => null,
         'brand_name' => null,
         'tags' => null,
-        'alert_settings' => null
+        'alert_settings' => null,
+        'visibility_only' => null
     ];
 
     /**
@@ -87,7 +89,8 @@ class AmICitedDomainCreateRequest implements ModelInterface, ArrayAccess, \JsonS
         'homepage_url' => false,
         'brand_name' => true,
         'tags' => false,
-        'alert_settings' => false
+        'alert_settings' => false,
+        'visibility_only' => false
     ];
 
     /**
@@ -179,7 +182,8 @@ class AmICitedDomainCreateRequest implements ModelInterface, ArrayAccess, \JsonS
         'homepage_url' => 'homepage_url',
         'brand_name' => 'brand_name',
         'tags' => 'tags',
-        'alert_settings' => 'alert_settings'
+        'alert_settings' => 'alert_settings',
+        'visibility_only' => 'visibility_only'
     ];
 
     /**
@@ -191,7 +195,8 @@ class AmICitedDomainCreateRequest implements ModelInterface, ArrayAccess, \JsonS
         'homepage_url' => 'setHomepageUrl',
         'brand_name' => 'setBrandName',
         'tags' => 'setTags',
-        'alert_settings' => 'setAlertSettings'
+        'alert_settings' => 'setAlertSettings',
+        'visibility_only' => 'setVisibilityOnly'
     ];
 
     /**
@@ -203,7 +208,8 @@ class AmICitedDomainCreateRequest implements ModelInterface, ArrayAccess, \JsonS
         'homepage_url' => 'getHomepageUrl',
         'brand_name' => 'getBrandName',
         'tags' => 'getTags',
-        'alert_settings' => 'getAlertSettings'
+        'alert_settings' => 'getAlertSettings',
+        'visibility_only' => 'getVisibilityOnly'
     ];
 
     /**
@@ -267,6 +273,7 @@ class AmICitedDomainCreateRequest implements ModelInterface, ArrayAccess, \JsonS
         $this->setIfExists('brand_name', $data ?? [], null);
         $this->setIfExists('tags', $data ?? [], null);
         $this->setIfExists('alert_settings', $data ?? [], null);
+        $this->setIfExists('visibility_only', $data ?? [], false);
     }
 
     /**
@@ -456,6 +463,33 @@ class AmICitedDomainCreateRequest implements ModelInterface, ArrayAccess, \JsonS
             throw new \InvalidArgumentException('non-nullable alert_settings cannot be null');
         }
         $this->container['alert_settings'] = $alert_settings;
+
+        return $this;
+    }
+
+    /**
+     * Gets visibility_only
+     *
+     * @return bool|null
+     */
+    public function getVisibilityOnly()
+    {
+        return $this->container['visibility_only'];
+    }
+
+    /**
+     * Sets visibility_only
+     *
+     * @param bool|null $visibility_only visibility_only
+     *
+     * @return self
+     */
+    public function setVisibilityOnly($visibility_only)
+    {
+        if (is_null($visibility_only)) {
+            throw new \InvalidArgumentException('non-nullable visibility_only cannot be null');
+        }
+        $this->container['visibility_only'] = $visibility_only;
 
         return $this;
     }

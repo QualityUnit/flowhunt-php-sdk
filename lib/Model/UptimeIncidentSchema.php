@@ -61,14 +61,14 @@ class UptimeIncidentSchema implements ModelInterface, ArrayAccess, \JsonSerializ
         'incident_id' => 'string',
         'monitor_id' => 'string',
         'url' => 'string',
-        'started_at' => '\DateTime',
-        'resolved_at' => '\DateTime',
+        'started_at' => 'string',
+        'resolved_at' => 'string',
         'duration_seconds' => 'int',
         'is_open' => 'bool',
         'cause' => 'string',
         'status_code_at_open' => 'int',
         'comment' => 'string',
-        'acknowledged_at' => '\DateTime',
+        'acknowledged_at' => 'string',
         'acknowledged_by_email' => 'string'
     ];
 
@@ -83,14 +83,14 @@ class UptimeIncidentSchema implements ModelInterface, ArrayAccess, \JsonSerializ
         'incident_id' => 'uuid',
         'monitor_id' => 'uuid',
         'url' => null,
-        'started_at' => 'date-time',
-        'resolved_at' => 'date-time',
+        'started_at' => null,
+        'resolved_at' => null,
         'duration_seconds' => null,
         'is_open' => null,
         'cause' => null,
         'status_code_at_open' => null,
         'comment' => null,
-        'acknowledged_at' => 'date-time',
+        'acknowledged_at' => null,
         'acknowledged_by_email' => null
     ];
 
@@ -469,7 +469,7 @@ class UptimeIncidentSchema implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets started_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getStartedAt()
     {
@@ -479,7 +479,7 @@ class UptimeIncidentSchema implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets started_at
      *
-     * @param \DateTime $started_at started_at
+     * @param string $started_at started_at
      *
      * @return self
      */
@@ -496,7 +496,7 @@ class UptimeIncidentSchema implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets resolved_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getResolvedAt()
     {
@@ -506,7 +506,7 @@ class UptimeIncidentSchema implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets resolved_at
      *
-     * @param \DateTime|null $resolved_at resolved_at
+     * @param string|null $resolved_at resolved_at
      *
      * @return self
      */
@@ -686,7 +686,7 @@ class UptimeIncidentSchema implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets acknowledged_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getAcknowledgedAt()
     {
@@ -696,7 +696,7 @@ class UptimeIncidentSchema implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets acknowledged_at
      *
-     * @param \DateTime|null $acknowledged_at acknowledged_at
+     * @param string|null $acknowledged_at acknowledged_at
      *
      * @return self
      */

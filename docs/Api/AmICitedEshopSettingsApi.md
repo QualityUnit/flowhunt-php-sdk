@@ -824,7 +824,7 @@ $apiInstance = new FlowHunt\Api\AmICitedEshopSettingsApi(
 );
 $workspace_id = 'workspace_id_example'; // string | Workspace scope
 $domain_id = 'domain_id_example'; // string | Domain scope
-$file = 'file_example'; // string | CSV matching the export's header
+$file = '/path/to/file.txt'; // \SplFileObject | CSV matching the export's header
 
 try {
     $result = $apiInstance->importEshopCustomCosts($workspace_id, $domain_id, $file);
@@ -840,7 +840,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **workspace_id** | **string**| Workspace scope | |
 | **domain_id** | **string**| Domain scope | |
-| **file** | **string**| CSV matching the export&#39;s header | |
+| **file** | **\SplFileObject****\SplFileObject**| CSV matching the export&#39;s header | |
 
 ### Return type
 
@@ -893,7 +893,7 @@ $apiInstance = new FlowHunt\Api\AmICitedEshopSettingsApi(
 );
 $workspace_id = 'workspace_id_example'; // string | Workspace scope
 $domain_id = 'domain_id_example'; // string | Domain scope
-$file = 'file_example'; // string | CSV matching the export's header
+$file = '/path/to/file.txt'; // \SplFileObject | CSV matching the export's header
 
 try {
     $result = $apiInstance->importEshopProductCosts($workspace_id, $domain_id, $file);
@@ -909,7 +909,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **workspace_id** | **string**| Workspace scope | |
 | **domain_id** | **string**| Domain scope | |
-| **file** | **string**| CSV matching the export&#39;s header | |
+| **file** | **\SplFileObject****\SplFileObject**| CSV matching the export&#39;s header | |
 
 ### Return type
 
@@ -963,7 +963,7 @@ $apiInstance = new FlowHunt\Api\AmICitedEshopSettingsApi(
 $channel_id = 'channel_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string | Workspace scope
 $domain_id = 'domain_id_example'; // string | Domain scope
-$file = 'file_example'; // string | CSV: date, spend, and optionally sub_label, clicks, ...
+$file = '/path/to/file.txt'; // \SplFileObject | CSV: date, spend, and optionally sub_label, clicks, ...
 
 try {
     $result = $apiInstance->importMarketingChannelDays($channel_id, $workspace_id, $domain_id, $file);
@@ -980,7 +980,7 @@ try {
 | **channel_id** | **string**|  | |
 | **workspace_id** | **string**| Workspace scope | |
 | **domain_id** | **string**| Domain scope | |
-| **file** | **string**| CSV: date, spend, and optionally sub_label, clicks, ... | |
+| **file** | **\SplFileObject****\SplFileObject**| CSV: date, spend, and optionally sub_label, clicks, ... | |
 
 ### Return type
 
@@ -1033,7 +1033,7 @@ $apiInstance = new FlowHunt\Api\AmICitedEshopSettingsApi(
 );
 $workspace_id = 'workspace_id_example'; // string | Workspace scope
 $domain_id = 'domain_id_example'; // string | Domain scope
-$file = 'file_example'; // string | CSV: name, kind, optional ad_platform
+$file = '/path/to/file.txt'; // \SplFileObject | CSV: name, kind, optional ad_platform
 
 try {
     $result = $apiInstance->importMarketingChannels($workspace_id, $domain_id, $file);
@@ -1049,7 +1049,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **workspace_id** | **string**| Workspace scope | |
 | **domain_id** | **string**| Domain scope | |
-| **file** | **string**| CSV: name, kind, optional ad_platform | |
+| **file** | **\SplFileObject****\SplFileObject**| CSV: name, kind, optional ad_platform | |
 
 ### Return type
 

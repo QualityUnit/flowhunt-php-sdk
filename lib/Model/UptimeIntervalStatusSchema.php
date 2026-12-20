@@ -58,12 +58,13 @@ class UptimeIntervalStatusSchema implements ModelInterface, ArrayAccess, \JsonSe
       * @var string[]
       */
     protected static $openAPITypes = [
-        'bucket_start' => '\DateTime',
+        'bucket_start' => 'string',
         'checks' => 'int',
         'up_checks' => 'int',
         'degraded_checks' => 'int',
         'down_checks' => 'int',
         'maintenance_checks' => 'int',
+        'blocked_checks' => 'int',
         'uptime_ratio' => 'float'
     ];
 
@@ -75,12 +76,13 @@ class UptimeIntervalStatusSchema implements ModelInterface, ArrayAccess, \JsonSe
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'bucket_start' => 'date-time',
+        'bucket_start' => null,
         'checks' => null,
         'up_checks' => null,
         'degraded_checks' => null,
         'down_checks' => null,
         'maintenance_checks' => null,
+        'blocked_checks' => null,
         'uptime_ratio' => null
     ];
 
@@ -96,6 +98,7 @@ class UptimeIntervalStatusSchema implements ModelInterface, ArrayAccess, \JsonSe
         'degraded_checks' => false,
         'down_checks' => false,
         'maintenance_checks' => false,
+        'blocked_checks' => false,
         'uptime_ratio' => true
     ];
 
@@ -191,6 +194,7 @@ class UptimeIntervalStatusSchema implements ModelInterface, ArrayAccess, \JsonSe
         'degraded_checks' => 'degraded_checks',
         'down_checks' => 'down_checks',
         'maintenance_checks' => 'maintenance_checks',
+        'blocked_checks' => 'blocked_checks',
         'uptime_ratio' => 'uptime_ratio'
     ];
 
@@ -206,6 +210,7 @@ class UptimeIntervalStatusSchema implements ModelInterface, ArrayAccess, \JsonSe
         'degraded_checks' => 'setDegradedChecks',
         'down_checks' => 'setDownChecks',
         'maintenance_checks' => 'setMaintenanceChecks',
+        'blocked_checks' => 'setBlockedChecks',
         'uptime_ratio' => 'setUptimeRatio'
     ];
 
@@ -221,6 +226,7 @@ class UptimeIntervalStatusSchema implements ModelInterface, ArrayAccess, \JsonSe
         'degraded_checks' => 'getDegradedChecks',
         'down_checks' => 'getDownChecks',
         'maintenance_checks' => 'getMaintenanceChecks',
+        'blocked_checks' => 'getBlockedChecks',
         'uptime_ratio' => 'getUptimeRatio'
     ];
 
@@ -287,6 +293,7 @@ class UptimeIntervalStatusSchema implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('degraded_checks', $data ?? [], null);
         $this->setIfExists('down_checks', $data ?? [], null);
         $this->setIfExists('maintenance_checks', $data ?? [], null);
+        $this->setIfExists('blocked_checks', $data ?? [], 0);
         $this->setIfExists('uptime_ratio', $data ?? [], null);
     }
 
@@ -353,7 +360,7 @@ class UptimeIntervalStatusSchema implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets bucket_start
      *
-     * @return \DateTime
+     * @return string
      */
     public function getBucketStart()
     {
@@ -363,7 +370,7 @@ class UptimeIntervalStatusSchema implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets bucket_start
      *
-     * @param \DateTime $bucket_start bucket_start
+     * @param string $bucket_start bucket_start
      *
      * @return self
      */
@@ -508,6 +515,33 @@ class UptimeIntervalStatusSchema implements ModelInterface, ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('non-nullable maintenance_checks cannot be null');
         }
         $this->container['maintenance_checks'] = $maintenance_checks;
+
+        return $this;
+    }
+
+    /**
+     * Gets blocked_checks
+     *
+     * @return int|null
+     */
+    public function getBlockedChecks()
+    {
+        return $this->container['blocked_checks'];
+    }
+
+    /**
+     * Sets blocked_checks
+     *
+     * @param int|null $blocked_checks blocked_checks
+     *
+     * @return self
+     */
+    public function setBlockedChecks($blocked_checks)
+    {
+        if (is_null($blocked_checks)) {
+            throw new \InvalidArgumentException('non-nullable blocked_checks cannot be null');
+        }
+        $this->container['blocked_checks'] = $blocked_checks;
 
         return $this;
     }

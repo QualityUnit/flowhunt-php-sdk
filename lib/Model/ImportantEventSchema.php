@@ -70,9 +70,9 @@ class ImportantEventSchema implements ModelInterface, ArrayAccess, \JsonSerializ
         'subdivision_codes' => 'string[]',
         'holiday_types' => 'string[]',
         'national_holiday' => 'bool',
-        'source_begin_at' => '\DateTime',
-        'source_end_at' => '\DateTime',
-        'provider_modified_at' => '\DateTime',
+        'source_begin_at' => 'string',
+        'source_end_at' => 'string',
+        'provider_modified_at' => 'string',
         'owner' => 'string'
     ];
 
@@ -96,9 +96,9 @@ class ImportantEventSchema implements ModelInterface, ArrayAccess, \JsonSerializ
         'subdivision_codes' => null,
         'holiday_types' => null,
         'national_holiday' => null,
-        'source_begin_at' => 'date-time',
-        'source_end_at' => 'date-time',
-        'provider_modified_at' => 'date-time',
+        'source_begin_at' => null,
+        'source_end_at' => null,
+        'provider_modified_at' => null,
         'owner' => null
     ];
 
@@ -791,7 +791,7 @@ class ImportantEventSchema implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets source_begin_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getSourceBeginAt()
     {
@@ -801,7 +801,7 @@ class ImportantEventSchema implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets source_begin_at
      *
-     * @param \DateTime $source_begin_at source_begin_at
+     * @param string $source_begin_at source_begin_at
      *
      * @return self
      */
@@ -825,7 +825,7 @@ class ImportantEventSchema implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets source_end_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getSourceEndAt()
     {
@@ -835,7 +835,7 @@ class ImportantEventSchema implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets source_end_at
      *
-     * @param \DateTime $source_end_at source_end_at
+     * @param string $source_end_at source_end_at
      *
      * @return self
      */
@@ -859,7 +859,7 @@ class ImportantEventSchema implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets provider_modified_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getProviderModifiedAt()
     {
@@ -869,7 +869,7 @@ class ImportantEventSchema implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets provider_modified_at
      *
-     * @param \DateTime $provider_modified_at provider_modified_at
+     * @param string $provider_modified_at provider_modified_at
      *
      * @return self
      */

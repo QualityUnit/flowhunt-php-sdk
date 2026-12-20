@@ -65,7 +65,7 @@ class AmICitedMonitoringPreviewResponse implements ModelInterface, ArrayAccess, 
         'delta' => '\FlowHunt\Model\AmICitedMonitoringDeltaResponse',
         'allowance_after' => '\FlowHunt\Model\AmICitedMonitoringProjectedAllowanceResponse',
         'deduplicated_count' => 'int',
-        'period_end' => '\DateTime'
+        'period_end' => 'string'
     ];
 
     /**
@@ -83,7 +83,7 @@ class AmICitedMonitoringPreviewResponse implements ModelInterface, ArrayAccess, 
         'delta' => null,
         'allowance_after' => null,
         'deduplicated_count' => null,
-        'period_end' => 'date-time'
+        'period_end' => null
     ];
 
     /**
@@ -573,7 +573,7 @@ class AmICitedMonitoringPreviewResponse implements ModelInterface, ArrayAccess, 
     /**
      * Gets period_end
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getPeriodEnd()
     {
@@ -583,7 +583,7 @@ class AmICitedMonitoringPreviewResponse implements ModelInterface, ArrayAccess, 
     /**
      * Sets period_end
      *
-     * @param \DateTime|null $period_end period_end
+     * @param string|null $period_end period_end
      *
      * @return self
      */

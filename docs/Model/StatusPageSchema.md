@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **monitor_ids** | **string[]** |  | [optional]
 **is_published** | **bool** |  |
 **show_history_days** | **int** |  |
-**created_at** | **\DateTime** |  |
-**updated_at** | **\DateTime** |  |
+**created_at** | **string** |  |
+**updated_at** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

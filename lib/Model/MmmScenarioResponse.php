@@ -63,7 +63,7 @@ class MmmScenarioResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'model_version_id' => 'string',
         'multipliers' => 'array<string,float>',
         'result' => '\FlowHunt\Model\MmmScenarioResult',
-        'created_at' => '\DateTime'
+        'created_at' => 'string'
     ];
 
     /**
@@ -79,7 +79,7 @@ class MmmScenarioResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'model_version_id' => 'uuid',
         'multipliers' => null,
         'result' => null,
-        'created_at' => 'date-time'
+        'created_at' => null
     ];
 
     /**
@@ -481,7 +481,7 @@ class MmmScenarioResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -491,7 +491,7 @@ class MmmScenarioResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */

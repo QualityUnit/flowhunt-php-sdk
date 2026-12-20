@@ -3834,7 +3834,7 @@ class ProjectIssuesApi
      * @param  string $project_id project_id (required)
      * @param  string $issue_id issue_id (required)
      * @param  string $workspace_id workspace_id (required)
-     * @param  string $file The file to attach (required)
+     * @param  \SplFileObject $file The file to attach (required)
      * @param  string|null $caption caption (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadArtefact'] to see the possible values for this operation
      *
@@ -3856,7 +3856,7 @@ class ProjectIssuesApi
      * @param  string $project_id (required)
      * @param  string $issue_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $file The file to attach (required)
+     * @param  \SplFileObject $file The file to attach (required)
      * @param  string|null $caption (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadArtefact'] to see the possible values for this operation
      *
@@ -3959,7 +3959,7 @@ class ProjectIssuesApi
      * @param  string $project_id (required)
      * @param  string $issue_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $file The file to attach (required)
+     * @param  \SplFileObject $file The file to attach (required)
      * @param  string|null $caption (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadArtefact'] to see the possible values for this operation
      *
@@ -3984,7 +3984,7 @@ class ProjectIssuesApi
      * @param  string $project_id (required)
      * @param  string $issue_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $file The file to attach (required)
+     * @param  \SplFileObject $file The file to attach (required)
      * @param  string|null $caption (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadArtefact'] to see the possible values for this operation
      *
@@ -4038,7 +4038,7 @@ class ProjectIssuesApi
      * @param  string $project_id (required)
      * @param  string $issue_id (required)
      * @param  string $workspace_id (required)
-     * @param  string $file The file to attach (required)
+     * @param  \SplFileObject $file The file to attach (required)
      * @param  string|null $caption (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadArtefact'] to see the possible values for this operation
      *

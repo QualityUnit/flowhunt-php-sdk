@@ -116,6 +116,15 @@ class AmICitedSentimentBrandTest extends TestCase
     }
 
     /**
+     * Test attribute "is_competitor"
+     */
+    public function testPropertyIsCompetitor()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "mentions"
      */
     public function testPropertyMentions()

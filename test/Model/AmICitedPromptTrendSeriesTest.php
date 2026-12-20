@@ -89,6 +89,15 @@ class AmICitedPromptTrendSeriesTest extends TestCase
     }
 
     /**
+     * Test attribute "domain"
+     */
+    public function testPropertyDomain()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "is_you"
      */
     public function testPropertyIsYou()

@@ -19,9 +19,10 @@ Name | Type | Description | Notes
 **word_count** | **int** |  | [optional]
 **tag_id** | **string** |  | [optional]
 **generation_settings** | **array<string,mixed>** |  | [optional]
+**post_type** | [**\FlowHunt\Model\AmICitedArticlePostType**](AmICitedArticlePostType.md) |  | [optional]
 **public_share_id** | **string** |  | [optional]
-**public_share_consent_at** | **\DateTime** |  | [optional]
-**created_at** | **\DateTime** |  |
-**updated_at** | **\DateTime** |  |
+**public_share_consent_at** | **string** |  | [optional]
+**created_at** | **string** |  |
+**updated_at** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

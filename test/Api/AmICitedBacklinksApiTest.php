@@ -72,6 +72,18 @@ class AmICitedBacklinksApiTest extends TestCase
     }
 
     /**
+     * Test case for bulkBacklinkAction
+     *
+     * Bulk Backlink Action.
+     *
+     */
+    public function testBulkBacklinkAction()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for createBacklink
      *
      * Create Backlink.
@@ -156,6 +168,30 @@ class AmICitedBacklinksApiTest extends TestCase
     }
 
     /**
+     * Test case for getBacklinkStatistics
+     *
+     * Get Backlink Statistics.
+     *
+     */
+    public function testGetBacklinkStatistics()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getBacklinkStatusHistory
+     *
+     * Get Backlink Status History.
+     *
+     */
+    public function testGetBacklinkStatusHistory()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getBacklinkTraffic
      *
      * Get Backlink Traffic.
@@ -186,6 +222,18 @@ class AmICitedBacklinksApiTest extends TestCase
      *
      */
     public function testGetDailyStatus()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for listBacklinkIds
+     *
+     * List Backlink Ids.
+     *
+     */
+    public function testListBacklinkIds()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

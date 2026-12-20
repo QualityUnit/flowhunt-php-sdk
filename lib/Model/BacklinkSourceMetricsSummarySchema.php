@@ -58,10 +58,11 @@ class BacklinkSourceMetricsSummarySchema implements ModelInterface, ArrayAccess,
       * @var string[]
       */
     protected static $openAPITypes = [
-        'fetched_at' => '\DateTime',
+        'fetched_at' => 'string',
         'organic_keyword_count' => 'int',
         'organic_etv' => 'float',
         'rank' => 'int',
+        'domain_rank' => 'int',
         'spam_score' => 'int',
         'referring_domains' => 'int',
         'backlinks' => 'int',
@@ -76,10 +77,11 @@ class BacklinkSourceMetricsSummarySchema implements ModelInterface, ArrayAccess,
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'fetched_at' => 'date-time',
+        'fetched_at' => null,
         'organic_keyword_count' => null,
         'organic_etv' => null,
         'rank' => null,
+        'domain_rank' => null,
         'spam_score' => null,
         'referring_domains' => null,
         'backlinks' => null,
@@ -96,6 +98,7 @@ class BacklinkSourceMetricsSummarySchema implements ModelInterface, ArrayAccess,
         'organic_keyword_count' => true,
         'organic_etv' => true,
         'rank' => true,
+        'domain_rank' => true,
         'spam_score' => true,
         'referring_domains' => true,
         'backlinks' => true,
@@ -192,6 +195,7 @@ class BacklinkSourceMetricsSummarySchema implements ModelInterface, ArrayAccess,
         'organic_keyword_count' => 'organic_keyword_count',
         'organic_etv' => 'organic_etv',
         'rank' => 'rank',
+        'domain_rank' => 'domain_rank',
         'spam_score' => 'spam_score',
         'referring_domains' => 'referring_domains',
         'backlinks' => 'backlinks',
@@ -208,6 +212,7 @@ class BacklinkSourceMetricsSummarySchema implements ModelInterface, ArrayAccess,
         'organic_keyword_count' => 'setOrganicKeywordCount',
         'organic_etv' => 'setOrganicEtv',
         'rank' => 'setRank',
+        'domain_rank' => 'setDomainRank',
         'spam_score' => 'setSpamScore',
         'referring_domains' => 'setReferringDomains',
         'backlinks' => 'setBacklinks',
@@ -224,6 +229,7 @@ class BacklinkSourceMetricsSummarySchema implements ModelInterface, ArrayAccess,
         'organic_keyword_count' => 'getOrganicKeywordCount',
         'organic_etv' => 'getOrganicEtv',
         'rank' => 'getRank',
+        'domain_rank' => 'getDomainRank',
         'spam_score' => 'getSpamScore',
         'referring_domains' => 'getReferringDomains',
         'backlinks' => 'getBacklinks',
@@ -291,6 +297,7 @@ class BacklinkSourceMetricsSummarySchema implements ModelInterface, ArrayAccess,
         $this->setIfExists('organic_keyword_count', $data ?? [], null);
         $this->setIfExists('organic_etv', $data ?? [], null);
         $this->setIfExists('rank', $data ?? [], null);
+        $this->setIfExists('domain_rank', $data ?? [], null);
         $this->setIfExists('spam_score', $data ?? [], null);
         $this->setIfExists('referring_domains', $data ?? [], null);
         $this->setIfExists('backlinks', $data ?? [], null);
@@ -342,7 +349,7 @@ class BacklinkSourceMetricsSummarySchema implements ModelInterface, ArrayAccess,
     /**
      * Gets fetched_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getFetchedAt()
     {
@@ -352,7 +359,7 @@ class BacklinkSourceMetricsSummarySchema implements ModelInterface, ArrayAccess,
     /**
      * Sets fetched_at
      *
-     * @param \DateTime|null $fetched_at fetched_at
+     * @param string|null $fetched_at fetched_at
      *
      * @return self
      */
@@ -471,6 +478,40 @@ class BacklinkSourceMetricsSummarySchema implements ModelInterface, ArrayAccess,
             }
         }
         $this->container['rank'] = $rank;
+
+        return $this;
+    }
+
+    /**
+     * Gets domain_rank
+     *
+     * @return int|null
+     */
+    public function getDomainRank()
+    {
+        return $this->container['domain_rank'];
+    }
+
+    /**
+     * Sets domain_rank
+     *
+     * @param int|null $domain_rank domain_rank
+     *
+     * @return self
+     */
+    public function setDomainRank($domain_rank)
+    {
+        if (is_null($domain_rank)) {
+            array_push($this->openAPINullablesSetToNull, 'domain_rank');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('domain_rank', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['domain_rank'] = $domain_rank;
 
         return $this;
     }

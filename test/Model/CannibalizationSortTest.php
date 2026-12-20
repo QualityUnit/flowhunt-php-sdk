@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * CannibalizationSortTest Class Doc Comment
  *
  * @category    Class
- * @description How a page of cannibalized queries is ordered.  Two questions, two orders. &#x60;&#x60;SEVERITY&#x60;&#x60; answers \&quot;what should I fix first\&quot;, weighting a leader change above traffic because a flip is the finding. &#x60;&#x60;COMPETITION&#x60;&#x60; answers \&quot;where is the contest worst\&quot;, by how many of our URLs are in it -- which is what the report&#39;s top panel shows and is a different list, since a three-URL query with little traffic never reaches the top of the other one.
+ * @description How a page of cannibalized queries is ordered.  Two questions, two orders. &#x60;&#x60;severity&#x60;&#x60; answers \&quot;what should I fix first\&quot;, weighting a leader change above traffic because a flip is the finding. &#x60;&#x60;competition&#x60;&#x60; answers \&quot;where is the contest worst\&quot;, by how many of our URLs are in it -- which is what the report&#39;s top panel shows and is a different list, since a three-URL query with little traffic never reaches the top of the other one.
  * @package     FlowHunt
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

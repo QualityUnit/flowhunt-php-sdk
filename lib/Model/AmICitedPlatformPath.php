@@ -77,6 +77,12 @@ class AmICitedPlatformPath
 
     public const CMS_WIX = 'cms-wix';
 
+    public const CMS_UPGATES = 'cms-upgates';
+
+    public const UX_ANALYTICS = 'ux-analytics';
+
+    public const SOCIAL_INSIGHTS = 'social-insights';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -100,7 +106,10 @@ class AmICitedPlatformPath
             self::ESHOP_MAGENTO2,
             self::CMS_WORDPRESS,
             self::CMS_GITHUB,
-            self::CMS_WIX
+            self::CMS_WIX,
+            self::CMS_UPGATES,
+            self::UX_ANALYTICS,
+            self::SOCIAL_INSIGHTS
         ];
     }
 }

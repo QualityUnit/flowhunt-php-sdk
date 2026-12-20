@@ -179,6 +179,15 @@ class AmICitedPromptResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "collector"
+     */
+    public function testPropertyCollector()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "search_volume"
      */
     public function testPropertySearchVolume()

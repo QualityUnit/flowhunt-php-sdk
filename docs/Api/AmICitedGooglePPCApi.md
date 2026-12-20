@@ -135,7 +135,7 @@ $status = 'status_example'; // string
 $min_spend_micros = 0; // int
 $search = 'search_example'; // string
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\PaidBreakdownSort(); // \FlowHunt\Model\PaidBreakdownSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -164,7 +164,7 @@ try {
 | **min_spend_micros** | **int**|  | [optional] [default to 0] |
 | **search** | **string**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\PaidBreakdownSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -230,7 +230,7 @@ $status = 'status_example'; // string
 $min_spend_micros = 0; // int
 $search = 'search_example'; // string
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\PaidBreakdownSort(); // \FlowHunt\Model\PaidBreakdownSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -259,7 +259,7 @@ try {
 | **min_spend_micros** | **int**|  | [optional] [default to 0] |
 | **search** | **string**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\PaidBreakdownSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -406,7 +406,7 @@ $status = 'status_example'; // string
 $min_spend_micros = 0; // int
 $search = 'search_example'; // string
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\PaidKeywordSort(); // \FlowHunt\Model\PaidKeywordSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -435,7 +435,7 @@ try {
 | **min_spend_micros** | **int**|  | [optional] [default to 0] |
 | **search** | **string**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\PaidKeywordSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -574,7 +574,7 @@ $comparison_start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTim
 $comparison_end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
 $search = 'search_example'; // string
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\PaidSearchTermSort(); // \FlowHunt\Model\PaidSearchTermSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -599,7 +599,7 @@ try {
 | **comparison_end_date** | **\DateTime**|  | [optional] |
 | **search** | **string**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\PaidSearchTermSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 

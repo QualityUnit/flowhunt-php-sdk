@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * WorkspaceModelBulkDeleteRequestTest Class Doc Comment
  *
  * @category    Class
- * @description Batch delete payload: up to 30 workspace model IDs.
+ * @description Batch delete payload: workspace model IDs, capped at MAX_BULK_ITEMS.
  * @package     FlowHunt
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

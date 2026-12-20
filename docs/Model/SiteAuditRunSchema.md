@@ -21,14 +21,17 @@ Name | Type | Description | Notes
 **params** | [**\FlowHunt\Model\SiteAuditParamsSchema**](SiteAuditParamsSchema.md) |  |
 **scan_date** | **\DateTime** |  | [optional]
 **parent_run_id** | **string** |  | [optional]
-**scheduled_for** | **\DateTime** |  | [optional]
-**quote_expires_at** | **\DateTime** |  | [optional]
-**confirmed_at** | **\DateTime** |  | [optional]
-**started_at** | **\DateTime** |  | [optional]
-**finished_at** | **\DateTime** |  | [optional]
-**last_progress_at** | **\DateTime** |  | [optional]
-**created_at** | **\DateTime** |  |
+**scheduled_for** | **string** |  | [optional]
+**quote_expires_at** | **string** |  | [optional]
+**confirmed_at** | **string** |  | [optional]
+**started_at** | **string** |  | [optional]
+**finished_at** | **string** |  | [optional]
+**last_progress_at** | **string** |  | [optional]
+**created_at** | **string** |  |
 **last_error** | **string** |  | [optional]
 **progress** | **float** |  |
+**pages_per_minute** | **float** |  | [optional]
+**estimated_finish_at** | **string** |  | [optional]
+**slowed_down** | **bool** |  | [optional] [default to false]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

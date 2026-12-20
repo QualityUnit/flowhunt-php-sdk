@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **meta_description** | **string** |  | [optional]
 **featured_image_url** | **string** |  | [optional]
 **domain** | **string** |  | [optional]
-**updated_at** | **\DateTime** |  |
+**updated_at** | **string** |  |
 **prompts** | [**\FlowHunt\Model\AmICitedPublicArticlePrompt[]**](AmICitedPublicArticlePrompt.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

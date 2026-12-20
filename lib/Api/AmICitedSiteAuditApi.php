@@ -101,6 +101,9 @@ class AmICitedSiteAuditApi
         'getSiteAuditInternalLinks' => [
             'application/json',
         ],
+        'getSiteAuditLiveResults' => [
+            'application/json',
+        ],
         'getSiteAuditOverview' => [
             'application/json',
         ],
@@ -150,6 +153,9 @@ class AmICitedSiteAuditApi
             'application/json',
         ],
         'readSiteAuditSitemapDiscovery' => [
+            'application/json',
+        ],
+        'runSiteAuditNow' => [
             'application/json',
         ],
         'stopSiteAudit' => [
@@ -3419,6 +3425,422 @@ class AmICitedSiteAuditApi
     }
 
     /**
+     * Operation getSiteAuditLiveResults
+     *
+     * Get Site Audit Live Results
+     *
+     * @param  string $domain_id domain_id (required)
+     * @param  string $run_id run_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  int|null $limit limit (optional, default to 50)
+     * @param  int|null $offset offset (optional, default to 0)
+     * @param  string|null $sort sort (optional)
+     * @param  bool|null $descending descending (optional)
+     * @param  string|null $search search (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSiteAuditLiveResults'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\SiteAuditLiveResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function getSiteAuditLiveResults($domain_id, $run_id, $workspace_id, $limit = 50, $offset = 0, $sort = null, $descending = null, $search = null, string $contentType = self::contentTypes['getSiteAuditLiveResults'][0])
+    {
+        list($response) = $this->getSiteAuditLiveResultsWithHttpInfo($domain_id, $run_id, $workspace_id, $limit, $offset, $sort, $descending, $search, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getSiteAuditLiveResultsWithHttpInfo
+     *
+     * Get Site Audit Live Results
+     *
+     * @param  string $domain_id (required)
+     * @param  string $run_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  int|null $limit (optional, default to 50)
+     * @param  int|null $offset (optional, default to 0)
+     * @param  string|null $sort (optional)
+     * @param  bool|null $descending (optional)
+     * @param  string|null $search (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSiteAuditLiveResults'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\SiteAuditLiveResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getSiteAuditLiveResultsWithHttpInfo($domain_id, $run_id, $workspace_id, $limit = 50, $offset = 0, $sort = null, $descending = null, $search = null, string $contentType = self::contentTypes['getSiteAuditLiveResults'][0])
+    {
+        $request = $this->getSiteAuditLiveResultsRequest($domain_id, $run_id, $workspace_id, $limit, $offset, $sort, $descending, $search, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\SiteAuditLiveResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\SiteAuditLiveResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\SiteAuditLiveResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getSiteAuditLiveResultsAsync
+     *
+     * Get Site Audit Live Results
+     *
+     * @param  string $domain_id (required)
+     * @param  string $run_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  int|null $limit (optional, default to 50)
+     * @param  int|null $offset (optional, default to 0)
+     * @param  string|null $sort (optional)
+     * @param  bool|null $descending (optional)
+     * @param  string|null $search (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSiteAuditLiveResults'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getSiteAuditLiveResultsAsync($domain_id, $run_id, $workspace_id, $limit = 50, $offset = 0, $sort = null, $descending = null, $search = null, string $contentType = self::contentTypes['getSiteAuditLiveResults'][0])
+    {
+        return $this->getSiteAuditLiveResultsAsyncWithHttpInfo($domain_id, $run_id, $workspace_id, $limit, $offset, $sort, $descending, $search, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getSiteAuditLiveResultsAsyncWithHttpInfo
+     *
+     * Get Site Audit Live Results
+     *
+     * @param  string $domain_id (required)
+     * @param  string $run_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  int|null $limit (optional, default to 50)
+     * @param  int|null $offset (optional, default to 0)
+     * @param  string|null $sort (optional)
+     * @param  bool|null $descending (optional)
+     * @param  string|null $search (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSiteAuditLiveResults'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getSiteAuditLiveResultsAsyncWithHttpInfo($domain_id, $run_id, $workspace_id, $limit = 50, $offset = 0, $sort = null, $descending = null, $search = null, string $contentType = self::contentTypes['getSiteAuditLiveResults'][0])
+    {
+        $returnType = '\FlowHunt\Model\SiteAuditLiveResponse';
+        $request = $this->getSiteAuditLiveResultsRequest($domain_id, $run_id, $workspace_id, $limit, $offset, $sort, $descending, $search, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getSiteAuditLiveResults'
+     *
+     * @param  string $domain_id (required)
+     * @param  string $run_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  int|null $limit (optional, default to 50)
+     * @param  int|null $offset (optional, default to 0)
+     * @param  string|null $sort (optional)
+     * @param  bool|null $descending (optional)
+     * @param  string|null $search (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSiteAuditLiveResults'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getSiteAuditLiveResultsRequest($domain_id, $run_id, $workspace_id, $limit = 50, $offset = 0, $sort = null, $descending = null, $search = null, string $contentType = self::contentTypes['getSiteAuditLiveResults'][0])
+    {
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling getSiteAuditLiveResults'
+            );
+        }
+
+        // verify the required parameter 'run_id' is set
+        if ($run_id === null || (is_array($run_id) && count($run_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $run_id when calling getSiteAuditLiveResults'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling getSiteAuditLiveResults'
+            );
+        }
+
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AmICitedSiteAuditApi.getSiteAuditLiveResults, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AmICitedSiteAuditApi.getSiteAuditLiveResults, must be bigger than or equal to 1.');
+        }
+        
+        if ($offset !== null && $offset < 0) {
+            throw new \InvalidArgumentException('invalid value for "$offset" when calling AmICitedSiteAuditApi.getSiteAuditLiveResults, must be bigger than or equal to 0.');
+        }
+        
+
+
+
+
+        $resourcePath = '/v2/amicited/domains/{domain_id}/site-audit/runs/{run_id}/live';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $offset,
+            'offset', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort,
+            'sort', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $descending,
+            'descending', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+        // path params
+        if ($domain_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'domain_id' . '}',
+                ObjectSerializer::toPathValue($domain_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($run_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'run_id' . '}',
+                ObjectSerializer::toPathValue($run_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation getSiteAuditOverview
      *
      * Get Site Audit Overview
@@ -6586,15 +7008,18 @@ class AmICitedSiteAuditApi
      * @param  string|null $run_id run_id (optional)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  int|null $offset offset (optional, default to 0)
+     * @param  string|null $sort sort (optional)
+     * @param  bool|null $descending descending (optional)
+     * @param  string|null $search search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSiteAuditIssues'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\SiteAuditIssuesResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function listSiteAuditIssues($domain_id, $workspace_id, $code, $run_id = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listSiteAuditIssues'][0])
+    public function listSiteAuditIssues($domain_id, $workspace_id, $code, $run_id = null, $limit = 50, $offset = 0, $sort = null, $descending = null, $search = null, string $contentType = self::contentTypes['listSiteAuditIssues'][0])
     {
-        list($response) = $this->listSiteAuditIssuesWithHttpInfo($domain_id, $workspace_id, $code, $run_id, $limit, $offset, $contentType);
+        list($response) = $this->listSiteAuditIssuesWithHttpInfo($domain_id, $workspace_id, $code, $run_id, $limit, $offset, $sort, $descending, $search, $contentType);
         return $response;
     }
 
@@ -6609,15 +7034,18 @@ class AmICitedSiteAuditApi
      * @param  string|null $run_id (optional)
      * @param  int|null $limit (optional, default to 50)
      * @param  int|null $offset (optional, default to 0)
+     * @param  string|null $sort (optional)
+     * @param  bool|null $descending (optional)
+     * @param  string|null $search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSiteAuditIssues'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\SiteAuditIssuesResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listSiteAuditIssuesWithHttpInfo($domain_id, $workspace_id, $code, $run_id = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listSiteAuditIssues'][0])
+    public function listSiteAuditIssuesWithHttpInfo($domain_id, $workspace_id, $code, $run_id = null, $limit = 50, $offset = 0, $sort = null, $descending = null, $search = null, string $contentType = self::contentTypes['listSiteAuditIssues'][0])
     {
-        $request = $this->listSiteAuditIssuesRequest($domain_id, $workspace_id, $code, $run_id, $limit, $offset, $contentType);
+        $request = $this->listSiteAuditIssuesRequest($domain_id, $workspace_id, $code, $run_id, $limit, $offset, $sort, $descending, $search, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6713,14 +7141,17 @@ class AmICitedSiteAuditApi
      * @param  string|null $run_id (optional)
      * @param  int|null $limit (optional, default to 50)
      * @param  int|null $offset (optional, default to 0)
+     * @param  string|null $sort (optional)
+     * @param  bool|null $descending (optional)
+     * @param  string|null $search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSiteAuditIssues'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSiteAuditIssuesAsync($domain_id, $workspace_id, $code, $run_id = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listSiteAuditIssues'][0])
+    public function listSiteAuditIssuesAsync($domain_id, $workspace_id, $code, $run_id = null, $limit = 50, $offset = 0, $sort = null, $descending = null, $search = null, string $contentType = self::contentTypes['listSiteAuditIssues'][0])
     {
-        return $this->listSiteAuditIssuesAsyncWithHttpInfo($domain_id, $workspace_id, $code, $run_id, $limit, $offset, $contentType)
+        return $this->listSiteAuditIssuesAsyncWithHttpInfo($domain_id, $workspace_id, $code, $run_id, $limit, $offset, $sort, $descending, $search, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6739,15 +7170,18 @@ class AmICitedSiteAuditApi
      * @param  string|null $run_id (optional)
      * @param  int|null $limit (optional, default to 50)
      * @param  int|null $offset (optional, default to 0)
+     * @param  string|null $sort (optional)
+     * @param  bool|null $descending (optional)
+     * @param  string|null $search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSiteAuditIssues'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSiteAuditIssuesAsyncWithHttpInfo($domain_id, $workspace_id, $code, $run_id = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listSiteAuditIssues'][0])
+    public function listSiteAuditIssuesAsyncWithHttpInfo($domain_id, $workspace_id, $code, $run_id = null, $limit = 50, $offset = 0, $sort = null, $descending = null, $search = null, string $contentType = self::contentTypes['listSiteAuditIssues'][0])
     {
         $returnType = '\FlowHunt\Model\SiteAuditIssuesResponse';
-        $request = $this->listSiteAuditIssuesRequest($domain_id, $workspace_id, $code, $run_id, $limit, $offset, $contentType);
+        $request = $this->listSiteAuditIssuesRequest($domain_id, $workspace_id, $code, $run_id, $limit, $offset, $sort, $descending, $search, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6794,12 +7228,15 @@ class AmICitedSiteAuditApi
      * @param  string|null $run_id (optional)
      * @param  int|null $limit (optional, default to 50)
      * @param  int|null $offset (optional, default to 0)
+     * @param  string|null $sort (optional)
+     * @param  bool|null $descending (optional)
+     * @param  string|null $search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSiteAuditIssues'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listSiteAuditIssuesRequest($domain_id, $workspace_id, $code, $run_id = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listSiteAuditIssues'][0])
+    public function listSiteAuditIssuesRequest($domain_id, $workspace_id, $code, $run_id = null, $limit = 50, $offset = 0, $sort = null, $descending = null, $search = null, string $contentType = self::contentTypes['listSiteAuditIssues'][0])
     {
 
         // verify the required parameter 'domain_id' is set
@@ -6835,6 +7272,9 @@ class AmICitedSiteAuditApi
             throw new \InvalidArgumentException('invalid value for "$offset" when calling AmICitedSiteAuditApi.listSiteAuditIssues, must be bigger than or equal to 0.');
         }
         
+
+
+
 
         $resourcePath = '/v2/amicited/domains/{domain_id}/site-audit/issues';
         $formParams = [];
@@ -6884,6 +7324,33 @@ class AmICitedSiteAuditApi
             $offset,
             'offset', // param base name
             'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort,
+            'sort', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $descending,
+            'descending', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -6971,15 +7438,18 @@ class AmICitedSiteAuditApi
      * @param  string $workspace_id Workspace scope (required)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  int|null $offset offset (optional, default to 0)
+     * @param  string|null $sort sort (optional)
+     * @param  bool|null $descending descending (optional)
+     * @param  string|null $search search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSiteAuditOutboundDomains'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\SiteAuditOutboundDomainsResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function listSiteAuditOutboundDomains($domain_id, $workspace_id, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listSiteAuditOutboundDomains'][0])
+    public function listSiteAuditOutboundDomains($domain_id, $workspace_id, $limit = 50, $offset = 0, $sort = null, $descending = null, $search = null, string $contentType = self::contentTypes['listSiteAuditOutboundDomains'][0])
     {
-        list($response) = $this->listSiteAuditOutboundDomainsWithHttpInfo($domain_id, $workspace_id, $limit, $offset, $contentType);
+        list($response) = $this->listSiteAuditOutboundDomainsWithHttpInfo($domain_id, $workspace_id, $limit, $offset, $sort, $descending, $search, $contentType);
         return $response;
     }
 
@@ -6992,15 +7462,18 @@ class AmICitedSiteAuditApi
      * @param  string $workspace_id Workspace scope (required)
      * @param  int|null $limit (optional, default to 50)
      * @param  int|null $offset (optional, default to 0)
+     * @param  string|null $sort (optional)
+     * @param  bool|null $descending (optional)
+     * @param  string|null $search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSiteAuditOutboundDomains'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\SiteAuditOutboundDomainsResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listSiteAuditOutboundDomainsWithHttpInfo($domain_id, $workspace_id, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listSiteAuditOutboundDomains'][0])
+    public function listSiteAuditOutboundDomainsWithHttpInfo($domain_id, $workspace_id, $limit = 50, $offset = 0, $sort = null, $descending = null, $search = null, string $contentType = self::contentTypes['listSiteAuditOutboundDomains'][0])
     {
-        $request = $this->listSiteAuditOutboundDomainsRequest($domain_id, $workspace_id, $limit, $offset, $contentType);
+        $request = $this->listSiteAuditOutboundDomainsRequest($domain_id, $workspace_id, $limit, $offset, $sort, $descending, $search, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7094,14 +7567,17 @@ class AmICitedSiteAuditApi
      * @param  string $workspace_id Workspace scope (required)
      * @param  int|null $limit (optional, default to 50)
      * @param  int|null $offset (optional, default to 0)
+     * @param  string|null $sort (optional)
+     * @param  bool|null $descending (optional)
+     * @param  string|null $search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSiteAuditOutboundDomains'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSiteAuditOutboundDomainsAsync($domain_id, $workspace_id, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listSiteAuditOutboundDomains'][0])
+    public function listSiteAuditOutboundDomainsAsync($domain_id, $workspace_id, $limit = 50, $offset = 0, $sort = null, $descending = null, $search = null, string $contentType = self::contentTypes['listSiteAuditOutboundDomains'][0])
     {
-        return $this->listSiteAuditOutboundDomainsAsyncWithHttpInfo($domain_id, $workspace_id, $limit, $offset, $contentType)
+        return $this->listSiteAuditOutboundDomainsAsyncWithHttpInfo($domain_id, $workspace_id, $limit, $offset, $sort, $descending, $search, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7118,15 +7594,18 @@ class AmICitedSiteAuditApi
      * @param  string $workspace_id Workspace scope (required)
      * @param  int|null $limit (optional, default to 50)
      * @param  int|null $offset (optional, default to 0)
+     * @param  string|null $sort (optional)
+     * @param  bool|null $descending (optional)
+     * @param  string|null $search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSiteAuditOutboundDomains'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSiteAuditOutboundDomainsAsyncWithHttpInfo($domain_id, $workspace_id, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listSiteAuditOutboundDomains'][0])
+    public function listSiteAuditOutboundDomainsAsyncWithHttpInfo($domain_id, $workspace_id, $limit = 50, $offset = 0, $sort = null, $descending = null, $search = null, string $contentType = self::contentTypes['listSiteAuditOutboundDomains'][0])
     {
         $returnType = '\FlowHunt\Model\SiteAuditOutboundDomainsResponse';
-        $request = $this->listSiteAuditOutboundDomainsRequest($domain_id, $workspace_id, $limit, $offset, $contentType);
+        $request = $this->listSiteAuditOutboundDomainsRequest($domain_id, $workspace_id, $limit, $offset, $sort, $descending, $search, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7171,12 +7650,15 @@ class AmICitedSiteAuditApi
      * @param  string $workspace_id Workspace scope (required)
      * @param  int|null $limit (optional, default to 50)
      * @param  int|null $offset (optional, default to 0)
+     * @param  string|null $sort (optional)
+     * @param  bool|null $descending (optional)
+     * @param  string|null $search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSiteAuditOutboundDomains'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listSiteAuditOutboundDomainsRequest($domain_id, $workspace_id, $limit = 50, $offset = 0, string $contentType = self::contentTypes['listSiteAuditOutboundDomains'][0])
+    public function listSiteAuditOutboundDomainsRequest($domain_id, $workspace_id, $limit = 50, $offset = 0, $sort = null, $descending = null, $search = null, string $contentType = self::contentTypes['listSiteAuditOutboundDomains'][0])
     {
 
         // verify the required parameter 'domain_id' is set
@@ -7204,6 +7686,9 @@ class AmICitedSiteAuditApi
             throw new \InvalidArgumentException('invalid value for "$offset" when calling AmICitedSiteAuditApi.listSiteAuditOutboundDomains, must be bigger than or equal to 0.');
         }
         
+
+
+
 
         $resourcePath = '/v2/amicited/domains/{domain_id}/site-audit/outbound-domains';
         $formParams = [];
@@ -7235,6 +7720,33 @@ class AmICitedSiteAuditApi
             $offset,
             'offset', // param base name
             'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort,
+            'sort', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $descending,
+            'descending', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -7996,12 +8508,12 @@ class AmICitedSiteAuditApi
         }
 
 
-        if ($sort !== null && !preg_match("/^(pagerank|inbound|organic_clicks|organic_impressions|paid_clicks|depth|issues|link_equity_gap|fetched)$/", $sort)) {
-            throw new \InvalidArgumentException("invalid value for \"sort\" when calling AmICitedSiteAuditApi.listSiteAuditPages, must conform to the pattern /^(pagerank|inbound|organic_clicks|organic_impressions|paid_clicks|depth|issues|link_equity_gap|fetched)$/.");
+
+
+        if ($search !== null && strlen($search) > 2048) {
+            throw new \InvalidArgumentException('invalid length for "$search" when calling AmICitedSiteAuditApi.listSiteAuditPages, must be smaller than or equal to 2048.');
         }
         
-
-
         if ($page_type !== null && !preg_match("/^(product|service|category|article|glossary|documentation|wiki|comparison|pricing|landing|homepage|about|forum|social|video|podcast|legal|other)$/", $page_type)) {
             throw new \InvalidArgumentException("invalid value for \"page_type\" when calling AmICitedSiteAuditApi.listSiteAuditPages, must conform to the pattern /^(product|service|category|article|glossary|documentation|wiki|comparison|pricing|landing|homepage|about|forum|social|video|podcast|legal|other)$/.");
         }
@@ -9636,6 +10148,338 @@ class AmICitedSiteAuditApi
                 $httpBody = $site_audit_sitemap_read_request;
             }
         } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation runSiteAuditNow
+     *
+     * Run Site Audit Now
+     *
+     * @param  string $domain_id domain_id (required)
+     * @param  string $run_id run_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['runSiteAuditNow'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\SiteAuditRunSchema|\FlowHunt\Model\HTTPValidationError
+     */
+    public function runSiteAuditNow($domain_id, $run_id, $workspace_id, string $contentType = self::contentTypes['runSiteAuditNow'][0])
+    {
+        list($response) = $this->runSiteAuditNowWithHttpInfo($domain_id, $run_id, $workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation runSiteAuditNowWithHttpInfo
+     *
+     * Run Site Audit Now
+     *
+     * @param  string $domain_id (required)
+     * @param  string $run_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['runSiteAuditNow'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\SiteAuditRunSchema|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function runSiteAuditNowWithHttpInfo($domain_id, $run_id, $workspace_id, string $contentType = self::contentTypes['runSiteAuditNow'][0])
+    {
+        $request = $this->runSiteAuditNowRequest($domain_id, $run_id, $workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\SiteAuditRunSchema',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\SiteAuditRunSchema',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\SiteAuditRunSchema',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation runSiteAuditNowAsync
+     *
+     * Run Site Audit Now
+     *
+     * @param  string $domain_id (required)
+     * @param  string $run_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['runSiteAuditNow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function runSiteAuditNowAsync($domain_id, $run_id, $workspace_id, string $contentType = self::contentTypes['runSiteAuditNow'][0])
+    {
+        return $this->runSiteAuditNowAsyncWithHttpInfo($domain_id, $run_id, $workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation runSiteAuditNowAsyncWithHttpInfo
+     *
+     * Run Site Audit Now
+     *
+     * @param  string $domain_id (required)
+     * @param  string $run_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['runSiteAuditNow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function runSiteAuditNowAsyncWithHttpInfo($domain_id, $run_id, $workspace_id, string $contentType = self::contentTypes['runSiteAuditNow'][0])
+    {
+        $returnType = '\FlowHunt\Model\SiteAuditRunSchema';
+        $request = $this->runSiteAuditNowRequest($domain_id, $run_id, $workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'runSiteAuditNow'
+     *
+     * @param  string $domain_id (required)
+     * @param  string $run_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['runSiteAuditNow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function runSiteAuditNowRequest($domain_id, $run_id, $workspace_id, string $contentType = self::contentTypes['runSiteAuditNow'][0])
+    {
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling runSiteAuditNow'
+            );
+        }
+
+        // verify the required parameter 'run_id' is set
+        if ($run_id === null || (is_array($run_id) && count($run_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $run_id when calling runSiteAuditNow'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling runSiteAuditNow'
+            );
+        }
+
+
+        $resourcePath = '/v2/amicited/domains/{domain_id}/site-audit/runs/{run_id}/run-now';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($domain_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'domain_id' . '}',
+                ObjectSerializer::toPathValue($domain_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($run_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'run_id' . '}',
+                ObjectSerializer::toPathValue($run_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

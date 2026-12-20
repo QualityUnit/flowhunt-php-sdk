@@ -3514,7 +3514,7 @@ class AmICitedEshopSettingsApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV matching the export&#39;s header (required)
+     * @param  \SplFileObject $file CSV matching the export&#39;s header (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importEshopCustomCosts'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -3534,7 +3534,7 @@ class AmICitedEshopSettingsApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV matching the export&#39;s header (required)
+     * @param  \SplFileObject $file CSV matching the export&#39;s header (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importEshopCustomCosts'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -3635,7 +3635,7 @@ class AmICitedEshopSettingsApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV matching the export&#39;s header (required)
+     * @param  \SplFileObject $file CSV matching the export&#39;s header (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importEshopCustomCosts'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -3658,7 +3658,7 @@ class AmICitedEshopSettingsApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV matching the export&#39;s header (required)
+     * @param  \SplFileObject $file CSV matching the export&#39;s header (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importEshopCustomCosts'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -3710,7 +3710,7 @@ class AmICitedEshopSettingsApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV matching the export&#39;s header (required)
+     * @param  \SplFileObject $file CSV matching the export&#39;s header (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importEshopCustomCosts'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -3849,7 +3849,7 @@ class AmICitedEshopSettingsApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV matching the export&#39;s header (required)
+     * @param  \SplFileObject $file CSV matching the export&#39;s header (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importEshopProductCosts'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -3869,7 +3869,7 @@ class AmICitedEshopSettingsApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV matching the export&#39;s header (required)
+     * @param  \SplFileObject $file CSV matching the export&#39;s header (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importEshopProductCosts'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -3970,7 +3970,7 @@ class AmICitedEshopSettingsApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV matching the export&#39;s header (required)
+     * @param  \SplFileObject $file CSV matching the export&#39;s header (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importEshopProductCosts'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -3993,7 +3993,7 @@ class AmICitedEshopSettingsApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV matching the export&#39;s header (required)
+     * @param  \SplFileObject $file CSV matching the export&#39;s header (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importEshopProductCosts'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -4045,7 +4045,7 @@ class AmICitedEshopSettingsApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV matching the export&#39;s header (required)
+     * @param  \SplFileObject $file CSV matching the export&#39;s header (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importEshopProductCosts'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -4185,7 +4185,7 @@ class AmICitedEshopSettingsApi
      * @param  string $channel_id channel_id (required)
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV: date, spend, and optionally sub_label, clicks, ... (required)
+     * @param  \SplFileObject $file CSV: date, spend, and optionally sub_label, clicks, ... (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importMarketingChannelDays'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -4206,7 +4206,7 @@ class AmICitedEshopSettingsApi
      * @param  string $channel_id (required)
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV: date, spend, and optionally sub_label, clicks, ... (required)
+     * @param  \SplFileObject $file CSV: date, spend, and optionally sub_label, clicks, ... (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importMarketingChannelDays'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -4308,7 +4308,7 @@ class AmICitedEshopSettingsApi
      * @param  string $channel_id (required)
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV: date, spend, and optionally sub_label, clicks, ... (required)
+     * @param  \SplFileObject $file CSV: date, spend, and optionally sub_label, clicks, ... (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importMarketingChannelDays'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -4332,7 +4332,7 @@ class AmICitedEshopSettingsApi
      * @param  string $channel_id (required)
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV: date, spend, and optionally sub_label, clicks, ... (required)
+     * @param  \SplFileObject $file CSV: date, spend, and optionally sub_label, clicks, ... (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importMarketingChannelDays'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -4385,7 +4385,7 @@ class AmICitedEshopSettingsApi
      * @param  string $channel_id (required)
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV: date, spend, and optionally sub_label, clicks, ... (required)
+     * @param  \SplFileObject $file CSV: date, spend, and optionally sub_label, clicks, ... (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importMarketingChannelDays'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -4539,7 +4539,7 @@ class AmICitedEshopSettingsApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV: name, kind, optional ad_platform (required)
+     * @param  \SplFileObject $file CSV: name, kind, optional ad_platform (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importMarketingChannels'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -4559,7 +4559,7 @@ class AmICitedEshopSettingsApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV: name, kind, optional ad_platform (required)
+     * @param  \SplFileObject $file CSV: name, kind, optional ad_platform (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importMarketingChannels'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -4660,7 +4660,7 @@ class AmICitedEshopSettingsApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV: name, kind, optional ad_platform (required)
+     * @param  \SplFileObject $file CSV: name, kind, optional ad_platform (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importMarketingChannels'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -4683,7 +4683,7 @@ class AmICitedEshopSettingsApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV: name, kind, optional ad_platform (required)
+     * @param  \SplFileObject $file CSV: name, kind, optional ad_platform (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importMarketingChannels'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -4735,7 +4735,7 @@ class AmICitedEshopSettingsApi
      *
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id Domain scope (required)
-     * @param  string $file CSV: name, kind, optional ad_platform (required)
+     * @param  \SplFileObject $file CSV: name, kind, optional ad_platform (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importMarketingChannels'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

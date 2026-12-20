@@ -60,7 +60,7 @@ class CoreWebVitalsOverviewResponse implements ModelInterface, ArrayAccess, \Jso
     protected static $openAPITypes = [
         'availability' => '\FlowHunt\Model\MetricAvailability',
         'passes' => 'bool',
-        'fetched_at' => '\DateTime',
+        'fetched_at' => 'string',
         'lcp_p75_ms' => 'int',
         'inp_p75_ms' => 'int',
         'cls_p75' => 'float',
@@ -84,7 +84,7 @@ class CoreWebVitalsOverviewResponse implements ModelInterface, ArrayAccess, \Jso
     protected static $openAPIFormats = [
         'availability' => null,
         'passes' => null,
-        'fetched_at' => 'date-time',
+        'fetched_at' => null,
         'lcp_p75_ms' => null,
         'inp_p75_ms' => null,
         'cls_p75' => null,
@@ -488,7 +488,7 @@ class CoreWebVitalsOverviewResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets fetched_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getFetchedAt()
     {
@@ -498,7 +498,7 @@ class CoreWebVitalsOverviewResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets fetched_at
      *
-     * @param \DateTime|null $fetched_at fetched_at
+     * @param string|null $fetched_at fetched_at
      *
      * @return self
      */

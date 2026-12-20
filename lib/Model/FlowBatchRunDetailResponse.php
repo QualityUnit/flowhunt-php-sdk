@@ -70,6 +70,7 @@ class FlowBatchRunDetailResponse implements ModelInterface, ArrayAccess, \JsonSe
         'failed_rows' => 'int',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime',
+        'running_rows' => 'int',
         'rows' => '\FlowHunt\Model\FlowBatchRowResponse[]',
         'next_cursor' => 'int'
     ];
@@ -95,6 +96,7 @@ class FlowBatchRunDetailResponse implements ModelInterface, ArrayAccess, \JsonSe
         'failed_rows' => null,
         'created_at' => 'date-time',
         'updated_at' => 'date-time',
+        'running_rows' => null,
         'rows' => null,
         'next_cursor' => null
     ];
@@ -118,6 +120,7 @@ class FlowBatchRunDetailResponse implements ModelInterface, ArrayAccess, \JsonSe
         'failed_rows' => false,
         'created_at' => true,
         'updated_at' => true,
+        'running_rows' => false,
         'rows' => false,
         'next_cursor' => true
     ];
@@ -221,6 +224,7 @@ class FlowBatchRunDetailResponse implements ModelInterface, ArrayAccess, \JsonSe
         'failed_rows' => 'failed_rows',
         'created_at' => 'created_at',
         'updated_at' => 'updated_at',
+        'running_rows' => 'running_rows',
         'rows' => 'rows',
         'next_cursor' => 'next_cursor'
     ];
@@ -244,6 +248,7 @@ class FlowBatchRunDetailResponse implements ModelInterface, ArrayAccess, \JsonSe
         'failed_rows' => 'setFailedRows',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt',
+        'running_rows' => 'setRunningRows',
         'rows' => 'setRows',
         'next_cursor' => 'setNextCursor'
     ];
@@ -267,6 +272,7 @@ class FlowBatchRunDetailResponse implements ModelInterface, ArrayAccess, \JsonSe
         'failed_rows' => 'getFailedRows',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt',
+        'running_rows' => 'getRunningRows',
         'rows' => 'getRows',
         'next_cursor' => 'getNextCursor'
     ];
@@ -341,6 +347,7 @@ class FlowBatchRunDetailResponse implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('failed_rows', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
+        $this->setIfExists('running_rows', $data ?? [], 0);
         $this->setIfExists('rows', $data ?? [], null);
         $this->setIfExists('next_cursor', $data ?? [], null);
     }
@@ -789,6 +796,33 @@ class FlowBatchRunDetailResponse implements ModelInterface, ArrayAccess, \JsonSe
             }
         }
         $this->container['updated_at'] = $updated_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets running_rows
+     *
+     * @return int|null
+     */
+    public function getRunningRows()
+    {
+        return $this->container['running_rows'];
+    }
+
+    /**
+     * Sets running_rows
+     *
+     * @param int|null $running_rows Number of rows in the whole batch that are running now
+     *
+     * @return self
+     */
+    public function setRunningRows($running_rows)
+    {
+        if (is_null($running_rows)) {
+            throw new \InvalidArgumentException('non-nullable running_rows cannot be null');
+        }
+        $this->container['running_rows'] = $running_rows;
 
         return $this;
     }

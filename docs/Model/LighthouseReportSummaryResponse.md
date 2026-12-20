@@ -10,13 +10,13 @@ Name | Type | Description | Notes
 **status** | **string** |  |
 **source** | **string** |  |
 **run_id** | **string** |  | [optional]
-**created_at** | **\DateTime** |  |
-**updated_at** | **\DateTime** |  |
+**created_at** | **string** |  |
+**updated_at** | **string** |  |
 **urls_planned** | **int** |  |
 **urls_completed** | **int** |  |
 **urls_failed** | **int** |  |
 **urls** | **string[]** |  |
 **measurement** | [**\FlowHunt\Model\LighthousePageMeasurement**](LighthousePageMeasurement.md) |  | [optional]
-**archived_at** | **\DateTime** |  |
+**archived_at** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

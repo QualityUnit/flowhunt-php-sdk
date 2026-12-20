@@ -10,6 +10,8 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**executeWebhookTriggerGet()**](FlowWebhooksApi.md#executeWebhookTriggerGet) | **GET** /v2/flows/webhooks/trigger/{webhook_id} | Execute Webhook Trigger Get |
 | [**executeWebhookTriggerPost()**](FlowWebhooksApi.md#executeWebhookTriggerPost) | **POST** /v2/flows/webhooks/trigger/{webhook_id} | Execute Webhook Trigger Post |
 | [**getInstallationMetadata()**](FlowWebhooksApi.md#getInstallationMetadata) | **GET** /v2/flows/webhooks/third_party_integrations/installation_metadata | Get Installation Metadata |
+| [**listWebhookTriggerUrls()**](FlowWebhooksApi.md#listWebhookTriggerUrls) | **GET** /v2/flows/webhooks/trigger_urls/{flow_id} | List Webhook Trigger Urls |
+| [**rotateWebhookTriggerUrl()**](FlowWebhooksApi.md#rotateWebhookTriggerUrl) | **POST** /v2/flows/webhooks/trigger_urls/{flow_id}/rotate | Rotate Webhook Trigger Url |
 
 
 ## `executeThirdPartyWebhook()`
@@ -357,6 +359,138 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `listWebhookTriggerUrls()`
+
+```php
+listWebhookTriggerUrls($flow_id, $workspace_id): \FlowHunt\Model\WebhookTriggerUrlResponse[]
+```
+
+List Webhook Trigger Urls
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\FlowWebhooksApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$flow_id = 'flow_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string
+
+try {
+    $result = $apiInstance->listWebhookTriggerUrls($flow_id, $workspace_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FlowWebhooksApi->listWebhookTriggerUrls: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **flow_id** | **string**|  | |
+| **workspace_id** | **string**|  | |
+
+### Return type
+
+[**\FlowHunt\Model\WebhookTriggerUrlResponse[]**](../Model/WebhookTriggerUrlResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `rotateWebhookTriggerUrl()`
+
+```php
+rotateWebhookTriggerUrl($flow_id, $workspace_id, $webhook_trigger_rotate_request): \FlowHunt\Model\WebhookTriggerUrlResponse
+```
+
+Rotate Webhook Trigger Url
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\FlowWebhooksApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$flow_id = 'flow_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string
+$webhook_trigger_rotate_request = new \FlowHunt\Model\WebhookTriggerRotateRequest(); // \FlowHunt\Model\WebhookTriggerRotateRequest
+
+try {
+    $result = $apiInstance->rotateWebhookTriggerUrl($flow_id, $workspace_id, $webhook_trigger_rotate_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FlowWebhooksApi->rotateWebhookTriggerUrl: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **flow_id** | **string**|  | |
+| **workspace_id** | **string**|  | |
+| **webhook_trigger_rotate_request** | [**\FlowHunt\Model\WebhookTriggerRotateRequest**](../Model/WebhookTriggerRotateRequest.md)|  | |
+
+### Return type
+
+[**\FlowHunt\Model\WebhookTriggerUrlResponse**](../Model/WebhookTriggerUrlResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

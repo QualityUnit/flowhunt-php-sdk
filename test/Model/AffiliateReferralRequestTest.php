@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * AffiliateReferralRequestTest Class Doc Comment
  *
  * @category    Class
- * @description The affiliate identifiers a freshly created account came in with.  Both are attacker-controlled (a cookie and a query param off a public link), so they are length-capped here and treated as opaque strings from then on — stored and forwarded to Post Affiliate Pro as JSON, never interpolated.
+ * @description The affiliate identifiers a freshly created account came in with.  Both are attacker-controlled (a cookie and a query param off a public link), so they are length-capped here and treated as opaque strings from then on — stored and forwarded to Post Affiliate Pro as JSON, never interpolated. Control characters are refused too: no real PAP id carries one, and Postgres rejects a NUL byte in a text column, which would surface as a 500 the browser retries on every app load.
  * @package     FlowHunt
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -101,6 +101,177 @@ class AffiliateReferralRequestTest extends TestCase
      * Test attribute "a_aid"
      */
     public function testPropertyAAid()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "app"
+     */
+    public function testPropertyApp()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "utm_source"
+     */
+    public function testPropertyUtmSource()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "utm_medium"
+     */
+    public function testPropertyUtmMedium()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "utm_campaign"
+     */
+    public function testPropertyUtmCampaign()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "utm_term"
+     */
+    public function testPropertyUtmTerm()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "utm_content"
+     */
+    public function testPropertyUtmContent()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "gclid"
+     */
+    public function testPropertyGclid()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "gbraid"
+     */
+    public function testPropertyGbraid()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "wbraid"
+     */
+    public function testPropertyWbraid()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "msclkid"
+     */
+    public function testPropertyMsclkid()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "fbc"
+     */
+    public function testPropertyFbc()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "fbp"
+     */
+    public function testPropertyFbp()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "li_fat_id"
+     */
+    public function testPropertyLiFatId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "ttclid"
+     */
+    public function testPropertyTtclid()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "ga_client_id"
+     */
+    public function testPropertyGaClientId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "ga_session_id"
+     */
+    public function testPropertyGaSessionId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "ga_session_number"
+     */
+    public function testPropertyGaSessionNumber()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "referrer_host"
+     */
+    public function testPropertyReferrerHost()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "landing_path"
+     */
+    public function testPropertyLandingPath()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

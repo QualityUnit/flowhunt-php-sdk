@@ -277,8 +277,8 @@ class FlowBulkUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         if ($this->container['items'] === null) {
             $invalidProperties[] = "'items' can't be null";
         }
-        if ((count($this->container['items']) > 30)) {
-            $invalidProperties[] = "invalid value for 'items', number of items must be less than or equal to 30.";
+        if ((count($this->container['items']) > 50)) {
+            $invalidProperties[] = "invalid value for 'items', number of items must be less than or equal to 50.";
         }
 
         if ((count($this->container['items']) < 1)) {
@@ -323,8 +323,8 @@ class FlowBulkUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable items cannot be null');
         }
 
-        if ((count($items) > 30)) {
-            throw new \InvalidArgumentException('invalid value for $items when calling FlowBulkUpdateRequest., number of items must be less than or equal to 30.');
+        if ((count($items) > 50)) {
+            throw new \InvalidArgumentException('invalid value for $items when calling FlowBulkUpdateRequest., number of items must be less than or equal to 50.');
         }
         if ((count($items) < 1)) {
             throw new \InvalidArgumentException('invalid length for $items when calling FlowBulkUpdateRequest., number of items must be greater than or equal to 1.');

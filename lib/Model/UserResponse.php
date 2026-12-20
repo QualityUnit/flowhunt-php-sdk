@@ -70,6 +70,7 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'sudoer' => 'bool',
         'onboarding' => '\FlowHunt\Model\OnboardingStateResponse',
         'account_just_created' => 'bool',
+        'white_label_end_user' => 'bool',
         'affiliate_referral_eligible' => 'bool'
     ];
 
@@ -94,6 +95,7 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'sudoer' => null,
         'onboarding' => null,
         'account_just_created' => null,
+        'white_label_end_user' => null,
         'affiliate_referral_eligible' => null
     ];
 
@@ -116,6 +118,7 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'sudoer' => false,
         'onboarding' => true,
         'account_just_created' => false,
+        'white_label_end_user' => false,
         'affiliate_referral_eligible' => true
     ];
 
@@ -218,6 +221,7 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'sudoer' => 'sudoer',
         'onboarding' => 'onboarding',
         'account_just_created' => 'account_just_created',
+        'white_label_end_user' => 'white_label_end_user',
         'affiliate_referral_eligible' => 'affiliate_referral_eligible'
     ];
 
@@ -240,6 +244,7 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'sudoer' => 'setSudoer',
         'onboarding' => 'setOnboarding',
         'account_just_created' => 'setAccountJustCreated',
+        'white_label_end_user' => 'setWhiteLabelEndUser',
         'affiliate_referral_eligible' => 'setAffiliateReferralEligible'
     ];
 
@@ -262,6 +267,7 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'sudoer' => 'getSudoer',
         'onboarding' => 'getOnboarding',
         'account_just_created' => 'getAccountJustCreated',
+        'white_label_end_user' => 'getWhiteLabelEndUser',
         'affiliate_referral_eligible' => 'getAffiliateReferralEligible'
     ];
 
@@ -335,6 +341,7 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('sudoer', $data ?? [], false);
         $this->setIfExists('onboarding', $data ?? [], null);
         $this->setIfExists('account_just_created', $data ?? [], false);
+        $this->setIfExists('white_label_end_user', $data ?? [], false);
         $this->setIfExists('affiliate_referral_eligible', $data ?? [], null);
     }
 
@@ -792,6 +799,33 @@ class UserResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable account_just_created cannot be null');
         }
         $this->container['account_just_created'] = $account_just_created;
+
+        return $this;
+    }
+
+    /**
+     * Gets white_label_end_user
+     *
+     * @return bool|null
+     */
+    public function getWhiteLabelEndUser()
+    {
+        return $this->container['white_label_end_user'];
+    }
+
+    /**
+     * Sets white_label_end_user
+     *
+     * @param bool|null $white_label_end_user True when the user has no workspace of their own and only belongs to white label workspaces as a maintainer or guest. They cannot create workspaces; the frontend hides the create-workspace controls.
+     *
+     * @return self
+     */
+    public function setWhiteLabelEndUser($white_label_end_user)
+    {
+        if (is_null($white_label_end_user)) {
+            throw new \InvalidArgumentException('non-nullable white_label_end_user cannot be null');
+        }
+        $this->container['white_label_end_user'] = $white_label_end_user;
 
         return $this;
     }

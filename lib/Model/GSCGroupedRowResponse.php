@@ -70,6 +70,8 @@ class GSCGroupedRowResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'comparison_average_position' => 'float',
         'intent' => 'string',
         'intent_confidence' => 'float',
+        'search_demand' => 'int',
+        'search_demand_status' => 'string',
         'page_type' => 'string',
         'content_format' => 'string',
         'content_angle' => 'string'
@@ -95,6 +97,8 @@ class GSCGroupedRowResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'comparison_average_position' => null,
         'intent' => null,
         'intent_confidence' => null,
+        'search_demand' => null,
+        'search_demand_status' => null,
         'page_type' => null,
         'content_format' => null,
         'content_angle' => null
@@ -118,6 +122,8 @@ class GSCGroupedRowResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'comparison_average_position' => true,
         'intent' => true,
         'intent_confidence' => true,
+        'search_demand' => true,
+        'search_demand_status' => true,
         'page_type' => true,
         'content_format' => true,
         'content_angle' => true
@@ -221,6 +227,8 @@ class GSCGroupedRowResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'comparison_average_position' => 'comparison_average_position',
         'intent' => 'intent',
         'intent_confidence' => 'intent_confidence',
+        'search_demand' => 'search_demand',
+        'search_demand_status' => 'search_demand_status',
         'page_type' => 'page_type',
         'content_format' => 'content_format',
         'content_angle' => 'content_angle'
@@ -244,6 +252,8 @@ class GSCGroupedRowResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'comparison_average_position' => 'setComparisonAveragePosition',
         'intent' => 'setIntent',
         'intent_confidence' => 'setIntentConfidence',
+        'search_demand' => 'setSearchDemand',
+        'search_demand_status' => 'setSearchDemandStatus',
         'page_type' => 'setPageType',
         'content_format' => 'setContentFormat',
         'content_angle' => 'setContentAngle'
@@ -267,6 +277,8 @@ class GSCGroupedRowResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'comparison_average_position' => 'getComparisonAveragePosition',
         'intent' => 'getIntent',
         'intent_confidence' => 'getIntentConfidence',
+        'search_demand' => 'getSearchDemand',
+        'search_demand_status' => 'getSearchDemandStatus',
         'page_type' => 'getPageType',
         'content_format' => 'getContentFormat',
         'content_angle' => 'getContentAngle'
@@ -341,6 +353,8 @@ class GSCGroupedRowResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('comparison_average_position', $data ?? [], null);
         $this->setIfExists('intent', $data ?? [], null);
         $this->setIfExists('intent_confidence', $data ?? [], null);
+        $this->setIfExists('search_demand', $data ?? [], null);
+        $this->setIfExists('search_demand_status', $data ?? [], null);
         $this->setIfExists('page_type', $data ?? [], null);
         $this->setIfExists('content_format', $data ?? [], null);
         $this->setIfExists('content_angle', $data ?? [], null);
@@ -772,6 +786,74 @@ class GSCGroupedRowResponse implements ModelInterface, ArrayAccess, \JsonSeriali
             }
         }
         $this->container['intent_confidence'] = $intent_confidence;
+
+        return $this;
+    }
+
+    /**
+     * Gets search_demand
+     *
+     * @return int|null
+     */
+    public function getSearchDemand()
+    {
+        return $this->container['search_demand'];
+    }
+
+    /**
+     * Sets search_demand
+     *
+     * @param int|null $search_demand search_demand
+     *
+     * @return self
+     */
+    public function setSearchDemand($search_demand)
+    {
+        if (is_null($search_demand)) {
+            array_push($this->openAPINullablesSetToNull, 'search_demand');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('search_demand', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['search_demand'] = $search_demand;
+
+        return $this;
+    }
+
+    /**
+     * Gets search_demand_status
+     *
+     * @return string|null
+     */
+    public function getSearchDemandStatus()
+    {
+        return $this->container['search_demand_status'];
+    }
+
+    /**
+     * Sets search_demand_status
+     *
+     * @param string|null $search_demand_status search_demand_status
+     *
+     * @return self
+     */
+    public function setSearchDemandStatus($search_demand_status)
+    {
+        if (is_null($search_demand_status)) {
+            array_push($this->openAPINullablesSetToNull, 'search_demand_status');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('search_demand_status', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['search_demand_status'] = $search_demand_status;
 
         return $this;
     }

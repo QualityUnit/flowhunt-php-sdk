@@ -116,6 +116,33 @@ class SiteAuditRuleLinkSchemaTest extends TestCase
     }
 
     /**
+     * Test attribute "matched_rule_id"
+     */
+    public function testPropertyMatchedRuleId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "rule_match"
+     */
+    public function testPropertyRuleMatch()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "anchor_variants_complete"
+     */
+    public function testPropertyAnchorVariantsComplete()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "keyword"
      */
     public function testPropertyKeyword()

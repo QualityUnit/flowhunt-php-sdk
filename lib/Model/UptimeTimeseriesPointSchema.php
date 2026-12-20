@@ -58,10 +58,11 @@ class UptimeTimeseriesPointSchema implements ModelInterface, ArrayAccess, \JsonS
       * @var string[]
       */
     protected static $openAPITypes = [
-        'bucket_start' => '\DateTime',
+        'bucket_start' => 'string',
         'checks' => 'int',
         'up_checks' => 'int',
         'maintenance_checks' => 'int',
+        'blocked_checks' => 'int',
         'avg_response_time_ms' => 'float',
         'avg_response_bytes' => 'float',
         'uptime_ratio' => 'float'
@@ -75,10 +76,11 @@ class UptimeTimeseriesPointSchema implements ModelInterface, ArrayAccess, \JsonS
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'bucket_start' => 'date-time',
+        'bucket_start' => null,
         'checks' => null,
         'up_checks' => null,
         'maintenance_checks' => null,
+        'blocked_checks' => null,
         'avg_response_time_ms' => null,
         'avg_response_bytes' => null,
         'uptime_ratio' => null
@@ -94,6 +96,7 @@ class UptimeTimeseriesPointSchema implements ModelInterface, ArrayAccess, \JsonS
         'checks' => false,
         'up_checks' => false,
         'maintenance_checks' => false,
+        'blocked_checks' => false,
         'avg_response_time_ms' => true,
         'avg_response_bytes' => true,
         'uptime_ratio' => true
@@ -189,6 +192,7 @@ class UptimeTimeseriesPointSchema implements ModelInterface, ArrayAccess, \JsonS
         'checks' => 'checks',
         'up_checks' => 'up_checks',
         'maintenance_checks' => 'maintenance_checks',
+        'blocked_checks' => 'blocked_checks',
         'avg_response_time_ms' => 'avg_response_time_ms',
         'avg_response_bytes' => 'avg_response_bytes',
         'uptime_ratio' => 'uptime_ratio'
@@ -204,6 +208,7 @@ class UptimeTimeseriesPointSchema implements ModelInterface, ArrayAccess, \JsonS
         'checks' => 'setChecks',
         'up_checks' => 'setUpChecks',
         'maintenance_checks' => 'setMaintenanceChecks',
+        'blocked_checks' => 'setBlockedChecks',
         'avg_response_time_ms' => 'setAvgResponseTimeMs',
         'avg_response_bytes' => 'setAvgResponseBytes',
         'uptime_ratio' => 'setUptimeRatio'
@@ -219,6 +224,7 @@ class UptimeTimeseriesPointSchema implements ModelInterface, ArrayAccess, \JsonS
         'checks' => 'getChecks',
         'up_checks' => 'getUpChecks',
         'maintenance_checks' => 'getMaintenanceChecks',
+        'blocked_checks' => 'getBlockedChecks',
         'avg_response_time_ms' => 'getAvgResponseTimeMs',
         'avg_response_bytes' => 'getAvgResponseBytes',
         'uptime_ratio' => 'getUptimeRatio'
@@ -285,6 +291,7 @@ class UptimeTimeseriesPointSchema implements ModelInterface, ArrayAccess, \JsonS
         $this->setIfExists('checks', $data ?? [], null);
         $this->setIfExists('up_checks', $data ?? [], null);
         $this->setIfExists('maintenance_checks', $data ?? [], null);
+        $this->setIfExists('blocked_checks', $data ?? [], 0);
         $this->setIfExists('avg_response_time_ms', $data ?? [], null);
         $this->setIfExists('avg_response_bytes', $data ?? [], null);
         $this->setIfExists('uptime_ratio', $data ?? [], null);
@@ -347,7 +354,7 @@ class UptimeTimeseriesPointSchema implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets bucket_start
      *
-     * @return \DateTime
+     * @return string
      */
     public function getBucketStart()
     {
@@ -357,7 +364,7 @@ class UptimeTimeseriesPointSchema implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets bucket_start
      *
-     * @param \DateTime $bucket_start bucket_start
+     * @param string $bucket_start bucket_start
      *
      * @return self
      */
@@ -448,6 +455,33 @@ class UptimeTimeseriesPointSchema implements ModelInterface, ArrayAccess, \JsonS
             throw new \InvalidArgumentException('non-nullable maintenance_checks cannot be null');
         }
         $this->container['maintenance_checks'] = $maintenance_checks;
+
+        return $this;
+    }
+
+    /**
+     * Gets blocked_checks
+     *
+     * @return int|null
+     */
+    public function getBlockedChecks()
+    {
+        return $this->container['blocked_checks'];
+    }
+
+    /**
+     * Sets blocked_checks
+     *
+     * @param int|null $blocked_checks blocked_checks
+     *
+     * @return self
+     */
+    public function setBlockedChecks($blocked_checks)
+    {
+        if (is_null($blocked_checks)) {
+            throw new \InvalidArgumentException('non-nullable blocked_checks cannot be null');
+        }
+        $this->container['blocked_checks'] = $blocked_checks;
 
         return $this;
     }

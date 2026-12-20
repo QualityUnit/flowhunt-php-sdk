@@ -20,5 +20,7 @@ Name | Type | Description | Notes
 **conversions** | **float** |  | [optional]
 **intent** | **string** |  | [optional]
 **intent_confidence** | **float** |  | [optional]
+**search_demand** | **int** |  | [optional]
+**search_demand_status** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

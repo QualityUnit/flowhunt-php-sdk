@@ -188,6 +188,24 @@ class GSCGroupedRowResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "search_demand"
+     */
+    public function testPropertySearchDemand()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "search_demand_status"
+     */
+    public function testPropertySearchDemandStatus()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "page_type"
      */
     public function testPropertyPageType()

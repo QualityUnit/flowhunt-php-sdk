@@ -59,8 +59,8 @@ class AmICitedCitedPageChange implements ModelInterface, ArrayAccess, \JsonSeria
       */
     protected static $openAPITypes = [
         'url' => 'string',
-        'previous_measured_at' => '\DateTime',
-        'measured_at' => '\DateTime',
+        'previous_measured_at' => 'string',
+        'measured_at' => 'string',
         'signals' => '\FlowHunt\Model\AmICitedCitedPageSignalChange[]'
     ];
 
@@ -73,8 +73,8 @@ class AmICitedCitedPageChange implements ModelInterface, ArrayAccess, \JsonSeria
       */
     protected static $openAPIFormats = [
         'url' => null,
-        'previous_measured_at' => 'date-time',
-        'measured_at' => 'date-time',
+        'previous_measured_at' => null,
+        'measured_at' => null,
         'signals' => null
     ];
 
@@ -353,7 +353,7 @@ class AmICitedCitedPageChange implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets previous_measured_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getPreviousMeasuredAt()
     {
@@ -363,7 +363,7 @@ class AmICitedCitedPageChange implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets previous_measured_at
      *
-     * @param \DateTime $previous_measured_at previous_measured_at
+     * @param string $previous_measured_at previous_measured_at
      *
      * @return self
      */
@@ -380,7 +380,7 @@ class AmICitedCitedPageChange implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets measured_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getMeasuredAt()
     {
@@ -390,7 +390,7 @@ class AmICitedCitedPageChange implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets measured_at
      *
-     * @param \DateTime $measured_at measured_at
+     * @param string $measured_at measured_at
      *
      * @return self
      */

@@ -96,36 +96,12 @@ class FlowsApiTest extends TestCase
     }
 
     /**
-     * Test case for cancelFlowSession
-     *
-     * Cancel Flow Session.
-     *
-     */
-    public function testCancelFlowSession()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for cancelFlowSessionV3
      *
      * Cancel Flow Session V3.
      *
      */
     public function testCancelFlowSessionV3()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for createChatbotSession
-     *
-     * Create Chatbot Session.
-     *
-     */
-    public function testCreateChatbotSession()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -180,18 +156,6 @@ class FlowsApiTest extends TestCase
     }
 
     /**
-     * Test case for createFlowSession
-     *
-     * Create Flow Session.
-     *
-     */
-    public function testCreateFlowSession()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for createFlowSessionV3
      *
      * Create Flow Session V3.
@@ -204,36 +168,12 @@ class FlowsApiTest extends TestCase
     }
 
     /**
-     * Test case for createMessageFeedback
-     *
-     * Create Message Feedback.
-     *
-     */
-    public function testCreateMessageFeedback()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for createMessageFeedbackV3
      *
      * Create Message Feedback V3.
      *
      */
     public function testCreateMessageFeedbackV3()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for deleteAttachment
-     *
-     * Delete Attachment.
-     *
-     */
-    public function testDeleteAttachment()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -312,18 +252,6 @@ class FlowsApiTest extends TestCase
     }
 
     /**
-     * Test case for fireChatHook
-     *
-     * Fire Chat Hook.
-     *
-     */
-    public function testFireChatHook()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for fireChatHookV3
      *
      * Fire Chat Hook V3.
@@ -360,30 +288,6 @@ class FlowsApiTest extends TestCase
     }
 
     /**
-     * Test case for getAllComponents
-     *
-     * Get All Components.
-     *
-     */
-    public function testGetAllComponents()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for getArtefactContent
-     *
-     * Get artefact content.
-     *
-     */
-    public function testGetArtefactContent()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for getArtefactContentV3
      *
      * Get artefact content.
@@ -396,24 +300,24 @@ class FlowsApiTest extends TestCase
     }
 
     /**
-     * Test case for getAttachments
-     *
-     * Get Attachments.
-     *
-     */
-    public function testGetAttachments()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for getAttachmentsV3
      *
      * Get Attachments V3.
      *
      */
     public function testGetAttachmentsV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getFlowVersionPromptChanges
+     *
+     * Get Flow Version Prompt Changes.
+     *
+     */
+    public function testGetFlowVersionPromptChanges()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -468,18 +372,6 @@ class FlowsApiTest extends TestCase
     }
 
     /**
-     * Test case for goBack
-     *
-     * Go Back.
-     *
-     */
-    public function testGoBack()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for goBackV3
      *
      * Go Back V3.
@@ -498,18 +390,6 @@ class FlowsApiTest extends TestCase
      *
      */
     public function testInvokeFlow()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for invokeFlowResponse
-     *
-     * Invoke Flow Response.
-     *
-     */
-    public function testInvokeFlowResponse()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -540,24 +420,24 @@ class FlowsApiTest extends TestCase
     }
 
     /**
-     * Test case for invokeSearchV3
+     * Test case for invokeFlowSync
      *
-     * Invoke Search V3.
+     * Invoke Flow Sync.
      *
      */
-    public function testInvokeSearchV3()
+    public function testInvokeFlowSync()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for pollFlowResponse
+     * Test case for invokeSearchV3
      *
-     * Poll Flow Response.
+     * Invoke Search V3.
      *
      */
-    public function testPollFlowResponse()
+    public function testInvokeSearchV3()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -594,18 +474,6 @@ class FlowsApiTest extends TestCase
      *
      */
     public function testRestoreFlowVersion()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for resumeHook
-     *
-     * Resume Hook.
-     *
-     */
-    public function testResumeHook()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -708,36 +576,12 @@ class FlowsApiTest extends TestCase
     }
 
     /**
-     * Test case for updateSessionVariables
-     *
-     * Update Session Variables.
-     *
-     */
-    public function testUpdateSessionVariables()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for updateSessionVariablesV3
      *
      * Update Session Variables V3.
      *
      */
     public function testUpdateSessionVariablesV3()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for uploadAttachments
-     *
-     * Upload Attachments.
-     *
-     */
-    public function testUploadAttachments()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

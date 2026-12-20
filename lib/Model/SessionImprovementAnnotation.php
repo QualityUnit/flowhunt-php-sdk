@@ -60,7 +60,9 @@ class SessionImprovementAnnotation implements ModelInterface, ArrayAccess, \Json
     protected static $openAPITypes = [
         'annotation' => 'string',
         'user_id' => 'string',
-        'created_at' => '\DateTime'
+        'created_at' => '\DateTime',
+        'applied_version_nr' => 'int',
+        'applied_agent_id' => 'string'
     ];
 
     /**
@@ -73,7 +75,9 @@ class SessionImprovementAnnotation implements ModelInterface, ArrayAccess, \Json
     protected static $openAPIFormats = [
         'annotation' => null,
         'user_id' => 'uuid',
-        'created_at' => 'date-time'
+        'created_at' => 'date-time',
+        'applied_version_nr' => null,
+        'applied_agent_id' => null
     ];
 
     /**
@@ -84,7 +88,9 @@ class SessionImprovementAnnotation implements ModelInterface, ArrayAccess, \Json
     protected static array $openAPINullables = [
         'annotation' => false,
         'user_id' => false,
-        'created_at' => false
+        'created_at' => false,
+        'applied_version_nr' => true,
+        'applied_agent_id' => true
     ];
 
     /**
@@ -175,7 +181,9 @@ class SessionImprovementAnnotation implements ModelInterface, ArrayAccess, \Json
     protected static $attributeMap = [
         'annotation' => 'annotation',
         'user_id' => 'user_id',
-        'created_at' => 'created_at'
+        'created_at' => 'created_at',
+        'applied_version_nr' => 'applied_version_nr',
+        'applied_agent_id' => 'applied_agent_id'
     ];
 
     /**
@@ -186,7 +194,9 @@ class SessionImprovementAnnotation implements ModelInterface, ArrayAccess, \Json
     protected static $setters = [
         'annotation' => 'setAnnotation',
         'user_id' => 'setUserId',
-        'created_at' => 'setCreatedAt'
+        'created_at' => 'setCreatedAt',
+        'applied_version_nr' => 'setAppliedVersionNr',
+        'applied_agent_id' => 'setAppliedAgentId'
     ];
 
     /**
@@ -197,7 +207,9 @@ class SessionImprovementAnnotation implements ModelInterface, ArrayAccess, \Json
     protected static $getters = [
         'annotation' => 'getAnnotation',
         'user_id' => 'getUserId',
-        'created_at' => 'getCreatedAt'
+        'created_at' => 'getCreatedAt',
+        'applied_version_nr' => 'getAppliedVersionNr',
+        'applied_agent_id' => 'getAppliedAgentId'
     ];
 
     /**
@@ -260,6 +272,8 @@ class SessionImprovementAnnotation implements ModelInterface, ArrayAccess, \Json
         $this->setIfExists('annotation', $data ?? [], null);
         $this->setIfExists('user_id', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
+        $this->setIfExists('applied_version_nr', $data ?? [], null);
+        $this->setIfExists('applied_agent_id', $data ?? [], null);
     }
 
     /**
@@ -390,6 +404,74 @@ class SessionImprovementAnnotation implements ModelInterface, ArrayAccess, \Json
             throw new \InvalidArgumentException('non-nullable created_at cannot be null');
         }
         $this->container['created_at'] = $created_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets applied_version_nr
+     *
+     * @return int|null
+     */
+    public function getAppliedVersionNr()
+    {
+        return $this->container['applied_version_nr'];
+    }
+
+    /**
+     * Sets applied_version_nr
+     *
+     * @param int|null $applied_version_nr applied_version_nr
+     *
+     * @return self
+     */
+    public function setAppliedVersionNr($applied_version_nr)
+    {
+        if (is_null($applied_version_nr)) {
+            array_push($this->openAPINullablesSetToNull, 'applied_version_nr');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('applied_version_nr', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['applied_version_nr'] = $applied_version_nr;
+
+        return $this;
+    }
+
+    /**
+     * Gets applied_agent_id
+     *
+     * @return string|null
+     */
+    public function getAppliedAgentId()
+    {
+        return $this->container['applied_agent_id'];
+    }
+
+    /**
+     * Sets applied_agent_id
+     *
+     * @param string|null $applied_agent_id applied_agent_id
+     *
+     * @return self
+     */
+    public function setAppliedAgentId($applied_agent_id)
+    {
+        if (is_null($applied_agent_id)) {
+            array_push($this->openAPINullablesSetToNull, 'applied_agent_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('applied_agent_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['applied_agent_id'] = $applied_agent_id;
 
         return $this;
     }

@@ -51,7 +51,7 @@ $direction = new \FlowHunt\Model\\FlowHunt\Model\DecayDirection(); // \FlowHunt\
 $min_impressions = 100; // int
 $min_abs_delta_clicks = 0; // int
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\DecaySort(); // \FlowHunt\Model\DecaySort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -79,7 +79,7 @@ try {
 | **min_impressions** | **int**|  | [optional] [default to 100] |
 | **min_abs_delta_clicks** | **int**|  | [optional] [default to 0] |
 | **sort_by** | [**\FlowHunt\Model\DecaySort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 

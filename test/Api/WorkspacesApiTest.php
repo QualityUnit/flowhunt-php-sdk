@@ -72,6 +72,18 @@ class WorkspacesApiTest extends TestCase
     }
 
     /**
+     * Test case for acceptInvitation
+     *
+     * Accept Invitation.
+     *
+     */
+    public function testAcceptInvitation()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for addWorkspaceUser
      *
      * Add Workspace User.
@@ -84,12 +96,36 @@ class WorkspacesApiTest extends TestCase
     }
 
     /**
+     * Test case for cancelWorkspaceInvitation
+     *
+     * Cancel Workspace Invitation.
+     *
+     */
+    public function testCancelWorkspaceInvitation()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for createWorkspace
      *
      * Create Workspace.
      *
      */
     public function testCreateWorkspace()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for declineInvitation
+     *
+     * Decline Invitation.
+     *
+     */
+    public function testDeclineInvitation()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -120,12 +156,36 @@ class WorkspacesApiTest extends TestCase
     }
 
     /**
+     * Test case for getMyInvitations
+     *
+     * Get My Invitations.
+     *
+     */
+    public function testGetMyInvitations()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getWorkspace
      *
      * Get Workspace.
      *
      */
     public function testGetWorkspace()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getWorkspaceInvitations
+     *
+     * Get Workspace Invitations.
+     *
+     */
+    public function testGetWorkspaceInvitations()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

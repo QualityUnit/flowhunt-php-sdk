@@ -120,12 +120,48 @@ class AmICitedBrandBookApiTest extends TestCase
     }
 
     /**
+     * Test case for getBrandBookSectionVersion
+     *
+     * Get Brand Book Section Version.
+     *
+     */
+    public function testGetBrandBookSectionVersion()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getBrandBookSkill
      *
      * Get Brand Book Skill.
      *
      */
     public function testGetBrandBookSkill()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for listBrandBookSectionVersions
+     *
+     * List Brand Book Section Versions.
+     *
+     */
+    public function testListBrandBookSectionVersions()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for restoreBrandBookSectionVersion
+     *
+     * Restore Brand Book Section Version.
+     *
+     */
+    public function testRestoreBrandBookSectionVersion()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

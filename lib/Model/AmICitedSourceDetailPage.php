@@ -64,7 +64,7 @@ class AmICitedSourceDetailPage implements ModelInterface, ArrayAccess, \JsonSeri
         'citations' => 'int',
         'engines' => 'string[]',
         'prompt_ids' => 'string[]',
-        'last' => '\DateTime'
+        'last' => 'string'
     ];
 
     /**
@@ -81,7 +81,7 @@ class AmICitedSourceDetailPage implements ModelInterface, ArrayAccess, \JsonSeri
         'citations' => null,
         'engines' => null,
         'prompt_ids' => 'uuid',
-        'last' => 'date-time'
+        'last' => null
     ];
 
     /**
@@ -516,7 +516,7 @@ class AmICitedSourceDetailPage implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets last
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLast()
     {
@@ -526,7 +526,7 @@ class AmICitedSourceDetailPage implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets last
      *
-     * @param \DateTime|null $last last
+     * @param string|null $last last
      *
      * @return self
      */

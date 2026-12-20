@@ -78,6 +78,7 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'channel_id' => 'string',
         'channel_url' => 'string',
         'channel_title' => 'string',
+        'transcript_unavailable_reason' => 'string',
         'duration' => 'int',
         'keywords' => 'string[]',
         'doc_type' => '\FlowHunt\Model\DocumentType',
@@ -88,6 +89,7 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'merchant_metadata' => '\FlowHunt\Model\MerchantMetadata',
         'etag' => 'string',
         'http_last_modified' => 'string',
+        'retry_after' => 'int',
         'variant_key' => 'string'
     ];
 
@@ -120,6 +122,7 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'channel_id' => null,
         'channel_url' => null,
         'channel_title' => null,
+        'transcript_unavailable_reason' => null,
         'duration' => null,
         'keywords' => null,
         'doc_type' => null,
@@ -130,6 +133,7 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'merchant_metadata' => null,
         'etag' => null,
         'http_last_modified' => null,
+        'retry_after' => null,
         'variant_key' => null
     ];
 
@@ -160,6 +164,7 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'channel_id' => true,
         'channel_url' => true,
         'channel_title' => true,
+        'transcript_unavailable_reason' => true,
         'duration' => true,
         'keywords' => true,
         'doc_type' => true,
@@ -170,6 +175,7 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'merchant_metadata' => true,
         'etag' => true,
         'http_last_modified' => true,
+        'retry_after' => true,
         'variant_key' => true
     ];
 
@@ -280,6 +286,7 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'channel_id' => 'channel_id',
         'channel_url' => 'channel_url',
         'channel_title' => 'channel_title',
+        'transcript_unavailable_reason' => 'transcript_unavailable_reason',
         'duration' => 'duration',
         'keywords' => 'keywords',
         'doc_type' => 'doc_type',
@@ -290,6 +297,7 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'merchant_metadata' => 'merchant_metadata',
         'etag' => 'etag',
         'http_last_modified' => 'http_last_modified',
+        'retry_after' => 'retry_after',
         'variant_key' => 'variant_key'
     ];
 
@@ -320,6 +328,7 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'channel_id' => 'setChannelId',
         'channel_url' => 'setChannelUrl',
         'channel_title' => 'setChannelTitle',
+        'transcript_unavailable_reason' => 'setTranscriptUnavailableReason',
         'duration' => 'setDuration',
         'keywords' => 'setKeywords',
         'doc_type' => 'setDocType',
@@ -330,6 +339,7 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'merchant_metadata' => 'setMerchantMetadata',
         'etag' => 'setEtag',
         'http_last_modified' => 'setHttpLastModified',
+        'retry_after' => 'setRetryAfter',
         'variant_key' => 'setVariantKey'
     ];
 
@@ -360,6 +370,7 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'channel_id' => 'getChannelId',
         'channel_url' => 'getChannelUrl',
         'channel_title' => 'getChannelTitle',
+        'transcript_unavailable_reason' => 'getTranscriptUnavailableReason',
         'duration' => 'getDuration',
         'keywords' => 'getKeywords',
         'doc_type' => 'getDocType',
@@ -370,6 +381,7 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         'merchant_metadata' => 'getMerchantMetadata',
         'etag' => 'getEtag',
         'http_last_modified' => 'getHttpLastModified',
+        'retry_after' => 'getRetryAfter',
         'variant_key' => 'getVariantKey'
     ];
 
@@ -451,6 +463,7 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('channel_id', $data ?? [], null);
         $this->setIfExists('channel_url', $data ?? [], null);
         $this->setIfExists('channel_title', $data ?? [], null);
+        $this->setIfExists('transcript_unavailable_reason', $data ?? [], null);
         $this->setIfExists('duration', $data ?? [], null);
         $this->setIfExists('keywords', $data ?? [], null);
         $this->setIfExists('doc_type', $data ?? [], null);
@@ -461,6 +474,7 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('merchant_metadata', $data ?? [], null);
         $this->setIfExists('etag', $data ?? [], null);
         $this->setIfExists('http_last_modified', $data ?? [], null);
+        $this->setIfExists('retry_after', $data ?? [], null);
         $this->setIfExists('variant_key', $data ?? [], null);
     }
 
@@ -1221,6 +1235,40 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets transcript_unavailable_reason
+     *
+     * @return string|null
+     */
+    public function getTranscriptUnavailableReason()
+    {
+        return $this->container['transcript_unavailable_reason'];
+    }
+
+    /**
+     * Sets transcript_unavailable_reason
+     *
+     * @param string|null $transcript_unavailable_reason transcript_unavailable_reason
+     *
+     * @return self
+     */
+    public function setTranscriptUnavailableReason($transcript_unavailable_reason)
+    {
+        if (is_null($transcript_unavailable_reason)) {
+            array_push($this->openAPINullablesSetToNull, 'transcript_unavailable_reason');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('transcript_unavailable_reason', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['transcript_unavailable_reason'] = $transcript_unavailable_reason;
+
+        return $this;
+    }
+
+    /**
      * Gets duration
      *
      * @return int|null
@@ -1556,6 +1604,40 @@ class DocumentContent implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['http_last_modified'] = $http_last_modified;
+
+        return $this;
+    }
+
+    /**
+     * Gets retry_after
+     *
+     * @return int|null
+     */
+    public function getRetryAfter()
+    {
+        return $this->container['retry_after'];
+    }
+
+    /**
+     * Sets retry_after
+     *
+     * @param int|null $retry_after retry_after
+     *
+     * @return self
+     */
+    public function setRetryAfter($retry_after)
+    {
+        if (is_null($retry_after)) {
+            array_push($this->openAPINullablesSetToNull, 'retry_after');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('retry_after', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['retry_after'] = $retry_after;
 
         return $this;
     }

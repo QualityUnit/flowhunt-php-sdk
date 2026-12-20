@@ -137,7 +137,7 @@ class MediaApi
      * Get Transcript
      *
      * @param  string $workspace_id workspace_id (required)
-     * @param  string $file file (required)
+     * @param  \SplFileObject $file file (required)
      * @param  string|null $postback_url The post back URL where to send the response in body (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTranscript'] to see the possible values for this operation
      *
@@ -157,7 +157,7 @@ class MediaApi
      * Get Transcript
      *
      * @param  string $workspace_id (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string|null $postback_url The post back URL where to send the response in body (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTranscript'] to see the possible values for this operation
      *
@@ -258,7 +258,7 @@ class MediaApi
      * Get Transcript
      *
      * @param  string $workspace_id (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string|null $postback_url The post back URL where to send the response in body (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTranscript'] to see the possible values for this operation
      *
@@ -281,7 +281,7 @@ class MediaApi
      * Get Transcript
      *
      * @param  string $workspace_id (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string|null $postback_url The post back URL where to send the response in body (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTranscript'] to see the possible values for this operation
      *
@@ -333,7 +333,7 @@ class MediaApi
      * Create request for operation 'getTranscript'
      *
      * @param  string $workspace_id (required)
-     * @param  string $file (required)
+     * @param  \SplFileObject $file (required)
      * @param  string|null $postback_url The post back URL where to send the response in body (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTranscript'] to see the possible values for this operation
      *

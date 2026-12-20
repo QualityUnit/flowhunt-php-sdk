@@ -116,6 +116,15 @@ class LinkRuleCreateRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "url_pattern"
+     */
+    public function testPropertyUrlPattern()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "case_sensitive"
      */
     public function testPropertyCaseSensitive()

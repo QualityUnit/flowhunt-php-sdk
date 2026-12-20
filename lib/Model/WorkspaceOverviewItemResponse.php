@@ -63,7 +63,7 @@ class WorkspaceOverviewItemResponse implements ModelInterface, ArrayAccess, \Jso
         'brand' => 'string',
         'homepage_url' => 'string',
         'setup_status' => 'string',
-        'credit_blocked_at' => '\DateTime',
+        'credit_blocked_at' => 'string',
         'organic' => '\FlowHunt\Model\OrganicOverviewResponse',
         'audit' => '\FlowHunt\Model\AuditOverviewResponse',
         'uptime' => '\FlowHunt\Model\UptimeOverviewResponse',
@@ -91,7 +91,7 @@ class WorkspaceOverviewItemResponse implements ModelInterface, ArrayAccess, \Jso
         'brand' => null,
         'homepage_url' => null,
         'setup_status' => null,
-        'credit_blocked_at' => 'date-time',
+        'credit_blocked_at' => null,
         'organic' => null,
         'audit' => null,
         'uptime' => null,
@@ -593,7 +593,7 @@ class WorkspaceOverviewItemResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets credit_blocked_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getCreditBlockedAt()
     {
@@ -603,7 +603,7 @@ class WorkspaceOverviewItemResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets credit_blocked_at
      *
-     * @param \DateTime|null $credit_blocked_at credit_blocked_at
+     * @param string|null $credit_blocked_at credit_blocked_at
      *
      * @return self
      */

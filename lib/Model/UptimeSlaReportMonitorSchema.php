@@ -392,10 +392,6 @@ class UptimeSlaReportMonitorSchema implements ModelInterface, ArrayAccess, \Json
             );
         }
 
-        if (!is_null($this->container['target_pct']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['target_pct'])) {
-            $invalidProperties[] = "invalid value for 'target_pct', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
         if ($this->container['incident_count'] === null) {
             $invalidProperties[] = "'incident_count' can't be null";
         }
@@ -598,11 +594,6 @@ class UptimeSlaReportMonitorSchema implements ModelInterface, ArrayAccess, \Json
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($target_pct) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($target_pct)))) {
-            throw new \InvalidArgumentException("invalid value for \$target_pct when calling UptimeSlaReportMonitorSchema., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['target_pct'] = $target_pct;
 
         return $this;

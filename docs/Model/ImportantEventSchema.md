@@ -16,9 +16,9 @@ Name | Type | Description | Notes
 **subdivision_codes** | **string[]** |  |
 **holiday_types** | **string[]** |  |
 **national_holiday** | **bool** |  |
-**source_begin_at** | **\DateTime** |  |
-**source_end_at** | **\DateTime** |  |
-**provider_modified_at** | **\DateTime** |  |
+**source_begin_at** | **string** |  |
+**source_end_at** | **string** |  |
+**provider_modified_at** | **string** |  |
 **owner** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 **is_active** | **bool** |  |
 **success_count** | **int** |  |
 **failure_count** | **int** |  |
-**last_used_at** | **\DateTime** |  | [optional]
-**last_success_at** | **\DateTime** |  | [optional]
-**last_failure_at** | **\DateTime** |  | [optional]
-**last_challenge_at** | **\DateTime** |  | [optional]
-**created_at** | **\DateTime** |  |
-**updated_at** | **\DateTime** |  |
+**last_used_at** | **string** |  | [optional]
+**last_success_at** | **string** |  | [optional]
+**last_failure_at** | **string** |  | [optional]
+**last_challenge_at** | **string** |  | [optional]
+**created_at** | **string** |  |
+**updated_at** | **string** |  |
 **total_uses** | **int** |  |
 **success_rate** | **float** |  |
 **health_score** | **float** |  |

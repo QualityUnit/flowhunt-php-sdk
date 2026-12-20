@@ -62,7 +62,7 @@ class AmICitedUsageFeatureResponse implements ModelInterface, ArrayAccess, \Json
         'label' => 'string',
         'used' => 'int',
         'limit' => 'int',
-        'resets_at' => '\DateTime',
+        'resets_at' => 'string',
         'unit' => 'string'
     ];
 
@@ -78,7 +78,7 @@ class AmICitedUsageFeatureResponse implements ModelInterface, ArrayAccess, \Json
         'label' => null,
         'used' => null,
         'limit' => null,
-        'resets_at' => 'date-time',
+        'resets_at' => null,
         'unit' => null
     ];
 
@@ -461,7 +461,7 @@ class AmICitedUsageFeatureResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets resets_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getResetsAt()
     {
@@ -471,7 +471,7 @@ class AmICitedUsageFeatureResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets resets_at
      *
-     * @param \DateTime $resets_at resets_at
+     * @param string $resets_at resets_at
      *
      * @return self
      */

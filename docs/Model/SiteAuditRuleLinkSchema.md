@@ -8,6 +8,9 @@ Name | Type | Description | Notes
 **links** | **int** |  |
 **source_pages** | **int** |  |
 **link_rule_id** | **string** |  | [optional]
+**matched_rule_id** | **string** |  | [optional]
+**rule_match** | **bool** |  | [optional] [default to false]
+**anchor_variants_complete** | **bool** |  | [optional]
 **keyword** | **string** |  | [optional]
 **anchor_text** | **string** |  | [optional]
 **link_title** | **string** |  | [optional]

@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **query_text** | **string** |  |
 **providers** | **string[]** |  |
-**first_seen** | **\DateTime** |  | [optional]
-**last_seen** | **\DateTime** |  | [optional]
+**first_seen** | **string** |  | [optional]
+**last_seen** | **string** |  | [optional]
 **observations** | **int** |  |
 **days_seen** | **int** |  |
 **presence** | **bool[]** |  |

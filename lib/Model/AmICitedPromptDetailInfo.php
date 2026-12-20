@@ -65,6 +65,7 @@ class AmICitedPromptDetailInfo implements ModelInterface, ArrayAccess, \JsonSeri
         'country' => 'string',
         'tag_id' => 'string',
         'providers' => 'string[]',
+        'collector' => 'string',
         'status' => 'string',
         'processing_status' => 'string',
         'runs' => 'int',
@@ -91,6 +92,7 @@ class AmICitedPromptDetailInfo implements ModelInterface, ArrayAccess, \JsonSeri
         'country' => null,
         'tag_id' => 'uuid',
         'providers' => null,
+        'collector' => null,
         'status' => null,
         'processing_status' => null,
         'runs' => null,
@@ -115,6 +117,7 @@ class AmICitedPromptDetailInfo implements ModelInterface, ArrayAccess, \JsonSeri
         'country' => true,
         'tag_id' => true,
         'providers' => true,
+        'collector' => true,
         'status' => false,
         'processing_status' => false,
         'runs' => false,
@@ -219,6 +222,7 @@ class AmICitedPromptDetailInfo implements ModelInterface, ArrayAccess, \JsonSeri
         'country' => 'country',
         'tag_id' => 'tag_id',
         'providers' => 'providers',
+        'collector' => 'collector',
         'status' => 'status',
         'processing_status' => 'processing_status',
         'runs' => 'runs',
@@ -243,6 +247,7 @@ class AmICitedPromptDetailInfo implements ModelInterface, ArrayAccess, \JsonSeri
         'country' => 'setCountry',
         'tag_id' => 'setTagId',
         'providers' => 'setProviders',
+        'collector' => 'setCollector',
         'status' => 'setStatus',
         'processing_status' => 'setProcessingStatus',
         'runs' => 'setRuns',
@@ -267,6 +272,7 @@ class AmICitedPromptDetailInfo implements ModelInterface, ArrayAccess, \JsonSeri
         'country' => 'getCountry',
         'tag_id' => 'getTagId',
         'providers' => 'getProviders',
+        'collector' => 'getCollector',
         'status' => 'getStatus',
         'processing_status' => 'getProcessingStatus',
         'runs' => 'getRuns',
@@ -319,6 +325,19 @@ class AmICitedPromptDetailInfo implements ModelInterface, ArrayAccess, \JsonSeri
         return self::$openAPIModelName;
     }
 
+    public const COLLECTOR_DESKTOP = 'desktop';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getCollectorAllowableValues()
+    {
+        return [
+            self::COLLECTOR_DESKTOP,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -342,6 +361,7 @@ class AmICitedPromptDetailInfo implements ModelInterface, ArrayAccess, \JsonSeri
         $this->setIfExists('country', $data ?? [], null);
         $this->setIfExists('tag_id', $data ?? [], null);
         $this->setIfExists('providers', $data ?? [], null);
+        $this->setIfExists('collector', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('processing_status', $data ?? [], null);
         $this->setIfExists('runs', $data ?? [], null);
@@ -389,6 +409,15 @@ class AmICitedPromptDetailInfo implements ModelInterface, ArrayAccess, \JsonSeri
         if ($this->container['schedule'] === null) {
             $invalidProperties[] = "'schedule' can't be null";
         }
+        $allowedValues = $this->getCollectorAllowableValues();
+        if (!is_null($this->container['collector']) && !in_array($this->container['collector'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'collector', must be one of '%s'",
+                $this->container['collector'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['status'] === null) {
             $invalidProperties[] = "'status' can't be null";
         }
@@ -619,6 +648,50 @@ class AmICitedPromptDetailInfo implements ModelInterface, ArrayAccess, \JsonSeri
             }
         }
         $this->container['providers'] = $providers;
+
+        return $this;
+    }
+
+    /**
+     * Gets collector
+     *
+     * @return string|null
+     */
+    public function getCollector()
+    {
+        return $this->container['collector'];
+    }
+
+    /**
+     * Sets collector
+     *
+     * @param string|null $collector collector
+     *
+     * @return self
+     */
+    public function setCollector($collector)
+    {
+        if (is_null($collector)) {
+            array_push($this->openAPINullablesSetToNull, 'collector');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('collector', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getCollectorAllowableValues();
+        if (!is_null($collector) && !in_array($collector, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'collector', must be one of '%s'",
+                    $collector,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['collector'] = $collector;
 
         return $this;
     }

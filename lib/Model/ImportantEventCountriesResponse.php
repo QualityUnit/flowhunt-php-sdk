@@ -60,7 +60,7 @@ class ImportantEventCountriesResponse implements ModelInterface, ArrayAccess, \J
     protected static $openAPITypes = [
         'countries' => '\FlowHunt\Model\ImportantEventCountrySchema[]',
         'status' => '\FlowHunt\Model\ImportantEventsCoverageStatus',
-        'fetched_at' => '\DateTime',
+        'fetched_at' => 'string',
         'stale_age_seconds' => 'int'
     ];
 
@@ -74,7 +74,7 @@ class ImportantEventCountriesResponse implements ModelInterface, ArrayAccess, \J
     protected static $openAPIFormats = [
         'countries' => null,
         'status' => null,
-        'fetched_at' => 'date-time',
+        'fetched_at' => null,
         'stale_age_seconds' => null
     ];
 
@@ -380,7 +380,7 @@ class ImportantEventCountriesResponse implements ModelInterface, ArrayAccess, \J
     /**
      * Gets fetched_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getFetchedAt()
     {
@@ -390,7 +390,7 @@ class ImportantEventCountriesResponse implements ModelInterface, ArrayAccess, \J
     /**
      * Sets fetched_at
      *
-     * @param \DateTime $fetched_at fetched_at
+     * @param string $fetched_at fetched_at
      *
      * @return self
      */

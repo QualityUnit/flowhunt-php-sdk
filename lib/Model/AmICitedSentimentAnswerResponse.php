@@ -62,7 +62,7 @@ class AmICitedSentimentAnswerResponse implements ModelInterface, ArrayAccess, \J
         'prompt_id' => 'string',
         'prompt' => 'string',
         'provider' => 'string',
-        'observed_at' => '\DateTime',
+        'observed_at' => 'string',
         'response' => 'string',
         'brands' => '\FlowHunt\Model\AmICitedSentimentAnswerBrand[]'
     ];
@@ -79,7 +79,7 @@ class AmICitedSentimentAnswerResponse implements ModelInterface, ArrayAccess, \J
         'prompt_id' => null,
         'prompt' => null,
         'provider' => null,
-        'observed_at' => 'date-time',
+        'observed_at' => null,
         'response' => null,
         'brands' => null
     ];
@@ -468,7 +468,7 @@ class AmICitedSentimentAnswerResponse implements ModelInterface, ArrayAccess, \J
     /**
      * Gets observed_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getObservedAt()
     {
@@ -478,7 +478,7 @@ class AmICitedSentimentAnswerResponse implements ModelInterface, ArrayAccess, \J
     /**
      * Sets observed_at
      *
-     * @param \DateTime $observed_at observed_at
+     * @param string $observed_at observed_at
      *
      * @return self
      */

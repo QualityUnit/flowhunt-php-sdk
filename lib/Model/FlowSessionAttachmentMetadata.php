@@ -60,7 +60,8 @@ class FlowSessionAttachmentMetadata implements ModelInterface, ArrayAccess, \Jso
         'file_id' => 'string',
         'file_name' => 'string',
         'file_type' => 'string',
-        'document_type' => '\FlowHunt\Model\DocumentType'
+        'document_type' => '\FlowHunt\Model\DocumentType',
+        'private' => 'bool'
     ];
 
     /**
@@ -74,7 +75,8 @@ class FlowSessionAttachmentMetadata implements ModelInterface, ArrayAccess, \Jso
         'file_id' => null,
         'file_name' => null,
         'file_type' => null,
-        'document_type' => null
+        'document_type' => null,
+        'private' => null
     ];
 
     /**
@@ -86,7 +88,8 @@ class FlowSessionAttachmentMetadata implements ModelInterface, ArrayAccess, \Jso
         'file_id' => false,
         'file_name' => false,
         'file_type' => true,
-        'document_type' => true
+        'document_type' => true,
+        'private' => false
     ];
 
     /**
@@ -178,7 +181,8 @@ class FlowSessionAttachmentMetadata implements ModelInterface, ArrayAccess, \Jso
         'file_id' => 'file_id',
         'file_name' => 'file_name',
         'file_type' => 'file_type',
-        'document_type' => 'document_type'
+        'document_type' => 'document_type',
+        'private' => 'private'
     ];
 
     /**
@@ -190,7 +194,8 @@ class FlowSessionAttachmentMetadata implements ModelInterface, ArrayAccess, \Jso
         'file_id' => 'setFileId',
         'file_name' => 'setFileName',
         'file_type' => 'setFileType',
-        'document_type' => 'setDocumentType'
+        'document_type' => 'setDocumentType',
+        'private' => 'setPrivate'
     ];
 
     /**
@@ -202,7 +207,8 @@ class FlowSessionAttachmentMetadata implements ModelInterface, ArrayAccess, \Jso
         'file_id' => 'getFileId',
         'file_name' => 'getFileName',
         'file_type' => 'getFileType',
-        'document_type' => 'getDocumentType'
+        'document_type' => 'getDocumentType',
+        'private' => 'getPrivate'
     ];
 
     /**
@@ -266,6 +272,7 @@ class FlowSessionAttachmentMetadata implements ModelInterface, ArrayAccess, \Jso
         $this->setIfExists('file_name', $data ?? [], null);
         $this->setIfExists('file_type', $data ?? [], null);
         $this->setIfExists('document_type', $data ?? [], null);
+        $this->setIfExists('private', $data ?? [], false);
     }
 
     /**
@@ -434,6 +441,33 @@ class FlowSessionAttachmentMetadata implements ModelInterface, ArrayAccess, \Jso
             }
         }
         $this->container['document_type'] = $document_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets private
+     *
+     * @return bool|null
+     */
+    public function getPrivate()
+    {
+        return $this->container['private'];
+    }
+
+    /**
+     * Sets private
+     *
+     * @param bool|null $private Stored in the private bucket
+     *
+     * @return self
+     */
+    public function setPrivate($private)
+    {
+        if (is_null($private)) {
+            throw new \InvalidArgumentException('non-nullable private cannot be null');
+        }
+        $this->container['private'] = $private;
 
         return $this;
     }

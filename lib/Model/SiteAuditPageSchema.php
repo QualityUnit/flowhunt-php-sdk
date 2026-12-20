@@ -81,7 +81,7 @@ class SiteAuditPageSchema implements ModelInterface, ArrayAccess, \JsonSerializa
         'in_sitemap' => 'string',
         'organic_rank' => 'int',
         'link_equity_gap' => 'int',
-        'fetched_at' => '\DateTime',
+        'fetched_at' => 'string',
         'response_ms' => 'int',
         'bytes' => 'int',
         'content_type' => 'string',
@@ -123,7 +123,7 @@ class SiteAuditPageSchema implements ModelInterface, ArrayAccess, \JsonSerializa
         'in_sitemap' => null,
         'organic_rank' => null,
         'link_equity_gap' => null,
-        'fetched_at' => 'date-time',
+        'fetched_at' => null,
         'response_ms' => null,
         'bytes' => null,
         'content_type' => null,
@@ -1259,7 +1259,7 @@ class SiteAuditPageSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets fetched_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getFetchedAt()
     {
@@ -1269,7 +1269,7 @@ class SiteAuditPageSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets fetched_at
      *
-     * @param \DateTime $fetched_at fetched_at
+     * @param string $fetched_at fetched_at
      *
      * @return self
      */

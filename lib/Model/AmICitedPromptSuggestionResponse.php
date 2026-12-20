@@ -65,10 +65,10 @@ class AmICitedPromptSuggestionResponse implements ModelInterface, ArrayAccess, \
         'title' => 'string',
         'source_type' => 'string',
         'occurrence_count' => 'int',
-        'first_seen' => '\DateTime',
-        'last_seen' => '\DateTime',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'first_seen' => 'string',
+        'last_seen' => 'string',
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -86,10 +86,10 @@ class AmICitedPromptSuggestionResponse implements ModelInterface, ArrayAccess, \
         'title' => null,
         'source_type' => null,
         'occurrence_count' => null,
-        'first_seen' => 'date-time',
-        'last_seen' => 'date-time',
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'first_seen' => null,
+        'last_seen' => null,
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -589,7 +589,7 @@ class AmICitedPromptSuggestionResponse implements ModelInterface, ArrayAccess, \
     /**
      * Gets first_seen
      *
-     * @return \DateTime
+     * @return string
      */
     public function getFirstSeen()
     {
@@ -599,7 +599,7 @@ class AmICitedPromptSuggestionResponse implements ModelInterface, ArrayAccess, \
     /**
      * Sets first_seen
      *
-     * @param \DateTime $first_seen first_seen
+     * @param string $first_seen first_seen
      *
      * @return self
      */
@@ -616,7 +616,7 @@ class AmICitedPromptSuggestionResponse implements ModelInterface, ArrayAccess, \
     /**
      * Gets last_seen
      *
-     * @return \DateTime
+     * @return string
      */
     public function getLastSeen()
     {
@@ -626,7 +626,7 @@ class AmICitedPromptSuggestionResponse implements ModelInterface, ArrayAccess, \
     /**
      * Sets last_seen
      *
-     * @param \DateTime $last_seen last_seen
+     * @param string $last_seen last_seen
      *
      * @return self
      */
@@ -643,7 +643,7 @@ class AmICitedPromptSuggestionResponse implements ModelInterface, ArrayAccess, \
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -653,7 +653,7 @@ class AmICitedPromptSuggestionResponse implements ModelInterface, ArrayAccess, \
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -670,7 +670,7 @@ class AmICitedPromptSuggestionResponse implements ModelInterface, ArrayAccess, \
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -680,7 +680,7 @@ class AmICitedPromptSuggestionResponse implements ModelInterface, ArrayAccess, \
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

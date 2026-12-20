@@ -114,4 +114,13 @@ class FlowSessionAttachmentMetadataTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "private"
+     */
+    public function testPropertyPrivate()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

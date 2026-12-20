@@ -61,8 +61,8 @@ class AmICitedEshopSegmentDefinitionResponse implements ModelInterface, ArrayAcc
         'definition_id' => 'string',
         'name' => 'string',
         'rule' => 'array<string,mixed>',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -76,8 +76,8 @@ class AmICitedEshopSegmentDefinitionResponse implements ModelInterface, ArrayAcc
         'definition_id' => 'uuid',
         'name' => null,
         'rule' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -417,7 +417,7 @@ class AmICitedEshopSegmentDefinitionResponse implements ModelInterface, ArrayAcc
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -427,7 +427,7 @@ class AmICitedEshopSegmentDefinitionResponse implements ModelInterface, ArrayAcc
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -444,7 +444,7 @@ class AmICitedEshopSegmentDefinitionResponse implements ModelInterface, ArrayAcc
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -454,7 +454,7 @@ class AmICitedEshopSegmentDefinitionResponse implements ModelInterface, ArrayAcc
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

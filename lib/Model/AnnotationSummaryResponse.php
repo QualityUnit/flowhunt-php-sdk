@@ -63,20 +63,20 @@ class AnnotationSummaryResponse implements ModelInterface, ArrayAccess, \JsonSer
         'note' => 'string',
         'category' => '\FlowHunt\Model\AnnotationCategory',
         'source_key' => 'string',
-        'event_at' => '\DateTime',
+        'event_at' => 'string',
         'scope_type' => '\FlowHunt\Model\AnnotationScopeType',
         'scope_value' => 'string',
         'production_cost_micros' => 'int',
         'cost_currency_code' => 'string',
         'created_by_user_id' => 'string',
         'created_by_name' => 'string',
-        'closed_at' => '\DateTime',
+        'closed_at' => 'string',
         'closed_verdict' => '\FlowHunt\Model\AnnotationClosureVerdict',
         'closed_reason' => 'string',
         'closed_by_name' => 'string',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime',
-        'deleted_at' => '\DateTime',
+        'created_at' => 'string',
+        'updated_at' => 'string',
+        'deleted_at' => 'string',
         'outcome' => '\FlowHunt\Model\AnnotationOutcome',
         'next_evaluate_on' => '\DateTime',
         'checkpoint_count' => 'int'
@@ -95,20 +95,20 @@ class AnnotationSummaryResponse implements ModelInterface, ArrayAccess, \JsonSer
         'note' => null,
         'category' => null,
         'source_key' => null,
-        'event_at' => 'date-time',
+        'event_at' => null,
         'scope_type' => null,
         'scope_value' => null,
         'production_cost_micros' => null,
         'cost_currency_code' => null,
         'created_by_user_id' => 'uuid',
         'created_by_name' => null,
-        'closed_at' => 'date-time',
+        'closed_at' => null,
         'closed_verdict' => null,
         'closed_reason' => null,
         'closed_by_name' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time',
-        'deleted_at' => 'date-time',
+        'created_at' => null,
+        'updated_at' => null,
+        'deleted_at' => null,
         'outcome' => null,
         'next_evaluate_on' => 'date',
         'checkpoint_count' => null
@@ -612,7 +612,7 @@ class AnnotationSummaryResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets event_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getEventAt()
     {
@@ -622,7 +622,7 @@ class AnnotationSummaryResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets event_at
      *
-     * @param \DateTime $event_at event_at
+     * @param string $event_at event_at
      *
      * @return self
      */
@@ -829,7 +829,7 @@ class AnnotationSummaryResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets closed_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getClosedAt()
     {
@@ -839,7 +839,7 @@ class AnnotationSummaryResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets closed_at
      *
-     * @param \DateTime|null $closed_at closed_at
+     * @param string|null $closed_at closed_at
      *
      * @return self
      */
@@ -965,7 +965,7 @@ class AnnotationSummaryResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -975,7 +975,7 @@ class AnnotationSummaryResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -992,7 +992,7 @@ class AnnotationSummaryResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -1002,7 +1002,7 @@ class AnnotationSummaryResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */
@@ -1019,7 +1019,7 @@ class AnnotationSummaryResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets deleted_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getDeletedAt()
     {
@@ -1029,7 +1029,7 @@ class AnnotationSummaryResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets deleted_at
      *
-     * @param \DateTime|null $deleted_at deleted_at
+     * @param string|null $deleted_at deleted_at
      *
      * @return self
      */

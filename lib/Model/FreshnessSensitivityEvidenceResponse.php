@@ -64,8 +64,8 @@ class FreshnessSensitivityEvidenceResponse implements ModelInterface, ArrayAcces
         'old_urls' => 'int',
         'unknown_urls' => 'int',
         'coverage' => 'float',
-        'source_at' => '\DateTime',
-        'computed_at' => '\DateTime',
+        'source_at' => 'string',
+        'computed_at' => 'string',
         'algorithm_version' => 'int'
     ];
 
@@ -83,8 +83,8 @@ class FreshnessSensitivityEvidenceResponse implements ModelInterface, ArrayAcces
         'old_urls' => null,
         'unknown_urls' => null,
         'coverage' => null,
-        'source_at' => 'date-time',
-        'computed_at' => 'date-time',
+        'source_at' => null,
+        'computed_at' => null,
         'algorithm_version' => null
     ];
 
@@ -539,7 +539,7 @@ class FreshnessSensitivityEvidenceResponse implements ModelInterface, ArrayAcces
     /**
      * Gets source_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getSourceAt()
     {
@@ -549,7 +549,7 @@ class FreshnessSensitivityEvidenceResponse implements ModelInterface, ArrayAcces
     /**
      * Sets source_at
      *
-     * @param \DateTime|null $source_at source_at
+     * @param string|null $source_at source_at
      *
      * @return self
      */
@@ -573,7 +573,7 @@ class FreshnessSensitivityEvidenceResponse implements ModelInterface, ArrayAcces
     /**
      * Gets computed_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getComputedAt()
     {
@@ -583,7 +583,7 @@ class FreshnessSensitivityEvidenceResponse implements ModelInterface, ArrayAcces
     /**
      * Sets computed_at
      *
-     * @param \DateTime $computed_at computed_at
+     * @param string $computed_at computed_at
      *
      * @return self
      */

@@ -62,7 +62,7 @@ class ImportantEventsCoverageEntrySchema implements ModelInterface, ArrayAccess,
         'country_code' => 'string',
         'year' => 'int',
         'status' => '\FlowHunt\Model\ImportantEventsCoverageStatus',
-        'fetched_at' => '\DateTime',
+        'fetched_at' => 'string',
         'stale_age_seconds' => 'int',
         'error_code' => 'string'
     ];
@@ -79,7 +79,7 @@ class ImportantEventsCoverageEntrySchema implements ModelInterface, ArrayAccess,
         'country_code' => null,
         'year' => null,
         'status' => null,
-        'fetched_at' => 'date-time',
+        'fetched_at' => null,
         'stale_age_seconds' => null,
         'error_code' => null
     ];
@@ -478,7 +478,7 @@ class ImportantEventsCoverageEntrySchema implements ModelInterface, ArrayAccess,
     /**
      * Gets fetched_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getFetchedAt()
     {
@@ -488,7 +488,7 @@ class ImportantEventsCoverageEntrySchema implements ModelInterface, ArrayAccess,
     /**
      * Sets fetched_at
      *
-     * @param \DateTime $fetched_at fetched_at
+     * @param string $fetched_at fetched_at
      *
      * @return self
      */

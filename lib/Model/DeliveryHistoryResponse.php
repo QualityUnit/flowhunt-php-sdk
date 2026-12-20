@@ -69,7 +69,7 @@ class DeliveryHistoryResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'event_count' => 'int',
         'event_types' => 'string[]',
         'title' => 'string',
-        'sent_at' => '\DateTime',
+        'sent_at' => 'string',
         'event_payloads' => 'array<string,mixed>[]'
     ];
 
@@ -92,7 +92,7 @@ class DeliveryHistoryResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'event_count' => null,
         'event_types' => null,
         'title' => null,
-        'sent_at' => 'date-time',
+        'sent_at' => null,
         'event_payloads' => null
     ];
 
@@ -721,7 +721,7 @@ class DeliveryHistoryResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets sent_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getSentAt()
     {
@@ -731,7 +731,7 @@ class DeliveryHistoryResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets sent_at
      *
-     * @param \DateTime $sent_at sent_at
+     * @param string $sent_at sent_at
      *
      * @return self
      */

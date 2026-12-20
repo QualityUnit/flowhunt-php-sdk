@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **destination_url** | **string** |  |
 **priority** | **int** |  | [optional]
 **locale** | **string** |  | [optional]
+**url_pattern** | **string** |  | [optional]
 **case_sensitive** | **bool** |  | [optional] [default to false]
 **tag_id** | **string** |  | [optional]
 

@@ -98,6 +98,9 @@ class AmICitedUptimeApi
         'deleteUptimeMonitor' => [
             'application/json',
         ],
+        'enableHeartbeatBadge' => [
+            'application/json',
+        ],
         'enableUptimeBadge' => [
             'application/json',
         ],
@@ -152,6 +155,15 @@ class AmICitedUptimeApi
         'getUptimeTimeseries' => [
             'application/json',
         ],
+        'heartbeatBadgeChart24h' => [
+            'application/json',
+        ],
+        'heartbeatBadgeChart90d' => [
+            'application/json',
+        ],
+        'heartbeatBadgeWidget' => [
+            'application/json',
+        ],
         'heartbeatChart24h' => [
             'application/json',
         ],
@@ -186,6 +198,9 @@ class AmICitedUptimeApi
             'application/json',
         ],
         'resumeUptimeMonitor' => [
+            'application/json',
+        ],
+        'revokeHeartbeatBadge' => [
             'application/json',
         ],
         'revokeUptimeBadge' => [
@@ -2907,6 +2922,338 @@ class AmICitedUptimeApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation enableHeartbeatBadge
+     *
+     * Enable Heartbeat Badge
+     *
+     * @param  string $domain_id domain_id (required)
+     * @param  string $heartbeat_id heartbeat_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['enableHeartbeatBadge'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\UptimeHeartbeatSchema|\FlowHunt\Model\HTTPValidationError
+     */
+    public function enableHeartbeatBadge($domain_id, $heartbeat_id, $workspace_id, string $contentType = self::contentTypes['enableHeartbeatBadge'][0])
+    {
+        list($response) = $this->enableHeartbeatBadgeWithHttpInfo($domain_id, $heartbeat_id, $workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation enableHeartbeatBadgeWithHttpInfo
+     *
+     * Enable Heartbeat Badge
+     *
+     * @param  string $domain_id (required)
+     * @param  string $heartbeat_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['enableHeartbeatBadge'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\UptimeHeartbeatSchema|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function enableHeartbeatBadgeWithHttpInfo($domain_id, $heartbeat_id, $workspace_id, string $contentType = self::contentTypes['enableHeartbeatBadge'][0])
+    {
+        $request = $this->enableHeartbeatBadgeRequest($domain_id, $heartbeat_id, $workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\UptimeHeartbeatSchema',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\UptimeHeartbeatSchema',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\UptimeHeartbeatSchema',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation enableHeartbeatBadgeAsync
+     *
+     * Enable Heartbeat Badge
+     *
+     * @param  string $domain_id (required)
+     * @param  string $heartbeat_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['enableHeartbeatBadge'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function enableHeartbeatBadgeAsync($domain_id, $heartbeat_id, $workspace_id, string $contentType = self::contentTypes['enableHeartbeatBadge'][0])
+    {
+        return $this->enableHeartbeatBadgeAsyncWithHttpInfo($domain_id, $heartbeat_id, $workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation enableHeartbeatBadgeAsyncWithHttpInfo
+     *
+     * Enable Heartbeat Badge
+     *
+     * @param  string $domain_id (required)
+     * @param  string $heartbeat_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['enableHeartbeatBadge'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function enableHeartbeatBadgeAsyncWithHttpInfo($domain_id, $heartbeat_id, $workspace_id, string $contentType = self::contentTypes['enableHeartbeatBadge'][0])
+    {
+        $returnType = '\FlowHunt\Model\UptimeHeartbeatSchema';
+        $request = $this->enableHeartbeatBadgeRequest($domain_id, $heartbeat_id, $workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'enableHeartbeatBadge'
+     *
+     * @param  string $domain_id (required)
+     * @param  string $heartbeat_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['enableHeartbeatBadge'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function enableHeartbeatBadgeRequest($domain_id, $heartbeat_id, $workspace_id, string $contentType = self::contentTypes['enableHeartbeatBadge'][0])
+    {
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling enableHeartbeatBadge'
+            );
+        }
+
+        // verify the required parameter 'heartbeat_id' is set
+        if ($heartbeat_id === null || (is_array($heartbeat_id) && count($heartbeat_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $heartbeat_id when calling enableHeartbeatBadge'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling enableHeartbeatBadge'
+            );
+        }
+
+
+        $resourcePath = '/v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/badge';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($domain_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'domain_id' . '}',
+                ObjectSerializer::toPathValue($domain_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($heartbeat_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'heartbeat_id' . '}',
+                ObjectSerializer::toPathValue($heartbeat_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -7061,7 +7408,7 @@ class AmICitedUptimeApi
      * @param  string $workspace_id Workspace scope (required)
      * @param  int|null $limit limit (optional, default to 20)
      * @param  int|null $offset offset (optional, default to 0)
-     * @param  string|null $status up / degraded / down (optional)
+     * @param  string|null $status up / degraded / down / blocked (optional)
      * @param  int|null $min_response_bytes min_response_bytes (optional)
      * @param  \DateTime|null $since ISO lower bound (optional)
      * @param  \DateTime|null $until ISO upper bound (optional)
@@ -7087,7 +7434,7 @@ class AmICitedUptimeApi
      * @param  string $workspace_id Workspace scope (required)
      * @param  int|null $limit (optional, default to 20)
      * @param  int|null $offset (optional, default to 0)
-     * @param  string|null $status up / degraded / down (optional)
+     * @param  string|null $status up / degraded / down / blocked (optional)
      * @param  int|null $min_response_bytes (optional)
      * @param  \DateTime|null $since ISO lower bound (optional)
      * @param  \DateTime|null $until ISO upper bound (optional)
@@ -7194,7 +7541,7 @@ class AmICitedUptimeApi
      * @param  string $workspace_id Workspace scope (required)
      * @param  int|null $limit (optional, default to 20)
      * @param  int|null $offset (optional, default to 0)
-     * @param  string|null $status up / degraded / down (optional)
+     * @param  string|null $status up / degraded / down / blocked (optional)
      * @param  int|null $min_response_bytes (optional)
      * @param  \DateTime|null $since ISO lower bound (optional)
      * @param  \DateTime|null $until ISO upper bound (optional)
@@ -7223,7 +7570,7 @@ class AmICitedUptimeApi
      * @param  string $workspace_id Workspace scope (required)
      * @param  int|null $limit (optional, default to 20)
      * @param  int|null $offset (optional, default to 0)
-     * @param  string|null $status up / degraded / down (optional)
+     * @param  string|null $status up / degraded / down / blocked (optional)
      * @param  int|null $min_response_bytes (optional)
      * @param  \DateTime|null $since ISO lower bound (optional)
      * @param  \DateTime|null $until ISO upper bound (optional)
@@ -7281,7 +7628,7 @@ class AmICitedUptimeApi
      * @param  string $workspace_id Workspace scope (required)
      * @param  int|null $limit (optional, default to 20)
      * @param  int|null $offset (optional, default to 0)
-     * @param  string|null $status up / degraded / down (optional)
+     * @param  string|null $status up / degraded / down / blocked (optional)
      * @param  int|null $min_response_bytes (optional)
      * @param  \DateTime|null $since ISO lower bound (optional)
      * @param  \DateTime|null $until ISO upper bound (optional)
@@ -8840,6 +9187,711 @@ class AmICitedUptimeApi
     }
 
     /**
+     * Operation heartbeatBadgeChart24h
+     *
+     * Heartbeat Badge Chart 24H
+     *
+     * @param  string $badge_token badge_token (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['heartbeatBadgeChart24h'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return void
+     */
+    public function heartbeatBadgeChart24h($badge_token, string $contentType = self::contentTypes['heartbeatBadgeChart24h'][0])
+    {
+        $this->heartbeatBadgeChart24hWithHttpInfo($badge_token, $contentType);
+    }
+
+    /**
+     * Operation heartbeatBadgeChart24hWithHttpInfo
+     *
+     * Heartbeat Badge Chart 24H
+     *
+     * @param  string $badge_token (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['heartbeatBadgeChart24h'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function heartbeatBadgeChart24hWithHttpInfo($badge_token, string $contentType = self::contentTypes['heartbeatBadgeChart24h'][0])
+    {
+        $request = $this->heartbeatBadgeChart24hRequest($badge_token, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            return [null, $statusCode, $response->getHeaders()];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation heartbeatBadgeChart24hAsync
+     *
+     * Heartbeat Badge Chart 24H
+     *
+     * @param  string $badge_token (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['heartbeatBadgeChart24h'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function heartbeatBadgeChart24hAsync($badge_token, string $contentType = self::contentTypes['heartbeatBadgeChart24h'][0])
+    {
+        return $this->heartbeatBadgeChart24hAsyncWithHttpInfo($badge_token, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation heartbeatBadgeChart24hAsyncWithHttpInfo
+     *
+     * Heartbeat Badge Chart 24H
+     *
+     * @param  string $badge_token (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['heartbeatBadgeChart24h'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function heartbeatBadgeChart24hAsyncWithHttpInfo($badge_token, string $contentType = self::contentTypes['heartbeatBadgeChart24h'][0])
+    {
+        $returnType = '';
+        $request = $this->heartbeatBadgeChart24hRequest($badge_token, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'heartbeatBadgeChart24h'
+     *
+     * @param  string $badge_token (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['heartbeatBadgeChart24h'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function heartbeatBadgeChart24hRequest($badge_token, string $contentType = self::contentTypes['heartbeatBadgeChart24h'][0])
+    {
+
+        // verify the required parameter 'badge_token' is set
+        if ($badge_token === null || (is_array($badge_token) && count($badge_token) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $badge_token when calling heartbeatBadgeChart24h'
+            );
+        }
+        if (strlen($badge_token) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$badge_token" when calling AmICitedUptimeApi.heartbeatBadgeChart24h, must be smaller than or equal to 64.');
+        }
+        if (strlen($badge_token) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$badge_token" when calling AmICitedUptimeApi.heartbeatBadgeChart24h, must be bigger than or equal to 1.');
+        }
+        if (!preg_match("/^[A-Za-z0-9]+$/", $badge_token)) {
+            throw new \InvalidArgumentException("invalid value for \"badge_token\" when calling AmICitedUptimeApi.heartbeatBadgeChart24h, must conform to the pattern /^[A-Za-z0-9]+$/.");
+        }
+        
+
+        $resourcePath = '/v2/amicited/heartbeat/badge/{badge_token}/chart-24h.svg';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($badge_token !== null) {
+            $resourcePath = str_replace(
+                '{' . 'badge_token' . '}',
+                ObjectSerializer::toPathValue($badge_token),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation heartbeatBadgeChart90d
+     *
+     * Heartbeat Badge Chart 90D
+     *
+     * @param  string $badge_token badge_token (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['heartbeatBadgeChart90d'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return void
+     */
+    public function heartbeatBadgeChart90d($badge_token, string $contentType = self::contentTypes['heartbeatBadgeChart90d'][0])
+    {
+        $this->heartbeatBadgeChart90dWithHttpInfo($badge_token, $contentType);
+    }
+
+    /**
+     * Operation heartbeatBadgeChart90dWithHttpInfo
+     *
+     * Heartbeat Badge Chart 90D
+     *
+     * @param  string $badge_token (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['heartbeatBadgeChart90d'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function heartbeatBadgeChart90dWithHttpInfo($badge_token, string $contentType = self::contentTypes['heartbeatBadgeChart90d'][0])
+    {
+        $request = $this->heartbeatBadgeChart90dRequest($badge_token, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            return [null, $statusCode, $response->getHeaders()];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation heartbeatBadgeChart90dAsync
+     *
+     * Heartbeat Badge Chart 90D
+     *
+     * @param  string $badge_token (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['heartbeatBadgeChart90d'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function heartbeatBadgeChart90dAsync($badge_token, string $contentType = self::contentTypes['heartbeatBadgeChart90d'][0])
+    {
+        return $this->heartbeatBadgeChart90dAsyncWithHttpInfo($badge_token, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation heartbeatBadgeChart90dAsyncWithHttpInfo
+     *
+     * Heartbeat Badge Chart 90D
+     *
+     * @param  string $badge_token (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['heartbeatBadgeChart90d'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function heartbeatBadgeChart90dAsyncWithHttpInfo($badge_token, string $contentType = self::contentTypes['heartbeatBadgeChart90d'][0])
+    {
+        $returnType = '';
+        $request = $this->heartbeatBadgeChart90dRequest($badge_token, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'heartbeatBadgeChart90d'
+     *
+     * @param  string $badge_token (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['heartbeatBadgeChart90d'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function heartbeatBadgeChart90dRequest($badge_token, string $contentType = self::contentTypes['heartbeatBadgeChart90d'][0])
+    {
+
+        // verify the required parameter 'badge_token' is set
+        if ($badge_token === null || (is_array($badge_token) && count($badge_token) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $badge_token when calling heartbeatBadgeChart90d'
+            );
+        }
+        if (strlen($badge_token) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$badge_token" when calling AmICitedUptimeApi.heartbeatBadgeChart90d, must be smaller than or equal to 64.');
+        }
+        if (strlen($badge_token) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$badge_token" when calling AmICitedUptimeApi.heartbeatBadgeChart90d, must be bigger than or equal to 1.');
+        }
+        if (!preg_match("/^[A-Za-z0-9]+$/", $badge_token)) {
+            throw new \InvalidArgumentException("invalid value for \"badge_token\" when calling AmICitedUptimeApi.heartbeatBadgeChart90d, must conform to the pattern /^[A-Za-z0-9]+$/.");
+        }
+        
+
+        $resourcePath = '/v2/amicited/heartbeat/badge/{badge_token}/chart-90d.svg';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($badge_token !== null) {
+            $resourcePath = str_replace(
+                '{' . 'badge_token' . '}',
+                ObjectSerializer::toPathValue($badge_token),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation heartbeatBadgeWidget
+     *
+     * Heartbeat Badge Widget
+     *
+     * @param  string $badge_token badge_token (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['heartbeatBadgeWidget'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return void
+     */
+    public function heartbeatBadgeWidget($badge_token, string $contentType = self::contentTypes['heartbeatBadgeWidget'][0])
+    {
+        $this->heartbeatBadgeWidgetWithHttpInfo($badge_token, $contentType);
+    }
+
+    /**
+     * Operation heartbeatBadgeWidgetWithHttpInfo
+     *
+     * Heartbeat Badge Widget
+     *
+     * @param  string $badge_token (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['heartbeatBadgeWidget'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function heartbeatBadgeWidgetWithHttpInfo($badge_token, string $contentType = self::contentTypes['heartbeatBadgeWidget'][0])
+    {
+        $request = $this->heartbeatBadgeWidgetRequest($badge_token, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            return [null, $statusCode, $response->getHeaders()];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation heartbeatBadgeWidgetAsync
+     *
+     * Heartbeat Badge Widget
+     *
+     * @param  string $badge_token (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['heartbeatBadgeWidget'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function heartbeatBadgeWidgetAsync($badge_token, string $contentType = self::contentTypes['heartbeatBadgeWidget'][0])
+    {
+        return $this->heartbeatBadgeWidgetAsyncWithHttpInfo($badge_token, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation heartbeatBadgeWidgetAsyncWithHttpInfo
+     *
+     * Heartbeat Badge Widget
+     *
+     * @param  string $badge_token (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['heartbeatBadgeWidget'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function heartbeatBadgeWidgetAsyncWithHttpInfo($badge_token, string $contentType = self::contentTypes['heartbeatBadgeWidget'][0])
+    {
+        $returnType = '';
+        $request = $this->heartbeatBadgeWidgetRequest($badge_token, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'heartbeatBadgeWidget'
+     *
+     * @param  string $badge_token (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['heartbeatBadgeWidget'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function heartbeatBadgeWidgetRequest($badge_token, string $contentType = self::contentTypes['heartbeatBadgeWidget'][0])
+    {
+
+        // verify the required parameter 'badge_token' is set
+        if ($badge_token === null || (is_array($badge_token) && count($badge_token) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $badge_token when calling heartbeatBadgeWidget'
+            );
+        }
+        if (strlen($badge_token) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$badge_token" when calling AmICitedUptimeApi.heartbeatBadgeWidget, must be smaller than or equal to 64.');
+        }
+        if (strlen($badge_token) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$badge_token" when calling AmICitedUptimeApi.heartbeatBadgeWidget, must be bigger than or equal to 1.');
+        }
+        if (!preg_match("/^[A-Za-z0-9]+$/", $badge_token)) {
+            throw new \InvalidArgumentException("invalid value for \"badge_token\" when calling AmICitedUptimeApi.heartbeatBadgeWidget, must conform to the pattern /^[A-Za-z0-9]+$/.");
+        }
+        
+
+        $resourcePath = '/v2/amicited/heartbeat/badge/{badge_token}/widget.svg';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($badge_token !== null) {
+            $resourcePath = str_replace(
+                '{' . 'badge_token' . '}',
+                ObjectSerializer::toPathValue($badge_token),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation heartbeatChart24h
      *
      * Heartbeat Chart 24H
@@ -8996,6 +10048,9 @@ class AmICitedUptimeApi
         }
         if (strlen($ping_token) < 1) {
             throw new \InvalidArgumentException('invalid length for "$ping_token" when calling AmICitedUptimeApi.heartbeatChart24h, must be bigger than or equal to 1.');
+        }
+        if (!preg_match("/^[^\\x00]+$/", $ping_token)) {
+            throw new \InvalidArgumentException("invalid value for \"ping_token\" when calling AmICitedUptimeApi.heartbeatChart24h, must conform to the pattern /^[^\\x00]+$/.");
         }
         
 
@@ -9229,6 +10284,9 @@ class AmICitedUptimeApi
         if (strlen($ping_token) < 1) {
             throw new \InvalidArgumentException('invalid length for "$ping_token" when calling AmICitedUptimeApi.heartbeatChart90d, must be bigger than or equal to 1.');
         }
+        if (!preg_match("/^[^\\x00]+$/", $ping_token)) {
+            throw new \InvalidArgumentException("invalid value for \"ping_token\" when calling AmICitedUptimeApi.heartbeatChart90d, must conform to the pattern /^[^\\x00]+$/.");
+        }
         
 
         $resourcePath = '/v2/amicited/heartbeat/{ping_token}/chart-90d.svg';
@@ -9461,6 +10519,9 @@ class AmICitedUptimeApi
         if (strlen($ping_token) < 1) {
             throw new \InvalidArgumentException('invalid length for "$ping_token" when calling AmICitedUptimeApi.heartbeatPixel, must be bigger than or equal to 1.');
         }
+        if (!preg_match("/^[^\\x00]+$/", $ping_token)) {
+            throw new \InvalidArgumentException("invalid value for \"ping_token\" when calling AmICitedUptimeApi.heartbeatPixel, must conform to the pattern /^[^\\x00]+$/.");
+        }
         
 
         $resourcePath = '/v2/amicited/heartbeat/{ping_token}/pixel.gif';
@@ -9692,6 +10753,9 @@ class AmICitedUptimeApi
         }
         if (strlen($ping_token) < 1) {
             throw new \InvalidArgumentException('invalid length for "$ping_token" when calling AmICitedUptimeApi.heartbeatWidget, must be bigger than or equal to 1.');
+        }
+        if (!preg_match("/^[^\\x00]+$/", $ping_token)) {
+            throw new \InvalidArgumentException("invalid value for \"ping_token\" when calling AmICitedUptimeApi.heartbeatWidget, must conform to the pattern /^[^\\x00]+$/.");
         }
         
 
@@ -11229,6 +12293,9 @@ class AmICitedUptimeApi
         if (strlen($ping_token) < 1) {
             throw new \InvalidArgumentException('invalid length for "$ping_token" when calling AmICitedUptimeApi.pingHeartbeatGet, must be bigger than or equal to 1.');
         }
+        if (!preg_match("/^[^\\x00]+$/", $ping_token)) {
+            throw new \InvalidArgumentException("invalid value for \"ping_token\" when calling AmICitedUptimeApi.pingHeartbeatGet, must conform to the pattern /^[^\\x00]+$/.");
+        }
         
 
         $resourcePath = '/v2/amicited/heartbeat/{ping_token}';
@@ -11516,6 +12583,9 @@ class AmICitedUptimeApi
         }
         if (strlen($ping_token) < 1) {
             throw new \InvalidArgumentException('invalid length for "$ping_token" when calling AmICitedUptimeApi.pingHeartbeatPost, must be bigger than or equal to 1.');
+        }
+        if (!preg_match("/^[^\\x00]+$/", $ping_token)) {
+            throw new \InvalidArgumentException("invalid value for \"ping_token\" when calling AmICitedUptimeApi.pingHeartbeatPost, must conform to the pattern /^[^\\x00]+$/.");
         }
         
 
@@ -12249,6 +13319,338 @@ class AmICitedUptimeApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation revokeHeartbeatBadge
+     *
+     * Revoke Heartbeat Badge
+     *
+     * @param  string $domain_id domain_id (required)
+     * @param  string $heartbeat_id heartbeat_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeHeartbeatBadge'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\UptimeHeartbeatSchema|\FlowHunt\Model\HTTPValidationError
+     */
+    public function revokeHeartbeatBadge($domain_id, $heartbeat_id, $workspace_id, string $contentType = self::contentTypes['revokeHeartbeatBadge'][0])
+    {
+        list($response) = $this->revokeHeartbeatBadgeWithHttpInfo($domain_id, $heartbeat_id, $workspace_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation revokeHeartbeatBadgeWithHttpInfo
+     *
+     * Revoke Heartbeat Badge
+     *
+     * @param  string $domain_id (required)
+     * @param  string $heartbeat_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeHeartbeatBadge'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\UptimeHeartbeatSchema|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function revokeHeartbeatBadgeWithHttpInfo($domain_id, $heartbeat_id, $workspace_id, string $contentType = self::contentTypes['revokeHeartbeatBadge'][0])
+    {
+        $request = $this->revokeHeartbeatBadgeRequest($domain_id, $heartbeat_id, $workspace_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\UptimeHeartbeatSchema',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\UptimeHeartbeatSchema',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\UptimeHeartbeatSchema',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation revokeHeartbeatBadgeAsync
+     *
+     * Revoke Heartbeat Badge
+     *
+     * @param  string $domain_id (required)
+     * @param  string $heartbeat_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeHeartbeatBadge'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function revokeHeartbeatBadgeAsync($domain_id, $heartbeat_id, $workspace_id, string $contentType = self::contentTypes['revokeHeartbeatBadge'][0])
+    {
+        return $this->revokeHeartbeatBadgeAsyncWithHttpInfo($domain_id, $heartbeat_id, $workspace_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation revokeHeartbeatBadgeAsyncWithHttpInfo
+     *
+     * Revoke Heartbeat Badge
+     *
+     * @param  string $domain_id (required)
+     * @param  string $heartbeat_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeHeartbeatBadge'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function revokeHeartbeatBadgeAsyncWithHttpInfo($domain_id, $heartbeat_id, $workspace_id, string $contentType = self::contentTypes['revokeHeartbeatBadge'][0])
+    {
+        $returnType = '\FlowHunt\Model\UptimeHeartbeatSchema';
+        $request = $this->revokeHeartbeatBadgeRequest($domain_id, $heartbeat_id, $workspace_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'revokeHeartbeatBadge'
+     *
+     * @param  string $domain_id (required)
+     * @param  string $heartbeat_id (required)
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeHeartbeatBadge'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function revokeHeartbeatBadgeRequest($domain_id, $heartbeat_id, $workspace_id, string $contentType = self::contentTypes['revokeHeartbeatBadge'][0])
+    {
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling revokeHeartbeatBadge'
+            );
+        }
+
+        // verify the required parameter 'heartbeat_id' is set
+        if ($heartbeat_id === null || (is_array($heartbeat_id) && count($heartbeat_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $heartbeat_id when calling revokeHeartbeatBadge'
+            );
+        }
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling revokeHeartbeatBadge'
+            );
+        }
+
+
+        $resourcePath = '/v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/badge';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+        // path params
+        if ($domain_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'domain_id' . '}',
+                ObjectSerializer::toPathValue($domain_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($heartbeat_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'heartbeat_id' . '}',
+                ObjectSerializer::toPathValue($heartbeat_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

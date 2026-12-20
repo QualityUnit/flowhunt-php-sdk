@@ -12,8 +12,8 @@ Name | Type | Description | Notes
 **ads** | **int** |  |
 **prompts** | **int** |  |
 **avg_position** | **float** |  | [optional]
-**first_seen** | **\DateTime** |  | [optional]
-**last_seen** | **\DateTime** |  | [optional]
+**first_seen** | **string** |  | [optional]
+**last_seen** | **string** |  | [optional]
 **own** | **bool** |  | [optional] [default to false]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

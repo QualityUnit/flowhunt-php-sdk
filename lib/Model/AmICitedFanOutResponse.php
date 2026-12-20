@@ -61,7 +61,7 @@ class AmICitedFanOutResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'prompt_id' => 'string',
         'workspace_id' => 'string',
         'domain_id' => 'string',
-        'generated_at' => '\DateTime',
+        'generated_at' => 'string',
         'count' => 'int',
         'queries' => '\FlowHunt\Model\AmICitedFanOutQueryItem[]'
     ];
@@ -77,7 +77,7 @@ class AmICitedFanOutResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'prompt_id' => 'uuid',
         'workspace_id' => 'uuid',
         'domain_id' => 'uuid',
-        'generated_at' => 'date-time',
+        'generated_at' => null,
         'count' => null,
         'queries' => null
     ];
@@ -424,7 +424,7 @@ class AmICitedFanOutResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets generated_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getGeneratedAt()
     {
@@ -434,7 +434,7 @@ class AmICitedFanOutResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets generated_at
      *
-     * @param \DateTime|null $generated_at generated_at
+     * @param string|null $generated_at generated_at
      *
      * @return self
      */

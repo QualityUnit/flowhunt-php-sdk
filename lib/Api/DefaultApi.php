@@ -672,7 +672,7 @@ class DefaultApi
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \FlowHunt\Model\BrandingResponse|\FlowHunt\Model\HTTPValidationError
+     * @return \FlowHunt\Model\PublicBrandingResponse|\FlowHunt\Model\HTTPValidationError
      */
     public function getPublicBranding($domain, string $contentType = self::contentTypes['getPublicBranding'][0])
     {
@@ -690,7 +690,7 @@ class DefaultApi
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \FlowHunt\Model\BrandingResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \FlowHunt\Model\PublicBrandingResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPublicBrandingWithHttpInfo($domain, string $contentType = self::contentTypes['getPublicBranding'][0])
     {
@@ -722,7 +722,7 @@ class DefaultApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\FlowHunt\Model\BrandingResponse',
+                        '\FlowHunt\Model\PublicBrandingResponse',
                         $request,
                         $response,
                     );
@@ -750,7 +750,7 @@ class DefaultApi
             }
 
             return $this->handleResponseWithDataType(
-                '\FlowHunt\Model\BrandingResponse',
+                '\FlowHunt\Model\PublicBrandingResponse',
                 $request,
                 $response,
             );
@@ -759,7 +759,7 @@ class DefaultApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\FlowHunt\Model\BrandingResponse',
+                        '\FlowHunt\Model\PublicBrandingResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -813,7 +813,7 @@ class DefaultApi
      */
     public function getPublicBrandingAsyncWithHttpInfo($domain, string $contentType = self::contentTypes['getPublicBranding'][0])
     {
-        $returnType = '\FlowHunt\Model\BrandingResponse';
+        $returnType = '\FlowHunt\Model\PublicBrandingResponse';
         $request = $this->getPublicBrandingRequest($domain, $contentType);
 
         return $this->client

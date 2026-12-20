@@ -771,7 +771,7 @@ class AmICitedKeywordsApi
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\BrandSegment|null $brand_segment brand_segment (optional)
      * @param  \FlowHunt\Model\DemandKeywordSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string[]|null $organic_window organic_window (optional)
@@ -802,7 +802,7 @@ class AmICitedKeywordsApi
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\BrandSegment|null $brand_segment (optional)
      * @param  \FlowHunt\Model\DemandKeywordSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string[]|null $organic_window (optional)
@@ -914,7 +914,7 @@ class AmICitedKeywordsApi
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\BrandSegment|null $brand_segment (optional)
      * @param  \FlowHunt\Model\DemandKeywordSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string[]|null $organic_window (optional)
@@ -948,7 +948,7 @@ class AmICitedKeywordsApi
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\BrandSegment|null $brand_segment (optional)
      * @param  \FlowHunt\Model\DemandKeywordSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string[]|null $organic_window (optional)
@@ -1011,7 +1011,7 @@ class AmICitedKeywordsApi
      * @param  \DateTime|null $comparison_end_date Last day of the comparison window, inclusive (optional)
      * @param  \FlowHunt\Model\BrandSegment|null $brand_segment (optional)
      * @param  \FlowHunt\Model\DemandKeywordSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string[]|null $organic_window (optional)
@@ -1173,7 +1173,7 @@ class AmICitedKeywordsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required

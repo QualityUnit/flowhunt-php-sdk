@@ -62,12 +62,12 @@ class UptimeMaintenanceWindowSchema implements ModelInterface, ArrayAccess, \Jso
         'domain_id' => 'string',
         'monitor_id' => 'string',
         'title' => 'string',
-        'starts_at' => '\DateTime',
-        'ends_at' => '\DateTime',
+        'starts_at' => 'string',
+        'ends_at' => 'string',
         'recurrence' => 'string',
         'enabled' => 'bool',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -82,12 +82,12 @@ class UptimeMaintenanceWindowSchema implements ModelInterface, ArrayAccess, \Jso
         'domain_id' => 'uuid',
         'monitor_id' => 'uuid',
         'title' => null,
-        'starts_at' => 'date-time',
-        'ends_at' => 'date-time',
+        'starts_at' => null,
+        'ends_at' => null,
         'recurrence' => null,
         'enabled' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -502,7 +502,7 @@ class UptimeMaintenanceWindowSchema implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets starts_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getStartsAt()
     {
@@ -512,7 +512,7 @@ class UptimeMaintenanceWindowSchema implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets starts_at
      *
-     * @param \DateTime $starts_at starts_at
+     * @param string $starts_at starts_at
      *
      * @return self
      */
@@ -529,7 +529,7 @@ class UptimeMaintenanceWindowSchema implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets ends_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getEndsAt()
     {
@@ -539,7 +539,7 @@ class UptimeMaintenanceWindowSchema implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets ends_at
      *
-     * @param \DateTime $ends_at ends_at
+     * @param string $ends_at ends_at
      *
      * @return self
      */
@@ -610,7 +610,7 @@ class UptimeMaintenanceWindowSchema implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -620,7 +620,7 @@ class UptimeMaintenanceWindowSchema implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -637,7 +637,7 @@ class UptimeMaintenanceWindowSchema implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -647,7 +647,7 @@ class UptimeMaintenanceWindowSchema implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

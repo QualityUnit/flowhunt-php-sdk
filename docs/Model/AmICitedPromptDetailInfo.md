@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **country** | **string** |  | [optional]
 **tag_id** | **string** |  | [optional]
 **providers** | **string[]** |  | [optional]
+**collector** | **string** |  | [optional]
 **status** | **string** |  |
 **processing_status** | **string** |  |
 **runs** | **int** |  |

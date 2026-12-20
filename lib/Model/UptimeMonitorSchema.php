@@ -85,12 +85,12 @@ class UptimeMonitorSchema implements ModelInterface, ArrayAccess, \JsonSerializa
         'current_status' => 'string',
         'consecutive_failures' => 'int',
         'current_incident_id' => 'string',
-        'last_checked_at' => '\DateTime',
-        'next_check_at' => '\DateTime',
+        'last_checked_at' => 'string',
+        'next_check_at' => 'string',
         'sla_target_pct' => 'string',
         'badge_token' => 'string',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -128,12 +128,12 @@ class UptimeMonitorSchema implements ModelInterface, ArrayAccess, \JsonSerializa
         'current_status' => null,
         'consecutive_failures' => null,
         'current_incident_id' => 'uuid',
-        'last_checked_at' => 'date-time',
-        'next_check_at' => 'date-time',
+        'last_checked_at' => null,
+        'next_check_at' => null,
         'sla_target_pct' => null,
         'badge_token' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -532,10 +532,6 @@ class UptimeMonitorSchema implements ModelInterface, ArrayAccess, \JsonSerializa
         if ($this->container['consecutive_failures'] === null) {
             $invalidProperties[] = "'consecutive_failures' can't be null";
         }
-        if (!is_null($this->container['sla_target_pct']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['sla_target_pct'])) {
-            $invalidProperties[] = "invalid value for 'sla_target_pct', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
         if ($this->container['created_at'] === null) {
             $invalidProperties[] = "'created_at' can't be null";
         }
@@ -1352,7 +1348,7 @@ class UptimeMonitorSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets last_checked_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastCheckedAt()
     {
@@ -1362,7 +1358,7 @@ class UptimeMonitorSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets last_checked_at
      *
-     * @param \DateTime|null $last_checked_at last_checked_at
+     * @param string|null $last_checked_at last_checked_at
      *
      * @return self
      */
@@ -1386,7 +1382,7 @@ class UptimeMonitorSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets next_check_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getNextCheckAt()
     {
@@ -1396,7 +1392,7 @@ class UptimeMonitorSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets next_check_at
      *
-     * @param \DateTime|null $next_check_at next_check_at
+     * @param string|null $next_check_at next_check_at
      *
      * @return self
      */
@@ -1446,11 +1442,6 @@ class UptimeMonitorSchema implements ModelInterface, ArrayAccess, \JsonSerializa
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($sla_target_pct) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($sla_target_pct)))) {
-            throw new \InvalidArgumentException("invalid value for \$sla_target_pct when calling UptimeMonitorSchema., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['sla_target_pct'] = $sla_target_pct;
 
         return $this;
@@ -1493,7 +1484,7 @@ class UptimeMonitorSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -1503,7 +1494,7 @@ class UptimeMonitorSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -1520,7 +1511,7 @@ class UptimeMonitorSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -1530,7 +1521,7 @@ class UptimeMonitorSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

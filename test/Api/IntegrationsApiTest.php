@@ -72,6 +72,18 @@ class IntegrationsApiTest extends TestCase
     }
 
     /**
+     * Test case for completeIntegrationCallback
+     *
+     * Complete Integration Callback.
+     *
+     */
+    public function testCompleteIntegrationCallback()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for contentUpdated
      *
      * Content Updated.
@@ -558,6 +570,18 @@ class IntegrationsApiTest extends TestCase
      *
      */
     public function testGetWordpressSites()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for integrationAuthorize
+     *
+     * Integration Authorize.
+     *
+     */
+    public function testIntegrationAuthorize()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

@@ -185,7 +185,7 @@ $comparison_start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTim
 $comparison_end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of the comparison window, inclusive
 $brand_segment = new \FlowHunt\Model\\FlowHunt\Model\BrandSegment(); // \FlowHunt\Model\BrandSegment
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\DemandKeywordSort(); // \FlowHunt\Model\DemandKeywordSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 $organic_window = array('organic_window_example'); // string[]
@@ -212,7 +212,7 @@ try {
 | **comparison_end_date** | **\DateTime**| Last day of the comparison window, inclusive | [optional] |
 | **brand_segment** | [**\FlowHunt\Model\BrandSegment**](../Model/.md)|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\DemandKeywordSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 | **organic_window** | [**string[]**](../Model/string.md)|  | [optional] |

@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 **fcp** | [**\FlowHunt\Model\WebVitalsSensitivityMetricResponse**](WebVitalsSensitivityMetricResponse.md) |  |
 **ttfb** | [**\FlowHunt\Model\WebVitalsSensitivityMetricResponse**](WebVitalsSensitivityMetricResponse.md) |  |
 **top_urls** | **int** |  |
-**source_at** | **\DateTime** |  | [optional]
-**computed_at** | **\DateTime** |  |
+**source_at** | **string** |  | [optional]
+**computed_at** | **string** |  |
 **algorithm_version** | **int** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

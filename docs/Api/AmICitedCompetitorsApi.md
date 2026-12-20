@@ -464,7 +464,7 @@ $domain_id = 'domain_id_example'; // string | AmICited domain to find rivals for
 $days = 30; // int | Window size ending today (UTC).
 $start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day of a custom range (UTC). With end_date, overrides days.
 $end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of a custom range, inclusive (UTC).
-$provider = 'provider_example'; // string | Restrict to one AI provider. Omit for all providers.
+$provider = 'provider_example'; // string | Any of 1–32 comma-separated provider slugs.
 $country = 'country_example'; // string | Restrict to one tracking country (ISO alpha-2).
 
 try {
@@ -484,7 +484,7 @@ try {
 | **days** | **int**| Window size ending today (UTC). | [optional] [default to 30] |
 | **start_date** | **\DateTime**| First day of a custom range (UTC). With end_date, overrides days. | [optional] |
 | **end_date** | **\DateTime**| Last day of a custom range, inclusive (UTC). | [optional] |
-| **provider** | **string**| Restrict to one AI provider. Omit for all providers. | [optional] |
+| **provider** | **string**| Any of 1–32 comma-separated provider slugs. | [optional] |
 | **country** | **string**| Restrict to one tracking country (ISO alpha-2). | [optional] |
 
 ### Return type

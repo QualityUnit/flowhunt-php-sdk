@@ -1400,15 +1400,18 @@ class AmICitedCrUXApi
      * @param  string $prompt_id prompt_id (required)
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id AmICited domain the prompt belongs to (required)
+     * @param  int|null $days Window size ending today (UTC); omitted, the latest citations. (optional)
+     * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
+     * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPromptPerformanceImpact'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\CruxPerformanceImpactResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function getPromptPerformanceImpact($prompt_id, $workspace_id, $domain_id, string $contentType = self::contentTypes['getPromptPerformanceImpact'][0])
+    public function getPromptPerformanceImpact($prompt_id, $workspace_id, $domain_id, $days = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getPromptPerformanceImpact'][0])
     {
-        list($response) = $this->getPromptPerformanceImpactWithHttpInfo($prompt_id, $workspace_id, $domain_id, $contentType);
+        list($response) = $this->getPromptPerformanceImpactWithHttpInfo($prompt_id, $workspace_id, $domain_id, $days, $start_date, $end_date, $contentType);
         return $response;
     }
 
@@ -1420,15 +1423,18 @@ class AmICitedCrUXApi
      * @param  string $prompt_id (required)
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id AmICited domain the prompt belongs to (required)
+     * @param  int|null $days Window size ending today (UTC); omitted, the latest citations. (optional)
+     * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
+     * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPromptPerformanceImpact'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\CruxPerformanceImpactResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPromptPerformanceImpactWithHttpInfo($prompt_id, $workspace_id, $domain_id, string $contentType = self::contentTypes['getPromptPerformanceImpact'][0])
+    public function getPromptPerformanceImpactWithHttpInfo($prompt_id, $workspace_id, $domain_id, $days = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getPromptPerformanceImpact'][0])
     {
-        $request = $this->getPromptPerformanceImpactRequest($prompt_id, $workspace_id, $domain_id, $contentType);
+        $request = $this->getPromptPerformanceImpactRequest($prompt_id, $workspace_id, $domain_id, $days, $start_date, $end_date, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1521,14 +1527,17 @@ class AmICitedCrUXApi
      * @param  string $prompt_id (required)
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id AmICited domain the prompt belongs to (required)
+     * @param  int|null $days Window size ending today (UTC); omitted, the latest citations. (optional)
+     * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
+     * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPromptPerformanceImpact'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPromptPerformanceImpactAsync($prompt_id, $workspace_id, $domain_id, string $contentType = self::contentTypes['getPromptPerformanceImpact'][0])
+    public function getPromptPerformanceImpactAsync($prompt_id, $workspace_id, $domain_id, $days = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getPromptPerformanceImpact'][0])
     {
-        return $this->getPromptPerformanceImpactAsyncWithHttpInfo($prompt_id, $workspace_id, $domain_id, $contentType)
+        return $this->getPromptPerformanceImpactAsyncWithHttpInfo($prompt_id, $workspace_id, $domain_id, $days, $start_date, $end_date, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1544,15 +1553,18 @@ class AmICitedCrUXApi
      * @param  string $prompt_id (required)
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id AmICited domain the prompt belongs to (required)
+     * @param  int|null $days Window size ending today (UTC); omitted, the latest citations. (optional)
+     * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
+     * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPromptPerformanceImpact'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPromptPerformanceImpactAsyncWithHttpInfo($prompt_id, $workspace_id, $domain_id, string $contentType = self::contentTypes['getPromptPerformanceImpact'][0])
+    public function getPromptPerformanceImpactAsyncWithHttpInfo($prompt_id, $workspace_id, $domain_id, $days = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getPromptPerformanceImpact'][0])
     {
         $returnType = '\FlowHunt\Model\CruxPerformanceImpactResponse';
-        $request = $this->getPromptPerformanceImpactRequest($prompt_id, $workspace_id, $domain_id, $contentType);
+        $request = $this->getPromptPerformanceImpactRequest($prompt_id, $workspace_id, $domain_id, $days, $start_date, $end_date, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1596,12 +1608,15 @@ class AmICitedCrUXApi
      * @param  string $prompt_id (required)
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id AmICited domain the prompt belongs to (required)
+     * @param  int|null $days Window size ending today (UTC); omitted, the latest citations. (optional)
+     * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
+     * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPromptPerformanceImpact'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPromptPerformanceImpactRequest($prompt_id, $workspace_id, $domain_id, string $contentType = self::contentTypes['getPromptPerformanceImpact'][0])
+    public function getPromptPerformanceImpactRequest($prompt_id, $workspace_id, $domain_id, $days = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getPromptPerformanceImpact'][0])
     {
 
         // verify the required parameter 'prompt_id' is set
@@ -1624,6 +1639,15 @@ class AmICitedCrUXApi
                 'Missing the required parameter $domain_id when calling getPromptPerformanceImpact'
             );
         }
+
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedCrUXApi.getPromptPerformanceImpact, must be smaller than or equal to 3660.');
+        }
+        if ($days !== null && $days < 1) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedCrUXApi.getPromptPerformanceImpact, must be bigger than or equal to 1.');
+        }
+        
+
 
 
         $resourcePath = '/v2/amicited/crux/prompts/{prompt_id}/performance-impact';
@@ -1650,6 +1674,33 @@ class AmICitedCrUXApi
             'form', // style
             true, // explode
             true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $days,
+            'days', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $start_date,
+            'start_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $end_date,
+            'end_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
         ) ?? []);
 
 

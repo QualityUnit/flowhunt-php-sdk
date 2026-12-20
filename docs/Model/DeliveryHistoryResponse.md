@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **event_count** | **int** |  | [optional] [default to 0]
 **event_types** | **string[]** |  | [optional]
 **title** | **string** |  | [optional]
-**sent_at** | **\DateTime** |  |
+**sent_at** | **string** |  |
 **event_payloads** | **array<string,mixed>[]** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

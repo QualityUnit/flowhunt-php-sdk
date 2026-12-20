@@ -65,11 +65,12 @@ class LinkRuleSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'status' => 'string',
         'priority' => 'int',
         'locale' => 'string',
+        'url_pattern' => 'string',
         'case_sensitive' => 'bool',
         'source' => 'string',
         'tag_id' => 'string',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -87,11 +88,12 @@ class LinkRuleSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'status' => null,
         'priority' => null,
         'locale' => null,
+        'url_pattern' => null,
         'case_sensitive' => null,
         'source' => null,
         'tag_id' => 'uuid',
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -107,6 +109,7 @@ class LinkRuleSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'status' => false,
         'priority' => false,
         'locale' => true,
+        'url_pattern' => true,
         'case_sensitive' => false,
         'source' => false,
         'tag_id' => true,
@@ -207,6 +210,7 @@ class LinkRuleSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'status' => 'status',
         'priority' => 'priority',
         'locale' => 'locale',
+        'url_pattern' => 'url_pattern',
         'case_sensitive' => 'case_sensitive',
         'source' => 'source',
         'tag_id' => 'tag_id',
@@ -227,6 +231,7 @@ class LinkRuleSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'status' => 'setStatus',
         'priority' => 'setPriority',
         'locale' => 'setLocale',
+        'url_pattern' => 'setUrlPattern',
         'case_sensitive' => 'setCaseSensitive',
         'source' => 'setSource',
         'tag_id' => 'setTagId',
@@ -247,6 +252,7 @@ class LinkRuleSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'status' => 'getStatus',
         'priority' => 'getPriority',
         'locale' => 'getLocale',
+        'url_pattern' => 'getUrlPattern',
         'case_sensitive' => 'getCaseSensitive',
         'source' => 'getSource',
         'tag_id' => 'getTagId',
@@ -318,6 +324,7 @@ class LinkRuleSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('priority', $data ?? [], null);
         $this->setIfExists('locale', $data ?? [], null);
+        $this->setIfExists('url_pattern', $data ?? [], null);
         $this->setIfExists('case_sensitive', $data ?? [], false);
         $this->setIfExists('source', $data ?? [], null);
         $this->setIfExists('tag_id', $data ?? [], null);
@@ -591,6 +598,40 @@ class LinkRuleSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets url_pattern
+     *
+     * @return string|null
+     */
+    public function getUrlPattern()
+    {
+        return $this->container['url_pattern'];
+    }
+
+    /**
+     * Sets url_pattern
+     *
+     * @param string|null $url_pattern url_pattern
+     *
+     * @return self
+     */
+    public function setUrlPattern($url_pattern)
+    {
+        if (is_null($url_pattern)) {
+            array_push($this->openAPINullablesSetToNull, 'url_pattern');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('url_pattern', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['url_pattern'] = $url_pattern;
+
+        return $this;
+    }
+
+    /**
      * Gets case_sensitive
      *
      * @return bool|null
@@ -681,7 +722,7 @@ class LinkRuleSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -691,7 +732,7 @@ class LinkRuleSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -708,7 +749,7 @@ class LinkRuleSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -718,7 +759,7 @@ class LinkRuleSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

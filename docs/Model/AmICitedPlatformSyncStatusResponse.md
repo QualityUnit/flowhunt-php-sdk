@@ -11,8 +11,8 @@ Name | Type | Description | Notes
 **eligible_cutoff** | **\DateTime** |  | [optional]
 **expected_delay_days** | **int** |  | [optional]
 **published_through** | **\DateTime** |  | [optional]
-**last_run_at** | **\DateTime** |  | [optional]
-**last_success_at** | **\DateTime** |  | [optional]
+**last_run_at** | **string** |  | [optional]
+**last_success_at** | **string** |  | [optional]
 **rows_imported_last_run** | **int** |  |
 **covered_from** | **\DateTime** |  | [optional]
 **covered_to** | **\DateTime** |  | [optional]
@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **pending_to** | **\DateTime** |  | [optional]
 **last_error** | **string** |  | [optional]
 **last_note** | **string** |  | [optional]
-**updated_at** | **\DateTime** |  |
+**resumes_after_reconnect** | **bool** |  | [optional] [default to false]
+**updated_at** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -31,11 +31,11 @@ Name | Type | Description | Notes
 **current_status** | **string** |  |
 **consecutive_failures** | **int** |  |
 **current_incident_id** | **string** |  | [optional]
-**last_checked_at** | **\DateTime** |  | [optional]
-**next_check_at** | **\DateTime** |  | [optional]
+**last_checked_at** | **string** |  | [optional]
+**next_check_at** | **string** |  | [optional]
 **sla_target_pct** | **string** |  | [optional]
 **badge_token** | **string** |  | [optional]
-**created_at** | **\DateTime** |  |
-**updated_at** | **\DateTime** |  |
+**created_at** | **string** |  |
+**updated_at** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

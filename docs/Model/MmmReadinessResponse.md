@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | **string** |  |
-**checked_at** | **\DateTime** |  |
+**checked_at** | **string** |  |
 **dataset_fingerprint** | **string** |  |
 **weeks** | **int** |  |
 **issues** | [**\FlowHunt\Model\MmmReadinessIssueResponse[]**](MmmReadinessIssueResponse.md) |  |

@@ -35,7 +35,7 @@ use \FlowHunt\ObjectSerializer;
  * InhouseAttachment Class Doc Comment
  *
  * @category Class
- * @description Attachment whose bytes live in our S3 delivery bucket.
+ * @description Attachment whose bytes live in our own object storage.
  * @package  FlowHunt
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -62,7 +62,8 @@ class InhouseAttachment implements ModelInterface, ArrayAccess, \JsonSerializabl
         'file_type' => 'string',
         'file_id' => 'string',
         'type' => '\FlowHunt\Model\DocumentType',
-        'source' => 'string'
+        'source' => 'string',
+        'private' => 'bool'
     ];
 
     /**
@@ -77,7 +78,8 @@ class InhouseAttachment implements ModelInterface, ArrayAccess, \JsonSerializabl
         'file_type' => null,
         'file_id' => null,
         'type' => null,
-        'source' => null
+        'source' => null,
+        'private' => null
     ];
 
     /**
@@ -90,7 +92,8 @@ class InhouseAttachment implements ModelInterface, ArrayAccess, \JsonSerializabl
         'file_type' => false,
         'file_id' => false,
         'type' => false,
-        'source' => false
+        'source' => false,
+        'private' => false
     ];
 
     /**
@@ -183,7 +186,8 @@ class InhouseAttachment implements ModelInterface, ArrayAccess, \JsonSerializabl
         'file_type' => 'file_type',
         'file_id' => 'file_id',
         'type' => 'type',
-        'source' => 'source'
+        'source' => 'source',
+        'private' => 'private'
     ];
 
     /**
@@ -196,7 +200,8 @@ class InhouseAttachment implements ModelInterface, ArrayAccess, \JsonSerializabl
         'file_type' => 'setFileType',
         'file_id' => 'setFileId',
         'type' => 'setType',
-        'source' => 'setSource'
+        'source' => 'setSource',
+        'private' => 'setPrivate'
     ];
 
     /**
@@ -209,7 +214,8 @@ class InhouseAttachment implements ModelInterface, ArrayAccess, \JsonSerializabl
         'file_type' => 'getFileType',
         'file_id' => 'getFileId',
         'type' => 'getType',
-        'source' => 'getSource'
+        'source' => 'getSource',
+        'private' => 'getPrivate'
     ];
 
     /**
@@ -287,6 +293,7 @@ class InhouseAttachment implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('file_id', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('source', $data ?? [], 'inhouse');
+        $this->setIfExists('private', $data ?? [], false);
     }
 
     /**
@@ -493,6 +500,33 @@ class InhouseAttachment implements ModelInterface, ArrayAccess, \JsonSerializabl
             );
         }
         $this->container['source'] = $source;
+
+        return $this;
+    }
+
+    /**
+     * Gets private
+     *
+     * @return bool|null
+     */
+    public function getPrivate()
+    {
+        return $this->container['private'];
+    }
+
+    /**
+     * Sets private
+     *
+     * @param bool|null $private Stored in the private bucket and served presigned
+     *
+     * @return self
+     */
+    public function setPrivate($private)
+    {
+        if (is_null($private)) {
+            throw new \InvalidArgumentException('non-nullable private cannot be null');
+        }
+        $this->container['private'] = $private;
 
         return $this;
     }

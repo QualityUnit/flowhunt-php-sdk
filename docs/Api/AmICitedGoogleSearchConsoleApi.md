@@ -5,10 +5,12 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**deleteGscSitemap()**](AmICitedGoogleSearchConsoleApi.md#deleteGscSitemap) | **DELETE** /v2/amicited/google-search-platform/sitemaps | Delete Gsc Sitemap |
+| [**getGscAdvancedReport()**](AmICitedGoogleSearchConsoleApi.md#getGscAdvancedReport) | **GET** /v2/amicited/google-search-platform/advanced | Get Gsc Advanced Report |
 | [**getGscCountries()**](AmICitedGoogleSearchConsoleApi.md#getGscCountries) | **GET** /v2/amicited/google-search-platform/countries | Get Gsc Countries |
 | [**getGscCountryInsights()**](AmICitedGoogleSearchConsoleApi.md#getGscCountryInsights) | **GET** /v2/amicited/google-search-platform/countries/insights | Get Gsc Country Insights |
 | [**getGscDevices()**](AmICitedGoogleSearchConsoleApi.md#getGscDevices) | **GET** /v2/amicited/google-search-platform/devices | Get Gsc Devices |
 | [**getGscDirectories()**](AmICitedGoogleSearchConsoleApi.md#getGscDirectories) | **GET** /v2/amicited/google-search-platform/directories | Get Gsc Directories |
+| [**getGscHourlyInsight()**](AmICitedGoogleSearchConsoleApi.md#getGscHourlyInsight) | **GET** /v2/amicited/google-search-platform/hourly-insights | Get Gsc Hourly Insight |
 | [**getGscIndexCoverage()**](AmICitedGoogleSearchConsoleApi.md#getGscIndexCoverage) | **GET** /v2/amicited/google-search-platform/index-coverage | Get Gsc Index Coverage |
 | [**getGscOverview()**](AmICitedGoogleSearchConsoleApi.md#getGscOverview) | **GET** /v2/amicited/google-search-platform/overview | Get Gsc Overview |
 | [**getGscPages()**](AmICitedGoogleSearchConsoleApi.md#getGscPages) | **GET** /v2/amicited/google-search-platform/pages | Get Gsc Pages |
@@ -87,6 +89,81 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getGscAdvancedReport()`
+
+```php
+getGscAdvancedReport($domain_id, $start_date, $end_date, $mode, $workspace_id, $countries, $devices): \FlowHunt\Model\GSCAdvancedReportResponse
+```
+
+Get Gsc Advanced Report
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\AmICitedGoogleSearchConsoleApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$domain_id = 'domain_id_example'; // string
+$start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$mode = 'mode_example'; // string
+$workspace_id = 'workspace_id_example'; // string
+$countries = array('countries_example'); // string[]
+$devices = array('devices_example'); // string[]
+
+try {
+    $result = $apiInstance->getGscAdvancedReport($domain_id, $start_date, $end_date, $mode, $workspace_id, $countries, $devices);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedGoogleSearchConsoleApi->getGscAdvancedReport: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **domain_id** | **string**|  | |
+| **start_date** | **\DateTime**|  | |
+| **end_date** | **\DateTime**|  | |
+| **mode** | **string**|  | |
+| **workspace_id** | **string**|  | |
+| **countries** | [**string[]**](../Model/string.md)|  | [optional] |
+| **devices** | [**string[]**](../Model/string.md)|  | [optional] |
+
+### Return type
+
+[**\FlowHunt\Model\GSCAdvancedReportResponse**](../Model/GSCAdvancedReportResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `getGscCountries()`
 
 ```php
@@ -137,7 +214,7 @@ $min_impressions = 0; // int
 $position_min = 3.4; // float
 $position_max = 3.4; // float
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\OrganicSearchSort(); // \FlowHunt\Model\OrganicSearchSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -171,7 +248,7 @@ try {
 | **position_min** | **float**|  | [optional] |
 | **position_max** | **float**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\OrganicSearchSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -313,7 +390,7 @@ $min_impressions = 0; // int
 $position_min = 3.4; // float
 $position_max = 3.4; // float
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\OrganicSearchSort(); // \FlowHunt\Model\OrganicSearchSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -347,7 +424,7 @@ try {
 | **position_min** | **float**|  | [optional] |
 | **position_max** | **float**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\OrganicSearchSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -418,7 +495,7 @@ $min_impressions = 0; // int
 $position_min = 3.4; // float
 $position_max = 3.4; // float
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\OrganicSearchSort(); // \FlowHunt\Model\OrganicSearchSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -452,13 +529,94 @@ try {
 | **position_min** | **float**|  | [optional] |
 | **position_max** | **float**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\OrganicSearchSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
 ### Return type
 
 [**\FlowHunt\Model\GSCGroupedResponse**](../Model/GSCGroupedResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getGscHourlyInsight()`
+
+```php
+getGscHourlyInsight($domain_id, $start_date, $end_date, $report, $workspace_id, $countries, $devices, $timezone, $model, $window_hours): \FlowHunt\Model\ResponseGetGscHourlyInsight
+```
+
+Get Gsc Hourly Insight
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\AmICitedGoogleSearchConsoleApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$domain_id = 'domain_id_example'; // string
+$start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$report = new \FlowHunt\Model\\FlowHunt\Model\GscHourlyInsight(); // \FlowHunt\Model\GscHourlyInsight
+$workspace_id = 'workspace_id_example'; // string
+$countries = array('countries_example'); // string[]
+$devices = array('devices_example'); // string[]
+$timezone = 'UTC'; // string
+$model = 'last_touch'; // string
+$window_hours = 24; // int
+
+try {
+    $result = $apiInstance->getGscHourlyInsight($domain_id, $start_date, $end_date, $report, $workspace_id, $countries, $devices, $timezone, $model, $window_hours);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedGoogleSearchConsoleApi->getGscHourlyInsight: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **domain_id** | **string**|  | |
+| **start_date** | **\DateTime**|  | |
+| **end_date** | **\DateTime**|  | |
+| **report** | [**\FlowHunt\Model\GscHourlyInsight**](../Model/.md)|  | |
+| **workspace_id** | **string**|  | |
+| **countries** | [**string[]**](../Model/string.md)|  | [optional] |
+| **devices** | [**string[]**](../Model/string.md)|  | [optional] |
+| **timezone** | **string**|  | [optional] [default to &#39;UTC&#39;] |
+| **model** | **string**|  | [optional] [default to &#39;last_touch&#39;] |
+| **window_hours** | **int**|  | [optional] [default to 24] |
+
+### Return type
+
+[**\FlowHunt\Model\ResponseGetGscHourlyInsight**](../Model/ResponseGetGscHourlyInsight.md)
 
 ### Authorization
 
@@ -523,7 +681,7 @@ $min_impressions = 0; // int
 $position_min = 3.4; // float
 $position_max = 3.4; // float
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\OrganicSearchSort(); // \FlowHunt\Model\OrganicSearchSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -557,7 +715,7 @@ try {
 | **position_min** | **float**|  | [optional] |
 | **position_max** | **float**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\OrganicSearchSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -628,7 +786,7 @@ $min_impressions = 0; // int
 $position_min = 3.4; // float
 $position_max = 3.4; // float
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\OrganicSearchSort(); // \FlowHunt\Model\OrganicSearchSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -662,7 +820,7 @@ try {
 | **position_min** | **float**|  | [optional] |
 | **position_max** | **float**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\OrganicSearchSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -733,7 +891,7 @@ $min_impressions = 0; // int
 $position_min = 3.4; // float
 $position_max = 3.4; // float
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\OrganicSearchSort(); // \FlowHunt\Model\OrganicSearchSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -767,7 +925,7 @@ try {
 | **position_min** | **float**|  | [optional] |
 | **position_max** | **float**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\OrganicSearchSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -838,7 +996,7 @@ $min_impressions = 0; // int
 $position_min = 3.4; // float
 $position_max = 3.4; // float
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\OrganicSearchSort(); // \FlowHunt\Model\OrganicSearchSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -872,7 +1030,7 @@ try {
 | **position_min** | **float**|  | [optional] |
 | **position_max** | **float**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\OrganicSearchSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 

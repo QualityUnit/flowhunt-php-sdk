@@ -61,7 +61,7 @@ class SendSummaryResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'send_id' => 'string',
         'title' => 'string',
         'audience' => 'array<string,mixed>',
-        'created_at' => '\DateTime',
+        'created_at' => 'string',
         'counts' => 'array<string,int>'
     ];
 
@@ -76,7 +76,7 @@ class SendSummaryResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'send_id' => 'uuid',
         'title' => null,
         'audience' => null,
-        'created_at' => 'date-time',
+        'created_at' => null,
         'counts' => null
     ];
 
@@ -414,7 +414,7 @@ class SendSummaryResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -424,7 +424,7 @@ class SendSummaryResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */

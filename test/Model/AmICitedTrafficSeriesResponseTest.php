@@ -231,4 +231,13 @@ class AmICitedTrafficSeriesResponseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "scopes"
+     */
+    public function testPropertyScopes()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

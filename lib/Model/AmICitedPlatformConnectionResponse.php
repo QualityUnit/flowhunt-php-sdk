@@ -65,11 +65,12 @@ class AmICitedPlatformConnectionResponse implements ModelInterface, ArrayAccess,
         'integration_id' => 'string',
         'account_name' => 'string',
         'external_account_id' => 'string',
+        'external_account_ids' => 'string[]',
         'external_property' => 'string',
         'brand_terms' => 'string[]',
         'auto_indexing_enabled' => 'bool',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -87,11 +88,12 @@ class AmICitedPlatformConnectionResponse implements ModelInterface, ArrayAccess,
         'integration_id' => 'uuid',
         'account_name' => null,
         'external_account_id' => null,
+        'external_account_ids' => null,
         'external_property' => null,
         'brand_terms' => null,
         'auto_indexing_enabled' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -107,6 +109,7 @@ class AmICitedPlatformConnectionResponse implements ModelInterface, ArrayAccess,
         'integration_id' => false,
         'account_name' => true,
         'external_account_id' => true,
+        'external_account_ids' => false,
         'external_property' => true,
         'brand_terms' => false,
         'auto_indexing_enabled' => false,
@@ -207,6 +210,7 @@ class AmICitedPlatformConnectionResponse implements ModelInterface, ArrayAccess,
         'integration_id' => 'integration_id',
         'account_name' => 'account_name',
         'external_account_id' => 'external_account_id',
+        'external_account_ids' => 'external_account_ids',
         'external_property' => 'external_property',
         'brand_terms' => 'brand_terms',
         'auto_indexing_enabled' => 'auto_indexing_enabled',
@@ -227,6 +231,7 @@ class AmICitedPlatformConnectionResponse implements ModelInterface, ArrayAccess,
         'integration_id' => 'setIntegrationId',
         'account_name' => 'setAccountName',
         'external_account_id' => 'setExternalAccountId',
+        'external_account_ids' => 'setExternalAccountIds',
         'external_property' => 'setExternalProperty',
         'brand_terms' => 'setBrandTerms',
         'auto_indexing_enabled' => 'setAutoIndexingEnabled',
@@ -247,6 +252,7 @@ class AmICitedPlatformConnectionResponse implements ModelInterface, ArrayAccess,
         'integration_id' => 'getIntegrationId',
         'account_name' => 'getAccountName',
         'external_account_id' => 'getExternalAccountId',
+        'external_account_ids' => 'getExternalAccountIds',
         'external_property' => 'getExternalProperty',
         'brand_terms' => 'getBrandTerms',
         'auto_indexing_enabled' => 'getAutoIndexingEnabled',
@@ -318,6 +324,7 @@ class AmICitedPlatformConnectionResponse implements ModelInterface, ArrayAccess,
         $this->setIfExists('integration_id', $data ?? [], null);
         $this->setIfExists('account_name', $data ?? [], null);
         $this->setIfExists('external_account_id', $data ?? [], null);
+        $this->setIfExists('external_account_ids', $data ?? [], null);
         $this->setIfExists('external_property', $data ?? [], null);
         $this->setIfExists('brand_terms', $data ?? [], null);
         $this->setIfExists('auto_indexing_enabled', $data ?? [], null);
@@ -598,6 +605,33 @@ class AmICitedPlatformConnectionResponse implements ModelInterface, ArrayAccess,
     }
 
     /**
+     * Gets external_account_ids
+     *
+     * @return string[]|null
+     */
+    public function getExternalAccountIds()
+    {
+        return $this->container['external_account_ids'];
+    }
+
+    /**
+     * Sets external_account_ids
+     *
+     * @param string[]|null $external_account_ids external_account_ids
+     *
+     * @return self
+     */
+    public function setExternalAccountIds($external_account_ids)
+    {
+        if (is_null($external_account_ids)) {
+            throw new \InvalidArgumentException('non-nullable external_account_ids cannot be null');
+        }
+        $this->container['external_account_ids'] = $external_account_ids;
+
+        return $this;
+    }
+
+    /**
      * Gets external_property
      *
      * @return string|null
@@ -688,7 +722,7 @@ class AmICitedPlatformConnectionResponse implements ModelInterface, ArrayAccess,
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -698,7 +732,7 @@ class AmICitedPlatformConnectionResponse implements ModelInterface, ArrayAccess,
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -715,7 +749,7 @@ class AmICitedPlatformConnectionResponse implements ModelInterface, ArrayAccess,
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -725,7 +759,7 @@ class AmICitedPlatformConnectionResponse implements ModelInterface, ArrayAccess,
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

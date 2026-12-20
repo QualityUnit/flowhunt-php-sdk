@@ -58,8 +58,8 @@ class AmICitedDowntimeWindow implements ModelInterface, ArrayAccess, \JsonSerial
       * @var string[]
       */
     protected static $openAPITypes = [
-        'started_at' => '\DateTime',
-        'ended_at' => '\DateTime',
+        'started_at' => 'string',
+        'ended_at' => 'string',
         'ongoing' => 'bool'
     ];
 
@@ -71,8 +71,8 @@ class AmICitedDowntimeWindow implements ModelInterface, ArrayAccess, \JsonSerial
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'started_at' => 'date-time',
-        'ended_at' => 'date-time',
+        'started_at' => null,
+        'ended_at' => null,
         'ongoing' => null
     ];
 
@@ -316,7 +316,7 @@ class AmICitedDowntimeWindow implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets started_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getStartedAt()
     {
@@ -326,7 +326,7 @@ class AmICitedDowntimeWindow implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets started_at
      *
-     * @param \DateTime $started_at started_at
+     * @param string $started_at started_at
      *
      * @return self
      */
@@ -343,7 +343,7 @@ class AmICitedDowntimeWindow implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets ended_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getEndedAt()
     {
@@ -353,7 +353,7 @@ class AmICitedDowntimeWindow implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets ended_at
      *
-     * @param \DateTime $ended_at ended_at
+     * @param string $ended_at ended_at
      *
      * @return self
      */

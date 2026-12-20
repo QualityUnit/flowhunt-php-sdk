@@ -180,6 +180,18 @@ class AmICitedSiteAuditApiTest extends TestCase
     }
 
     /**
+     * Test case for getSiteAuditLiveResults
+     *
+     * Get Site Audit Live Results.
+     *
+     */
+    public function testGetSiteAuditLiveResults()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getSiteAuditOverview
      *
      * Get Site Audit Overview.
@@ -378,6 +390,18 @@ class AmICitedSiteAuditApiTest extends TestCase
      *
      */
     public function testReadSiteAuditSitemapDiscovery()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for runSiteAuditNow
+     *
+     * Run Site Audit Now.
+     *
+     */
+    public function testRunSiteAuditNow()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

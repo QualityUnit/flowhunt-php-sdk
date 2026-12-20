@@ -75,7 +75,7 @@ class AnnotationEvaluationResponse implements ModelInterface, ArrayAccess, \Json
         'sample_size' => 'int',
         'currency_code' => 'string',
         'superseded_by_evaluation_id' => 'string',
-        'evaluated_at' => '\DateTime'
+        'evaluated_at' => 'string'
     ];
 
     /**
@@ -103,7 +103,7 @@ class AnnotationEvaluationResponse implements ModelInterface, ArrayAccess, \Json
         'sample_size' => null,
         'currency_code' => null,
         'superseded_by_evaluation_id' => 'uuid',
-        'evaluated_at' => 'date-time'
+        'evaluated_at' => null
     ];
 
     /**
@@ -412,30 +412,6 @@ class AnnotationEvaluationResponse implements ModelInterface, ArrayAccess, \Json
         if ($this->container['post_end'] === null) {
             $invalidProperties[] = "'post_end' can't be null";
         }
-        if (!is_null($this->container['baseline_value']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['baseline_value'])) {
-            $invalidProperties[] = "invalid value for 'baseline_value', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
-        if (!is_null($this->container['post_value']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['post_value'])) {
-            $invalidProperties[] = "invalid value for 'post_value', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
-        if (!is_null($this->container['delta_absolute']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['delta_absolute'])) {
-            $invalidProperties[] = "invalid value for 'delta_absolute', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
-        if (!is_null($this->container['delta_percent']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['delta_percent'])) {
-            $invalidProperties[] = "invalid value for 'delta_percent', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
-        if (!is_null($this->container['reference_delta_percent']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['reference_delta_percent'])) {
-            $invalidProperties[] = "invalid value for 'reference_delta_percent', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
-        if (!is_null($this->container['net_delta_percent']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['net_delta_percent'])) {
-            $invalidProperties[] = "invalid value for 'net_delta_percent', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
         if ($this->container['automatic_verdict'] === null) {
             $invalidProperties[] = "'automatic_verdict' can't be null";
         }
@@ -648,11 +624,6 @@ class AnnotationEvaluationResponse implements ModelInterface, ArrayAccess, \Json
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($baseline_value) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($baseline_value)))) {
-            throw new \InvalidArgumentException("invalid value for \$baseline_value when calling AnnotationEvaluationResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['baseline_value'] = $baseline_value;
 
         return $this;
@@ -687,11 +658,6 @@ class AnnotationEvaluationResponse implements ModelInterface, ArrayAccess, \Json
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($post_value) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($post_value)))) {
-            throw new \InvalidArgumentException("invalid value for \$post_value when calling AnnotationEvaluationResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['post_value'] = $post_value;
 
         return $this;
@@ -726,11 +692,6 @@ class AnnotationEvaluationResponse implements ModelInterface, ArrayAccess, \Json
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($delta_absolute) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($delta_absolute)))) {
-            throw new \InvalidArgumentException("invalid value for \$delta_absolute when calling AnnotationEvaluationResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['delta_absolute'] = $delta_absolute;
 
         return $this;
@@ -765,11 +726,6 @@ class AnnotationEvaluationResponse implements ModelInterface, ArrayAccess, \Json
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($delta_percent) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($delta_percent)))) {
-            throw new \InvalidArgumentException("invalid value for \$delta_percent when calling AnnotationEvaluationResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['delta_percent'] = $delta_percent;
 
         return $this;
@@ -804,11 +760,6 @@ class AnnotationEvaluationResponse implements ModelInterface, ArrayAccess, \Json
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($reference_delta_percent) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($reference_delta_percent)))) {
-            throw new \InvalidArgumentException("invalid value for \$reference_delta_percent when calling AnnotationEvaluationResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['reference_delta_percent'] = $reference_delta_percent;
 
         return $this;
@@ -843,11 +794,6 @@ class AnnotationEvaluationResponse implements ModelInterface, ArrayAccess, \Json
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($net_delta_percent) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($net_delta_percent)))) {
-            throw new \InvalidArgumentException("invalid value for \$net_delta_percent when calling AnnotationEvaluationResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['net_delta_percent'] = $net_delta_percent;
 
         return $this;
@@ -1019,7 +965,7 @@ class AnnotationEvaluationResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets evaluated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getEvaluatedAt()
     {
@@ -1029,7 +975,7 @@ class AnnotationEvaluationResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets evaluated_at
      *
-     * @param \DateTime $evaluated_at evaluated_at
+     * @param string $evaluated_at evaluated_at
      *
      * @return self
      */

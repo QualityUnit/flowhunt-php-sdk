@@ -5,7 +5,6 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**cancelFlowSessionV3()**](V3Api.md#cancelFlowSessionV3) | **POST** /v3/flows/sessions/cancel | Cancel Flow Session V3 |
-| [**checkMigrationReadiness()**](V3Api.md#checkMigrationReadiness) | **GET** /v3/flows/{flow_id}/migration-readiness | Check Migration Readiness |
 | [**createChatbotSessionV3()**](V3Api.md#createChatbotSessionV3) | **POST** /v3/flows/sessions/create | Create Chatbot Session V3 |
 | [**createFlowSessionV3()**](V3Api.md#createFlowSessionV3) | **POST** /v3/flows/sessions/from_flow/create | Create Flow Session V3 |
 | [**createMessageFeedbackV3()**](V3Api.md#createMessageFeedbackV3) | **POST** /v3/flows/sessions/feedback | Create Message Feedback V3 |
@@ -23,7 +22,6 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**invokeSearchV3()**](V3Api.md#invokeSearchV3) | **POST** /v3/flows/sessions/search | Invoke Search V3 |
 | [**invokeV3FlowAssistantResponse()**](V3Api.md#invokeV3FlowAssistantResponse) | **POST** /v3/flow-assistants/{session_id}/invoke | Invoke V3 Flow Assistant Response |
 | [**listTools()**](V3Api.md#listTools) | **GET** /v3/tools | List Tools |
-| [**migrateFlowToV3()**](V3Api.md#migrateFlowToV3) | **POST** /v3/flows/{flow_id}/migrate-to-v3 | Migrate Flow To V3 |
 | [**pollFlowResponseV3()**](V3Api.md#pollFlowResponseV3) | **POST** /v3/flows/sessions/invocation_response/{from_timestamp} | Poll Flow Response V3 |
 | [**pollUiElementAssistant()**](V3Api.md#pollUiElementAssistant) | **POST** /v3/flow-assistants/ui-element/{session_id}/events/{from_timestamp} | Poll Ui Element Assistant |
 | [**pollV3FlowAssistantResponse()**](V3Api.md#pollV3FlowAssistantResponse) | **POST** /v3/flow-assistants/{session_id}/invocation_response/{from_timestamp} | Poll V3 Flow Assistant Response |
@@ -77,64 +75,6 @@ try {
 ### Return type
 
 [**\FlowHunt\Model\Completed**](../Model/Completed.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `checkMigrationReadiness()`
-
-```php
-checkMigrationReadiness($flow_id, $workspace_id): array<string,mixed>
-```
-
-Check Migration Readiness
-
-Check if a flow is ready to be migrated to v3.  Returns information about: - Whether the flow can be migrated - Current engine version - Incompatible components (if any) - List of available v3 components  Args:     workspace_id: The workspace ID     flow_id: The flow ID to check     flow_v3_controller: Injected controller     user: Current authenticated user  Returns:     Dict with migration readiness information
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\V3Api(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$flow_id = 'flow_id_example'; // string
-$workspace_id = 'workspace_id_example'; // string
-
-try {
-    $result = $apiInstance->checkMigrationReadiness($flow_id, $workspace_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling V3Api->checkMigrationReadiness: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **flow_id** | **string**|  | |
-| **workspace_id** | **string**|  | |
-
-### Return type
-
-**array<string,mixed>**
 
 ### Authorization
 
@@ -1144,68 +1084,6 @@ No authorization required
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `migrateFlowToV3()`
-
-```php
-migrateFlowToV3($flow_id, $workspace_id, $force, $remove_incompatible): \FlowHunt\Model\FlowDetailResponse
-```
-
-Migrate Flow To V3
-
-Migrate a v2 flow to v3 engine.  This endpoint: 1. Validates that all components in the flow are v3-compatible 2. Creates a new draft version of the flow with engine_version='v3' 3. Returns the migrated flow details  Args:     workspace_id: The workspace ID     flow_id: The flow ID to migrate     force: If True, skip compatibility check (dangerous!)     remove_incompatible: If True, remove incompatible components instead of failing     flow_v3_controller: Injected controller     user: Current authenticated user  Returns:     FlowDetailResponse with the migrated flow
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new FlowHunt\Api\V3Api(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$flow_id = 'flow_id_example'; // string
-$workspace_id = 'workspace_id_example'; // string
-$force = false; // bool | Skip compatibility check if True
-$remove_incompatible = false; // bool | Remove incompatible components instead of failing
-
-try {
-    $result = $apiInstance->migrateFlowToV3($flow_id, $workspace_id, $force, $remove_incompatible);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling V3Api->migrateFlowToV3: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **flow_id** | **string**|  | |
-| **workspace_id** | **string**|  | |
-| **force** | **bool**| Skip compatibility check if True | [optional] [default to false] |
-| **remove_incompatible** | **bool**| Remove incompatible components instead of failing | [optional] [default to false] |
-
-### Return type
-
-[**\FlowHunt\Model\FlowDetailResponse**](../Model/FlowDetailResponse.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
 ## `pollFlowResponseV3()`
 
 ```php
@@ -1592,7 +1470,7 @@ $apiInstance = new FlowHunt\Api\V3Api(
     new GuzzleHttp\Client()
 );
 $x_fh_session_id = 'x_fh_session_id_example'; // string
-$file = 'file_example'; // string
+$file = '/path/to/file.txt'; // \SplFileObject
 
 try {
     $result = $apiInstance->uploadAttachmentsV3($x_fh_session_id, $file);
@@ -1607,7 +1485,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **x_fh_session_id** | **string**|  | |
-| **file** | **string**|  | |
+| **file** | **\SplFileObject****\SplFileObject**|  | |
 
 ### Return type
 

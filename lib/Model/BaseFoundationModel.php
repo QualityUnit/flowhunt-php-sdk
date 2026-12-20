@@ -52,6 +52,10 @@ class BaseFoundationModel
 
     public const FLUX_2_PRO = 'flux-2-pro';
 
+    public const FLUX_3_IMAGE = 'flux-3-image';
+
+    public const FLUX_3_1_IMAGE = 'flux-3.1-image';
+
     public const FLUX_KONTEXT_MAX = 'flux-kontext-max';
 
     public const FLUX_KONTEXT_PRO = 'flux-kontext-pro';
@@ -84,16 +88,6 @@ class BaseFoundationModel
 
     public const STABLE_DIFFUSION = 'stable-diffusion';
 
-    public const IMAGEN_3 = 'imagen-3';
-
-    public const IMAGEN_3_FAST = 'imagen-3-fast';
-
-    public const IMAGEN_4 = 'imagen-4';
-
-    public const IMAGEN_4_ULTRA = 'imagen-4-ultra';
-
-    public const IMAGEN_4_FAST = 'imagen-4-fast';
-
     public const IDEOGRAM_V2 = 'ideogram-v2';
 
     public const IDEOGRAM_V2_TURBO = 'ideogram-v2-turbo';
@@ -108,9 +102,11 @@ class BaseFoundationModel
 
     public const IDEOGRAM_V3_BALANCED = 'ideogram-v3-balanced';
 
-    public const GPT_IMAGE_1_5 = 'gpt-image-1.5';
+    public const IDEOGRAM_4_6 = 'ideogram-4-6';
 
-    public const GPT_IMAGE_2 = 'gpt-image-2';
+    public const GPT_IMAGE_2_6_SUNBURST = 'gpt-image-2.6-sunburst';
+
+    public const GPT_IMAGE_2_6_FLARE = 'gpt-image-2.6-flare';
 
     public const SORA_2 = 'sora-2';
 
@@ -122,13 +118,27 @@ class BaseFoundationModel
 
     public const NANO_BANANA_2_LITE = 'nano-banana-2-lite';
 
+    public const NANO_BANANA_2_1 = 'nano-banana-2.1';
+
+    public const NANO_BANANA_3 = 'nano-banana-3';
+
     public const GEMINI_2_5_FLASH = 'gemini-2.5-flash';
+
+    public const GEMINI_OMNI_1_2_FLASH = 'gemini-omni-1.2-flash';
 
     public const QWEN_IMAGE_EDIT_PLUS = 'qwen-image-edit-plus';
 
     public const QWEN_IMAGE = 'qwen-image';
 
     public const QWEN_IMAGE_EDIT = 'qwen-image-edit';
+
+    public const QWEN_IMAGE_2 = 'qwen-image-2';
+
+    public const QWEN_IMAGE_2_PRO = 'qwen-image-2-pro';
+
+    public const QWEN_IMAGE_3 = 'qwen-image-3';
+
+    public const QWEN_IMAGE_3_PRO = 'qwen-image-3-pro';
 
     public const RECRAFT_V4 = 'recraft-v4';
 
@@ -138,21 +148,31 @@ class BaseFoundationModel
 
     public const RECRAFT_V4_PRO_SVG = 'recraft-v4-pro-svg';
 
+    public const RECRAFT_V4_1 = 'recraft-v4.1';
+
+    public const RECRAFT_V4_1_PRO = 'recraft-v4.1-pro';
+
+    public const RECRAFT_V4_1_SVG = 'recraft-v4.1-svg';
+
+    public const RECRAFT_V4_1_PRO_SVG = 'recraft-v4.1-pro-svg';
+
     public const RECRAFT_V3 = 'recraft-v3';
 
     public const RECRAFT_V3_SVG = 'recraft-v3-svg';
 
     public const SEEDREAM_4_5 = 'seedream-4.5';
 
+    public const SEEDREAM_5_PRO = 'seedream-5-pro';
+
+    public const SEEDREAM_5_LITE = 'seedream-5-lite';
+
     public const SEEDREAM_4 = 'seedream-4';
 
     public const SEEDREAM_3 = 'seedream-3';
 
-    public const PHOTON = 'photon';
-
-    public const PHOTON_FLASH = 'photon-flash';
-
     public const GROK_IMAGINE_IMAGE = 'grok-imagine-image';
+
+    public const GROK_IMAGINE_IMAGE_2 = 'grok-imagine-image-2';
 
     public const HUNYUAN_IMAGE_3 = 'hunyuan-image-3';
 
@@ -170,11 +190,19 @@ class BaseFoundationModel
 
     public const WAN_2_2_IMAGE = 'wan-2.2-image';
 
+    public const WAN_2_7_IMAGE = 'wan-2.7-image';
+
+    public const WAN_2_7_IMAGE_PRO = 'wan-2.7-image-pro';
+
     public const GROK_IMAGINE_VIDEO = 'grok-imagine-video';
 
     public const GEN_4_5 = 'gen-4.5';
 
     public const KLING_V3_VIDEO = 'kling-v3-video';
+
+    public const KLING_V4_0 = 'kling-v4.0';
+
+    public const KLING_V4_FLASH = 'kling-v4-flash';
 
     public const KLING_V3_OMNI_VIDEO = 'kling-v3-omni-video';
 
@@ -204,6 +232,12 @@ class BaseFoundationModel
 
     public const SEEDANCE_2_0 = 'seedance-2.0';
 
+    public const SEEDANCE_2_5 = 'seedance-2.5';
+
+    public const SEEDANCE_2_0_FAST = 'seedance-2.0-fast';
+
+    public const SEEDANCE_2_0_MINI = 'seedance-2.0-mini';
+
     public const WAN_2_2_ANIMATE_REPLACE = 'wan-2.2-animate-replace';
 
     public const WAN_2_5_T2V_FAST = 'wan-2.5-t2v-fast';
@@ -214,7 +248,13 @@ class BaseFoundationModel
 
     public const WAN_2_5_I2V = 'wan-2.5-i2v';
 
+    public const WAN_3 = 'wan-3';
+
+    public const WAN_2_7_T2V = 'wan-2.7-t2v';
+
     public const HAPPYHORSE_1_0 = 'happyhorse-1.0';
+
+    public const HAPPYHORSE_1_1 = 'happyhorse-1.1';
 
     public const VEO_3_1 = 'veo-3.1';
 
@@ -232,6 +272,8 @@ class BaseFoundationModel
             self::FLUX_2_MAX,
             self::FLUX_2_FLEX,
             self::FLUX_2_PRO,
+            self::FLUX_3_IMAGE,
+            self::FLUX_3_1_IMAGE,
             self::FLUX_KONTEXT_MAX,
             self::FLUX_KONTEXT_PRO,
             self::FLUX_1_1_PRO_ULTRA,
@@ -248,11 +290,6 @@ class BaseFoundationModel
             self::STABLE_DIFFUSION_3_5_LARGE_TURBO,
             self::STABLE_DIFFUSION_3_5_LARGE,
             self::STABLE_DIFFUSION,
-            self::IMAGEN_3,
-            self::IMAGEN_3_FAST,
-            self::IMAGEN_4,
-            self::IMAGEN_4_ULTRA,
-            self::IMAGEN_4_FAST,
             self::IDEOGRAM_V2,
             self::IDEOGRAM_V2_TURBO,
             self::IDEOGRAM_V2A,
@@ -260,29 +297,42 @@ class BaseFoundationModel
             self::IDEOGRAM_V3_QUALITY,
             self::IDEOGRAM_V3_TURBO,
             self::IDEOGRAM_V3_BALANCED,
-            self::GPT_IMAGE_1_5,
-            self::GPT_IMAGE_2,
+            self::IDEOGRAM_4_6,
+            self::GPT_IMAGE_2_6_SUNBURST,
+            self::GPT_IMAGE_2_6_FLARE,
             self::SORA_2,
             self::NANO_BANANA,
             self::NANO_BANANA_PRO,
             self::NANO_BANANA_2,
             self::NANO_BANANA_2_LITE,
+            self::NANO_BANANA_2_1,
+            self::NANO_BANANA_3,
             self::GEMINI_2_5_FLASH,
+            self::GEMINI_OMNI_1_2_FLASH,
             self::QWEN_IMAGE_EDIT_PLUS,
             self::QWEN_IMAGE,
             self::QWEN_IMAGE_EDIT,
+            self::QWEN_IMAGE_2,
+            self::QWEN_IMAGE_2_PRO,
+            self::QWEN_IMAGE_3,
+            self::QWEN_IMAGE_3_PRO,
             self::RECRAFT_V4,
             self::RECRAFT_V4_PRO,
             self::RECRAFT_V4_SVG,
             self::RECRAFT_V4_PRO_SVG,
+            self::RECRAFT_V4_1,
+            self::RECRAFT_V4_1_PRO,
+            self::RECRAFT_V4_1_SVG,
+            self::RECRAFT_V4_1_PRO_SVG,
             self::RECRAFT_V3,
             self::RECRAFT_V3_SVG,
             self::SEEDREAM_4_5,
+            self::SEEDREAM_5_PRO,
+            self::SEEDREAM_5_LITE,
             self::SEEDREAM_4,
             self::SEEDREAM_3,
-            self::PHOTON,
-            self::PHOTON_FLASH,
             self::GROK_IMAGINE_IMAGE,
+            self::GROK_IMAGINE_IMAGE_2,
             self::HUNYUAN_IMAGE_3,
             self::MINIMAX_IMAGE_01,
             self::Z_IMAGE_TURBO,
@@ -291,9 +341,13 @@ class BaseFoundationModel
             self::P_IMAGE_EDIT,
             self::SDXL_LIGHTNING,
             self::WAN_2_2_IMAGE,
+            self::WAN_2_7_IMAGE,
+            self::WAN_2_7_IMAGE_PRO,
             self::GROK_IMAGINE_VIDEO,
             self::GEN_4_5,
             self::KLING_V3_VIDEO,
+            self::KLING_V4_0,
+            self::KLING_V4_FLASH,
             self::KLING_V3_OMNI_VIDEO,
             self::KLING_O1,
             self::KLING_V2_6,
@@ -308,12 +362,18 @@ class BaseFoundationModel
             self::SEEDANCE_1_LITE,
             self::SEEDANCE_1_PRO_FAST,
             self::SEEDANCE_2_0,
+            self::SEEDANCE_2_5,
+            self::SEEDANCE_2_0_FAST,
+            self::SEEDANCE_2_0_MINI,
             self::WAN_2_2_ANIMATE_REPLACE,
             self::WAN_2_5_T2V_FAST,
             self::WAN_2_2_ANIMATE_ANIMATION,
             self::WAN_2_5_I2V_FAST,
             self::WAN_2_5_I2V,
+            self::WAN_3,
+            self::WAN_2_7_T2V,
             self::HAPPYHORSE_1_0,
+            self::HAPPYHORSE_1_1,
             self::VEO_3_1,
             self::VEO_3_1_FAST
         ];

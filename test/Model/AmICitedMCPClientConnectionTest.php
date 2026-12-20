@@ -150,4 +150,31 @@ class AmICitedMCPClientConnectionTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "all_workspaces"
+     */
+    public function testPropertyAllWorkspaces()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "user_email"
+     */
+    public function testPropertyUserEmail()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "is_own"
+     */
+    public function testPropertyIsOwn()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

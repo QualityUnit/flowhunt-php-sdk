@@ -170,6 +170,33 @@ class AmICitedAlertSettingsTest extends TestCase
     }
 
     /**
+     * Test attribute "ai_clicks_drop_enabled"
+     */
+    public function testPropertyAiClicksDropEnabled()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "min_previous_ai_clicks"
+     */
+    public function testPropertyMinPreviousAiClicks()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "hourly_drop_enabled"
+     */
+    public function testPropertyHourlyDropEnabled()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "data_health_enabled"
      */
     public function testPropertyDataHealthEnabled()

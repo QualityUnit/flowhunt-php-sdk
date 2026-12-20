@@ -108,6 +108,18 @@ class MeApiTest extends TestCase
     }
 
     /**
+     * Test case for reportClientError
+     *
+     * Report Client Error.
+     *
+     */
+    public function testReportClientError()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for saveAistudioOnboardingSetup
      *
      * Save Aistudio Onboarding Setup.
@@ -126,6 +138,18 @@ class MeApiTest extends TestCase
      *
      */
     public function testSaveAmicitedOnboardingIntegrations()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for saveOnboardingProfile
+     *
+     * Save Onboarding Profile.
+     *
+     */
+    public function testSaveOnboardingProfile()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

@@ -60,7 +60,7 @@ class ScheduledPromptCalendarOccurrence implements ModelInterface, ArrayAccess, 
     protected static $openAPITypes = [
         'scheduled_prompt_id' => 'string',
         'name' => 'string',
-        'at' => '\DateTime'
+        'at' => 'string'
     ];
 
     /**
@@ -73,7 +73,7 @@ class ScheduledPromptCalendarOccurrence implements ModelInterface, ArrayAccess, 
     protected static $openAPIFormats = [
         'scheduled_prompt_id' => 'uuid',
         'name' => null,
-        'at' => 'date-time'
+        'at' => null
     ];
 
     /**
@@ -370,7 +370,7 @@ class ScheduledPromptCalendarOccurrence implements ModelInterface, ArrayAccess, 
     /**
      * Gets at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getAt()
     {
@@ -380,7 +380,7 @@ class ScheduledPromptCalendarOccurrence implements ModelInterface, ArrayAccess, 
     /**
      * Sets at
      *
-     * @param \DateTime $at at
+     * @param string $at at
      *
      * @return self
      */

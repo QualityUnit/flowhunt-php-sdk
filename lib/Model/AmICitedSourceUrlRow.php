@@ -60,6 +60,7 @@ class AmICitedSourceUrlRow implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $openAPITypes = [
         'url' => 'string',
         'path' => 'string',
+        'title' => 'string',
         'host' => 'string',
         'is_you' => 'bool',
         'source_type' => '\FlowHunt\Model\SourceType',
@@ -69,7 +70,7 @@ class AmICitedSourceUrlRow implements ModelInterface, ArrayAccess, \JsonSerializ
         'prev_citations' => 'int',
         'engines' => '\FlowHunt\Model\AmICitedPromptEngine[]',
         'by_provider' => 'array<string,int>',
-        'last' => '\DateTime',
+        'last' => 'string',
         'trend' => 'int[]',
         'web_vitals' => '\FlowHunt\Model\AmICitedSourceWebVitals',
         'freshness' => '\FlowHunt\Model\AmICitedSourceFreshness',
@@ -88,6 +89,7 @@ class AmICitedSourceUrlRow implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $openAPIFormats = [
         'url' => null,
         'path' => null,
+        'title' => null,
         'host' => null,
         'is_you' => null,
         'source_type' => null,
@@ -97,7 +99,7 @@ class AmICitedSourceUrlRow implements ModelInterface, ArrayAccess, \JsonSerializ
         'prev_citations' => null,
         'engines' => null,
         'by_provider' => null,
-        'last' => 'date-time',
+        'last' => null,
         'trend' => null,
         'web_vitals' => null,
         'freshness' => null,
@@ -114,6 +116,7 @@ class AmICitedSourceUrlRow implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static array $openAPINullables = [
         'url' => false,
         'path' => false,
+        'title' => true,
         'host' => false,
         'is_you' => false,
         'source_type' => false,
@@ -220,6 +223,7 @@ class AmICitedSourceUrlRow implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $attributeMap = [
         'url' => 'url',
         'path' => 'path',
+        'title' => 'title',
         'host' => 'host',
         'is_you' => 'is_you',
         'source_type' => 'source_type',
@@ -246,6 +250,7 @@ class AmICitedSourceUrlRow implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $setters = [
         'url' => 'setUrl',
         'path' => 'setPath',
+        'title' => 'setTitle',
         'host' => 'setHost',
         'is_you' => 'setIsYou',
         'source_type' => 'setSourceType',
@@ -272,6 +277,7 @@ class AmICitedSourceUrlRow implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $getters = [
         'url' => 'getUrl',
         'path' => 'getPath',
+        'title' => 'getTitle',
         'host' => 'getHost',
         'is_you' => 'getIsYou',
         'source_type' => 'getSourceType',
@@ -349,6 +355,7 @@ class AmICitedSourceUrlRow implements ModelInterface, ArrayAccess, \JsonSerializ
     {
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('path', $data ?? [], null);
+        $this->setIfExists('title', $data ?? [], null);
         $this->setIfExists('host', $data ?? [], null);
         $this->setIfExists('is_you', $data ?? [], null);
         $this->setIfExists('source_type', $data ?? [], null);
@@ -489,6 +496,40 @@ class AmICitedSourceUrlRow implements ModelInterface, ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable path cannot be null');
         }
         $this->container['path'] = $path;
+
+        return $this;
+    }
+
+    /**
+     * Gets title
+     *
+     * @return string|null
+     */
+    public function getTitle()
+    {
+        return $this->container['title'];
+    }
+
+    /**
+     * Sets title
+     *
+     * @param string|null $title title
+     *
+     * @return self
+     */
+    public function setTitle($title)
+    {
+        if (is_null($title)) {
+            array_push($this->openAPINullablesSetToNull, 'title');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('title', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['title'] = $title;
 
         return $this;
     }
@@ -753,7 +794,7 @@ class AmICitedSourceUrlRow implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets last
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLast()
     {
@@ -763,7 +804,7 @@ class AmICitedSourceUrlRow implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets last
      *
-     * @param \DateTime|null $last last
+     * @param string|null $last last
      *
      * @return self
      */

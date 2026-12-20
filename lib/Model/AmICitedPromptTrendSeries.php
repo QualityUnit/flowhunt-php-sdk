@@ -59,6 +59,7 @@ class AmICitedPromptTrendSeries implements ModelInterface, ArrayAccess, \JsonSer
       */
     protected static $openAPITypes = [
         'label' => 'string',
+        'domain' => 'string',
         'is_you' => 'bool',
         'data' => 'float[]'
     ];
@@ -72,6 +73,7 @@ class AmICitedPromptTrendSeries implements ModelInterface, ArrayAccess, \JsonSer
       */
     protected static $openAPIFormats = [
         'label' => null,
+        'domain' => null,
         'is_you' => null,
         'data' => null
     ];
@@ -83,6 +85,7 @@ class AmICitedPromptTrendSeries implements ModelInterface, ArrayAccess, \JsonSer
       */
     protected static array $openAPINullables = [
         'label' => false,
+        'domain' => true,
         'is_you' => false,
         'data' => false
     ];
@@ -174,6 +177,7 @@ class AmICitedPromptTrendSeries implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $attributeMap = [
         'label' => 'label',
+        'domain' => 'domain',
         'is_you' => 'is_you',
         'data' => 'data'
     ];
@@ -185,6 +189,7 @@ class AmICitedPromptTrendSeries implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $setters = [
         'label' => 'setLabel',
+        'domain' => 'setDomain',
         'is_you' => 'setIsYou',
         'data' => 'setData'
     ];
@@ -196,6 +201,7 @@ class AmICitedPromptTrendSeries implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $getters = [
         'label' => 'getLabel',
+        'domain' => 'getDomain',
         'is_you' => 'getIsYou',
         'data' => 'getData'
     ];
@@ -258,6 +264,7 @@ class AmICitedPromptTrendSeries implements ModelInterface, ArrayAccess, \JsonSer
     public function __construct(?array $data = null)
     {
         $this->setIfExists('label', $data ?? [], null);
+        $this->setIfExists('domain', $data ?? [], null);
         $this->setIfExists('is_you', $data ?? [], null);
         $this->setIfExists('data', $data ?? [], null);
     }
@@ -336,6 +343,40 @@ class AmICitedPromptTrendSeries implements ModelInterface, ArrayAccess, \JsonSer
             throw new \InvalidArgumentException('non-nullable label cannot be null');
         }
         $this->container['label'] = $label;
+
+        return $this;
+    }
+
+    /**
+     * Gets domain
+     *
+     * @return string|null
+     */
+    public function getDomain()
+    {
+        return $this->container['domain'];
+    }
+
+    /**
+     * Sets domain
+     *
+     * @param string|null $domain domain
+     *
+     * @return self
+     */
+    public function setDomain($domain)
+    {
+        if (is_null($domain)) {
+            array_push($this->openAPINullablesSetToNull, 'domain');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('domain', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['domain'] = $domain;
 
         return $this;
     }

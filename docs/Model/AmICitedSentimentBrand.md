@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **normalized** | **string** |  |
 **domain** | **string** |  | [optional]
 **is_you** | **bool** |  |
+**is_competitor** | **bool** |  | [optional] [default to false]
 **mentions** | **int** |  |
 **share** | **float** |  |
 **scored** | **int** |  |

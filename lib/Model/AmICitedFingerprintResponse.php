@@ -66,12 +66,12 @@ class AmICitedFingerprintResponse implements ModelInterface, ArrayAccess, \JsonS
         'is_active' => 'bool',
         'success_count' => 'int',
         'failure_count' => 'int',
-        'last_used_at' => '\DateTime',
-        'last_success_at' => '\DateTime',
-        'last_failure_at' => '\DateTime',
-        'last_challenge_at' => '\DateTime',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime',
+        'last_used_at' => 'string',
+        'last_success_at' => 'string',
+        'last_failure_at' => 'string',
+        'last_challenge_at' => 'string',
+        'created_at' => 'string',
+        'updated_at' => 'string',
         'total_uses' => 'int',
         'success_rate' => 'float',
         'health_score' => 'float',
@@ -94,12 +94,12 @@ class AmICitedFingerprintResponse implements ModelInterface, ArrayAccess, \JsonS
         'is_active' => null,
         'success_count' => null,
         'failure_count' => null,
-        'last_used_at' => 'date-time',
-        'last_success_at' => 'date-time',
-        'last_failure_at' => 'date-time',
-        'last_challenge_at' => 'date-time',
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time',
+        'last_used_at' => null,
+        'last_success_at' => null,
+        'last_failure_at' => null,
+        'last_challenge_at' => null,
+        'created_at' => null,
+        'updated_at' => null,
         'total_uses' => null,
         'success_rate' => null,
         'health_score' => null,
@@ -678,7 +678,7 @@ class AmICitedFingerprintResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets last_used_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastUsedAt()
     {
@@ -688,7 +688,7 @@ class AmICitedFingerprintResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets last_used_at
      *
-     * @param \DateTime|null $last_used_at last_used_at
+     * @param string|null $last_used_at last_used_at
      *
      * @return self
      */
@@ -712,7 +712,7 @@ class AmICitedFingerprintResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets last_success_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastSuccessAt()
     {
@@ -722,7 +722,7 @@ class AmICitedFingerprintResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets last_success_at
      *
-     * @param \DateTime|null $last_success_at last_success_at
+     * @param string|null $last_success_at last_success_at
      *
      * @return self
      */
@@ -746,7 +746,7 @@ class AmICitedFingerprintResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets last_failure_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastFailureAt()
     {
@@ -756,7 +756,7 @@ class AmICitedFingerprintResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets last_failure_at
      *
-     * @param \DateTime|null $last_failure_at last_failure_at
+     * @param string|null $last_failure_at last_failure_at
      *
      * @return self
      */
@@ -780,7 +780,7 @@ class AmICitedFingerprintResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets last_challenge_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastChallengeAt()
     {
@@ -790,7 +790,7 @@ class AmICitedFingerprintResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets last_challenge_at
      *
-     * @param \DateTime|null $last_challenge_at last_challenge_at
+     * @param string|null $last_challenge_at last_challenge_at
      *
      * @return self
      */
@@ -814,7 +814,7 @@ class AmICitedFingerprintResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -824,7 +824,7 @@ class AmICitedFingerprintResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -841,7 +841,7 @@ class AmICitedFingerprintResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -851,7 +851,7 @@ class AmICitedFingerprintResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

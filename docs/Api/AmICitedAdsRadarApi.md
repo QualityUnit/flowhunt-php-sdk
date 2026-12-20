@@ -44,9 +44,9 @@ $domain_id = 'domain_id_example'; // string | AmICited domain to report on
 $days = 30; // int | Window size ending today (UTC).
 $start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day of a custom range (UTC). With end_date, overrides days.
 $end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of a custom range, inclusive (UTC).
-$provider = 'provider_example'; // string | Restrict every figure to the answers of one AI engine (e.g. 'chatgpt'). Omit for all engines.
+$provider = 'provider_example'; // string | Any of 1–32 comma-separated provider slugs.
 $country = 'country_example'; // string | Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
-$tag_id = 'tag_id_example'; // string | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+$tag_id = 'tag_id_example'; // string | Any of 1–100 comma-separated tag UUIDs.
 
 try {
     $result = $apiInstance->getAdsRadar($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id);
@@ -65,9 +65,9 @@ try {
 | **days** | **int**| Window size ending today (UTC). | [optional] [default to 30] |
 | **start_date** | **\DateTime**| First day of a custom range (UTC). With end_date, overrides days. | [optional] |
 | **end_date** | **\DateTime**| Last day of a custom range, inclusive (UTC). | [optional] |
-| **provider** | **string**| Restrict every figure to the answers of one AI engine (e.g. &#39;chatgpt&#39;). Omit for all engines. | [optional] |
+| **provider** | **string**| Any of 1–32 comma-separated provider slugs. | [optional] |
 | **country** | **string**| Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. | [optional] |
-| **tag_id** | **string**| Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | [optional] |
+| **tag_id** | **string**| Any of 1–100 comma-separated tag UUIDs. | [optional] |
 
 ### Return type
 

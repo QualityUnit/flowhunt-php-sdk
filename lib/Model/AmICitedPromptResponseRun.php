@@ -60,13 +60,14 @@ class AmICitedPromptResponseRun implements ModelInterface, ArrayAccess, \JsonSer
     protected static $openAPITypes = [
         'response_id' => 'string',
         'provider' => 'string',
-        'run_at' => '\DateTime',
+        'run_at' => 'string',
         'answer' => 'string',
         'sources' => '\FlowHunt\Model\AmICitedPromptDetailSource[]',
         'brands' => '\FlowHunt\Model\AmICitedPromptDetailBrand[]',
         'ads' => '\FlowHunt\Model\AmICitedResponseAd[]',
         'products' => '\FlowHunt\Model\AmICitedResponseProduct[]',
-        'serp_features' => '\FlowHunt\Model\AmICitedSerpFeatures'
+        'serp_features' => '\FlowHunt\Model\AmICitedSerpFeatures',
+        'collector' => 'string'
     ];
 
     /**
@@ -79,13 +80,14 @@ class AmICitedPromptResponseRun implements ModelInterface, ArrayAccess, \JsonSer
     protected static $openAPIFormats = [
         'response_id' => null,
         'provider' => null,
-        'run_at' => 'date-time',
+        'run_at' => null,
         'answer' => null,
         'sources' => null,
         'brands' => null,
         'ads' => null,
         'products' => null,
-        'serp_features' => null
+        'serp_features' => null,
+        'collector' => null
     ];
 
     /**
@@ -102,7 +104,8 @@ class AmICitedPromptResponseRun implements ModelInterface, ArrayAccess, \JsonSer
         'brands' => false,
         'ads' => false,
         'products' => false,
-        'serp_features' => true
+        'serp_features' => true,
+        'collector' => true
     ];
 
     /**
@@ -199,7 +202,8 @@ class AmICitedPromptResponseRun implements ModelInterface, ArrayAccess, \JsonSer
         'brands' => 'brands',
         'ads' => 'ads',
         'products' => 'products',
-        'serp_features' => 'serp_features'
+        'serp_features' => 'serp_features',
+        'collector' => 'collector'
     ];
 
     /**
@@ -216,7 +220,8 @@ class AmICitedPromptResponseRun implements ModelInterface, ArrayAccess, \JsonSer
         'brands' => 'setBrands',
         'ads' => 'setAds',
         'products' => 'setProducts',
-        'serp_features' => 'setSerpFeatures'
+        'serp_features' => 'setSerpFeatures',
+        'collector' => 'setCollector'
     ];
 
     /**
@@ -233,7 +238,8 @@ class AmICitedPromptResponseRun implements ModelInterface, ArrayAccess, \JsonSer
         'brands' => 'getBrands',
         'ads' => 'getAds',
         'products' => 'getProducts',
-        'serp_features' => 'getSerpFeatures'
+        'serp_features' => 'getSerpFeatures',
+        'collector' => 'getCollector'
     ];
 
     /**
@@ -302,6 +308,7 @@ class AmICitedPromptResponseRun implements ModelInterface, ArrayAccess, \JsonSer
         $this->setIfExists('ads', $data ?? [], null);
         $this->setIfExists('products', $data ?? [], null);
         $this->setIfExists('serp_features', $data ?? [], null);
+        $this->setIfExists('collector', $data ?? [], null);
     }
 
     /**
@@ -412,7 +419,7 @@ class AmICitedPromptResponseRun implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets run_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getRunAt()
     {
@@ -422,7 +429,7 @@ class AmICitedPromptResponseRun implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets run_at
      *
-     * @param \DateTime|null $run_at run_at
+     * @param string|null $run_at run_at
      *
      * @return self
      */
@@ -608,6 +615,40 @@ class AmICitedPromptResponseRun implements ModelInterface, ArrayAccess, \JsonSer
             }
         }
         $this->container['serp_features'] = $serp_features;
+
+        return $this;
+    }
+
+    /**
+     * Gets collector
+     *
+     * @return string|null
+     */
+    public function getCollector()
+    {
+        return $this->container['collector'];
+    }
+
+    /**
+     * Sets collector
+     *
+     * @param string|null $collector collector
+     *
+     * @return self
+     */
+    public function setCollector($collector)
+    {
+        if (is_null($collector)) {
+            array_push($this->openAPINullablesSetToNull, 'collector');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('collector', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['collector'] = $collector;
 
         return $this;
     }

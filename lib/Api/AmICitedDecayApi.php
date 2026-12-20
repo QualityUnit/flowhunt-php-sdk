@@ -142,7 +142,7 @@ class AmICitedDecayApi
      * @param  int|null $min_impressions min_impressions (optional, default to 100)
      * @param  int|null $min_abs_delta_clicks min_abs_delta_clicks (optional, default to 0)
      * @param  \FlowHunt\Model\DecaySort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDecayAttribution'] to see the possible values for this operation
@@ -174,7 +174,7 @@ class AmICitedDecayApi
      * @param  int|null $min_impressions (optional, default to 100)
      * @param  int|null $min_abs_delta_clicks (optional, default to 0)
      * @param  \FlowHunt\Model\DecaySort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDecayAttribution'] to see the possible values for this operation
@@ -287,7 +287,7 @@ class AmICitedDecayApi
      * @param  int|null $min_impressions (optional, default to 100)
      * @param  int|null $min_abs_delta_clicks (optional, default to 0)
      * @param  \FlowHunt\Model\DecaySort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDecayAttribution'] to see the possible values for this operation
@@ -322,7 +322,7 @@ class AmICitedDecayApi
      * @param  int|null $min_impressions (optional, default to 100)
      * @param  int|null $min_abs_delta_clicks (optional, default to 0)
      * @param  \FlowHunt\Model\DecaySort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDecayAttribution'] to see the possible values for this operation
@@ -386,7 +386,7 @@ class AmICitedDecayApi
      * @param  int|null $min_impressions (optional, default to 100)
      * @param  int|null $min_abs_delta_clicks (optional, default to 0)
      * @param  \FlowHunt\Model\DecaySort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDecayAttribution'] to see the possible values for this operation
@@ -586,7 +586,7 @@ class AmICitedDecayApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required

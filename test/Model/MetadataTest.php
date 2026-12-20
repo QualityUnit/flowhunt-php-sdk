@@ -647,6 +647,15 @@ class MetadataTest extends TestCase
     }
 
     /**
+     * Test attribute "private"
+     */
+    public function testPropertyPrivate()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "slug"
      */
     public function testPropertySlug()

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **to_date** | **\DateTime** |  | [optional]
 **limit** | **int** | The number of results to return | [optional] [default to 10]
 **search_after** | [**\FlowHunt\Model\InferenceHistorySearchRequestSearchAfterInner[]**](InferenceHistorySearchRequestSearchAfterInner.md) |  | [optional]
-**base_model** | [**\FlowHunt\Model\BaseFoundationModel**](BaseFoundationModel.md) |  | [optional]
+**base_model** | [**\FlowHunt\Model\BaseModel**](BaseModel.md) |  | [optional]
 **style** | **string** |  | [optional]
 **effect** | **string** |  | [optional]
 **aspect_ratio** | [**\FlowHunt\Model\AspecRatio**](AspecRatio.md) |  | [optional]

@@ -17,6 +17,6 @@ Name | Type | Description | Notes
 **credit_billing_basis** | **string** |  |
 **max_rows_per_run** | **int** |  |
 **estimated_runs** | **int** |  |
-**expires_at** | **\DateTime** |  |
+**expires_at** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

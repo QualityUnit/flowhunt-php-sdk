@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * InhouseAttachmentTest Class Doc Comment
  *
  * @category    Class
- * @description Attachment whose bytes live in our S3 delivery bucket.
+ * @description Attachment whose bytes live in our own object storage.
  * @package     FlowHunt
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -119,6 +119,15 @@ class InhouseAttachmentTest extends TestCase
      * Test attribute "source"
      */
     public function testPropertySource()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "private"
+     */
+    public function testPropertyPrivate()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

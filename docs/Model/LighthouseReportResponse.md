@@ -10,9 +10,9 @@ Name | Type | Description | Notes
 **run_id** | **string** |  | [optional]
 **strategy** | **string** |  |
 **status** | **string** |  |
-**created_at** | **\DateTime** |  |
-**updated_at** | **\DateTime** |  |
-**expires_at** | **\DateTime** |  |
+**created_at** | **string** |  |
+**updated_at** | **string** |  |
+**expires_at** | **string** |  |
 **urls_available** | **int** |  |
 **directories_available** | **int** |  |
 **directories_sampled** | **int** |  |
@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **urls_completed** | **int** |  |
 **urls_failed** | **int** |  |
 **error** | **string** |  | [optional]
-**archived_at** | **\DateTime** |  | [optional]
+**archived_at** | **string** |  | [optional]
 **archive_error** | **string** |  | [optional]
 **pages** | [**\FlowHunt\Model\LighthousePageReport[]**](LighthousePageReport.md) |  |
 

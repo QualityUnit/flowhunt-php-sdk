@@ -9,6 +9,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**createAnnotation()**](AmICitedAnnotationsApi.md#createAnnotation) | **POST** /v2/amicited/annotations | Create Annotation |
 | [**deleteAnnotation()**](AmICitedAnnotationsApi.md#deleteAnnotation) | **DELETE** /v2/amicited/annotations/{annotation_id} | Delete Annotation |
 | [**getAnnotation()**](AmICitedAnnotationsApi.md#getAnnotation) | **GET** /v2/amicited/annotations/{annotation_id} | Get Annotation |
+| [**getAnnotationBehaviour()**](AmICitedAnnotationsApi.md#getAnnotationBehaviour) | **GET** /v2/amicited/annotations/{annotation_id}/behaviour | Get Annotation Behaviour |
 | [**getAnnotationMetricRegistry()**](AmICitedAnnotationsApi.md#getAnnotationMetricRegistry) | **GET** /v2/amicited/annotations/metric-registry | Get Annotation Metric Registry |
 | [**getAnnotationOverlay()**](AmICitedAnnotationsApi.md#getAnnotationOverlay) | **GET** /v2/amicited/annotations/overlay | Get Annotation Overlay |
 | [**getAnnotationProgress()**](AmICitedAnnotationsApi.md#getAnnotationProgress) | **GET** /v2/amicited/annotations/{annotation_id}/progress | Get Annotation Progress |
@@ -353,6 +354,75 @@ try {
 ### Return type
 
 [**\FlowHunt\Model\AnnotationDetailResponse**](../Model/AnnotationDetailResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getAnnotationBehaviour()`
+
+```php
+getAnnotationBehaviour($annotation_id, $workspace_id, $domain_id): \FlowHunt\Model\AnnotationBehaviourResponse
+```
+
+Get Annotation Behaviour
+
+Return Clarity visitor behaviour before and after the annotated change.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\AmICitedAnnotationsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$annotation_id = 'annotation_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string | Workspace scope
+$domain_id = 'domain_id_example'; // string | Domain scope
+
+try {
+    $result = $apiInstance->getAnnotationBehaviour($annotation_id, $workspace_id, $domain_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedAnnotationsApi->getAnnotationBehaviour: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **annotation_id** | **string**|  | |
+| **workspace_id** | **string**| Workspace scope | |
+| **domain_id** | **string**| Domain scope | |
+
+### Return type
+
+[**\FlowHunt\Model\AnnotationBehaviourResponse**](../Model/AnnotationBehaviourResponse.md)
 
 ### Authorization
 

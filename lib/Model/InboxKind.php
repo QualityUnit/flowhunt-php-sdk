@@ -67,6 +67,8 @@ class InboxKind
 
     public const UPTIME_DEGRADED_RECOVERED = 'uptime_degraded_recovered';
 
+    public const UPTIME_PROBE_BLOCKED = 'uptime_probe_blocked';
+
     public const HEARTBEAT_MISSED = 'heartbeat_missed';
 
     public const HEARTBEAT_RECOVERED = 'heartbeat_recovered';
@@ -102,6 +104,7 @@ class InboxKind
             self::UPTIME_RECOVERED,
             self::UPTIME_DEGRADED,
             self::UPTIME_DEGRADED_RECOVERED,
+            self::UPTIME_PROBE_BLOCKED,
             self::HEARTBEAT_MISSED,
             self::HEARTBEAT_RECOVERED,
             self::UPTIME_TLS_EXPIRING,

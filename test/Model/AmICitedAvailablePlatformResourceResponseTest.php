@@ -134,6 +134,15 @@ class AmICitedAvailablePlatformResourceResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "group"
+     */
+    public function testPropertyGroup()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "spend_micros_30d"
      */
     public function testPropertySpendMicros30d()
@@ -173,6 +182,33 @@ class AmICitedAvailablePlatformResourceResponseTest extends TestCase
      * Test attribute "hosting_available"
      */
     public function testPropertyHostingAvailable()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "hosting_service_account"
+     */
+    public function testPropertyHostingServiceAccount()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "ga4_account_id"
+     */
+    public function testPropertyGa4AccountId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "connected_domains"
+     */
+    public function testPropertyConnectedDomains()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

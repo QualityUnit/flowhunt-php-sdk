@@ -61,8 +61,8 @@ class AmICitedIdentitySpaceResponse implements ModelInterface, ArrayAccess, \Jso
         'space_id' => 'string',
         'name' => 'string',
         'domain_ids' => 'string[]',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime',
+        'created_at' => 'string',
+        'updated_at' => 'string',
         'generation' => '\FlowHunt\Model\AmICitedIdentitySpaceGenerationResponse'
     ];
 
@@ -77,8 +77,8 @@ class AmICitedIdentitySpaceResponse implements ModelInterface, ArrayAccess, \Jso
         'space_id' => 'uuid',
         'name' => null,
         'domain_ids' => 'uuid',
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time',
+        'created_at' => null,
+        'updated_at' => null,
         'generation' => null
     ];
 
@@ -424,7 +424,7 @@ class AmICitedIdentitySpaceResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -434,7 +434,7 @@ class AmICitedIdentitySpaceResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -451,7 +451,7 @@ class AmICitedIdentitySpaceResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -461,7 +461,7 @@ class AmICitedIdentitySpaceResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

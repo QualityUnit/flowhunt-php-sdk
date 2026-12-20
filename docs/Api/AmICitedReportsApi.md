@@ -90,7 +90,7 @@ $comparison_start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTim
 $comparison_end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of the comparison window, inclusive
 $scope = new \FlowHunt\Model\\FlowHunt\Model\AuthorityScopeFilter(); // \FlowHunt\Model\AuthorityScopeFilter
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\AuthoritySort(); // \FlowHunt\Model\AuthoritySort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -114,7 +114,7 @@ try {
 | **comparison_end_date** | **\DateTime**| Last day of the comparison window, inclusive | [optional] |
 | **scope** | [**\FlowHunt\Model\AuthorityScopeFilter**](../Model/.md)|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\AuthoritySort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -621,7 +621,7 @@ getCompetitorSitemapVelocity($workspace_id, $domain_id, $offset, $limit, $days, 
 
 Get Competitor Sitemap Velocity
 
-Return host and section publishing velocity over a preset or custom window.  ``start_date`` and ``end_date`` (ISO dates, both required, at most 365 days) override the ``days`` preset.
+Return host and section publishing velocity over a preset or custom window.  ``start_date`` and ``end_date`` (ISO dates, both required, at most 3660 days) override the ``days`` preset.
 
 ### Example
 
@@ -651,7 +651,7 @@ $offset = 0; // int
 $limit = 100; // int
 $days = 30; // int
 $start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day (UTC) of a custom range; needs end_date
-$end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day (UTC) of a custom range of at most 365 days; overrides days
+$end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day (UTC) of a custom range of at most 3660 days; overrides days
 $depth = 1; // int
 $include_restamped = false; // bool
 
@@ -673,7 +673,7 @@ try {
 | **limit** | **int**|  | [optional] [default to 100] |
 | **days** | **int**|  | [optional] [default to 30] |
 | **start_date** | **\DateTime**| First day (UTC) of a custom range; needs end_date | [optional] |
-| **end_date** | **\DateTime**| Last day (UTC) of a custom range of at most 365 days; overrides days | [optional] |
+| **end_date** | **\DateTime**| Last day (UTC) of a custom range of at most 3660 days; overrides days | [optional] |
 | **depth** | **int**|  | [optional] [default to 1] |
 | **include_restamped** | **bool**|  | [optional] [default to false] |
 
@@ -884,7 +884,7 @@ $change_types = array(new \FlowHunt\Model\\FlowHunt\Model\ContentChangeType()); 
 $directory = '/'; // string
 $include_restamped = false; // bool
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\ContentChangeSort(); // \FlowHunt\Model\ContentChangeSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -912,7 +912,7 @@ try {
 | **directory** | **string**|  | [optional] [default to &#39;/&#39;] |
 | **include_restamped** | **bool**|  | [optional] [default to false] |
 | **sort_by** | [**\FlowHunt\Model\ContentChangeSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -977,7 +977,7 @@ $words = 3; // int
 $min_occurrences = 3; // int
 $keyword_contains = 'keyword_contains_example'; // string
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\ContentKeywordPagePairSort(); // \FlowHunt\Model\ContentKeywordPagePairSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -1005,7 +1005,7 @@ try {
 | **min_occurrences** | **int**|  | [optional] [default to 3] |
 | **keyword_contains** | **string**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\ContentKeywordPagePairSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -1071,7 +1071,7 @@ $position_max = 10.0; // float
 $min_impressions = 100; // int
 $min_gap_ratio = 0.2; // float
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\CtrGapSort(); // \FlowHunt\Model\CtrGapSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -1100,7 +1100,7 @@ try {
 | **min_impressions** | **int**|  | [optional] [default to 100] |
 | **min_gap_ratio** | **float**|  | [optional] [default to 0.2] |
 | **sort_by** | [**\FlowHunt\Model\CtrGapSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -1167,7 +1167,7 @@ $deep_position = 20.0; // float
 $last_impression_before = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
 $refresh_verdicts = false; // bool
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\IndexBloatSort(); // \FlowHunt\Model\IndexBloatSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -1197,7 +1197,7 @@ try {
 | **last_impression_before** | **\DateTime**|  | [optional] |
 | **refresh_verdicts** | **bool**|  | [optional] [default to false] |
 | **sort_by** | [**\FlowHunt\Model\IndexBloatSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -1407,7 +1407,7 @@ $comparison_end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime 
 $min_position = 20.0; // float
 $min_citations = 1; // int
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\InverseGapSort(); // \FlowHunt\Model\InverseGapSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -1432,7 +1432,7 @@ try {
 | **min_position** | **float**|  | [optional] [default to 20.0] |
 | **min_citations** | **int**|  | [optional] [default to 1] |
 | **sort_by** | [**\FlowHunt\Model\InverseGapSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -1577,7 +1577,7 @@ $min_impressions = 1; // int
 $max_citation_rate = 0.2; // float
 $include_low_confidence = true; // bool
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\InvisibleWinnerSort(); // \FlowHunt\Model\InvisibleWinnerSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 $intent = 'intent_example'; // string
@@ -1605,7 +1605,7 @@ try {
 | **max_citation_rate** | **float**|  | [optional] [default to 0.2] |
 | **include_low_confidence** | **bool**|  | [optional] [default to true] |
 | **sort_by** | [**\FlowHunt\Model\InvisibleWinnerSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 | **intent** | **string**|  | [optional] |
@@ -1668,7 +1668,7 @@ $filter = array('filter_example'); // string[]
 $comparison_start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day of the comparison window
 $comparison_end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of the comparison window, inclusive
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\KeywordPagePairSort(); // \FlowHunt\Model\KeywordPagePairSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -1693,7 +1693,7 @@ try {
 | **comparison_start_date** | **\DateTime**| First day of the comparison window | [optional] |
 | **comparison_end_date** | **\DateTime**| Last day of the comparison window, inclusive | [optional] |
 | **sort_by** | [**\FlowHunt\Model\KeywordPagePairSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -2344,7 +2344,7 @@ $include_closest_page = false; // bool
 $search = 'search_example'; // string
 $intent = 'intent_example'; // string
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\PaidGapsSort(); // \FlowHunt\Model\PaidGapsSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -2373,7 +2373,7 @@ try {
 | **search** | **string**|  | [optional] |
 | **intent** | **string**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\PaidGapsSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -2435,7 +2435,7 @@ $filter = array('filter_example'); // string[]
 $comparison_start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day of the comparison window
 $comparison_end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of the comparison window, inclusive
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\PaidKeywordPagePairSort(); // \FlowHunt\Model\PaidKeywordPagePairSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -2460,7 +2460,7 @@ try {
 | **comparison_start_date** | **\DateTime**| First day of the comparison window | [optional] |
 | **comparison_end_date** | **\DateTime**| Last day of the comparison window, inclusive | [optional] |
 | **sort_by** | [**\FlowHunt\Model\PaidKeywordPagePairSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -3223,7 +3223,7 @@ $comparison_start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTim
 $comparison_end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of the comparison window, inclusive
 $directory = 'directory_example'; // string
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\QueryCoverageSort(); // \FlowHunt\Model\QueryCoverageSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -3248,7 +3248,7 @@ try {
 | **comparison_end_date** | **\DateTime**| Last day of the comparison window, inclusive | [optional] |
 | **directory** | **string**|  | [optional] |
 | **sort_by** | [**\FlowHunt\Model\QueryCoverageSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -3540,7 +3540,7 @@ $position_max = 15.0; // float
 $min_impressions = 100; // int
 $target_position = 3.0; // float
 $sort_by = new \FlowHunt\Model\\FlowHunt\Model\StrikingDistanceSort(); // \FlowHunt\Model\StrikingDistanceSort
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -3568,7 +3568,7 @@ try {
 | **min_impressions** | **int**|  | [optional] [default to 100] |
 | **target_position** | **float**|  | [optional] [default to 3.0] |
 | **sort_by** | [**\FlowHunt\Model\StrikingDistanceSort**](../Model/.md)|  | [optional] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 
@@ -3592,7 +3592,7 @@ try {
 ## `getTrafficSeries()`
 
 ```php
-getTrafficSeries($workspace_id, $domain_id, $start_date, $end_date, $filter, $scope_type, $scope_value): \FlowHunt\Model\AmICitedTrafficSeriesResponse
+getTrafficSeries($workspace_id, $domain_id, $start_date, $end_date, $filter, $scope_type, $scope_value, $scope_values): \FlowHunt\Model\AmICitedTrafficSeriesResponse
 ```
 
 Get Traffic Series
@@ -3628,9 +3628,10 @@ $end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
 $filter = array('filter_example'); // string[]
 $scope_type = new \FlowHunt\Model\\FlowHunt\Model\AnnotationScopeType(); // \FlowHunt\Model\AnnotationScopeType
 $scope_value = 'scope_value_example'; // string
+$scope_values = array('scope_values_example'); // string[] | Several page URLs read in one call, each answered separately in `scopes`. Needs `scope_type=url` and no `scope_value`.
 
 try {
-    $result = $apiInstance->getTrafficSeries($workspace_id, $domain_id, $start_date, $end_date, $filter, $scope_type, $scope_value);
+    $result = $apiInstance->getTrafficSeries($workspace_id, $domain_id, $start_date, $end_date, $filter, $scope_type, $scope_value, $scope_values);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AmICitedReportsApi->getTrafficSeries: ', $e->getMessage(), PHP_EOL;
@@ -3648,6 +3649,7 @@ try {
 | **filter** | [**string[]**](../Model/string.md)|  | [optional] |
 | **scope_type** | [**\FlowHunt\Model\AnnotationScopeType**](../Model/.md)|  | [optional] |
 | **scope_value** | **string**|  | [optional] |
+| **scope_values** | [**string[]**](../Model/string.md)| Several page URLs read in one call, each answered separately in &#x60;scopes&#x60;. Needs &#x60;scope_type&#x3D;url&#x60; and no &#x60;scope_value&#x60;. | [optional] |
 
 ### Return type
 
@@ -3785,7 +3787,7 @@ $filter = array('filter_example'); // string[]
 $comparison_start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day of the comparison window
 $comparison_end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of the comparison window, inclusive
 $sort_by = 'organic_clicks'; // string
-$sort_order = new \FlowHunt\Model\\FlowHunt\Model\SortOrder(); // \FlowHunt\Model\SortOrder
+$sort_order = new \FlowHunt\Model\\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder(); // \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder
 $offset = 0; // int
 $limit = 50; // int
 
@@ -3809,7 +3811,7 @@ try {
 | **comparison_start_date** | **\DateTime**| First day of the comparison window | [optional] |
 | **comparison_end_date** | **\DateTime**| Last day of the comparison window, inclusive | [optional] |
 | **sort_by** | **string**|  | [optional] [default to &#39;organic_clicks&#39;] |
-| **sort_order** | [**\FlowHunt\Model\SortOrder**](../Model/.md)|  | [optional] |
+| **sort_order** | [**\FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder**](../Model/.md)|  | [optional] |
 | **offset** | **int**|  | [optional] [default to 0] |
 | **limit** | **int**|  | [optional] [default to 50] |
 

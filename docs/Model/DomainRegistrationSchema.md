@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **host** | **string** |  | [optional]
-**expires_at** | **\DateTime** |  | [optional]
+**expires_at** | **string** |  | [optional]
 **days_remaining** | **int** |  | [optional]
 **registrar** | **string** |  | [optional]
 **error** | **string** |  | [optional]

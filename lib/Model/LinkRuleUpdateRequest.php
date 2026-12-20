@@ -62,6 +62,7 @@ class LinkRuleUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'destination_url' => 'string',
         'priority' => 'int',
         'locale' => 'string',
+        'url_pattern' => 'string',
         'case_sensitive' => 'bool',
         'tag_id' => 'string'
     ];
@@ -78,6 +79,7 @@ class LinkRuleUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'destination_url' => null,
         'priority' => null,
         'locale' => null,
+        'url_pattern' => null,
         'case_sensitive' => null,
         'tag_id' => 'uuid'
     ];
@@ -92,6 +94,7 @@ class LinkRuleUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'destination_url' => false,
         'priority' => true,
         'locale' => true,
+        'url_pattern' => true,
         'case_sensitive' => false,
         'tag_id' => true
     ];
@@ -186,6 +189,7 @@ class LinkRuleUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'destination_url' => 'destination_url',
         'priority' => 'priority',
         'locale' => 'locale',
+        'url_pattern' => 'url_pattern',
         'case_sensitive' => 'case_sensitive',
         'tag_id' => 'tag_id'
     ];
@@ -200,6 +204,7 @@ class LinkRuleUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'destination_url' => 'setDestinationUrl',
         'priority' => 'setPriority',
         'locale' => 'setLocale',
+        'url_pattern' => 'setUrlPattern',
         'case_sensitive' => 'setCaseSensitive',
         'tag_id' => 'setTagId'
     ];
@@ -214,6 +219,7 @@ class LinkRuleUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'destination_url' => 'getDestinationUrl',
         'priority' => 'getPriority',
         'locale' => 'getLocale',
+        'url_pattern' => 'getUrlPattern',
         'case_sensitive' => 'getCaseSensitive',
         'tag_id' => 'getTagId'
     ];
@@ -279,6 +285,7 @@ class LinkRuleUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('destination_url', $data ?? [], null);
         $this->setIfExists('priority', $data ?? [], null);
         $this->setIfExists('locale', $data ?? [], null);
+        $this->setIfExists('url_pattern', $data ?? [], null);
         $this->setIfExists('case_sensitive', $data ?? [], false);
         $this->setIfExists('tag_id', $data ?? [], null);
     }
@@ -342,6 +349,10 @@ class LinkRuleUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
 
         if (!is_null($this->container['locale']) && (mb_strlen($this->container['locale']) > 16)) {
             $invalidProperties[] = "invalid value for 'locale', the character length must be smaller than or equal to 16.";
+        }
+
+        if (!is_null($this->container['url_pattern']) && (mb_strlen($this->container['url_pattern']) > 200)) {
+            $invalidProperties[] = "invalid value for 'url_pattern', the character length must be smaller than or equal to 200.";
         }
 
         return $invalidProperties;
@@ -503,6 +514,44 @@ class LinkRuleUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         }
 
         $this->container['locale'] = $locale;
+
+        return $this;
+    }
+
+    /**
+     * Gets url_pattern
+     *
+     * @return string|null
+     */
+    public function getUrlPattern()
+    {
+        return $this->container['url_pattern'];
+    }
+
+    /**
+     * Sets url_pattern
+     *
+     * @param string|null $url_pattern url_pattern
+     *
+     * @return self
+     */
+    public function setUrlPattern($url_pattern)
+    {
+        if (is_null($url_pattern)) {
+            array_push($this->openAPINullablesSetToNull, 'url_pattern');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('url_pattern', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($url_pattern) && (mb_strlen($url_pattern) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $url_pattern when calling LinkRuleUpdateRequest., must be smaller than or equal to 200.');
+        }
+
+        $this->container['url_pattern'] = $url_pattern;
 
         return $this;
     }

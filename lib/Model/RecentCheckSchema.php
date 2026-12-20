@@ -58,7 +58,7 @@ class RecentCheckSchema implements ModelInterface, ArrayAccess, \JsonSerializabl
       * @var string[]
       */
     protected static $openAPITypes = [
-        'checked_at' => '\DateTime',
+        'checked_at' => 'string',
         'status' => 'string',
         'status_code' => 'int',
         'response_time_ms' => 'int',
@@ -78,7 +78,7 @@ class RecentCheckSchema implements ModelInterface, ArrayAccess, \JsonSerializabl
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'checked_at' => 'date-time',
+        'checked_at' => null,
         'status' => null,
         'status_code' => null,
         'response_time_ms' => null,
@@ -362,7 +362,7 @@ class RecentCheckSchema implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets checked_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCheckedAt()
     {
@@ -372,7 +372,7 @@ class RecentCheckSchema implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets checked_at
      *
-     * @param \DateTime $checked_at checked_at
+     * @param string $checked_at checked_at
      *
      * @return self
      */

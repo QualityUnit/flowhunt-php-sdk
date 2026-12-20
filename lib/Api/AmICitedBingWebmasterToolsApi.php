@@ -1104,7 +1104,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min position_min (optional)
      * @param  float|null $position_max position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtDirectories'] to see the possible values for this operation
@@ -1140,7 +1140,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtDirectories'] to see the possible values for this operation
@@ -1257,7 +1257,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtDirectories'] to see the possible values for this operation
@@ -1296,7 +1296,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtDirectories'] to see the possible values for this operation
@@ -1364,7 +1364,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtDirectories'] to see the possible values for this operation
@@ -1610,7 +1610,7 @@ class AmICitedBingWebmasterToolsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -1720,7 +1720,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min position_min (optional)
      * @param  float|null $position_max position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtOverview'] to see the possible values for this operation
@@ -1756,7 +1756,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtOverview'] to see the possible values for this operation
@@ -1873,7 +1873,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtOverview'] to see the possible values for this operation
@@ -1912,7 +1912,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtOverview'] to see the possible values for this operation
@@ -1980,7 +1980,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtOverview'] to see the possible values for this operation
@@ -2226,7 +2226,7 @@ class AmICitedBingWebmasterToolsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -2336,7 +2336,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min position_min (optional)
      * @param  float|null $position_max position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtPages'] to see the possible values for this operation
@@ -2372,7 +2372,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtPages'] to see the possible values for this operation
@@ -2489,7 +2489,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtPages'] to see the possible values for this operation
@@ -2528,7 +2528,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtPages'] to see the possible values for this operation
@@ -2596,7 +2596,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtPages'] to see the possible values for this operation
@@ -2842,7 +2842,7 @@ class AmICitedBingWebmasterToolsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -2952,7 +2952,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min position_min (optional)
      * @param  float|null $position_max position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order sort_order (optional)
      * @param  int|null $offset offset (optional, default to 0)
      * @param  int|null $limit limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtQueries'] to see the possible values for this operation
@@ -2988,7 +2988,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtQueries'] to see the possible values for this operation
@@ -3105,7 +3105,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtQueries'] to see the possible values for this operation
@@ -3144,7 +3144,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtQueries'] to see the possible values for this operation
@@ -3212,7 +3212,7 @@ class AmICitedBingWebmasterToolsApi
      * @param  float|null $position_min (optional)
      * @param  float|null $position_max (optional)
      * @param  \FlowHunt\Model\OrganicSearchSort|null $sort_by (optional)
-     * @param  \FlowHunt\Model\SortOrder|null $sort_order (optional)
+     * @param  \FlowHunt\Model\AppDomainAmicitedKeywordWarehouseModelsSortOrder|null $sort_order (optional)
      * @param  int|null $offset (optional, default to 0)
      * @param  int|null $limit (optional, default to 50)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBingWmtQueries'] to see the possible values for this operation
@@ -3458,7 +3458,7 @@ class AmICitedBingWebmasterToolsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort_order,
             'sort_order', // param base name
-            'SortOrder', // openApiType
+            'AppDomainAmicitedKeywordWarehouseModelsSortOrder', // openApiType
             'form', // style
             true, // explode
             false // required

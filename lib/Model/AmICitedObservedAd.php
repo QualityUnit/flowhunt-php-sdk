@@ -62,7 +62,7 @@ class AmICitedObservedAd implements ModelInterface, ArrayAccess, \JsonSerializab
         'prompt_id' => 'string',
         'prompt_content' => 'string',
         'provider' => 'string',
-        'seen_at' => '\DateTime'
+        'seen_at' => 'string'
     ];
 
     /**
@@ -77,7 +77,7 @@ class AmICitedObservedAd implements ModelInterface, ArrayAccess, \JsonSerializab
         'prompt_id' => null,
         'prompt_content' => null,
         'provider' => null,
-        'seen_at' => 'date-time'
+        'seen_at' => null
     ];
 
     /**
@@ -453,7 +453,7 @@ class AmICitedObservedAd implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets seen_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getSeenAt()
     {
@@ -463,7 +463,7 @@ class AmICitedObservedAd implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets seen_at
      *
-     * @param \DateTime|null $seen_at seen_at
+     * @param string|null $seen_at seen_at
      *
      * @return self
      */

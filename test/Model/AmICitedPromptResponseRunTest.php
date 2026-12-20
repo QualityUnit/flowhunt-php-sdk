@@ -159,4 +159,13 @@ class AmICitedPromptResponseRunTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "collector"
+     */
+    public function testPropertyCollector()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

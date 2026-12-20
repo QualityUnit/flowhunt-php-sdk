@@ -68,6 +68,9 @@ class AmICitedAlertSettings implements ModelInterface, ArrayAccess, \JsonSeriali
         'keyword_top10_enabled' => 'bool',
         'keyword_min_impressions' => 'int',
         'keyword_tracked_only' => 'bool',
+        'ai_clicks_drop_enabled' => 'bool',
+        'min_previous_ai_clicks' => 'int',
+        'hourly_drop_enabled' => 'bool',
         'data_health_enabled' => 'bool',
         'channels' => '\FlowHunt\Model\AmICitedAlertChannels',
         'slack_integration_id' => 'string',
@@ -92,6 +95,9 @@ class AmICitedAlertSettings implements ModelInterface, ArrayAccess, \JsonSeriali
         'keyword_top10_enabled' => null,
         'keyword_min_impressions' => null,
         'keyword_tracked_only' => null,
+        'ai_clicks_drop_enabled' => null,
+        'min_previous_ai_clicks' => null,
+        'hourly_drop_enabled' => null,
         'data_health_enabled' => null,
         'channels' => null,
         'slack_integration_id' => 'uuid',
@@ -114,6 +120,9 @@ class AmICitedAlertSettings implements ModelInterface, ArrayAccess, \JsonSeriali
         'keyword_top10_enabled' => false,
         'keyword_min_impressions' => false,
         'keyword_tracked_only' => false,
+        'ai_clicks_drop_enabled' => false,
+        'min_previous_ai_clicks' => false,
+        'hourly_drop_enabled' => false,
         'data_health_enabled' => false,
         'channels' => false,
         'slack_integration_id' => true,
@@ -216,6 +225,9 @@ class AmICitedAlertSettings implements ModelInterface, ArrayAccess, \JsonSeriali
         'keyword_top10_enabled' => 'keyword_top10_enabled',
         'keyword_min_impressions' => 'keyword_min_impressions',
         'keyword_tracked_only' => 'keyword_tracked_only',
+        'ai_clicks_drop_enabled' => 'ai_clicks_drop_enabled',
+        'min_previous_ai_clicks' => 'min_previous_ai_clicks',
+        'hourly_drop_enabled' => 'hourly_drop_enabled',
         'data_health_enabled' => 'data_health_enabled',
         'channels' => 'channels',
         'slack_integration_id' => 'slack_integration_id',
@@ -238,6 +250,9 @@ class AmICitedAlertSettings implements ModelInterface, ArrayAccess, \JsonSeriali
         'keyword_top10_enabled' => 'setKeywordTop10Enabled',
         'keyword_min_impressions' => 'setKeywordMinImpressions',
         'keyword_tracked_only' => 'setKeywordTrackedOnly',
+        'ai_clicks_drop_enabled' => 'setAiClicksDropEnabled',
+        'min_previous_ai_clicks' => 'setMinPreviousAiClicks',
+        'hourly_drop_enabled' => 'setHourlyDropEnabled',
         'data_health_enabled' => 'setDataHealthEnabled',
         'channels' => 'setChannels',
         'slack_integration_id' => 'setSlackIntegrationId',
@@ -260,6 +275,9 @@ class AmICitedAlertSettings implements ModelInterface, ArrayAccess, \JsonSeriali
         'keyword_top10_enabled' => 'getKeywordTop10Enabled',
         'keyword_min_impressions' => 'getKeywordMinImpressions',
         'keyword_tracked_only' => 'getKeywordTrackedOnly',
+        'ai_clicks_drop_enabled' => 'getAiClicksDropEnabled',
+        'min_previous_ai_clicks' => 'getMinPreviousAiClicks',
+        'hourly_drop_enabled' => 'getHourlyDropEnabled',
         'data_health_enabled' => 'getDataHealthEnabled',
         'channels' => 'getChannels',
         'slack_integration_id' => 'getSlackIntegrationId',
@@ -365,6 +383,9 @@ class AmICitedAlertSettings implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('keyword_top10_enabled', $data ?? [], true);
         $this->setIfExists('keyword_min_impressions', $data ?? [], 100);
         $this->setIfExists('keyword_tracked_only', $data ?? [], false);
+        $this->setIfExists('ai_clicks_drop_enabled', $data ?? [], true);
+        $this->setIfExists('min_previous_ai_clicks', $data ?? [], 50);
+        $this->setIfExists('hourly_drop_enabled', $data ?? [], true);
         $this->setIfExists('data_health_enabled', $data ?? [], true);
         $this->setIfExists('channels', $data ?? [], null);
         $this->setIfExists('slack_integration_id', $data ?? [], null);
@@ -453,6 +474,14 @@ class AmICitedAlertSettings implements ModelInterface, ArrayAccess, \JsonSeriali
 
         if (!is_null($this->container['keyword_min_impressions']) && ($this->container['keyword_min_impressions'] < 0)) {
             $invalidProperties[] = "invalid value for 'keyword_min_impressions', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['min_previous_ai_clicks']) && ($this->container['min_previous_ai_clicks'] > 1000000000)) {
+            $invalidProperties[] = "invalid value for 'min_previous_ai_clicks', must be smaller than or equal to 1000000000.";
+        }
+
+        if (!is_null($this->container['min_previous_ai_clicks']) && ($this->container['min_previous_ai_clicks'] < 0)) {
+            $invalidProperties[] = "invalid value for 'min_previous_ai_clicks', must be bigger than or equal to 0.";
         }
 
         if (!is_null($this->container['slack_channel_id']) && (mb_strlen($this->container['slack_channel_id']) > 255)) {
@@ -810,6 +839,95 @@ class AmICitedAlertSettings implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable keyword_tracked_only cannot be null');
         }
         $this->container['keyword_tracked_only'] = $keyword_tracked_only;
+
+        return $this;
+    }
+
+    /**
+     * Gets ai_clicks_drop_enabled
+     *
+     * @return bool|null
+     */
+    public function getAiClicksDropEnabled()
+    {
+        return $this->container['ai_clicks_drop_enabled'];
+    }
+
+    /**
+     * Sets ai_clicks_drop_enabled
+     *
+     * @param bool|null $ai_clicks_drop_enabled ai_clicks_drop_enabled
+     *
+     * @return self
+     */
+    public function setAiClicksDropEnabled($ai_clicks_drop_enabled)
+    {
+        if (is_null($ai_clicks_drop_enabled)) {
+            throw new \InvalidArgumentException('non-nullable ai_clicks_drop_enabled cannot be null');
+        }
+        $this->container['ai_clicks_drop_enabled'] = $ai_clicks_drop_enabled;
+
+        return $this;
+    }
+
+    /**
+     * Gets min_previous_ai_clicks
+     *
+     * @return int|null
+     */
+    public function getMinPreviousAiClicks()
+    {
+        return $this->container['min_previous_ai_clicks'];
+    }
+
+    /**
+     * Sets min_previous_ai_clicks
+     *
+     * @param int|null $min_previous_ai_clicks min_previous_ai_clicks
+     *
+     * @return self
+     */
+    public function setMinPreviousAiClicks($min_previous_ai_clicks)
+    {
+        if (is_null($min_previous_ai_clicks)) {
+            throw new \InvalidArgumentException('non-nullable min_previous_ai_clicks cannot be null');
+        }
+
+        if (($min_previous_ai_clicks > 1000000000)) {
+            throw new \InvalidArgumentException('invalid value for $min_previous_ai_clicks when calling AmICitedAlertSettings., must be smaller than or equal to 1000000000.');
+        }
+        if (($min_previous_ai_clicks < 0)) {
+            throw new \InvalidArgumentException('invalid value for $min_previous_ai_clicks when calling AmICitedAlertSettings., must be bigger than or equal to 0.');
+        }
+
+        $this->container['min_previous_ai_clicks'] = $min_previous_ai_clicks;
+
+        return $this;
+    }
+
+    /**
+     * Gets hourly_drop_enabled
+     *
+     * @return bool|null
+     */
+    public function getHourlyDropEnabled()
+    {
+        return $this->container['hourly_drop_enabled'];
+    }
+
+    /**
+     * Sets hourly_drop_enabled
+     *
+     * @param bool|null $hourly_drop_enabled hourly_drop_enabled
+     *
+     * @return self
+     */
+    public function setHourlyDropEnabled($hourly_drop_enabled)
+    {
+        if (is_null($hourly_drop_enabled)) {
+            throw new \InvalidArgumentException('non-nullable hourly_drop_enabled cannot be null');
+        }
+        $this->container['hourly_drop_enabled'] = $hourly_drop_enabled;
 
         return $this;
     }

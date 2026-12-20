@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **comparison_average_position** | **float** |  | [optional]
 **intent** | **string** |  | [optional]
 **intent_confidence** | **float** |  | [optional]
+**search_demand** | **int** |  | [optional]
+**search_demand_status** | **string** |  | [optional]
 **page_type** | **string** |  | [optional]
 **content_format** | **string** |  | [optional]
 **content_angle** | **string** |  | [optional]

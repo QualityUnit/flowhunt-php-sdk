@@ -11,8 +11,8 @@ Name | Type | Description | Notes
 **resource_title** | **string** |  | [optional]
 **links_written** | **int** |  | [optional] [default to 0]
 **rule_ids** | **string[]** |  | [optional]
-**last_applied_at** | **\DateTime** |  | [optional]
-**last_removed_at** | **\DateTime** |  | [optional]
+**last_applied_at** | **string** |  | [optional]
+**last_removed_at** | **string** |  | [optional]
 **last_error** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -105,4 +105,13 @@ class AmICitedRankedKeywordsRequestTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "transactional_domain"
+     */
+    public function testPropertyTransactionalDomain()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

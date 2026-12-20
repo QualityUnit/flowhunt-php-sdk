@@ -63,6 +63,7 @@ class V3ToolResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'tool_description' => 'string',
         'display_name' => 'string',
         'category' => 'string',
+        'subcategory' => 'string',
         'icon' => 'string',
         'beta' => 'bool',
         'available_plans' => 'string[]',
@@ -85,6 +86,7 @@ class V3ToolResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'tool_description' => null,
         'display_name' => null,
         'category' => null,
+        'subcategory' => null,
         'icon' => null,
         'beta' => null,
         'available_plans' => null,
@@ -105,6 +107,7 @@ class V3ToolResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'tool_description' => false,
         'display_name' => false,
         'category' => false,
+        'subcategory' => true,
         'icon' => false,
         'beta' => false,
         'available_plans' => false,
@@ -205,6 +208,7 @@ class V3ToolResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'tool_description' => 'tool_description',
         'display_name' => 'display_name',
         'category' => 'category',
+        'subcategory' => 'subcategory',
         'icon' => 'icon',
         'beta' => 'beta',
         'available_plans' => 'available_plans',
@@ -225,6 +229,7 @@ class V3ToolResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'tool_description' => 'setToolDescription',
         'display_name' => 'setDisplayName',
         'category' => 'setCategory',
+        'subcategory' => 'setSubcategory',
         'icon' => 'setIcon',
         'beta' => 'setBeta',
         'available_plans' => 'setAvailablePlans',
@@ -245,6 +250,7 @@ class V3ToolResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'tool_description' => 'getToolDescription',
         'display_name' => 'getDisplayName',
         'category' => 'getCategory',
+        'subcategory' => 'getSubcategory',
         'icon' => 'getIcon',
         'beta' => 'getBeta',
         'available_plans' => 'getAvailablePlans',
@@ -316,6 +322,7 @@ class V3ToolResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('tool_description', $data ?? [], null);
         $this->setIfExists('display_name', $data ?? [], null);
         $this->setIfExists('category', $data ?? [], null);
+        $this->setIfExists('subcategory', $data ?? [], null);
         $this->setIfExists('icon', $data ?? [], null);
         $this->setIfExists('beta', $data ?? [], false);
         $this->setIfExists('available_plans', $data ?? [], null);
@@ -516,6 +523,40 @@ class V3ToolResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable category cannot be null');
         }
         $this->container['category'] = $category;
+
+        return $this;
+    }
+
+    /**
+     * Gets subcategory
+     *
+     * @return string|null
+     */
+    public function getSubcategory()
+    {
+        return $this->container['subcategory'];
+    }
+
+    /**
+     * Sets subcategory
+     *
+     * @param string|null $subcategory subcategory
+     *
+     * @return self
+     */
+    public function setSubcategory($subcategory)
+    {
+        if (is_null($subcategory)) {
+            array_push($this->openAPINullablesSetToNull, 'subcategory');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('subcategory', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['subcategory'] = $subcategory;
 
         return $this;
     }

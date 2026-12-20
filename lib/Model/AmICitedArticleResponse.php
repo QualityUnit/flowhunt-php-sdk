@@ -73,10 +73,11 @@ class AmICitedArticleResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'word_count' => 'int',
         'tag_id' => 'string',
         'generation_settings' => 'array<string,mixed>',
+        'post_type' => '\FlowHunt\Model\AmICitedArticlePostType',
         'public_share_id' => 'string',
-        'public_share_consent_at' => '\DateTime',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'public_share_consent_at' => 'string',
+        'created_at' => 'string',
+        'updated_at' => 'string'
     ];
 
     /**
@@ -102,10 +103,11 @@ class AmICitedArticleResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'word_count' => null,
         'tag_id' => 'uuid',
         'generation_settings' => null,
+        'post_type' => null,
         'public_share_id' => null,
-        'public_share_consent_at' => 'date-time',
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'public_share_consent_at' => null,
+        'created_at' => null,
+        'updated_at' => null
     ];
 
     /**
@@ -129,6 +131,7 @@ class AmICitedArticleResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'word_count' => true,
         'tag_id' => true,
         'generation_settings' => false,
+        'post_type' => true,
         'public_share_id' => true,
         'public_share_consent_at' => true,
         'created_at' => false,
@@ -236,6 +239,7 @@ class AmICitedArticleResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'word_count' => 'word_count',
         'tag_id' => 'tag_id',
         'generation_settings' => 'generation_settings',
+        'post_type' => 'post_type',
         'public_share_id' => 'public_share_id',
         'public_share_consent_at' => 'public_share_consent_at',
         'created_at' => 'created_at',
@@ -263,6 +267,7 @@ class AmICitedArticleResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'word_count' => 'setWordCount',
         'tag_id' => 'setTagId',
         'generation_settings' => 'setGenerationSettings',
+        'post_type' => 'setPostType',
         'public_share_id' => 'setPublicShareId',
         'public_share_consent_at' => 'setPublicShareConsentAt',
         'created_at' => 'setCreatedAt',
@@ -290,6 +295,7 @@ class AmICitedArticleResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'word_count' => 'getWordCount',
         'tag_id' => 'getTagId',
         'generation_settings' => 'getGenerationSettings',
+        'post_type' => 'getPostType',
         'public_share_id' => 'getPublicShareId',
         'public_share_consent_at' => 'getPublicShareConsentAt',
         'created_at' => 'getCreatedAt',
@@ -368,6 +374,7 @@ class AmICitedArticleResponse implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('word_count', $data ?? [], null);
         $this->setIfExists('tag_id', $data ?? [], null);
         $this->setIfExists('generation_settings', $data ?? [], null);
+        $this->setIfExists('post_type', $data ?? [], null);
         $this->setIfExists('public_share_id', $data ?? [], null);
         $this->setIfExists('public_share_consent_at', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
@@ -902,6 +909,40 @@ class AmICitedArticleResponse implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
+     * Gets post_type
+     *
+     * @return \FlowHunt\Model\AmICitedArticlePostType|null
+     */
+    public function getPostType()
+    {
+        return $this->container['post_type'];
+    }
+
+    /**
+     * Sets post_type
+     *
+     * @param \FlowHunt\Model\AmICitedArticlePostType|null $post_type post_type
+     *
+     * @return self
+     */
+    public function setPostType($post_type)
+    {
+        if (is_null($post_type)) {
+            array_push($this->openAPINullablesSetToNull, 'post_type');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('post_type', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['post_type'] = $post_type;
+
+        return $this;
+    }
+
+    /**
      * Gets public_share_id
      *
      * @return string|null
@@ -938,7 +979,7 @@ class AmICitedArticleResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets public_share_consent_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getPublicShareConsentAt()
     {
@@ -948,7 +989,7 @@ class AmICitedArticleResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets public_share_consent_at
      *
-     * @param \DateTime|null $public_share_consent_at public_share_consent_at
+     * @param string|null $public_share_consent_at public_share_consent_at
      *
      * @return self
      */
@@ -972,7 +1013,7 @@ class AmICitedArticleResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -982,7 +1023,7 @@ class AmICitedArticleResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -999,7 +1040,7 @@ class AmICitedArticleResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -1009,7 +1050,7 @@ class AmICitedArticleResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

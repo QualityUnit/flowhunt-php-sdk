@@ -59,8 +59,8 @@ class AmICitedMonitoringForecastResponse implements ModelInterface, ArrayAccess,
       */
     protected static $openAPITypes = [
         'scope' => 'string',
-        'period_start' => '\DateTime',
-        'period_end' => '\DateTime',
+        'period_start' => 'string',
+        'period_end' => 'string',
         'billing_mode' => 'string',
         'allowance' => '\FlowHunt\Model\AmICitedMonitoringAllowanceResponse',
         'summary' => '\FlowHunt\Model\AmICitedMonitoringSummaryResponse',
@@ -78,8 +78,8 @@ class AmICitedMonitoringForecastResponse implements ModelInterface, ArrayAccess,
       */
     protected static $openAPIFormats = [
         'scope' => null,
-        'period_start' => 'date-time',
-        'period_end' => 'date-time',
+        'period_start' => null,
+        'period_end' => null,
         'billing_mode' => null,
         'allowance' => null,
         'summary' => null,
@@ -403,7 +403,7 @@ class AmICitedMonitoringForecastResponse implements ModelInterface, ArrayAccess,
     /**
      * Gets period_start
      *
-     * @return \DateTime
+     * @return string
      */
     public function getPeriodStart()
     {
@@ -413,7 +413,7 @@ class AmICitedMonitoringForecastResponse implements ModelInterface, ArrayAccess,
     /**
      * Sets period_start
      *
-     * @param \DateTime $period_start period_start
+     * @param string $period_start period_start
      *
      * @return self
      */
@@ -437,7 +437,7 @@ class AmICitedMonitoringForecastResponse implements ModelInterface, ArrayAccess,
     /**
      * Gets period_end
      *
-     * @return \DateTime
+     * @return string
      */
     public function getPeriodEnd()
     {
@@ -447,7 +447,7 @@ class AmICitedMonitoringForecastResponse implements ModelInterface, ArrayAccess,
     /**
      * Sets period_end
      *
-     * @param \DateTime $period_end period_end
+     * @param string $period_end period_end
      *
      * @return self
      */

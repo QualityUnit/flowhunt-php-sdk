@@ -47,8 +47,6 @@ class FlowHuntProductSlug
 
     public const P = 'P';
 
-    public const A = 'A';
-
     public const M = 'M';
 
     /**
@@ -60,7 +58,6 @@ class FlowHuntProductSlug
         return [
             self::S,
             self::P,
-            self::A,
             self::M
         ];
     }

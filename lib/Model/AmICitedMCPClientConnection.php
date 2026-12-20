@@ -63,9 +63,12 @@ class AmICitedMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
         'client_name' => 'string',
         'dynamically_registered' => 'bool',
         'scope' => 'string',
-        'connected_at' => '\DateTime',
-        'last_refreshed_at' => '\DateTime',
-        'expires_at' => '\DateTime'
+        'connected_at' => 'string',
+        'last_refreshed_at' => 'string',
+        'expires_at' => 'string',
+        'all_workspaces' => 'bool',
+        'user_email' => 'string',
+        'is_own' => 'bool'
     ];
 
     /**
@@ -81,9 +84,12 @@ class AmICitedMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
         'client_name' => null,
         'dynamically_registered' => null,
         'scope' => null,
-        'connected_at' => 'date-time',
-        'last_refreshed_at' => 'date-time',
-        'expires_at' => 'date-time'
+        'connected_at' => null,
+        'last_refreshed_at' => null,
+        'expires_at' => null,
+        'all_workspaces' => null,
+        'user_email' => null,
+        'is_own' => null
     ];
 
     /**
@@ -99,7 +105,10 @@ class AmICitedMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
         'scope' => true,
         'connected_at' => false,
         'last_refreshed_at' => true,
-        'expires_at' => true
+        'expires_at' => true,
+        'all_workspaces' => false,
+        'user_email' => true,
+        'is_own' => false
     ];
 
     /**
@@ -195,7 +204,10 @@ class AmICitedMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
         'scope' => 'scope',
         'connected_at' => 'connected_at',
         'last_refreshed_at' => 'last_refreshed_at',
-        'expires_at' => 'expires_at'
+        'expires_at' => 'expires_at',
+        'all_workspaces' => 'all_workspaces',
+        'user_email' => 'user_email',
+        'is_own' => 'is_own'
     ];
 
     /**
@@ -211,7 +223,10 @@ class AmICitedMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
         'scope' => 'setScope',
         'connected_at' => 'setConnectedAt',
         'last_refreshed_at' => 'setLastRefreshedAt',
-        'expires_at' => 'setExpiresAt'
+        'expires_at' => 'setExpiresAt',
+        'all_workspaces' => 'setAllWorkspaces',
+        'user_email' => 'setUserEmail',
+        'is_own' => 'setIsOwn'
     ];
 
     /**
@@ -227,7 +242,10 @@ class AmICitedMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
         'scope' => 'getScope',
         'connected_at' => 'getConnectedAt',
         'last_refreshed_at' => 'getLastRefreshedAt',
-        'expires_at' => 'getExpiresAt'
+        'expires_at' => 'getExpiresAt',
+        'all_workspaces' => 'getAllWorkspaces',
+        'user_email' => 'getUserEmail',
+        'is_own' => 'getIsOwn'
     ];
 
     /**
@@ -295,6 +313,9 @@ class AmICitedMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
         $this->setIfExists('connected_at', $data ?? [], null);
         $this->setIfExists('last_refreshed_at', $data ?? [], null);
         $this->setIfExists('expires_at', $data ?? [], null);
+        $this->setIfExists('all_workspaces', $data ?? [], false);
+        $this->setIfExists('user_email', $data ?? [], null);
+        $this->setIfExists('is_own', $data ?? [], false);
     }
 
     /**
@@ -515,7 +536,7 @@ class AmICitedMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets connected_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getConnectedAt()
     {
@@ -525,7 +546,7 @@ class AmICitedMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets connected_at
      *
-     * @param \DateTime $connected_at connected_at
+     * @param string $connected_at connected_at
      *
      * @return self
      */
@@ -542,7 +563,7 @@ class AmICitedMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets last_refreshed_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getLastRefreshedAt()
     {
@@ -552,7 +573,7 @@ class AmICitedMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets last_refreshed_at
      *
-     * @param \DateTime $last_refreshed_at last_refreshed_at
+     * @param string $last_refreshed_at last_refreshed_at
      *
      * @return self
      */
@@ -576,7 +597,7 @@ class AmICitedMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets expires_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getExpiresAt()
     {
@@ -586,7 +607,7 @@ class AmICitedMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets expires_at
      *
-     * @param \DateTime $expires_at expires_at
+     * @param string $expires_at expires_at
      *
      * @return self
      */
@@ -603,6 +624,94 @@ class AmICitedMCPClientConnection implements ModelInterface, ArrayAccess, \JsonS
             }
         }
         $this->container['expires_at'] = $expires_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets all_workspaces
+     *
+     * @return bool|null
+     */
+    public function getAllWorkspaces()
+    {
+        return $this->container['all_workspaces'];
+    }
+
+    /**
+     * Sets all_workspaces
+     *
+     * @param bool|null $all_workspaces An AmICited Desktop sign-in that covers every workspace of its user
+     *
+     * @return self
+     */
+    public function setAllWorkspaces($all_workspaces)
+    {
+        if (is_null($all_workspaces)) {
+            throw new \InvalidArgumentException('non-nullable all_workspaces cannot be null');
+        }
+        $this->container['all_workspaces'] = $all_workspaces;
+
+        return $this;
+    }
+
+    /**
+     * Gets user_email
+     *
+     * @return string|null
+     */
+    public function getUserEmail()
+    {
+        return $this->container['user_email'];
+    }
+
+    /**
+     * Sets user_email
+     *
+     * @param string|null $user_email user_email
+     *
+     * @return self
+     */
+    public function setUserEmail($user_email)
+    {
+        if (is_null($user_email)) {
+            array_push($this->openAPINullablesSetToNull, 'user_email');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('user_email', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['user_email'] = $user_email;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_own
+     *
+     * @return bool|null
+     */
+    public function getIsOwn()
+    {
+        return $this->container['is_own'];
+    }
+
+    /**
+     * Sets is_own
+     *
+     * @param bool|null $is_own True when the grant belongs to the requesting user
+     *
+     * @return self
+     */
+    public function setIsOwn($is_own)
+    {
+        if (is_null($is_own)) {
+            throw new \InvalidArgumentException('non-nullable is_own cannot be null');
+        }
+        $this->container['is_own'] = $is_own;
 
         return $this;
     }

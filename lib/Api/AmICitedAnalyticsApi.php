@@ -125,6 +125,9 @@ class AmICitedAnalyticsApi
         'getSourceDetail' => [
             'application/json',
         ],
+        'getSourceGroups' => [
+            'application/json',
+        ],
         'getSourceUrls' => [
             'application/json',
         ],
@@ -489,9 +492,9 @@ class AmICitedAnalyticsApi
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
      * @param  int|null $top_n How many of the top-cited source domains to include alongside the brand&#39;s own domain. (optional, default to 5)
-     * @param  string|null $provider Restrict the series to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCitationsTimeseries'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -515,9 +518,9 @@ class AmICitedAnalyticsApi
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
      * @param  int|null $top_n How many of the top-cited source domains to include alongside the brand&#39;s own domain. (optional, default to 5)
-     * @param  string|null $provider Restrict the series to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCitationsTimeseries'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -622,9 +625,9 @@ class AmICitedAnalyticsApi
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
      * @param  int|null $top_n How many of the top-cited source domains to include alongside the brand&#39;s own domain. (optional, default to 5)
-     * @param  string|null $provider Restrict the series to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCitationsTimeseries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -651,9 +654,9 @@ class AmICitedAnalyticsApi
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
      * @param  int|null $top_n How many of the top-cited source domains to include alongside the brand&#39;s own domain. (optional, default to 5)
-     * @param  string|null $provider Restrict the series to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCitationsTimeseries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -709,9 +712,9 @@ class AmICitedAnalyticsApi
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
      * @param  int|null $top_n How many of the top-cited source domains to include alongside the brand&#39;s own domain. (optional, default to 5)
-     * @param  string|null $provider Restrict the series to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCitationsTimeseries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -734,8 +737,8 @@ class AmICitedAnalyticsApi
             );
         }
 
-        if ($days !== null && $days > 180) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getCitationsTimeseries, must be smaller than or equal to 180.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getCitationsTimeseries, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getCitationsTimeseries, must be bigger than or equal to 1.');
@@ -750,9 +753,15 @@ class AmICitedAnalyticsApi
             throw new \InvalidArgumentException('invalid value for "$top_n" when calling AmICitedAnalyticsApi.getCitationsTimeseries, must be bigger than or equal to 1.');
         }
         
+        if ($provider !== null && strlen($provider) > 2500) {
+            throw new \InvalidArgumentException('invalid length for "$provider" when calling AmICitedAnalyticsApi.getCitationsTimeseries, must be smaller than or equal to 2500.');
+        }
+        
 
-
-
+        if ($tag_id !== null && strlen($tag_id) > 5000) {
+            throw new \InvalidArgumentException('invalid length for "$tag_id" when calling AmICitedAnalyticsApi.getCitationsTimeseries, must be smaller than or equal to 5000.');
+        }
+        
 
         $resourcePath = '/v2/amicited/analytics/citations-timeseries';
         $formParams = [];
@@ -919,9 +928,9 @@ class AmICitedAnalyticsApi
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
      * @param  int|null $recent_limit recent_limit (optional, default to 8)
-     * @param  string|null $provider Restrict the whole dashboard to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDashboardMetrics'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -945,9 +954,9 @@ class AmICitedAnalyticsApi
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
      * @param  int|null $recent_limit (optional, default to 8)
-     * @param  string|null $provider Restrict the whole dashboard to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDashboardMetrics'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1052,9 +1061,9 @@ class AmICitedAnalyticsApi
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
      * @param  int|null $recent_limit (optional, default to 8)
-     * @param  string|null $provider Restrict the whole dashboard to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDashboardMetrics'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1081,9 +1090,9 @@ class AmICitedAnalyticsApi
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
      * @param  int|null $recent_limit (optional, default to 8)
-     * @param  string|null $provider Restrict the whole dashboard to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDashboardMetrics'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1139,9 +1148,9 @@ class AmICitedAnalyticsApi
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
      * @param  int|null $recent_limit (optional, default to 8)
-     * @param  string|null $provider Restrict the whole dashboard to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDashboardMetrics'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1164,8 +1173,8 @@ class AmICitedAnalyticsApi
             );
         }
 
-        if ($days !== null && $days > 180) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getDashboardMetrics, must be smaller than or equal to 180.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getDashboardMetrics, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getDashboardMetrics, must be bigger than or equal to 1.');
@@ -1180,9 +1189,15 @@ class AmICitedAnalyticsApi
             throw new \InvalidArgumentException('invalid value for "$recent_limit" when calling AmICitedAnalyticsApi.getDashboardMetrics, must be bigger than or equal to 1.');
         }
         
+        if ($provider !== null && strlen($provider) > 2500) {
+            throw new \InvalidArgumentException('invalid length for "$provider" when calling AmICitedAnalyticsApi.getDashboardMetrics, must be smaller than or equal to 2500.');
+        }
+        
 
-
-
+        if ($tag_id !== null && strlen($tag_id) > 5000) {
+            throw new \InvalidArgumentException('invalid length for "$tag_id" when calling AmICitedAnalyticsApi.getDashboardMetrics, must be smaller than or equal to 5000.');
+        }
+        
 
         $resourcePath = '/v2/amicited/analytics/dashboard-metrics';
         $formParams = [];
@@ -2205,8 +2220,8 @@ class AmICitedAnalyticsApi
             );
         }
 
-        if ($days !== null && $days > 365) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getObservedAds, must be smaller than or equal to 365.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getObservedAds, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getObservedAds, must be bigger than or equal to 1.');
@@ -3286,8 +3301,8 @@ class AmICitedAnalyticsApi
             );
         }
 
-        if ($days !== null && $days > 180) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getPromptCitedPageChanges, must be smaller than or equal to 180.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getPromptCitedPageChanges, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getPromptCitedPageChanges, must be bigger than or equal to 1.');
@@ -3671,8 +3686,8 @@ class AmICitedAnalyticsApi
             );
         }
 
-        if ($days !== null && $days > 180) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getPromptDetail, must be smaller than or equal to 180.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getPromptDetail, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getPromptDetail, must be bigger than or equal to 1.');
@@ -4068,8 +4083,8 @@ class AmICitedAnalyticsApi
             );
         }
 
-        if ($days !== null && $days > 365) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getPromptResponseHistory, must be smaller than or equal to 365.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getPromptResponseHistory, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getPromptResponseHistory, must be bigger than or equal to 1.');
@@ -4222,9 +4237,9 @@ class AmICitedAnalyticsApi
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id AmICited domain (required)
      * @param  string $prompt_id Prompt to map (required)
-     * @param  int|null $days Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given (optional, default to 30)
+     * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPromptSemanticMap'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -4245,9 +4260,9 @@ class AmICitedAnalyticsApi
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id AmICited domain (required)
      * @param  string $prompt_id Prompt to map (required)
-     * @param  int|null $days Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given (optional, default to 30)
+     * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPromptSemanticMap'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
@@ -4349,9 +4364,9 @@ class AmICitedAnalyticsApi
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id AmICited domain (required)
      * @param  string $prompt_id Prompt to map (required)
-     * @param  int|null $days Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given (optional, default to 30)
+     * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPromptSemanticMap'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -4375,9 +4390,9 @@ class AmICitedAnalyticsApi
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id AmICited domain (required)
      * @param  string $prompt_id Prompt to map (required)
-     * @param  int|null $days Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given (optional, default to 30)
+     * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPromptSemanticMap'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -4430,9 +4445,9 @@ class AmICitedAnalyticsApi
      * @param  string $workspace_id Workspace scope (required)
      * @param  string $domain_id AmICited domain (required)
      * @param  string $prompt_id Prompt to map (required)
-     * @param  int|null $days Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given (optional, default to 30)
+     * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day (UTC) of a custom range; needs end_date (optional)
-     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+     * @param  \DateTime|null $end_date Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPromptSemanticMap'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -4462,8 +4477,8 @@ class AmICitedAnalyticsApi
             );
         }
 
-        if ($days !== null && $days > 365) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getPromptSemanticMap, must be smaller than or equal to 365.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getPromptSemanticMap, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getPromptSemanticMap, must be bigger than or equal to 1.');
@@ -4943,14 +4958,15 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string|null $search Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters. (optional)
      * @param  int|null $limit How many prompt rows to return. Defaults to the whole set. (optional, default to 500)
      * @param  int|null $offset Row offset the page starts at. (optional, default to 0)
      * @param  string|null $status Restrict the returned rows to one citation outcome (&#39;cited&#39;, &#39;missing&#39;) or scrape-lifecycle state (&#39;processing&#39;, &#39;failed&#39;). Omit for all. Does not affect the header stats. (optional)
      * @param  \FlowHunt\Model\AmICitedPromptSchedule|null $schedule Restrict the returned rows to one scan cadence (e.g. &#39;daily&#39;). Omit for all cadences. (optional)
+     * @param  string|null $collector Only prompts AmICited Desktop checks (&#39;desktop&#39;) or the cloud checks (&#39;cloud&#39;). Omit for both. On prompts-metrics it narrows the rows, not the header stats. (optional)
      * @param  string|null $article Restrict the returned rows to the prompts that have already produced an article (&#39;with&#39;) or have not produced one yet (&#39;without&#39;). Omit for both. Does not affect the header stats. (optional)
      * @param  string|null $intent Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats. (optional)
      * @param  string[]|null $prompt_id Restrict the returned rows to these prompts (repeat the parameter for several). Omit for every prompt. Does not affect the header stats. (optional)
@@ -4960,9 +4976,9 @@ class AmICitedAnalyticsApi
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\AmICitedPromptsMetricsResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function getPromptsMetrics($workspace_id, $domain_id, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, $search = null, $limit = 500, $offset = 0, $status = null, $schedule = null, $article = null, $intent = null, $prompt_id = null, string $contentType = self::contentTypes['getPromptsMetrics'][0])
+    public function getPromptsMetrics($workspace_id, $domain_id, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, $search = null, $limit = 500, $offset = 0, $status = null, $schedule = null, $collector = null, $article = null, $intent = null, $prompt_id = null, string $contentType = self::contentTypes['getPromptsMetrics'][0])
     {
-        list($response) = $this->getPromptsMetricsWithHttpInfo($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $search, $limit, $offset, $status, $schedule, $article, $intent, $prompt_id, $contentType);
+        list($response) = $this->getPromptsMetricsWithHttpInfo($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $search, $limit, $offset, $status, $schedule, $collector, $article, $intent, $prompt_id, $contentType);
         return $response;
     }
 
@@ -4976,14 +4992,15 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string|null $search Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters. (optional)
      * @param  int|null $limit How many prompt rows to return. Defaults to the whole set. (optional, default to 500)
      * @param  int|null $offset Row offset the page starts at. (optional, default to 0)
      * @param  string|null $status Restrict the returned rows to one citation outcome (&#39;cited&#39;, &#39;missing&#39;) or scrape-lifecycle state (&#39;processing&#39;, &#39;failed&#39;). Omit for all. Does not affect the header stats. (optional)
      * @param  \FlowHunt\Model\AmICitedPromptSchedule|null $schedule Restrict the returned rows to one scan cadence (e.g. &#39;daily&#39;). Omit for all cadences. (optional)
+     * @param  string|null $collector Only prompts AmICited Desktop checks (&#39;desktop&#39;) or the cloud checks (&#39;cloud&#39;). Omit for both. On prompts-metrics it narrows the rows, not the header stats. (optional)
      * @param  string|null $article Restrict the returned rows to the prompts that have already produced an article (&#39;with&#39;) or have not produced one yet (&#39;without&#39;). Omit for both. Does not affect the header stats. (optional)
      * @param  string|null $intent Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats. (optional)
      * @param  string[]|null $prompt_id Restrict the returned rows to these prompts (repeat the parameter for several). Omit for every prompt. Does not affect the header stats. (optional)
@@ -4993,9 +5010,9 @@ class AmICitedAnalyticsApi
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\AmICitedPromptsMetricsResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPromptsMetricsWithHttpInfo($workspace_id, $domain_id, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, $search = null, $limit = 500, $offset = 0, $status = null, $schedule = null, $article = null, $intent = null, $prompt_id = null, string $contentType = self::contentTypes['getPromptsMetrics'][0])
+    public function getPromptsMetricsWithHttpInfo($workspace_id, $domain_id, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, $search = null, $limit = 500, $offset = 0, $status = null, $schedule = null, $collector = null, $article = null, $intent = null, $prompt_id = null, string $contentType = self::contentTypes['getPromptsMetrics'][0])
     {
-        $request = $this->getPromptsMetricsRequest($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $search, $limit, $offset, $status, $schedule, $article, $intent, $prompt_id, $contentType);
+        $request = $this->getPromptsMetricsRequest($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $search, $limit, $offset, $status, $schedule, $collector, $article, $intent, $prompt_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5090,14 +5107,15 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string|null $search Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters. (optional)
      * @param  int|null $limit How many prompt rows to return. Defaults to the whole set. (optional, default to 500)
      * @param  int|null $offset Row offset the page starts at. (optional, default to 0)
      * @param  string|null $status Restrict the returned rows to one citation outcome (&#39;cited&#39;, &#39;missing&#39;) or scrape-lifecycle state (&#39;processing&#39;, &#39;failed&#39;). Omit for all. Does not affect the header stats. (optional)
      * @param  \FlowHunt\Model\AmICitedPromptSchedule|null $schedule Restrict the returned rows to one scan cadence (e.g. &#39;daily&#39;). Omit for all cadences. (optional)
+     * @param  string|null $collector Only prompts AmICited Desktop checks (&#39;desktop&#39;) or the cloud checks (&#39;cloud&#39;). Omit for both. On prompts-metrics it narrows the rows, not the header stats. (optional)
      * @param  string|null $article Restrict the returned rows to the prompts that have already produced an article (&#39;with&#39;) or have not produced one yet (&#39;without&#39;). Omit for both. Does not affect the header stats. (optional)
      * @param  string|null $intent Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats. (optional)
      * @param  string[]|null $prompt_id Restrict the returned rows to these prompts (repeat the parameter for several). Omit for every prompt. Does not affect the header stats. (optional)
@@ -5106,9 +5124,9 @@ class AmICitedAnalyticsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPromptsMetricsAsync($workspace_id, $domain_id, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, $search = null, $limit = 500, $offset = 0, $status = null, $schedule = null, $article = null, $intent = null, $prompt_id = null, string $contentType = self::contentTypes['getPromptsMetrics'][0])
+    public function getPromptsMetricsAsync($workspace_id, $domain_id, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, $search = null, $limit = 500, $offset = 0, $status = null, $schedule = null, $collector = null, $article = null, $intent = null, $prompt_id = null, string $contentType = self::contentTypes['getPromptsMetrics'][0])
     {
-        return $this->getPromptsMetricsAsyncWithHttpInfo($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $search, $limit, $offset, $status, $schedule, $article, $intent, $prompt_id, $contentType)
+        return $this->getPromptsMetricsAsyncWithHttpInfo($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $search, $limit, $offset, $status, $schedule, $collector, $article, $intent, $prompt_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5126,14 +5144,15 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string|null $search Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters. (optional)
      * @param  int|null $limit How many prompt rows to return. Defaults to the whole set. (optional, default to 500)
      * @param  int|null $offset Row offset the page starts at. (optional, default to 0)
      * @param  string|null $status Restrict the returned rows to one citation outcome (&#39;cited&#39;, &#39;missing&#39;) or scrape-lifecycle state (&#39;processing&#39;, &#39;failed&#39;). Omit for all. Does not affect the header stats. (optional)
      * @param  \FlowHunt\Model\AmICitedPromptSchedule|null $schedule Restrict the returned rows to one scan cadence (e.g. &#39;daily&#39;). Omit for all cadences. (optional)
+     * @param  string|null $collector Only prompts AmICited Desktop checks (&#39;desktop&#39;) or the cloud checks (&#39;cloud&#39;). Omit for both. On prompts-metrics it narrows the rows, not the header stats. (optional)
      * @param  string|null $article Restrict the returned rows to the prompts that have already produced an article (&#39;with&#39;) or have not produced one yet (&#39;without&#39;). Omit for both. Does not affect the header stats. (optional)
      * @param  string|null $intent Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats. (optional)
      * @param  string[]|null $prompt_id Restrict the returned rows to these prompts (repeat the parameter for several). Omit for every prompt. Does not affect the header stats. (optional)
@@ -5142,10 +5161,10 @@ class AmICitedAnalyticsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPromptsMetricsAsyncWithHttpInfo($workspace_id, $domain_id, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, $search = null, $limit = 500, $offset = 0, $status = null, $schedule = null, $article = null, $intent = null, $prompt_id = null, string $contentType = self::contentTypes['getPromptsMetrics'][0])
+    public function getPromptsMetricsAsyncWithHttpInfo($workspace_id, $domain_id, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, $search = null, $limit = 500, $offset = 0, $status = null, $schedule = null, $collector = null, $article = null, $intent = null, $prompt_id = null, string $contentType = self::contentTypes['getPromptsMetrics'][0])
     {
         $returnType = '\FlowHunt\Model\AmICitedPromptsMetricsResponse';
-        $request = $this->getPromptsMetricsRequest($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $search, $limit, $offset, $status, $schedule, $article, $intent, $prompt_id, $contentType);
+        $request = $this->getPromptsMetricsRequest($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $search, $limit, $offset, $status, $schedule, $collector, $article, $intent, $prompt_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5191,14 +5210,15 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string|null $search Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters. (optional)
      * @param  int|null $limit How many prompt rows to return. Defaults to the whole set. (optional, default to 500)
      * @param  int|null $offset Row offset the page starts at. (optional, default to 0)
      * @param  string|null $status Restrict the returned rows to one citation outcome (&#39;cited&#39;, &#39;missing&#39;) or scrape-lifecycle state (&#39;processing&#39;, &#39;failed&#39;). Omit for all. Does not affect the header stats. (optional)
      * @param  \FlowHunt\Model\AmICitedPromptSchedule|null $schedule Restrict the returned rows to one scan cadence (e.g. &#39;daily&#39;). Omit for all cadences. (optional)
+     * @param  string|null $collector Only prompts AmICited Desktop checks (&#39;desktop&#39;) or the cloud checks (&#39;cloud&#39;). Omit for both. On prompts-metrics it narrows the rows, not the header stats. (optional)
      * @param  string|null $article Restrict the returned rows to the prompts that have already produced an article (&#39;with&#39;) or have not produced one yet (&#39;without&#39;). Omit for both. Does not affect the header stats. (optional)
      * @param  string|null $intent Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats. (optional)
      * @param  string[]|null $prompt_id Restrict the returned rows to these prompts (repeat the parameter for several). Omit for every prompt. Does not affect the header stats. (optional)
@@ -5207,7 +5227,7 @@ class AmICitedAnalyticsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPromptsMetricsRequest($workspace_id, $domain_id, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, $search = null, $limit = 500, $offset = 0, $status = null, $schedule = null, $article = null, $intent = null, $prompt_id = null, string $contentType = self::contentTypes['getPromptsMetrics'][0])
+    public function getPromptsMetricsRequest($workspace_id, $domain_id, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, $search = null, $limit = 500, $offset = 0, $status = null, $schedule = null, $collector = null, $article = null, $intent = null, $prompt_id = null, string $contentType = self::contentTypes['getPromptsMetrics'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
@@ -5224,8 +5244,8 @@ class AmICitedAnalyticsApi
             );
         }
 
-        if ($days !== null && $days > 180) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getPromptsMetrics, must be smaller than or equal to 180.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getPromptsMetrics, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getPromptsMetrics, must be bigger than or equal to 1.');
@@ -5233,9 +5253,15 @@ class AmICitedAnalyticsApi
         
 
 
+        if ($provider !== null && strlen($provider) > 2500) {
+            throw new \InvalidArgumentException('invalid length for "$provider" when calling AmICitedAnalyticsApi.getPromptsMetrics, must be smaller than or equal to 2500.');
+        }
+        
 
-
-
+        if ($tag_id !== null && strlen($tag_id) > 5000) {
+            throw new \InvalidArgumentException('invalid length for "$tag_id" when calling AmICitedAnalyticsApi.getPromptsMetrics, must be smaller than or equal to 5000.');
+        }
+        
         if ($search !== null && strlen($search) > 200) {
             throw new \InvalidArgumentException('invalid length for "$search" when calling AmICitedAnalyticsApi.getPromptsMetrics, must be smaller than or equal to 200.');
         }
@@ -5251,6 +5277,7 @@ class AmICitedAnalyticsApi
             throw new \InvalidArgumentException('invalid value for "$offset" when calling AmICitedAnalyticsApi.getPromptsMetrics, must be bigger than or equal to 0.');
         }
         
+
 
 
 
@@ -5389,6 +5416,15 @@ class AmICitedAnalyticsApi
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $collector,
+            'collector', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $article,
             'article', // param base name
             'string', // openApiType
@@ -5486,15 +5522,16 @@ class AmICitedAnalyticsApi
      * Get Setup Status
      *
      * @param  string $workspace_id Workspace scope (required)
+     * @param  string|null $domain_id Domain to report on; omit before a domain exists (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSetupStatus'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\AmICitedSetupStatusResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function getSetupStatus($workspace_id, string $contentType = self::contentTypes['getSetupStatus'][0])
+    public function getSetupStatus($workspace_id, $domain_id = null, string $contentType = self::contentTypes['getSetupStatus'][0])
     {
-        list($response) = $this->getSetupStatusWithHttpInfo($workspace_id, $contentType);
+        list($response) = $this->getSetupStatusWithHttpInfo($workspace_id, $domain_id, $contentType);
         return $response;
     }
 
@@ -5504,15 +5541,16 @@ class AmICitedAnalyticsApi
      * Get Setup Status
      *
      * @param  string $workspace_id Workspace scope (required)
+     * @param  string|null $domain_id Domain to report on; omit before a domain exists (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSetupStatus'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\AmICitedSetupStatusResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getSetupStatusWithHttpInfo($workspace_id, string $contentType = self::contentTypes['getSetupStatus'][0])
+    public function getSetupStatusWithHttpInfo($workspace_id, $domain_id = null, string $contentType = self::contentTypes['getSetupStatus'][0])
     {
-        $request = $this->getSetupStatusRequest($workspace_id, $contentType);
+        $request = $this->getSetupStatusRequest($workspace_id, $domain_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5603,14 +5641,15 @@ class AmICitedAnalyticsApi
      * Get Setup Status
      *
      * @param  string $workspace_id Workspace scope (required)
+     * @param  string|null $domain_id Domain to report on; omit before a domain exists (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSetupStatus'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getSetupStatusAsync($workspace_id, string $contentType = self::contentTypes['getSetupStatus'][0])
+    public function getSetupStatusAsync($workspace_id, $domain_id = null, string $contentType = self::contentTypes['getSetupStatus'][0])
     {
-        return $this->getSetupStatusAsyncWithHttpInfo($workspace_id, $contentType)
+        return $this->getSetupStatusAsyncWithHttpInfo($workspace_id, $domain_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5624,15 +5663,16 @@ class AmICitedAnalyticsApi
      * Get Setup Status
      *
      * @param  string $workspace_id Workspace scope (required)
+     * @param  string|null $domain_id Domain to report on; omit before a domain exists (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSetupStatus'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getSetupStatusAsyncWithHttpInfo($workspace_id, string $contentType = self::contentTypes['getSetupStatus'][0])
+    public function getSetupStatusAsyncWithHttpInfo($workspace_id, $domain_id = null, string $contentType = self::contentTypes['getSetupStatus'][0])
     {
         $returnType = '\FlowHunt\Model\AmICitedSetupStatusResponse';
-        $request = $this->getSetupStatusRequest($workspace_id, $contentType);
+        $request = $this->getSetupStatusRequest($workspace_id, $domain_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5674,12 +5714,13 @@ class AmICitedAnalyticsApi
      * Create request for operation 'getSetupStatus'
      *
      * @param  string $workspace_id Workspace scope (required)
+     * @param  string|null $domain_id Domain to report on; omit before a domain exists (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSetupStatus'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getSetupStatusRequest($workspace_id, string $contentType = self::contentTypes['getSetupStatus'][0])
+    public function getSetupStatusRequest($workspace_id, $domain_id = null, string $contentType = self::contentTypes['getSetupStatus'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
@@ -5688,6 +5729,7 @@ class AmICitedAnalyticsApi
                 'Missing the required parameter $workspace_id when calling getSetupStatus'
             );
         }
+
 
 
         $resourcePath = '/v2/amicited/analytics/setup-status';
@@ -5705,6 +5747,15 @@ class AmICitedAnalyticsApi
             'form', // style
             true, // explode
             true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_id,
+            'domain_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
         ) ?? []);
 
 
@@ -5782,9 +5833,9 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to the product cards one provider showed: &#39;chatgpt&#39; or &#39;GoogleSearch&#39;. Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  \FlowHunt\Model\ShoppingPlacement|null $placement &#39;free&#39; for ChatGPT&#39;s product cards and Google&#39;s free listings, &#39;ads&#39; for Google Shopping ads. Omit for both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getShoppingMetrics'] to see the possible values for this operation
      *
@@ -5808,9 +5859,9 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to the product cards one provider showed: &#39;chatgpt&#39; or &#39;GoogleSearch&#39;. Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  \FlowHunt\Model\ShoppingPlacement|null $placement &#39;free&#39; for ChatGPT&#39;s product cards and Google&#39;s free listings, &#39;ads&#39; for Google Shopping ads. Omit for both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getShoppingMetrics'] to see the possible values for this operation
      *
@@ -5915,9 +5966,9 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to the product cards one provider showed: &#39;chatgpt&#39; or &#39;GoogleSearch&#39;. Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  \FlowHunt\Model\ShoppingPlacement|null $placement &#39;free&#39; for ChatGPT&#39;s product cards and Google&#39;s free listings, &#39;ads&#39; for Google Shopping ads. Omit for both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getShoppingMetrics'] to see the possible values for this operation
      *
@@ -5944,9 +5995,9 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to the product cards one provider showed: &#39;chatgpt&#39; or &#39;GoogleSearch&#39;. Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  \FlowHunt\Model\ShoppingPlacement|null $placement &#39;free&#39; for ChatGPT&#39;s product cards and Google&#39;s free listings, &#39;ads&#39; for Google Shopping ads. Omit for both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getShoppingMetrics'] to see the possible values for this operation
      *
@@ -6002,9 +6053,9 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to the product cards one provider showed: &#39;chatgpt&#39; or &#39;GoogleSearch&#39;. Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  \FlowHunt\Model\ShoppingPlacement|null $placement &#39;free&#39; for ChatGPT&#39;s product cards and Google&#39;s free listings, &#39;ads&#39; for Google Shopping ads. Omit for both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getShoppingMetrics'] to see the possible values for this operation
      *
@@ -6028,8 +6079,8 @@ class AmICitedAnalyticsApi
             );
         }
 
-        if ($days !== null && $days > 180) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getShoppingMetrics, must be smaller than or equal to 180.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getShoppingMetrics, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getShoppingMetrics, must be bigger than or equal to 1.');
@@ -6037,9 +6088,15 @@ class AmICitedAnalyticsApi
         
 
 
+        if ($provider !== null && strlen($provider) > 2500) {
+            throw new \InvalidArgumentException('invalid length for "$provider" when calling AmICitedAnalyticsApi.getShoppingMetrics, must be smaller than or equal to 2500.');
+        }
+        
 
-
-
+        if ($tag_id !== null && strlen($tag_id) > 5000) {
+            throw new \InvalidArgumentException('invalid length for "$tag_id" when calling AmICitedAnalyticsApi.getShoppingMetrics, must be smaller than or equal to 5000.');
+        }
+        
 
 
         $resourcePath = '/v2/amicited/analytics/shopping';
@@ -6207,17 +6264,18 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict the pages/responses to a single AI provider. Omit for all. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSourceDetail'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \FlowHunt\Model\AmICitedSourceDetailResponse|\FlowHunt\Model\HTTPValidationError
      */
-    public function getSourceDetail($workspace_id, $domain_id, $host, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, string $contentType = self::contentTypes['getSourceDetail'][0])
+    public function getSourceDetail($workspace_id, $domain_id, $host, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, string $contentType = self::contentTypes['getSourceDetail'][0])
     {
-        list($response) = $this->getSourceDetailWithHttpInfo($workspace_id, $domain_id, $host, $days, $start_date, $end_date, $provider, $country, $contentType);
+        list($response) = $this->getSourceDetailWithHttpInfo($workspace_id, $domain_id, $host, $days, $start_date, $end_date, $provider, $country, $tag_id, $contentType);
         return $response;
     }
 
@@ -6232,17 +6290,18 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict the pages/responses to a single AI provider. Omit for all. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSourceDetail'] to see the possible values for this operation
      *
      * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \FlowHunt\Model\AmICitedSourceDetailResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getSourceDetailWithHttpInfo($workspace_id, $domain_id, $host, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, string $contentType = self::contentTypes['getSourceDetail'][0])
+    public function getSourceDetailWithHttpInfo($workspace_id, $domain_id, $host, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, string $contentType = self::contentTypes['getSourceDetail'][0])
     {
-        $request = $this->getSourceDetailRequest($workspace_id, $domain_id, $host, $days, $start_date, $end_date, $provider, $country, $contentType);
+        $request = $this->getSourceDetailRequest($workspace_id, $domain_id, $host, $days, $start_date, $end_date, $provider, $country, $tag_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6338,16 +6397,17 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict the pages/responses to a single AI provider. Omit for all. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSourceDetail'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getSourceDetailAsync($workspace_id, $domain_id, $host, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, string $contentType = self::contentTypes['getSourceDetail'][0])
+    public function getSourceDetailAsync($workspace_id, $domain_id, $host, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, string $contentType = self::contentTypes['getSourceDetail'][0])
     {
-        return $this->getSourceDetailAsyncWithHttpInfo($workspace_id, $domain_id, $host, $days, $start_date, $end_date, $provider, $country, $contentType)
+        return $this->getSourceDetailAsyncWithHttpInfo($workspace_id, $domain_id, $host, $days, $start_date, $end_date, $provider, $country, $tag_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6366,17 +6426,18 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict the pages/responses to a single AI provider. Omit for all. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSourceDetail'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getSourceDetailAsyncWithHttpInfo($workspace_id, $domain_id, $host, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, string $contentType = self::contentTypes['getSourceDetail'][0])
+    public function getSourceDetailAsyncWithHttpInfo($workspace_id, $domain_id, $host, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, string $contentType = self::contentTypes['getSourceDetail'][0])
     {
         $returnType = '\FlowHunt\Model\AmICitedSourceDetailResponse';
-        $request = $this->getSourceDetailRequest($workspace_id, $domain_id, $host, $days, $start_date, $end_date, $provider, $country, $contentType);
+        $request = $this->getSourceDetailRequest($workspace_id, $domain_id, $host, $days, $start_date, $end_date, $provider, $country, $tag_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6423,14 +6484,15 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict the pages/responses to a single AI provider. Omit for all. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSourceDetail'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getSourceDetailRequest($workspace_id, $domain_id, $host, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, string $contentType = self::contentTypes['getSourceDetail'][0])
+    public function getSourceDetailRequest($workspace_id, $domain_id, $host, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, string $contentType = self::contentTypes['getSourceDetail'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
@@ -6460,8 +6522,8 @@ class AmICitedAnalyticsApi
             throw new \InvalidArgumentException('invalid length for "$host" when calling AmICitedAnalyticsApi.getSourceDetail, must be bigger than or equal to 1.');
         }
         
-        if ($days !== null && $days > 180) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getSourceDetail, must be smaller than or equal to 180.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getSourceDetail, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getSourceDetail, must be bigger than or equal to 1.');
@@ -6469,8 +6531,15 @@ class AmICitedAnalyticsApi
         
 
 
+        if ($provider !== null && strlen($provider) > 2500) {
+            throw new \InvalidArgumentException('invalid length for "$provider" when calling AmICitedAnalyticsApi.getSourceDetail, must be smaller than or equal to 2500.');
+        }
+        
 
-
+        if ($tag_id !== null && strlen($tag_id) > 5000) {
+            throw new \InvalidArgumentException('invalid length for "$tag_id" when calling AmICitedAnalyticsApi.getSourceDetail, must be smaller than or equal to 5000.');
+        }
+        
 
         $resourcePath = '/v2/amicited/analytics/source-detail';
         $formParams = [];
@@ -6551,6 +6620,520 @@ class AmICitedAnalyticsApi
             true, // explode
             false // required
         ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $tag_id,
+            'tag_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Api-Key');
+        if ($apiKey !== null) {
+            $headers['Api-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getSourceGroups
+     *
+     * Get Source Groups
+     *
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $domain_id AmICited domain to summarise (required)
+     * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
+     * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
+     * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
+     * @param  string|null $country Restrict the rows to a single tracking country. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
+     * @param  \FlowHunt\Model\CitationSegment|null $segment Narrow to one slice of the cited sources. (optional)
+     * @param  string|null $url_query Keep only cited URLs containing this text (case-insensitive). (optional)
+     * @param  string|null $group_by group_by (optional, default to 'domain')
+     * @param  int|null $limit How many groups to return. (optional, default to 25)
+     * @param  int|null $offset Row offset the page starts at. (optional, default to 0)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSourceGroups'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \FlowHunt\Model\AmICitedSourceGroupsResponse|\FlowHunt\Model\HTTPValidationError
+     */
+    public function getSourceGroups($workspace_id, $domain_id, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, $segment = null, $url_query = null, $group_by = 'domain', $limit = 25, $offset = 0, string $contentType = self::contentTypes['getSourceGroups'][0])
+    {
+        list($response) = $this->getSourceGroupsWithHttpInfo($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $segment, $url_query, $group_by, $limit, $offset, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getSourceGroupsWithHttpInfo
+     *
+     * Get Source Groups
+     *
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $domain_id AmICited domain to summarise (required)
+     * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
+     * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
+     * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
+     * @param  string|null $country Restrict the rows to a single tracking country. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
+     * @param  \FlowHunt\Model\CitationSegment|null $segment Narrow to one slice of the cited sources. (optional)
+     * @param  string|null $url_query Keep only cited URLs containing this text (case-insensitive). (optional)
+     * @param  string|null $group_by (optional, default to 'domain')
+     * @param  int|null $limit How many groups to return. (optional, default to 25)
+     * @param  int|null $offset Row offset the page starts at. (optional, default to 0)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSourceGroups'] to see the possible values for this operation
+     *
+     * @throws \FlowHunt\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \FlowHunt\Model\AmICitedSourceGroupsResponse|\FlowHunt\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getSourceGroupsWithHttpInfo($workspace_id, $domain_id, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, $segment = null, $url_query = null, $group_by = 'domain', $limit = 25, $offset = 0, string $contentType = self::contentTypes['getSourceGroups'][0])
+    {
+        $request = $this->getSourceGroupsRequest($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $segment, $url_query, $group_by, $limit, $offset, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\AmICitedSourceGroupsResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\FlowHunt\Model\AmICitedSourceGroupsResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\AmICitedSourceGroupsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\FlowHunt\Model\HTTPValidationError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getSourceGroupsAsync
+     *
+     * Get Source Groups
+     *
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $domain_id AmICited domain to summarise (required)
+     * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
+     * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
+     * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
+     * @param  string|null $country Restrict the rows to a single tracking country. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
+     * @param  \FlowHunt\Model\CitationSegment|null $segment Narrow to one slice of the cited sources. (optional)
+     * @param  string|null $url_query Keep only cited URLs containing this text (case-insensitive). (optional)
+     * @param  string|null $group_by (optional, default to 'domain')
+     * @param  int|null $limit How many groups to return. (optional, default to 25)
+     * @param  int|null $offset Row offset the page starts at. (optional, default to 0)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSourceGroups'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getSourceGroupsAsync($workspace_id, $domain_id, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, $segment = null, $url_query = null, $group_by = 'domain', $limit = 25, $offset = 0, string $contentType = self::contentTypes['getSourceGroups'][0])
+    {
+        return $this->getSourceGroupsAsyncWithHttpInfo($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $segment, $url_query, $group_by, $limit, $offset, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getSourceGroupsAsyncWithHttpInfo
+     *
+     * Get Source Groups
+     *
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $domain_id AmICited domain to summarise (required)
+     * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
+     * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
+     * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
+     * @param  string|null $country Restrict the rows to a single tracking country. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
+     * @param  \FlowHunt\Model\CitationSegment|null $segment Narrow to one slice of the cited sources. (optional)
+     * @param  string|null $url_query Keep only cited URLs containing this text (case-insensitive). (optional)
+     * @param  string|null $group_by (optional, default to 'domain')
+     * @param  int|null $limit How many groups to return. (optional, default to 25)
+     * @param  int|null $offset Row offset the page starts at. (optional, default to 0)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSourceGroups'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getSourceGroupsAsyncWithHttpInfo($workspace_id, $domain_id, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, $segment = null, $url_query = null, $group_by = 'domain', $limit = 25, $offset = 0, string $contentType = self::contentTypes['getSourceGroups'][0])
+    {
+        $returnType = '\FlowHunt\Model\AmICitedSourceGroupsResponse';
+        $request = $this->getSourceGroupsRequest($workspace_id, $domain_id, $days, $start_date, $end_date, $provider, $country, $tag_id, $segment, $url_query, $group_by, $limit, $offset, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getSourceGroups'
+     *
+     * @param  string $workspace_id Workspace scope (required)
+     * @param  string $domain_id AmICited domain to summarise (required)
+     * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
+     * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
+     * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
+     * @param  string|null $country Restrict the rows to a single tracking country. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
+     * @param  \FlowHunt\Model\CitationSegment|null $segment Narrow to one slice of the cited sources. (optional)
+     * @param  string|null $url_query Keep only cited URLs containing this text (case-insensitive). (optional)
+     * @param  string|null $group_by (optional, default to 'domain')
+     * @param  int|null $limit How many groups to return. (optional, default to 25)
+     * @param  int|null $offset Row offset the page starts at. (optional, default to 0)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSourceGroups'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getSourceGroupsRequest($workspace_id, $domain_id, $days = 30, $start_date = null, $end_date = null, $provider = null, $country = null, $tag_id = null, $segment = null, $url_query = null, $group_by = 'domain', $limit = 25, $offset = 0, string $contentType = self::contentTypes['getSourceGroups'][0])
+    {
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling getSourceGroups'
+            );
+        }
+
+        // verify the required parameter 'domain_id' is set
+        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain_id when calling getSourceGroups'
+            );
+        }
+
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getSourceGroups, must be smaller than or equal to 3660.');
+        }
+        if ($days !== null && $days < 1) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getSourceGroups, must be bigger than or equal to 1.');
+        }
+        
+
+
+        if ($provider !== null && strlen($provider) > 2500) {
+            throw new \InvalidArgumentException('invalid length for "$provider" when calling AmICitedAnalyticsApi.getSourceGroups, must be smaller than or equal to 2500.');
+        }
+        
+
+        if ($tag_id !== null && strlen($tag_id) > 5000) {
+            throw new \InvalidArgumentException('invalid length for "$tag_id" when calling AmICitedAnalyticsApi.getSourceGroups, must be smaller than or equal to 5000.');
+        }
+        
+
+        if ($url_query !== null && strlen($url_query) > 200) {
+            throw new \InvalidArgumentException('invalid length for "$url_query" when calling AmICitedAnalyticsApi.getSourceGroups, must be smaller than or equal to 200.');
+        }
+        if ($url_query !== null && strlen($url_query) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$url_query" when calling AmICitedAnalyticsApi.getSourceGroups, must be bigger than or equal to 1.');
+        }
+        
+
+        if ($limit !== null && $limit > 500) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AmICitedAnalyticsApi.getSourceGroups, must be smaller than or equal to 500.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AmICitedAnalyticsApi.getSourceGroups, must be bigger than or equal to 1.');
+        }
+        
+        if ($offset !== null && $offset < 0) {
+            throw new \InvalidArgumentException('invalid value for "$offset" when calling AmICitedAnalyticsApi.getSourceGroups, must be bigger than or equal to 0.');
+        }
+        
+
+        $resourcePath = '/v2/amicited/analytics/sources-metrics/groups';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $workspace_id,
+            'workspace_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_id,
+            'domain_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $days,
+            'days', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $start_date,
+            'start_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $end_date,
+            'end_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $provider,
+            'provider', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $country,
+            'country', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $tag_id,
+            'tag_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $segment,
+            'segment', // param base name
+            'CitationSegment', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $url_query,
+            'url_query', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $group_by,
+            'group_by', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $offset,
+            'offset', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
 
@@ -6627,9 +7210,9 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict the rows to a single AI provider. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict the rows to a single tracking country. (optional)
-     * @param  string|null $tag_id Restrict the rows to prompts assigned to this tag. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  \FlowHunt\Model\CitationSegment|null $segment Narrow to one slice of the cited sources. (optional)
      * @param  string|null $url_query Keep only cited URLs containing this text (case-insensitive). (optional)
      * @param  string|null $page_type Keep only pages with this page type. (optional)
@@ -6659,9 +7242,9 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict the rows to a single AI provider. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict the rows to a single tracking country. (optional)
-     * @param  string|null $tag_id Restrict the rows to prompts assigned to this tag. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  \FlowHunt\Model\CitationSegment|null $segment Narrow to one slice of the cited sources. (optional)
      * @param  string|null $url_query Keep only cited URLs containing this text (case-insensitive). (optional)
      * @param  string|null $page_type Keep only pages with this page type. (optional)
@@ -6772,9 +7355,9 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict the rows to a single AI provider. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict the rows to a single tracking country. (optional)
-     * @param  string|null $tag_id Restrict the rows to prompts assigned to this tag. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  \FlowHunt\Model\CitationSegment|null $segment Narrow to one slice of the cited sources. (optional)
      * @param  string|null $url_query Keep only cited URLs containing this text (case-insensitive). (optional)
      * @param  string|null $page_type Keep only pages with this page type. (optional)
@@ -6807,9 +7390,9 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict the rows to a single AI provider. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict the rows to a single tracking country. (optional)
-     * @param  string|null $tag_id Restrict the rows to prompts assigned to this tag. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  \FlowHunt\Model\CitationSegment|null $segment Narrow to one slice of the cited sources. (optional)
      * @param  string|null $url_query Keep only cited URLs containing this text (case-insensitive). (optional)
      * @param  string|null $page_type Keep only pages with this page type. (optional)
@@ -6871,9 +7454,9 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict the rows to a single AI provider. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict the rows to a single tracking country. (optional)
-     * @param  string|null $tag_id Restrict the rows to prompts assigned to this tag. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  \FlowHunt\Model\CitationSegment|null $segment Narrow to one slice of the cited sources. (optional)
      * @param  string|null $url_query Keep only cited URLs containing this text (case-insensitive). (optional)
      * @param  string|null $page_type Keep only pages with this page type. (optional)
@@ -6903,8 +7486,8 @@ class AmICitedAnalyticsApi
             );
         }
 
-        if ($days !== null && $days > 180) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getSourceUrls, must be smaller than or equal to 180.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getSourceUrls, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getSourceUrls, must be bigger than or equal to 1.');
@@ -6912,9 +7495,15 @@ class AmICitedAnalyticsApi
         
 
 
+        if ($provider !== null && strlen($provider) > 2500) {
+            throw new \InvalidArgumentException('invalid length for "$provider" when calling AmICitedAnalyticsApi.getSourceUrls, must be smaller than or equal to 2500.');
+        }
+        
 
-
-
+        if ($tag_id !== null && strlen($tag_id) > 5000) {
+            throw new \InvalidArgumentException('invalid length for "$tag_id" when calling AmICitedAnalyticsApi.getSourceUrls, must be smaller than or equal to 5000.');
+        }
+        
 
         if ($url_query !== null && strlen($url_query) > 200) {
             throw new \InvalidArgumentException('invalid length for "$url_query" when calling AmICitedAnalyticsApi.getSourceUrls, must be smaller than or equal to 200.');
@@ -7156,9 +7745,9 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  \FlowHunt\Model\CitationSegment|null $segment Narrow every figure to one slice of the cited sources: &#39;offsite&#39; (every host but the tracked domain), a platform (&#39;youtube&#39;, &#39;linkedin&#39;, &#39;reddit&#39;, &#39;facebook&#39;, &#39;medium&#39;, &#39;wikipedia&#39;, &#39;x&#39;), or a source type (&#39;ugc&#39; for every platform, &#39;edu&#39;, &#39;org&#39;, &#39;other&#39;). Omit for all sources. (optional)
      * @param  string|null $url_query Narrow every figure to cited URLs containing this text (case-insensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSourcesMetrics'] to see the possible values for this operation
@@ -7183,9 +7772,9 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  \FlowHunt\Model\CitationSegment|null $segment Narrow every figure to one slice of the cited sources: &#39;offsite&#39; (every host but the tracked domain), a platform (&#39;youtube&#39;, &#39;linkedin&#39;, &#39;reddit&#39;, &#39;facebook&#39;, &#39;medium&#39;, &#39;wikipedia&#39;, &#39;x&#39;), or a source type (&#39;ugc&#39; for every platform, &#39;edu&#39;, &#39;org&#39;, &#39;other&#39;). Omit for all sources. (optional)
      * @param  string|null $url_query Narrow every figure to cited URLs containing this text (case-insensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSourcesMetrics'] to see the possible values for this operation
@@ -7291,9 +7880,9 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  \FlowHunt\Model\CitationSegment|null $segment Narrow every figure to one slice of the cited sources: &#39;offsite&#39; (every host but the tracked domain), a platform (&#39;youtube&#39;, &#39;linkedin&#39;, &#39;reddit&#39;, &#39;facebook&#39;, &#39;medium&#39;, &#39;wikipedia&#39;, &#39;x&#39;), or a source type (&#39;ugc&#39; for every platform, &#39;edu&#39;, &#39;org&#39;, &#39;other&#39;). Omit for all sources. (optional)
      * @param  string|null $url_query Narrow every figure to cited URLs containing this text (case-insensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSourcesMetrics'] to see the possible values for this operation
@@ -7321,9 +7910,9 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  \FlowHunt\Model\CitationSegment|null $segment Narrow every figure to one slice of the cited sources: &#39;offsite&#39; (every host but the tracked domain), a platform (&#39;youtube&#39;, &#39;linkedin&#39;, &#39;reddit&#39;, &#39;facebook&#39;, &#39;medium&#39;, &#39;wikipedia&#39;, &#39;x&#39;), or a source type (&#39;ugc&#39; for every platform, &#39;edu&#39;, &#39;org&#39;, &#39;other&#39;). Omit for all sources. (optional)
      * @param  string|null $url_query Narrow every figure to cited URLs containing this text (case-insensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSourcesMetrics'] to see the possible values for this operation
@@ -7380,9 +7969,9 @@ class AmICitedAnalyticsApi
      * @param  int|null $days Window size ending today (UTC). (optional, default to 30)
      * @param  \DateTime|null $start_date First day of a custom range (UTC). With end_date, overrides days. (optional)
      * @param  \DateTime|null $end_date Last day of a custom range, inclusive (UTC). (optional)
-     * @param  string|null $provider Restrict every figure to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. (optional)
+     * @param  string|null $provider Any of 1–32 comma-separated provider slugs. (optional)
      * @param  string|null $country Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. (optional)
-     * @param  string|null $tag_id Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+     * @param  string|null $tag_id Any of 1–100 comma-separated tag UUIDs. (optional)
      * @param  \FlowHunt\Model\CitationSegment|null $segment Narrow every figure to one slice of the cited sources: &#39;offsite&#39; (every host but the tracked domain), a platform (&#39;youtube&#39;, &#39;linkedin&#39;, &#39;reddit&#39;, &#39;facebook&#39;, &#39;medium&#39;, &#39;wikipedia&#39;, &#39;x&#39;), or a source type (&#39;ugc&#39; for every platform, &#39;edu&#39;, &#39;org&#39;, &#39;other&#39;). Omit for all sources. (optional)
      * @param  string|null $url_query Narrow every figure to cited URLs containing this text (case-insensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSourcesMetrics'] to see the possible values for this operation
@@ -7407,8 +7996,8 @@ class AmICitedAnalyticsApi
             );
         }
 
-        if ($days !== null && $days > 180) {
-            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getSourcesMetrics, must be smaller than or equal to 180.');
+        if ($days !== null && $days > 3660) {
+            throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getSourcesMetrics, must be smaller than or equal to 3660.');
         }
         if ($days !== null && $days < 1) {
             throw new \InvalidArgumentException('invalid value for "$days" when calling AmICitedAnalyticsApi.getSourcesMetrics, must be bigger than or equal to 1.');
@@ -7416,9 +8005,15 @@ class AmICitedAnalyticsApi
         
 
 
+        if ($provider !== null && strlen($provider) > 2500) {
+            throw new \InvalidArgumentException('invalid length for "$provider" when calling AmICitedAnalyticsApi.getSourcesMetrics, must be smaller than or equal to 2500.');
+        }
+        
 
-
-
+        if ($tag_id !== null && strlen($tag_id) > 5000) {
+            throw new \InvalidArgumentException('invalid length for "$tag_id" when calling AmICitedAnalyticsApi.getSourcesMetrics, must be smaller than or equal to 5000.');
+        }
+        
 
         if ($url_query !== null && strlen($url_query) > 200) {
             throw new \InvalidArgumentException('invalid length for "$url_query" when calling AmICitedAnalyticsApi.getSourcesMetrics, must be smaller than or equal to 200.');

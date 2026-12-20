@@ -519,10 +519,6 @@ class AnnotationProgressRowResponse implements ModelInterface, ArrayAccess, \Jso
         if ($this->container['target_value'] === null) {
             $invalidProperties[] = "'target_value' can't be null";
         }
-        if (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['target_value'])) {
-            $invalidProperties[] = "invalid value for 'target_value', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
         if ($this->container['condition'] === null) {
             $invalidProperties[] = "'condition' can't be null";
         }
@@ -556,42 +552,6 @@ class AnnotationProgressRowResponse implements ModelInterface, ArrayAccess, \Jso
         if ($this->container['checkpoints'] === null) {
             $invalidProperties[] = "'checkpoints' can't be null";
         }
-        if (!is_null($this->container['baseline_value']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['baseline_value'])) {
-            $invalidProperties[] = "invalid value for 'baseline_value', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
-        if (!is_null($this->container['current_value']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['current_value'])) {
-            $invalidProperties[] = "invalid value for 'current_value', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
-        if (!is_null($this->container['current_delta_absolute']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['current_delta_absolute'])) {
-            $invalidProperties[] = "invalid value for 'current_delta_absolute', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
-        if (!is_null($this->container['current_delta_percent']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['current_delta_percent'])) {
-            $invalidProperties[] = "invalid value for 'current_delta_percent', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
-        if (!is_null($this->container['reference_delta_percent']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['reference_delta_percent'])) {
-            $invalidProperties[] = "invalid value for 'reference_delta_percent', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
-        if (!is_null($this->container['net_delta_percent']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['net_delta_percent'])) {
-            $invalidProperties[] = "invalid value for 'net_delta_percent', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
-        if (!is_null($this->container['required_delta_percent']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['required_delta_percent'])) {
-            $invalidProperties[] = "invalid value for 'required_delta_percent', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
-        if (!is_null($this->container['pace_ratio']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['pace_ratio'])) {
-            $invalidProperties[] = "invalid value for 'pace_ratio', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
-        if (!is_null($this->container['target_value_absolute']) && !preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['target_value_absolute'])) {
-            $invalidProperties[] = "invalid value for 'target_value_absolute', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
         return $invalidProperties;
     }
 
@@ -845,11 +805,6 @@ class AnnotationProgressRowResponse implements ModelInterface, ArrayAccess, \Jso
         if (is_null($target_value)) {
             throw new \InvalidArgumentException('non-nullable target_value cannot be null');
         }
-
-        if ((!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($target_value)))) {
-            throw new \InvalidArgumentException("invalid value for \$target_value when calling AnnotationProgressRowResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['target_value'] = $target_value;
 
         return $this;
@@ -1181,11 +1136,6 @@ class AnnotationProgressRowResponse implements ModelInterface, ArrayAccess, \Jso
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($baseline_value) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($baseline_value)))) {
-            throw new \InvalidArgumentException("invalid value for \$baseline_value when calling AnnotationProgressRowResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['baseline_value'] = $baseline_value;
 
         return $this;
@@ -1220,11 +1170,6 @@ class AnnotationProgressRowResponse implements ModelInterface, ArrayAccess, \Jso
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($current_value) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($current_value)))) {
-            throw new \InvalidArgumentException("invalid value for \$current_value when calling AnnotationProgressRowResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['current_value'] = $current_value;
 
         return $this;
@@ -1259,11 +1204,6 @@ class AnnotationProgressRowResponse implements ModelInterface, ArrayAccess, \Jso
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($current_delta_absolute) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($current_delta_absolute)))) {
-            throw new \InvalidArgumentException("invalid value for \$current_delta_absolute when calling AnnotationProgressRowResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['current_delta_absolute'] = $current_delta_absolute;
 
         return $this;
@@ -1298,11 +1238,6 @@ class AnnotationProgressRowResponse implements ModelInterface, ArrayAccess, \Jso
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($current_delta_percent) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($current_delta_percent)))) {
-            throw new \InvalidArgumentException("invalid value for \$current_delta_percent when calling AnnotationProgressRowResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['current_delta_percent'] = $current_delta_percent;
 
         return $this;
@@ -1337,11 +1272,6 @@ class AnnotationProgressRowResponse implements ModelInterface, ArrayAccess, \Jso
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($reference_delta_percent) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($reference_delta_percent)))) {
-            throw new \InvalidArgumentException("invalid value for \$reference_delta_percent when calling AnnotationProgressRowResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['reference_delta_percent'] = $reference_delta_percent;
 
         return $this;
@@ -1376,11 +1306,6 @@ class AnnotationProgressRowResponse implements ModelInterface, ArrayAccess, \Jso
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($net_delta_percent) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($net_delta_percent)))) {
-            throw new \InvalidArgumentException("invalid value for \$net_delta_percent when calling AnnotationProgressRowResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['net_delta_percent'] = $net_delta_percent;
 
         return $this;
@@ -1415,11 +1340,6 @@ class AnnotationProgressRowResponse implements ModelInterface, ArrayAccess, \Jso
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($required_delta_percent) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($required_delta_percent)))) {
-            throw new \InvalidArgumentException("invalid value for \$required_delta_percent when calling AnnotationProgressRowResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['required_delta_percent'] = $required_delta_percent;
 
         return $this;
@@ -1454,11 +1374,6 @@ class AnnotationProgressRowResponse implements ModelInterface, ArrayAccess, \Jso
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($pace_ratio) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($pace_ratio)))) {
-            throw new \InvalidArgumentException("invalid value for \$pace_ratio when calling AnnotationProgressRowResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['pace_ratio'] = $pace_ratio;
 
         return $this;
@@ -1493,11 +1408,6 @@ class AnnotationProgressRowResponse implements ModelInterface, ArrayAccess, \Jso
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($target_value_absolute) && (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($target_value_absolute)))) {
-            throw new \InvalidArgumentException("invalid value for \$target_value_absolute when calling AnnotationProgressRowResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['target_value_absolute'] = $target_value_absolute;
 
         return $this;

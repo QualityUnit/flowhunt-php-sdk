@@ -65,6 +65,7 @@ class AmICitedArticleGenerateRequest implements ModelInterface, ArrayAccess, \Js
         'tag_id' => 'string',
         'custom_instructions' => 'string',
         'flow_id' => 'string',
+        'post_type_id' => 'string',
         'content_score_id' => 'string'
     ];
 
@@ -83,6 +84,7 @@ class AmICitedArticleGenerateRequest implements ModelInterface, ArrayAccess, \Js
         'tag_id' => 'uuid',
         'custom_instructions' => null,
         'flow_id' => 'uuid',
+        'post_type_id' => 'uuid',
         'content_score_id' => 'uuid'
     ];
 
@@ -99,6 +101,7 @@ class AmICitedArticleGenerateRequest implements ModelInterface, ArrayAccess, \Js
         'tag_id' => true,
         'custom_instructions' => true,
         'flow_id' => true,
+        'post_type_id' => true,
         'content_score_id' => true
     ];
 
@@ -195,6 +198,7 @@ class AmICitedArticleGenerateRequest implements ModelInterface, ArrayAccess, \Js
         'tag_id' => 'tag_id',
         'custom_instructions' => 'custom_instructions',
         'flow_id' => 'flow_id',
+        'post_type_id' => 'post_type_id',
         'content_score_id' => 'content_score_id'
     ];
 
@@ -211,6 +215,7 @@ class AmICitedArticleGenerateRequest implements ModelInterface, ArrayAccess, \Js
         'tag_id' => 'setTagId',
         'custom_instructions' => 'setCustomInstructions',
         'flow_id' => 'setFlowId',
+        'post_type_id' => 'setPostTypeId',
         'content_score_id' => 'setContentScoreId'
     ];
 
@@ -227,6 +232,7 @@ class AmICitedArticleGenerateRequest implements ModelInterface, ArrayAccess, \Js
         'tag_id' => 'getTagId',
         'custom_instructions' => 'getCustomInstructions',
         'flow_id' => 'getFlowId',
+        'post_type_id' => 'getPostTypeId',
         'content_score_id' => 'getContentScoreId'
     ];
 
@@ -294,6 +300,7 @@ class AmICitedArticleGenerateRequest implements ModelInterface, ArrayAccess, \Js
         $this->setIfExists('tag_id', $data ?? [], null);
         $this->setIfExists('custom_instructions', $data ?? [], null);
         $this->setIfExists('flow_id', $data ?? [], null);
+        $this->setIfExists('post_type_id', $data ?? [], null);
         $this->setIfExists('content_score_id', $data ?? [], null);
     }
 
@@ -589,6 +596,40 @@ class AmICitedArticleGenerateRequest implements ModelInterface, ArrayAccess, \Js
             }
         }
         $this->container['flow_id'] = $flow_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets post_type_id
+     *
+     * @return string|null
+     */
+    public function getPostTypeId()
+    {
+        return $this->container['post_type_id'];
+    }
+
+    /**
+     * Sets post_type_id
+     *
+     * @param string|null $post_type_id post_type_id
+     *
+     * @return self
+     */
+    public function setPostTypeId($post_type_id)
+    {
+        if (is_null($post_type_id)) {
+            array_push($this->openAPINullablesSetToNull, 'post_type_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('post_type_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['post_type_id'] = $post_type_id;
 
         return $this;
     }

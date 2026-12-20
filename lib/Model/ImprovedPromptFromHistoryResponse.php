@@ -64,7 +64,8 @@ class ImprovedPromptFromHistoryResponse implements ModelInterface, ArrayAccess, 
         'suggested_prompt' => 'string',
         'rationale' => 'string',
         'status' => '\FlowHunt\Model\SuggestionStatus',
-        'job_id' => 'string'
+        'job_id' => 'string',
+        'run_failed' => 'bool'
     ];
 
     /**
@@ -81,7 +82,8 @@ class ImprovedPromptFromHistoryResponse implements ModelInterface, ArrayAccess, 
         'suggested_prompt' => null,
         'rationale' => null,
         'status' => null,
-        'job_id' => null
+        'job_id' => null,
+        'run_failed' => null
     ];
 
     /**
@@ -96,7 +98,8 @@ class ImprovedPromptFromHistoryResponse implements ModelInterface, ArrayAccess, 
         'suggested_prompt' => true,
         'rationale' => true,
         'status' => true,
-        'job_id' => true
+        'job_id' => true,
+        'run_failed' => false
     ];
 
     /**
@@ -191,7 +194,8 @@ class ImprovedPromptFromHistoryResponse implements ModelInterface, ArrayAccess, 
         'suggested_prompt' => 'suggested_prompt',
         'rationale' => 'rationale',
         'status' => 'status',
-        'job_id' => 'job_id'
+        'job_id' => 'job_id',
+        'run_failed' => 'run_failed'
     ];
 
     /**
@@ -206,7 +210,8 @@ class ImprovedPromptFromHistoryResponse implements ModelInterface, ArrayAccess, 
         'suggested_prompt' => 'setSuggestedPrompt',
         'rationale' => 'setRationale',
         'status' => 'setStatus',
-        'job_id' => 'setJobId'
+        'job_id' => 'setJobId',
+        'run_failed' => 'setRunFailed'
     ];
 
     /**
@@ -221,7 +226,8 @@ class ImprovedPromptFromHistoryResponse implements ModelInterface, ArrayAccess, 
         'suggested_prompt' => 'getSuggestedPrompt',
         'rationale' => 'getRationale',
         'status' => 'getStatus',
-        'job_id' => 'getJobId'
+        'job_id' => 'getJobId',
+        'run_failed' => 'getRunFailed'
     ];
 
     /**
@@ -288,6 +294,7 @@ class ImprovedPromptFromHistoryResponse implements ModelInterface, ArrayAccess, 
         $this->setIfExists('rationale', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('job_id', $data ?? [], null);
+        $this->setIfExists('run_failed', $data ?? [], false);
     }
 
     /**
@@ -562,6 +569,33 @@ class ImprovedPromptFromHistoryResponse implements ModelInterface, ArrayAccess, 
             }
         }
         $this->container['job_id'] = $job_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets run_failed
+     *
+     * @return bool|null
+     */
+    public function getRunFailed()
+    {
+        return $this->container['run_failed'];
+    }
+
+    /**
+     * Sets run_failed
+     *
+     * @param bool|null $run_failed True when `status` is FAILED because the run itself failed or timed out, so retrying is the answer and rewording the annotation is not
+     *
+     * @return self
+     */
+    public function setRunFailed($run_failed)
+    {
+        if (is_null($run_failed)) {
+            throw new \InvalidArgumentException('non-nullable run_failed cannot be null');
+        }
+        $this->container['run_failed'] = $run_failed;
 
         return $this;
     }

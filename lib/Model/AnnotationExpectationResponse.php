@@ -68,8 +68,8 @@ class AnnotationExpectationResponse implements ModelInterface, ArrayAccess, \Jso
         'dimensions' => 'array<string,mixed>',
         'baseline_days' => 'int',
         'detrend' => '\FlowHunt\Model\DetrendReference',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime',
+        'created_at' => 'string',
+        'updated_at' => 'string',
         'checkpoints' => '\FlowHunt\Model\AnnotationCheckpointResponse[]'
     ];
 
@@ -91,8 +91,8 @@ class AnnotationExpectationResponse implements ModelInterface, ArrayAccess, \Jso
         'dimensions' => null,
         'baseline_days' => null,
         'detrend' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time',
+        'created_at' => null,
+        'updated_at' => null,
         'checkpoints' => null
     ];
 
@@ -377,10 +377,6 @@ class AnnotationExpectationResponse implements ModelInterface, ArrayAccess, \Jso
         if ($this->container['target_value'] === null) {
             $invalidProperties[] = "'target_value' can't be null";
         }
-        if (!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", $this->container['target_value'])) {
-            $invalidProperties[] = "invalid value for 'target_value', must be conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.";
-        }
-
         if ($this->container['baseline_days'] === null) {
             $invalidProperties[] = "'baseline_days' can't be null";
         }
@@ -565,11 +561,6 @@ class AnnotationExpectationResponse implements ModelInterface, ArrayAccess, \Jso
         if (is_null($target_value)) {
             throw new \InvalidArgumentException('non-nullable target_value cannot be null');
         }
-
-        if ((!preg_match("/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/", ObjectSerializer::toString($target_value)))) {
-            throw new \InvalidArgumentException("invalid value for \$target_value when calling AnnotationExpectationResponse., must conform to the pattern /^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/.");
-        }
-
         $this->container['target_value'] = $target_value;
 
         return $this;
@@ -693,7 +684,7 @@ class AnnotationExpectationResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -703,7 +694,7 @@ class AnnotationExpectationResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -720,7 +711,7 @@ class AnnotationExpectationResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -730,7 +721,7 @@ class AnnotationExpectationResponse implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

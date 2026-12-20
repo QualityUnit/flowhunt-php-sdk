@@ -141,4 +141,13 @@ class ImprovedPromptFromHistoryResponseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "run_failed"
+     */
+    public function testPropertyRunFailed()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

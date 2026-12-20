@@ -132,4 +132,13 @@ class AmICitedDashboardKpisTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "brand_mentions"
+     */
+    public function testPropertyBrandMentions()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

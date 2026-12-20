@@ -195,9 +195,9 @@ $apiInstance = new FlowHunt\Api\AmICitedSitemapFreshnessApi(
 );
 $domain_id = 'domain_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string | Workspace scope
-$days = 30; // int | Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given
+$days = 30; // int | Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given
 $start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day (UTC) of a custom range; needs end_date
-$end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day (UTC) of a custom range of at most 365 days; overrides days
+$end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day (UTC) of a custom range of at most 3660 days; overrides days
 
 try {
     $result = $apiInstance->getFreshnessHosts($domain_id, $workspace_id, $days, $start_date, $end_date);
@@ -213,9 +213,9 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **domain_id** | **string**|  | |
 | **workspace_id** | **string**| Workspace scope | |
-| **days** | **int**| Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given | [optional] [default to 30] |
+| **days** | **int**| Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given | [optional] [default to 30] |
 | **start_date** | **\DateTime**| First day (UTC) of a custom range; needs end_date | [optional] |
-| **end_date** | **\DateTime**| Last day (UTC) of a custom range of at most 365 days; overrides days | [optional] |
+| **end_date** | **\DateTime**| Last day (UTC) of a custom range of at most 3660 days; overrides days | [optional] |
 
 ### Return type
 
@@ -402,9 +402,9 @@ $apiInstance = new FlowHunt\Api\AmICitedSitemapFreshnessApi(
 );
 $domain_id = 'domain_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string | Workspace scope
-$days = 30; // int | Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given
+$days = 30; // int | Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given
 $start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day (UTC) of a custom range; needs end_date
-$end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day (UTC) of a custom range of at most 365 days; overrides days
+$end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day (UTC) of a custom range of at most 3660 days; overrides days
 
 try {
     $result = $apiInstance->getFreshnessTimeline($domain_id, $workspace_id, $days, $start_date, $end_date);
@@ -420,9 +420,9 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **domain_id** | **string**|  | |
 | **workspace_id** | **string**| Workspace scope | |
-| **days** | **int**| Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given | [optional] [default to 30] |
+| **days** | **int**| Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given | [optional] [default to 30] |
 | **start_date** | **\DateTime**| First day (UTC) of a custom range; needs end_date | [optional] |
-| **end_date** | **\DateTime**| Last day (UTC) of a custom range of at most 365 days; overrides days | [optional] |
+| **end_date** | **\DateTime**| Last day (UTC) of a custom range of at most 3660 days; overrides days | [optional] |
 
 ### Return type
 

@@ -58,8 +58,8 @@ class PublicStatusIncidentSchema implements ModelInterface, ArrayAccess, \JsonSe
       * @var string[]
       */
     protected static $openAPITypes = [
-        'started_at' => '\DateTime',
-        'resolved_at' => '\DateTime',
+        'started_at' => 'string',
+        'resolved_at' => 'string',
         'duration_seconds' => 'int',
         'affected_monitor_label' => 'string'
     ];
@@ -72,8 +72,8 @@ class PublicStatusIncidentSchema implements ModelInterface, ArrayAccess, \JsonSe
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'started_at' => 'date-time',
-        'resolved_at' => 'date-time',
+        'started_at' => null,
+        'resolved_at' => null,
         'duration_seconds' => null,
         'affected_monitor_label' => null
     ];
@@ -323,7 +323,7 @@ class PublicStatusIncidentSchema implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets started_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getStartedAt()
     {
@@ -333,7 +333,7 @@ class PublicStatusIncidentSchema implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets started_at
      *
-     * @param \DateTime $started_at started_at
+     * @param string $started_at started_at
      *
      * @return self
      */
@@ -350,7 +350,7 @@ class PublicStatusIncidentSchema implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets resolved_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getResolvedAt()
     {
@@ -360,7 +360,7 @@ class PublicStatusIncidentSchema implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets resolved_at
      *
-     * @param \DateTime|null $resolved_at resolved_at
+     * @param string|null $resolved_at resolved_at
      *
      * @return self
      */

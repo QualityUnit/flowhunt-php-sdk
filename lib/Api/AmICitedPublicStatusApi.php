@@ -345,7 +345,10 @@ class AmICitedPublicStatusApi
                 'Missing the required parameter $confirm_token when calling confirmStatusPageSubscription'
             );
         }
-
+        if (!preg_match("/^[^\\x00]+$/", $confirm_token)) {
+            throw new \InvalidArgumentException("invalid value for \"confirm_token\" when calling AmICitedPublicStatusApi.confirmStatusPageSubscription, must conform to the pattern /^[^\\x00]+$/.");
+        }
+        
 
         $resourcePath = '/v2/public/amicited/status/confirm/{confirm_token}';
         $formParams = [];
@@ -627,7 +630,10 @@ class AmICitedPublicStatusApi
                 'Missing the required parameter $slug when calling getPublicStatusPage'
             );
         }
-
+        if (!preg_match("/^[^\\x00]+$/", $slug)) {
+            throw new \InvalidArgumentException("invalid value for \"slug\" when calling AmICitedPublicStatusApi.getPublicStatusPage, must conform to the pattern /^[^\\x00]+$/.");
+        }
+        
 
         $resourcePath = '/v2/public/amicited/status/{slug}';
         $formParams = [];
@@ -914,7 +920,10 @@ class AmICitedPublicStatusApi
                 'Missing the required parameter $slug when calling subscribePublicStatusPage'
             );
         }
-
+        if (!preg_match("/^[^\\x00]+$/", $slug)) {
+            throw new \InvalidArgumentException("invalid value for \"slug\" when calling AmICitedPublicStatusApi.subscribePublicStatusPage, must conform to the pattern /^[^\\x00]+$/.");
+        }
+        
         // verify the required parameter 'public_status_subscribe_request' is set
         if ($public_status_subscribe_request === null || (is_array($public_status_subscribe_request) && count($public_status_subscribe_request) === 0)) {
             throw new \InvalidArgumentException(
@@ -1492,7 +1501,10 @@ class AmICitedPublicStatusApi
                 'Missing the required parameter $unsubscribe_token when calling unsubscribeStatusPageSubscription'
             );
         }
-
+        if (!preg_match("/^[^\\x00]+$/", $unsubscribe_token)) {
+            throw new \InvalidArgumentException("invalid value for \"unsubscribe_token\" when calling AmICitedPublicStatusApi.unsubscribeStatusPageSubscription, must conform to the pattern /^[^\\x00]+$/.");
+        }
+        
 
         $resourcePath = '/v2/public/amicited/status/unsubscribe/{unsubscribe_token}';
         $formParams = [];

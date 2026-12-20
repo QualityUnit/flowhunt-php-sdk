@@ -10,8 +10,9 @@ Name | Type | Description | Notes
 **engines_cited** | **int** |  |
 **engines_ran** | **int** |  |
 **engines_missing** | **int** |  | [optional] [default to 0]
-**last_refreshed** | **\DateTime** |  | [optional]
+**last_refreshed** | **string** |  | [optional]
 **ad_responses** | **int** |  | [optional] [default to 0]
+**ad_runs** | **int** |  | [optional]
 **ad_response_share** | **float** |  | [optional] [default to 0.0]
 **ads** | **int** |  | [optional] [default to 0]
 **product_responses** | **int** |  | [optional] [default to 0]

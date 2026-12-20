@@ -61,7 +61,6 @@ class BrandingResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'brand_avatar_url' => 'string',
         'dashboard_primary_color' => 'string',
         'dashboard_secondary_color' => 'string',
-        'show_ads_ai' => 'bool',
         'show_photomatic_ai' => 'bool',
         'show_ai_factory' => 'bool',
         'show_amicited' => 'bool',
@@ -95,7 +94,6 @@ class BrandingResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'brand_avatar_url' => null,
         'dashboard_primary_color' => null,
         'dashboard_secondary_color' => null,
-        'show_ads_ai' => null,
         'show_photomatic_ai' => null,
         'show_ai_factory' => null,
         'show_amicited' => null,
@@ -127,7 +125,6 @@ class BrandingResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'brand_avatar_url' => true,
         'dashboard_primary_color' => true,
         'dashboard_secondary_color' => true,
-        'show_ads_ai' => false,
         'show_photomatic_ai' => false,
         'show_ai_factory' => false,
         'show_amicited' => false,
@@ -239,7 +236,6 @@ class BrandingResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'brand_avatar_url' => 'brand_avatar_url',
         'dashboard_primary_color' => 'dashboard_primary_color',
         'dashboard_secondary_color' => 'dashboard_secondary_color',
-        'show_ads_ai' => 'show_ads_ai',
         'show_photomatic_ai' => 'show_photomatic_ai',
         'show_ai_factory' => 'show_ai_factory',
         'show_amicited' => 'show_amicited',
@@ -271,7 +267,6 @@ class BrandingResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'brand_avatar_url' => 'setBrandAvatarUrl',
         'dashboard_primary_color' => 'setDashboardPrimaryColor',
         'dashboard_secondary_color' => 'setDashboardSecondaryColor',
-        'show_ads_ai' => 'setShowAdsAi',
         'show_photomatic_ai' => 'setShowPhotomaticAi',
         'show_ai_factory' => 'setShowAiFactory',
         'show_amicited' => 'setShowAmicited',
@@ -303,7 +298,6 @@ class BrandingResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'brand_avatar_url' => 'getBrandAvatarUrl',
         'dashboard_primary_color' => 'getDashboardPrimaryColor',
         'dashboard_secondary_color' => 'getDashboardSecondaryColor',
-        'show_ads_ai' => 'getShowAdsAi',
         'show_photomatic_ai' => 'getShowPhotomaticAi',
         'show_ai_factory' => 'getShowAiFactory',
         'show_amicited' => 'getShowAmicited',
@@ -386,7 +380,6 @@ class BrandingResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('brand_avatar_url', $data ?? [], null);
         $this->setIfExists('dashboard_primary_color', $data ?? [], null);
         $this->setIfExists('dashboard_secondary_color', $data ?? [], null);
-        $this->setIfExists('show_ads_ai', $data ?? [], true);
         $this->setIfExists('show_photomatic_ai', $data ?? [], true);
         $this->setIfExists('show_ai_factory', $data ?? [], true);
         $this->setIfExists('show_amicited', $data ?? [], true);
@@ -582,33 +575,6 @@ class BrandingResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['dashboard_secondary_color'] = $dashboard_secondary_color;
-
-        return $this;
-    }
-
-    /**
-     * Gets show_ads_ai
-     *
-     * @return bool|null
-     */
-    public function getShowAdsAi()
-    {
-        return $this->container['show_ads_ai'];
-    }
-
-    /**
-     * Sets show_ads_ai
-     *
-     * @param bool|null $show_ads_ai show_ads_ai
-     *
-     * @return self
-     */
-    public function setShowAdsAi($show_ads_ai)
-    {
-        if (is_null($show_ads_ai)) {
-            throw new \InvalidArgumentException('non-nullable show_ads_ai cannot be null');
-        }
-        $this->container['show_ads_ai'] = $show_ads_ai;
 
         return $this;
     }

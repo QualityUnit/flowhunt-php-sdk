@@ -22,8 +22,8 @@ Name | Type | Description | Notes
 **p_top10** | **float** |  | [optional]
 **model_version** | **int** |  | [optional]
 **ranking_ranges** | [**\FlowHunt\Model\ContentScoreRankingRangesSchema**](ContentScoreRankingRangesSchema.md) |  | [optional]
-**created_at** | **\DateTime** |  |
-**completed_at** | **\DateTime** |  | [optional]
+**created_at** | **string** |  |
+**completed_at** | **string** |  | [optional]
 **result** | [**\FlowHunt\Model\ContentScoreResultSchema**](ContentScoreResultSchema.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

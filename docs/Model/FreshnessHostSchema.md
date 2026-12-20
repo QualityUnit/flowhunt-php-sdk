@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 **truncated** | **bool** |  | [optional] [default to false]
 **sitemaps_failed** | **int** |  | [optional] [default to 0]
 **fetch_error** | **string** |  | [optional]
-**next_recheck_at** | **\DateTime** |  | [optional]
+**next_recheck_at** | **string** |  | [optional]
 **can_recheck** | **bool** |  | [optional] [default to true]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

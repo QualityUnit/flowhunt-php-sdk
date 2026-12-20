@@ -67,10 +67,15 @@ class LinkRunSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'links_added' => 'int',
         'links_removed' => 'int',
         'failed' => 'int',
+        'snapshot_id' => 'string',
+        'processed' => 'int',
+        'skipped' => 'int',
+        'zero_matches' => 'int',
+        'truncated' => 'int',
         'error' => 'string',
         'page_source' => 'string',
-        'started_at' => '\DateTime',
-        'finished_at' => '\DateTime'
+        'started_at' => 'string',
+        'finished_at' => 'string'
     ];
 
     /**
@@ -90,10 +95,15 @@ class LinkRunSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'links_added' => null,
         'links_removed' => null,
         'failed' => null,
+        'snapshot_id' => 'uuid',
+        'processed' => null,
+        'skipped' => null,
+        'zero_matches' => null,
+        'truncated' => null,
         'error' => null,
         'page_source' => null,
-        'started_at' => 'date-time',
-        'finished_at' => 'date-time'
+        'started_at' => null,
+        'finished_at' => null
     ];
 
     /**
@@ -111,6 +121,11 @@ class LinkRunSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'links_added' => false,
         'links_removed' => false,
         'failed' => false,
+        'snapshot_id' => true,
+        'processed' => false,
+        'skipped' => false,
+        'zero_matches' => false,
+        'truncated' => false,
         'error' => true,
         'page_source' => true,
         'started_at' => false,
@@ -212,6 +227,11 @@ class LinkRunSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'links_added' => 'links_added',
         'links_removed' => 'links_removed',
         'failed' => 'failed',
+        'snapshot_id' => 'snapshot_id',
+        'processed' => 'processed',
+        'skipped' => 'skipped',
+        'zero_matches' => 'zero_matches',
+        'truncated' => 'truncated',
         'error' => 'error',
         'page_source' => 'page_source',
         'started_at' => 'started_at',
@@ -233,6 +253,11 @@ class LinkRunSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'links_added' => 'setLinksAdded',
         'links_removed' => 'setLinksRemoved',
         'failed' => 'setFailed',
+        'snapshot_id' => 'setSnapshotId',
+        'processed' => 'setProcessed',
+        'skipped' => 'setSkipped',
+        'zero_matches' => 'setZeroMatches',
+        'truncated' => 'setTruncated',
         'error' => 'setError',
         'page_source' => 'setPageSource',
         'started_at' => 'setStartedAt',
@@ -254,6 +279,11 @@ class LinkRunSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         'links_added' => 'getLinksAdded',
         'links_removed' => 'getLinksRemoved',
         'failed' => 'getFailed',
+        'snapshot_id' => 'getSnapshotId',
+        'processed' => 'getProcessed',
+        'skipped' => 'getSkipped',
+        'zero_matches' => 'getZeroMatches',
+        'truncated' => 'getTruncated',
         'error' => 'getError',
         'page_source' => 'getPageSource',
         'started_at' => 'getStartedAt',
@@ -326,6 +356,11 @@ class LinkRunSchema implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('links_added', $data ?? [], null);
         $this->setIfExists('links_removed', $data ?? [], null);
         $this->setIfExists('failed', $data ?? [], null);
+        $this->setIfExists('snapshot_id', $data ?? [], null);
+        $this->setIfExists('processed', $data ?? [], 0);
+        $this->setIfExists('skipped', $data ?? [], 0);
+        $this->setIfExists('zero_matches', $data ?? [], 0);
+        $this->setIfExists('truncated', $data ?? [], 0);
         $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('page_source', $data ?? [], null);
         $this->setIfExists('started_at', $data ?? [], null);
@@ -648,6 +683,148 @@ class LinkRunSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets snapshot_id
+     *
+     * @return string|null
+     */
+    public function getSnapshotId()
+    {
+        return $this->container['snapshot_id'];
+    }
+
+    /**
+     * Sets snapshot_id
+     *
+     * @param string|null $snapshot_id snapshot_id
+     *
+     * @return self
+     */
+    public function setSnapshotId($snapshot_id)
+    {
+        if (is_null($snapshot_id)) {
+            array_push($this->openAPINullablesSetToNull, 'snapshot_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('snapshot_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['snapshot_id'] = $snapshot_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets processed
+     *
+     * @return int|null
+     */
+    public function getProcessed()
+    {
+        return $this->container['processed'];
+    }
+
+    /**
+     * Sets processed
+     *
+     * @param int|null $processed processed
+     *
+     * @return self
+     */
+    public function setProcessed($processed)
+    {
+        if (is_null($processed)) {
+            throw new \InvalidArgumentException('non-nullable processed cannot be null');
+        }
+        $this->container['processed'] = $processed;
+
+        return $this;
+    }
+
+    /**
+     * Gets skipped
+     *
+     * @return int|null
+     */
+    public function getSkipped()
+    {
+        return $this->container['skipped'];
+    }
+
+    /**
+     * Sets skipped
+     *
+     * @param int|null $skipped skipped
+     *
+     * @return self
+     */
+    public function setSkipped($skipped)
+    {
+        if (is_null($skipped)) {
+            throw new \InvalidArgumentException('non-nullable skipped cannot be null');
+        }
+        $this->container['skipped'] = $skipped;
+
+        return $this;
+    }
+
+    /**
+     * Gets zero_matches
+     *
+     * @return int|null
+     */
+    public function getZeroMatches()
+    {
+        return $this->container['zero_matches'];
+    }
+
+    /**
+     * Sets zero_matches
+     *
+     * @param int|null $zero_matches zero_matches
+     *
+     * @return self
+     */
+    public function setZeroMatches($zero_matches)
+    {
+        if (is_null($zero_matches)) {
+            throw new \InvalidArgumentException('non-nullable zero_matches cannot be null');
+        }
+        $this->container['zero_matches'] = $zero_matches;
+
+        return $this;
+    }
+
+    /**
+     * Gets truncated
+     *
+     * @return int|null
+     */
+    public function getTruncated()
+    {
+        return $this->container['truncated'];
+    }
+
+    /**
+     * Sets truncated
+     *
+     * @param int|null $truncated truncated
+     *
+     * @return self
+     */
+    public function setTruncated($truncated)
+    {
+        if (is_null($truncated)) {
+            throw new \InvalidArgumentException('non-nullable truncated cannot be null');
+        }
+        $this->container['truncated'] = $truncated;
+
+        return $this;
+    }
+
+    /**
      * Gets error
      *
      * @return string|null
@@ -718,7 +895,7 @@ class LinkRunSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets started_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getStartedAt()
     {
@@ -728,7 +905,7 @@ class LinkRunSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets started_at
      *
-     * @param \DateTime $started_at started_at
+     * @param string $started_at started_at
      *
      * @return self
      */
@@ -745,7 +922,7 @@ class LinkRunSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets finished_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getFinishedAt()
     {
@@ -755,7 +932,7 @@ class LinkRunSchema implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets finished_at
      *
-     * @param \DateTime|null $finished_at finished_at
+     * @param string|null $finished_at finished_at
      *
      * @return self
      */

@@ -66,10 +66,10 @@ class AnnotationCheckpointResponse implements ModelInterface, ArrayAccess, \Json
         'final_verdict' => '\FlowHunt\Model\FinalVerdict',
         'resolved_by_user_id' => 'string',
         'resolved_reason' => 'string',
-        'resolved_at' => '\DateTime',
+        'resolved_at' => 'string',
         'resolved_evaluation_id' => 'string',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime',
+        'created_at' => 'string',
+        'updated_at' => 'string',
         'latest_evaluation' => '\FlowHunt\Model\AnnotationEvaluationResponse'
     ];
 
@@ -89,10 +89,10 @@ class AnnotationCheckpointResponse implements ModelInterface, ArrayAccess, \Json
         'final_verdict' => null,
         'resolved_by_user_id' => 'uuid',
         'resolved_reason' => null,
-        'resolved_at' => 'date-time',
+        'resolved_at' => null,
         'resolved_evaluation_id' => 'uuid',
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time',
+        'created_at' => null,
+        'updated_at' => null,
         'latest_evaluation' => null
     ];
 
@@ -639,7 +639,7 @@ class AnnotationCheckpointResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets resolved_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getResolvedAt()
     {
@@ -649,7 +649,7 @@ class AnnotationCheckpointResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets resolved_at
      *
-     * @param \DateTime|null $resolved_at resolved_at
+     * @param string|null $resolved_at resolved_at
      *
      * @return self
      */
@@ -707,7 +707,7 @@ class AnnotationCheckpointResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -717,7 +717,7 @@ class AnnotationCheckpointResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -734,7 +734,7 @@ class AnnotationCheckpointResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -744,7 +744,7 @@ class AnnotationCheckpointResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */

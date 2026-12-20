@@ -76,8 +76,8 @@ class ContentScoreSchema implements ModelInterface, ArrayAccess, \JsonSerializab
         'p_top10' => 'float',
         'model_version' => 'int',
         'ranking_ranges' => '\FlowHunt\Model\ContentScoreRankingRangesSchema',
-        'created_at' => '\DateTime',
-        'completed_at' => '\DateTime',
+        'created_at' => 'string',
+        'completed_at' => 'string',
         'result' => '\FlowHunt\Model\ContentScoreResultSchema'
     ];
 
@@ -107,8 +107,8 @@ class ContentScoreSchema implements ModelInterface, ArrayAccess, \JsonSerializab
         'p_top10' => null,
         'model_version' => null,
         'ranking_ranges' => null,
-        'created_at' => 'date-time',
-        'completed_at' => 'date-time',
+        'created_at' => null,
+        'completed_at' => null,
         'result' => null
     ];
 
@@ -1020,7 +1020,7 @@ class ContentScoreSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -1030,7 +1030,7 @@ class ContentScoreSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -1047,7 +1047,7 @@ class ContentScoreSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets completed_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getCompletedAt()
     {
@@ -1057,7 +1057,7 @@ class ContentScoreSchema implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets completed_at
      *
-     * @param \DateTime|null $completed_at completed_at
+     * @param string|null $completed_at completed_at
      *
      * @return self
      */

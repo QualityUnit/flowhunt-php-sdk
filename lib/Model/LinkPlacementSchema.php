@@ -65,8 +65,8 @@ class LinkPlacementSchema implements ModelInterface, ArrayAccess, \JsonSerializa
         'resource_title' => 'string',
         'links_written' => 'int',
         'rule_ids' => 'string[]',
-        'last_applied_at' => '\DateTime',
-        'last_removed_at' => '\DateTime',
+        'last_applied_at' => 'string',
+        'last_removed_at' => 'string',
         'last_error' => 'string'
     ];
 
@@ -85,8 +85,8 @@ class LinkPlacementSchema implements ModelInterface, ArrayAccess, \JsonSerializa
         'resource_title' => null,
         'links_written' => null,
         'rule_ids' => null,
-        'last_applied_at' => 'date-time',
-        'last_removed_at' => 'date-time',
+        'last_applied_at' => null,
+        'last_removed_at' => null,
         'last_error' => null
     ];
 
@@ -568,7 +568,7 @@ class LinkPlacementSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets last_applied_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastAppliedAt()
     {
@@ -578,7 +578,7 @@ class LinkPlacementSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets last_applied_at
      *
-     * @param \DateTime|null $last_applied_at last_applied_at
+     * @param string|null $last_applied_at last_applied_at
      *
      * @return self
      */
@@ -602,7 +602,7 @@ class LinkPlacementSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets last_removed_at
      *
-     * @return \DateTime|null
+     * @return string|null
      */
     public function getLastRemovedAt()
     {
@@ -612,7 +612,7 @@ class LinkPlacementSchema implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets last_removed_at
      *
-     * @param \DateTime|null $last_removed_at last_removed_at
+     * @param string|null $last_removed_at last_removed_at
      *
      * @return self
      */

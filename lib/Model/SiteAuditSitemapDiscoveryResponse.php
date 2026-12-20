@@ -67,9 +67,9 @@ class SiteAuditSitemapDiscoveryResponse implements ModelInterface, ArrayAccess, 
         'files_checked' => 'int',
         'files_failed' => 'int',
         'current_sitemap_url' => 'string',
-        'created_at' => '\DateTime',
-        'updated_at' => '\DateTime',
-        'expires_at' => '\DateTime',
+        'created_at' => 'string',
+        'updated_at' => 'string',
+        'expires_at' => 'string',
         'error' => 'string',
         'truncated' => 'bool'
     ];
@@ -91,9 +91,9 @@ class SiteAuditSitemapDiscoveryResponse implements ModelInterface, ArrayAccess, 
         'files_checked' => null,
         'files_failed' => null,
         'current_sitemap_url' => null,
-        'created_at' => 'date-time',
-        'updated_at' => 'date-time',
-        'expires_at' => 'date-time',
+        'created_at' => null,
+        'updated_at' => null,
+        'expires_at' => null,
         'error' => null,
         'truncated' => null
     ];
@@ -711,7 +711,7 @@ class SiteAuditSitemapDiscoveryResponse implements ModelInterface, ArrayAccess, 
     /**
      * Gets created_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getCreatedAt()
     {
@@ -721,7 +721,7 @@ class SiteAuditSitemapDiscoveryResponse implements ModelInterface, ArrayAccess, 
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at created_at
+     * @param string $created_at created_at
      *
      * @return self
      */
@@ -738,7 +738,7 @@ class SiteAuditSitemapDiscoveryResponse implements ModelInterface, ArrayAccess, 
     /**
      * Gets updated_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getUpdatedAt()
     {
@@ -748,7 +748,7 @@ class SiteAuditSitemapDiscoveryResponse implements ModelInterface, ArrayAccess, 
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at updated_at
+     * @param string $updated_at updated_at
      *
      * @return self
      */
@@ -765,7 +765,7 @@ class SiteAuditSitemapDiscoveryResponse implements ModelInterface, ArrayAccess, 
     /**
      * Gets expires_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getExpiresAt()
     {
@@ -775,7 +775,7 @@ class SiteAuditSitemapDiscoveryResponse implements ModelInterface, ArrayAccess, 
     /**
      * Sets expires_at
      *
-     * @param \DateTime $expires_at expires_at
+     * @param string $expires_at expires_at
      *
      * @return self
      */

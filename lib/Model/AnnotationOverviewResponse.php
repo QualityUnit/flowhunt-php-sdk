@@ -60,7 +60,7 @@ class AnnotationOverviewResponse implements ModelInterface, ArrayAccess, \JsonSe
     protected static $openAPITypes = [
         'annotation_id' => 'string',
         'title' => 'string',
-        'event_at' => '\DateTime',
+        'event_at' => 'string',
         'category' => 'string'
     ];
 
@@ -74,7 +74,7 @@ class AnnotationOverviewResponse implements ModelInterface, ArrayAccess, \JsonSe
     protected static $openAPIFormats = [
         'annotation_id' => 'uuid',
         'title' => null,
-        'event_at' => 'date-time',
+        'event_at' => null,
         'category' => null
     ];
 
@@ -380,7 +380,7 @@ class AnnotationOverviewResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets event_at
      *
-     * @return \DateTime
+     * @return string
      */
     public function getEventAt()
     {
@@ -390,7 +390,7 @@ class AnnotationOverviewResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets event_at
      *
-     * @param \DateTime $event_at event_at
+     * @param string $event_at event_at
      *
      * @return self
      */

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **delta** | **float** |  |
 **tolerance** | **float** |  |
 **detail** | **string** |  |
-**checked_at** | **\DateTime** |  |
+**checked_at** | **string** |  |
 **stale** | **bool** |  | [optional] [default to false]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -132,4 +132,40 @@ class BacklinkCreateRequestTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "partner_id"
+     */
+    public function testPropertyPartnerId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "owner_user_id"
+     */
+    public function testPropertyOwnerUserId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "cost_amount"
+     */
+    public function testPropertyCostAmount()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "cost_currency"
+     */
+    public function testPropertyCostCurrency()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

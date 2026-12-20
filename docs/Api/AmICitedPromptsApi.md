@@ -20,6 +20,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**getAmicitedPromptMonitoringForecast()**](AmICitedPromptsApi.md#getAmicitedPromptMonitoringForecast) | **GET** /v2/amicited/prompts/monitoring/forecast | Get Amicited Prompt Monitoring Forecast |
 | [**getAmicitedPromptsCsvExportStatus()**](AmICitedPromptsApi.md#getAmicitedPromptsCsvExportStatus) | **GET** /v2/amicited/prompts/export-csv/{task_id} | Get Amicited Prompts Csv Export Status |
 | [**listAmicitedPromptArticles()**](AmICitedPromptsApi.md#listAmicitedPromptArticles) | **GET** /v2/amicited/domains/{domain_id}/prompts/{prompt_id}/articles | List Amicited Prompt Articles |
+| [**listAmicitedPromptFanoutSuggestions()**](AmICitedPromptsApi.md#listAmicitedPromptFanoutSuggestions) | **GET** /v2/amicited/domains/{domain_id}/prompts/fan-out-suggestions | List Amicited Prompt Fanout Suggestions |
 | [**listAmicitedPrompts()**](AmICitedPromptsApi.md#listAmicitedPrompts) | **GET** /v2/amicited/prompts/ | List Amicited Prompts |
 | [**listAmicitedProviders()**](AmICitedPromptsApi.md#listAmicitedProviders) | **GET** /v2/amicited/prompts/providers | List Amicited Providers |
 | [**lookupAmicitedPrompts()**](AmICitedPromptsApi.md#lookupAmicitedPrompts) | **POST** /v2/amicited/prompts/bulk-lookup | Lookup Amicited Prompts |
@@ -28,6 +29,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**reprocessAmicitedPrompt()**](AmICitedPromptsApi.md#reprocessAmicitedPrompt) | **POST** /v2/amicited/domains/{domain_id}/prompts/{prompt_id}/reprocess | Reprocess Amicited Prompt |
 | [**reprocessAmicitedPromptsBulk()**](AmICitedPromptsApi.md#reprocessAmicitedPromptsBulk) | **POST** /v2/amicited/prompts/bulk-reprocess | Reprocess Amicited Prompts Bulk |
 | [**setAmicitedPromptCoverageOwner()**](AmICitedPromptsApi.md#setAmicitedPromptCoverageOwner) | **PUT** /v2/amicited/domains/{domain_id}/prompts/{prompt_id}/coverage/owner | Set Amicited Prompt Coverage Owner |
+| [**setAmicitedPromptsCountryBulk()**](AmICitedPromptsApi.md#setAmicitedPromptsCountryBulk) | **POST** /v2/amicited/prompts/bulk-country | Set Amicited Prompts Country Bulk |
 | [**setAmicitedPromptsProvidersBulk()**](AmICitedPromptsApi.md#setAmicitedPromptsProvidersBulk) | **POST** /v2/amicited/prompts/bulk-providers | Set Amicited Prompts Providers Bulk |
 | [**setAmicitedPromptsScheduleBulk()**](AmICitedPromptsApi.md#setAmicitedPromptsScheduleBulk) | **POST** /v2/amicited/prompts/bulk-schedule | Set Amicited Prompts Schedule Bulk |
 | [**setAmicitedPromptsTagBulk()**](AmICitedPromptsApi.md#setAmicitedPromptsTagBulk) | **POST** /v2/amicited/prompts/bulk-tag | Set Amicited Prompts Tag Bulk |
@@ -908,7 +910,7 @@ $domain_id = 'domain_id_example'; // string
 $workspace_id = 'workspace_id_example'; // string
 $days = 30; // int | Window length in days; ignored when start_date and end_date are given
 $start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day (UTC) of a custom range; needs end_date
-$end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day (UTC) of a custom range of at most 365 days; overrides days
+$end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day (UTC) of a custom range of at most 3660 days; overrides days
 
 try {
     $result = $apiInstance->getAmicitedPromptFanoutHistory($prompt_id, $domain_id, $workspace_id, $days, $start_date, $end_date);
@@ -927,7 +929,7 @@ try {
 | **workspace_id** | **string**|  | |
 | **days** | **int**| Window length in days; ignored when start_date and end_date are given | [optional] [default to 30] |
 | **start_date** | **\DateTime**| First day (UTC) of a custom range; needs end_date | [optional] |
-| **end_date** | **\DateTime**| Last day (UTC) of a custom range of at most 365 days; overrides days | [optional] |
+| **end_date** | **\DateTime**| Last day (UTC) of a custom range of at most 3660 days; overrides days | [optional] |
 
 ### Return type
 
@@ -1159,10 +1161,75 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `listAmicitedPromptFanoutSuggestions()`
+
+```php
+listAmicitedPromptFanoutSuggestions($domain_id, $workspace_id): \FlowHunt\Model\AmICitedPromptFanOutSuggestionsResponse
+```
+
+List Amicited Prompt Fanout Suggestions
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\AmICitedPromptsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$domain_id = 'domain_id_example'; // string
+$workspace_id = 'workspace_id_example'; // string
+
+try {
+    $result = $apiInstance->listAmicitedPromptFanoutSuggestions($domain_id, $workspace_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedPromptsApi->listAmicitedPromptFanoutSuggestions: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **domain_id** | **string**|  | |
+| **workspace_id** | **string**|  | |
+
+### Return type
+
+[**\FlowHunt\Model\AmICitedPromptFanOutSuggestionsResponse**](../Model/AmICitedPromptFanOutSuggestionsResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `listAmicitedPrompts()`
 
 ```php
-listAmicitedPrompts($workspace_id, $domain_id, $tag_id, $search, $limit, $offset): \FlowHunt\Model\AmICitedPromptListResponse
+listAmicitedPrompts($workspace_id, $domain_id, $tag_id, $search, $collector, $limit, $offset): \FlowHunt\Model\AmICitedPromptListResponse
 ```
 
 List Amicited Prompts
@@ -1195,11 +1262,12 @@ $workspace_id = 'workspace_id_example'; // string
 $domain_id = 'domain_id_example'; // string | AmICited domain ID
 $tag_id = 'tag_id_example'; // string | Optional tag filter
 $search = 'search_example'; // string | Case-insensitive substring match on prompt text
+$collector = 'collector_example'; // string | Only prompts AmICited Desktop checks ('desktop') or the cloud checks ('cloud'). Omit for both. On prompts-metrics it narrows the rows, not the header stats.
 $limit = 50; // int
 $offset = 0; // int
 
 try {
-    $result = $apiInstance->listAmicitedPrompts($workspace_id, $domain_id, $tag_id, $search, $limit, $offset);
+    $result = $apiInstance->listAmicitedPrompts($workspace_id, $domain_id, $tag_id, $search, $collector, $limit, $offset);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AmICitedPromptsApi->listAmicitedPrompts: ', $e->getMessage(), PHP_EOL;
@@ -1214,6 +1282,7 @@ try {
 | **domain_id** | **string**| AmICited domain ID | |
 | **tag_id** | **string**| Optional tag filter | [optional] |
 | **search** | **string**| Case-insensitive substring match on prompt text | [optional] |
+| **collector** | **string**| Only prompts AmICited Desktop checks (&#39;desktop&#39;) or the cloud checks (&#39;cloud&#39;). Omit for both. On prompts-metrics it narrows the rows, not the header stats. | [optional] |
 | **limit** | **int**|  | [optional] [default to 50] |
 | **offset** | **int**|  | [optional] [default to 0] |
 
@@ -1695,6 +1764,73 @@ try {
 ### Return type
 
 [**\FlowHunt\Model\PromptOwnerResponse**](../Model/PromptOwnerResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../../README.md#APIKeyHeader), [HTTPBearer](../../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `setAmicitedPromptsCountryBulk()`
+
+```php
+setAmicitedPromptsCountryBulk($workspace_id, $am_i_cited_prompt_bulk_country_request): \FlowHunt\Model\AmICitedPromptBulkCountryResponse
+```
+
+Set Amicited Prompts Country Bulk
+
+Move many AmICited prompts to another tracking country. Prompts that already exist in that country are left in place and returned as skipped.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: APIKeyHeader
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FlowHunt\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure Bearer authorization: HTTPBearer
+$config = FlowHunt\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new FlowHunt\Api\AmICitedPromptsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$workspace_id = 'workspace_id_example'; // string
+$am_i_cited_prompt_bulk_country_request = new \FlowHunt\Model\AmICitedPromptBulkCountryRequest(); // \FlowHunt\Model\AmICitedPromptBulkCountryRequest
+
+try {
+    $result = $apiInstance->setAmicitedPromptsCountryBulk($workspace_id, $am_i_cited_prompt_bulk_country_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AmICitedPromptsApi->setAmicitedPromptsCountryBulk: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **workspace_id** | **string**|  | |
+| **am_i_cited_prompt_bulk_country_request** | [**\FlowHunt\Model\AmICitedPromptBulkCountryRequest**](../Model/AmICitedPromptBulkCountryRequest.md)|  | |
+
+### Return type
+
+[**\FlowHunt\Model\AmICitedPromptBulkCountryResponse**](../Model/AmICitedPromptBulkCountryResponse.md)
 
 ### Authorization
 
